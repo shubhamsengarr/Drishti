@@ -20,6 +20,11 @@ async def lifespan(app: FastAPI):
         from .cv.ocr import get_reader
 
         get_reader()  # load once at startup, not per request
+        from .rag.embed import get_embedder
+        from .rag.rerank import get_reranker
+
+        get_embedder()
+        get_reranker()
     yield
 
 
