@@ -1,0 +1,124 @@
+{
+  "doc_id": "test_sample_png",
+  "filename": "notice_en_hi.png",
+  "ocr_device": "cuda",
+  "timings_s": {
+    "render": 0.191,
+    "ocr_and_layout": 3.831
+  },
+  "pages": [
+    {
+      "page": 1,
+      "width": 1555,
+      "height": 2200,
+      "image": "pages/page_001.png",
+      "ocr_boxes": 30
+    }
+  ],
+  "regions": [
+    {
+      "id": "p1_r000",
+      "page": 1,
+      "type": "heading",
+      "text": "GOVERNMENT COLLEGE OF SCIENCE, PUNE राजकीय विज्ञान महाविद्यालय पुणे",
+      "bbox": [
+        0.1331,
+        0.0745,
+        0.8605,
+        0.1477
+      ],
+      "conf": 0.5956
+    },
+    {
+      "id": "p1_r001",
+      "page": 1,
+      "type": "heading",
+      "text": "NOTICE सूचना",
+      "bbox": [
+        0.4013,
+        0.18,
+        0.5955,
+        0.2045
+      ],
+      "conf": 0.7326
+    },
+    {
+      "id": "p1_r002",
+      "page": 1,
+      "type": "paragraph",
+      "text": "All students of B.Sc. Semester Ill are hereby informed that the examination form for the winter session must be submitted to the examination section before the due date. Late submissions will not be accepted under any circumstances बी॰एससी. तृतीय सेमेस्टर के सभी विद्यार्थियों को सूचित किया जाता है कि शीतकालीन सत्र का परीक्षा फॉर्म निर्धारित तिथि से पहले परीक्षा विभाग में जमा करना अनिवार्य है| विलंब से प्राप्त फॉर्म स्वीकार नहीं किए जाएँगे |",
+      "bbox": [
+        0.0785,
+        0.2295,
+        0.8765,
+        0.3723
+      ],
+      "conf": 0.5634
+    },
+    {
+      "id": "p1_r003",
+      "page": 1,
+      "type": "table_row",
+      "text": "Fee Type शुल्क | Amount राशि | Last Date अंतिम तिथि",
+      "bbox": [
+        0.083,
+        0.425,
+        0.901,
+        0.4514
+      ],
+      "conf": 0.7635
+    },
+    {
+      "id": "p1_r004",
+      "page": 1,
+      "type": "table_row",
+      "text": "Exam Fee परीक्षा शुल्क | र१२०० | १५ November २०२५",
+      "bbox": [
+        0.0842,
+        0.4682,
+        0.8804,
+        0.4909
+      ],
+      "conf": 0.8162
+    },
+    {
+      "id": "p1_r005",
+      "page": 1,
+      "type": "table_row",
+      "text": "Late Fee विलंब शुल्क | रें ५०० | २५ November २०२५",
+      "bbox": [
+        0.0849,
+        0.5091,
+        0.8804,
+        0.5318
+      ],
+      "conf": 0.8509
+    },
+    {
+      "id": "p1_r006",
+      "page": 1,
+      "type": "table_row",
+      "text": "Marksheet Fee अंकपत्र शुल्क | र३०० | ३० November २०२५",
+      "bbox": [
+        0.0855,
+        0.5505,
+        0.8817,
+        0.5714
+      ],
+      "conf": 0.7799
+    },
+    {
+      "id": "p1_r007",
+      "page": 1,
+      "type": "paragraph",
+      "text": "For any queries contact the Examination Section between १०:०० AM and ४:०० PM. किसी भी प्रश्न के लिए परीक्षा विभाग से सुबह १० बजे से शाम 4 बजे के बीच संपर्क करें|",
+      "bbox": [
+        0.0823,
+        0.6136,
+        0.9196,
+        0.6618
+      ],
+      "conf": 0.5409
+    }
+  ]
+}

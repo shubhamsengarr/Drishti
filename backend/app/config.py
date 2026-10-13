@@ -36,6 +36,9 @@ class Settings(BaseSettings):
     layout_gap_factor: float = Field(1.0, gt=0)
     preload_models: bool = True
 
+    # NLP: "latin" converts Devanagari digits (१२००) to Latin (1200); "keep" leaves them.
+    normalize_digits: str = "latin"
+
     # Paths (relative paths are resolved against the project root)
     data_dir: str = "backend/data"
     frontend_dir: str = "frontend"

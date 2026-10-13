@@ -48,7 +48,7 @@ def test_regions_cover_all_types(result):
 
 def test_region_schema_and_normalized_bbox(result):
     for r in result["regions"]:
-        assert set(r) == {"id", "page", "type", "text", "bbox", "conf"}
+        assert {"id", "page", "type", "text", "bbox", "conf"} <= set(r)  # + NLP fields from Phase 2
         x0, y0, x1, y1 = r["bbox"]
         assert 0 <= x0 < x1 <= 1 and 0 <= y0 < y1 <= 1
         assert r["text"].strip()
