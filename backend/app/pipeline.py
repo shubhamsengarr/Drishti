@@ -1,0 +1,49 @@
+"""Phase 1 pipeline: file -> page images -> OCR -> layout regions -> regions.json."""
+from __future__ import annotations
+
+import logging
+import shutil
+import time
+from pathlib import Path
+
+from .cv.layout import build_regions
+from .cv.ocr import ocr_device, ocr_image
+from .cv.pdf_render import render_document
+from .store.documents import doc_dir, new_doc_id, save_regions
+
+logger = logging.getLogger(__name__)
+
+
+def process_document(src: Path, doc_id: str | None = None) -> dict:
+    """Run CV on a PDF/image. Returns the payload that is also written to regions.json."""
+    src = Path(src)
+    doc_id = doc_id or new_doc_id()
+    d = doc_dir(doc_id)
+    d.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(src, d / f"source{src.suffix.lower()}")
+
+    t0 = time.perf_counter()
+    pages = render_document(src, d / "pages")
+    t_render = time.perf_counter() - t0
+
+    t1 = time.perf_counter()
+    page_meta, regions = [], []
+    for p in pages:
+        boxes, size = ocr_image(p.path)
+        regions.extend(build_regions(boxes, p.page, size))
+        page_meta.append({"page": p.page, "width": p.width, "height": p.height,
+                          "image": f"pages/{p.path.name}", "ocr_boxes": len(boxes)})
+    t_ocr = time.perf_counter() - t1
+
+    payload = {
+        "doc_id": doc_id,
+        "filename": src.name,
+        "ocr_device": ocr_device(),
+        "timings_s": {"render": round(t_render, 3), "ocr_and_layout": round(t_ocr, 3)},
+        "pages": page_meta,
+        "regions": regions,
+    }
+    save_regions(doc_id, payload)
+    logger.info("Processed %s -> %s: %d page(s), %d region(s)",
+                src.name, doc_id, len(pages), len(regions))
+    return payload

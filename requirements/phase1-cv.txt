@@ -1,0 +1,9 @@
+-r base.txt
+easyocr
+pymupdf
+# EasyOCR can pull the GUI opencv-python; keep only the headless build.
+opencv-python-headless
+fastapi
+uvicorn[standard]
+python-multipart
+httpx

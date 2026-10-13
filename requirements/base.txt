@@ -1,0 +1,7 @@
+# Install torch FIRST, from the CUDA index:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu126
+pydantic-settings
+python-dotenv
+numpy
+pillow
+pytest
