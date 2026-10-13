@@ -241,10 +241,13 @@ class TestRerank:
         hits = retrieve(idx, "What is the late fee?", "hybrid_rerank", 3)
         assert all(h["reranked"] for h in hits)
         assert primary_region(hits[0]) == "p1_r005"
-        assert hits[0]["rerank_score"] - hits[1]["rerank_score"] > 5       # clear margin
+        assert hits[0]["rerank_score"] - hits[1]["rerank_score"] > 3       # clear margin (bge logits)
         assert hits[0]["fused_rank"] >= 1 and 0 < hits[0]["rerank_prob"] < 1
 
-    def test_hindi_queries_skip_the_english_reranker_by_default(self, idx):
+    def test_language_gate_can_restrict_reranking(self, idx, monkeypatch):
+        """The gate still exists (off by default): restrict reranking to English queries."""
+        assert all(h["reranked"] for h in retrieve(idx, "pariksha shulk kitna hai", "hybrid_rerank", 3))
+        monkeypatch.setattr(get_settings(), "rerank_query_langs", "en")
         hits = retrieve(idx, "pariksha shulk kitna hai", "hybrid_rerank", 3)
         assert not any(h["reranked"] for h in hits)
         assert hits[0]["rerank_score"] is None and "hinglish" in hits[0]["rerank_skipped"]
@@ -253,28 +256,37 @@ class TestRerank:
         irrelevant = retrieve(idx, "hostel curfew timing", "hybrid_rerank", 9)
         relevant = retrieve(idx, "What is the exam fee?", "hybrid_rerank", 9)
         assert all(h["reranked"] for h in irrelevant)
-        assert max(h["rerank_score"] for h in irrelevant) < -5
-        assert max(h["rerank_score"] for h in relevant) > 0
-        assert max(h["rerank_score"] for h in irrelevant) < max(h["rerank_score"] for h in relevant) - 10
+        thr = get_settings().refusal_threshold          # placeholder threshold, bge logit scale
+        assert max(h["rerank_score"] for h in irrelevant) < thr < max(h["rerank_score"] for h in relevant)
 
     def test_irrelevant_query_has_no_bm25_matches(self, idx):
         assert bm25_search(idx, prepare_query("hostel curfew timing")) == []
 
-    def test_gate_is_configurable(self, idx, monkeypatch):
-        monkeypatch.setattr(get_settings(), "rerank_query_langs", "en,hi,hinglish")
-        assert all(h["reranked"] for h in retrieve(idx, "antim tithi kya hai", "hybrid_rerank", 3))
+    def test_hindi_queries_are_reranked_by_default_and_scored_above_irrelevant(self, idx):
+        rel = retrieve(idx, "परीक्षा शुल्क कितना है", "hybrid_rerank", 9)
+        irr = retrieve(idx, "छात्रावास का समय क्या है", "hybrid_rerank", 9)
+        thr = get_settings().refusal_threshold
+        assert all(h["reranked"] and h["rerank_model"] == "BAAI/bge-reranker-v2-m3" for h in rel + irr)
+        assert max(h["rerank_score"] for h in irr) < thr < max(h["rerank_score"] for h in rel)
+
+    def test_msmarco_can_still_be_selected_per_call_for_ablations(self, idx):
+        ms = "cross-encoder/ms-marco-MiniLM-L-6-v2"
+        hits = retrieve(idx, "What is the late fee?", "hybrid_rerank", 3, rerank_model=ms)
+        assert hits[0]["rerank_model"] == ms and primary_region(hits[0]) == "p1_r005"
 
     @pytest.mark.xfail(strict=False, reason=(
-        "KNOWN LIMITATION: cross-encoder/ms-marco-MiniLM-L-6-v2 is English-only; forced onto a "
+        "KNOWN LIMITATION of the ENGLISH-ONLY ms-marco model (no longer the default): forced onto a "
         "Hinglish query it scores every Devanagari chunk 5-10 regardless of relevance and puts the "
-        "Hindi paragraph first. Needs a multilingual reranker (Phase 6 ablation)."))
+        "Hindi paragraph first. Fixed by the multilingual default (bge-reranker-v2-m3)."))
     def test_forced_english_reranker_on_hinglish_finds_exam_fee_row(self, idx):
-        hits = retrieve(idx, "pariksha shulk kitna hai", "hybrid_rerank", 3, force_rerank=True)
+        hits = retrieve(idx, "pariksha shulk kitna hai", "hybrid_rerank", 3, force_rerank=True,
+                        rerank_model="cross-encoder/ms-marco-MiniLM-L-6-v2")
         assert primary_region(hits[0]) == "p1_r004"
 
     @pytest.mark.xfail(strict=False, reason=(
         "KNOWN LIMITATION: the same model cannot refuse Hindi queries - an irrelevant Hindi query "
         "still gets rerank scores near +10, so a score threshold cannot work for Hindi with it."))
     def test_forced_english_reranker_scores_irrelevant_hindi_query_low(self, idx):
-        hits = retrieve(idx, "छात्रावास का समय क्या है", "hybrid_rerank", 9, force_rerank=True)
+        hits = retrieve(idx, "छात्रावास का समय क्या है", "hybrid_rerank", 9, force_rerank=True,
+                        rerank_model="cross-encoder/ms-marco-MiniLM-L-6-v2")
         assert max(h["rerank_score"] for h in hits) < -5

@@ -78,12 +78,13 @@ def hybrid_search(idx: DocIndex, query: dict, k: int | None = None,
 
 def retrieve(idx: DocIndex, question: str, mode: str = "hybrid_rerank",
              k: int | None = None, query: dict | None = None,
-             force_rerank: bool = False) -> list[dict]:
+             force_rerank: bool = False, rerank_model: str | None = None) -> list[dict]:
     """Single entry point used by /ask and by the eval script.
 
     hybrid_rerank only applies the cross-encoder when the query language is in
     RERANK_QUERY_LANGS (default: en). Otherwise the hybrid order is returned with
-    reranked=False and rerank_score=None. force_rerank=True ignores the gate (for ablations).
+    reranked=False and rerank_score=None. force_rerank=True ignores the gate and rerank_model
+    overrides RERANK_MODEL for this call (both are for the Phase 6 ablations).
     """
     s = get_settings()
     q = query or prepare_query(question)
@@ -97,7 +98,7 @@ def retrieve(idx: DocIndex, question: str, mode: str = "hybrid_rerank",
         candidates = hybrid_search(idx, q, s.rerank_top_n)
         k = k or s.final_top_k
         if force_rerank or q["query_language"] in s.rerank_lang_set:
-            return rerank(q["normalized"], candidates, k)
+            return rerank(q["normalized"], candidates, k, model=rerank_model)
         return [{**h, "mode": "hybrid_rerank", "reranked": False, "rerank_score": None,
                  "rerank_skipped": f"query_language={q['query_language']}"} for h in candidates[:k]]
     raise ValueError(f"unknown mode {mode!r}; expected one of {MODES}")

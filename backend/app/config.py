@@ -20,26 +20,34 @@ class Settings(BaseSettings):
 
     # LLM (used from Phase 4)
     groq_api_key: str = ""
-    groq_model: str = "llama-3.3-70b-versatile"
+    # llama-3.3-70b-versatile (the original plan default) is no longer served by Groq (404
+    # model_not_found as of Oct 2026); gpt-oss-120b is the default now. Override with GROQ_MODEL.
+    groq_model: str = "openai/gpt-oss-120b"
+    # Reasoning models only (gpt-oss: low|medium|high). Empty = parameter not sent.
+    groq_reasoning_effort: str = "low"
+    groq_timeout_s: float = Field(20.0, gt=0)
+    groq_max_retries: int = Field(2, ge=0)   # retries on transient errors (timeouts, 429, 5xx)
+    groq_max_tokens: int = Field(1024, ge=16)  # includes reasoning tokens on reasoning models
 
     # Runtime
     device: str = "cuda"
     log_level: str = "INFO"
 
     # RAG (used from Phase 3/4)
-    refusal_threshold: float = 0.0
+    # PLACEHOLDER pending the Phase 6 sweep: raw bge-reranker-v2-m3 logit. Valid only for that model.
+    refusal_threshold: float = -3.0
     embed_model: str = "intfloat/multilingual-e5-small"
-    rerank_model: str = "cross-encoder/ms-marco-MiniLM-L-6-v2"
+    rerank_model: str = "BAAI/bge-reranker-v2-m3"
     rrf_k: int = Field(60, ge=1)             # RRF constant: score = 1 / (rrf_k + rank)
     fusion_alpha: float = Field(0.5, ge=0, le=1)  # weight of dense in RRF; BM25 gets 1 - alpha
     retrieve_top_k: int = Field(20, ge=1)    # per-retriever candidates fed into fusion
     rerank_top_n: int = Field(10, ge=1)      # fused candidates sent to the cross-encoder
     final_top_k: int = Field(5, ge=1)        # passages returned after reranking
     max_chunk_chars: int = Field(700, ge=100)
-    # Query languages the cross-encoder is applied to. The default English MS-MARCO model scores
-    # every Devanagari passage high regardless of the query (measured in Phase 3), so by default
-    # it only reranks English queries. With a multilingual reranker set: en,hi,hinglish
-    rerank_query_langs: str = "en"
+    # Query languages the cross-encoder is applied to (gate). All languages by default now that
+    # the reranker is multilingual. With the English-only MS-MARCO model (which scores every
+    # Devanagari passage high regardless of query - measured in Phase 3) set this to "en".
+    rerank_query_langs: str = "en,hi,hinglish"
     # "normalized" = Devanagari-normalized query only; "both" = also the original Roman query
     query_variants: str = "normalized"
 
@@ -58,6 +66,7 @@ class Settings(BaseSettings):
     frontend_dir: str = "frontend"
 
     # API
+    max_upload_mb: int = Field(25, ge=1)
     cors_origins: str = "*"
 
     @property
