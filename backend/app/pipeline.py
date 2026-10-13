@@ -1,4 +1,4 @@
-"""Phase 1 pipeline: file -> page images -> OCR -> layout regions -> regions.json."""
+"""Pipeline: file -> page images -> OCR -> layout regions -> NLP cleanup/entities -> regions.json."""
 from __future__ import annotations
 
 import logging
@@ -9,13 +9,14 @@ from pathlib import Path
 from .cv.layout import build_regions
 from .cv.ocr import ocr_device, ocr_image
 from .cv.pdf_render import render_document
+from .nlp.process import enrich_payload
 from .store.documents import doc_dir, new_doc_id, save_regions
 
 logger = logging.getLogger(__name__)
 
 
 def process_document(src: Path, doc_id: str | None = None) -> dict:
-    """Run CV on a PDF/image. Returns the payload that is also written to regions.json."""
+    """Run CV + NLP on a PDF/image. Returns the payload that is also written to regions.json."""
     src = Path(src)
     doc_id = doc_id or new_doc_id()
     d = doc_dir(doc_id)
@@ -43,6 +44,7 @@ def process_document(src: Path, doc_id: str | None = None) -> dict:
         "pages": page_meta,
         "regions": regions,
     }
+    payload = enrich_payload(payload)  # cleaned text, language spans, entities (keeps text_raw)
     save_regions(doc_id, payload)
     logger.info("Processed %s -> %s: %d page(s), %d region(s)",
                 src.name, doc_id, len(pages), len(regions))

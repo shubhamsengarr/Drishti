@@ -1,0 +1,4 @@
+-r phase1-cv.txt
+langdetect
+indic-transliteration
+regex
