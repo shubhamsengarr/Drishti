@@ -4,7 +4,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from .api import routes_health
+from .api import routes_ask, routes_health, routes_upload
 from .config import get_settings
 from .logging_config import setup_logging
 
@@ -31,9 +31,12 @@ async def lifespan(app: FastAPI):
 def create_app() -> FastAPI:
     s = get_settings()
     app = FastAPI(title="Drishti", version="0.1.0", lifespan=lifespan)
+    # CORS wide open (CORS_ORIGINS=*) so a locally served frontend on any port can call the API
     app.add_middleware(CORSMiddleware, allow_origins=s.cors_origin_list,
                        allow_methods=["*"], allow_headers=["*"])
     app.include_router(routes_health.router)
+    app.include_router(routes_upload.router)
+    app.include_router(routes_ask.router)
     return app
 
 

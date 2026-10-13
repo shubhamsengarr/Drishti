@@ -1,0 +1,6 @@
+-r phase3-rag.txt
+groq
+fastapi
+uvicorn[standard]
+python-multipart
+httpx
