@@ -28,6 +28,20 @@ class Settings(BaseSettings):
 
     # RAG (used from Phase 3/4)
     refusal_threshold: float = 0.0
+    embed_model: str = "intfloat/multilingual-e5-small"
+    rerank_model: str = "cross-encoder/ms-marco-MiniLM-L-6-v2"
+    rrf_k: int = Field(60, ge=1)             # RRF constant: score = 1 / (rrf_k + rank)
+    fusion_alpha: float = Field(0.5, ge=0, le=1)  # weight of dense in RRF; BM25 gets 1 - alpha
+    retrieve_top_k: int = Field(20, ge=1)    # per-retriever candidates fed into fusion
+    rerank_top_n: int = Field(10, ge=1)      # fused candidates sent to the cross-encoder
+    final_top_k: int = Field(5, ge=1)        # passages returned after reranking
+    max_chunk_chars: int = Field(700, ge=100)
+    # Query languages the cross-encoder is applied to. The default English MS-MARCO model scores
+    # every Devanagari passage high regardless of the query (measured in Phase 3), so by default
+    # it only reranks English queries. With a multilingual reranker set: en,hi,hinglish
+    rerank_query_langs: str = "en"
+    # "normalized" = Devanagari-normalized query only; "both" = also the original Roman query
+    query_variants: str = "normalized"
 
     # CV
     pdf_dpi: int = Field(200, ge=72, le=600)
@@ -53,6 +67,10 @@ class Settings(BaseSettings):
     @property
     def frontend_path(self) -> Path:
         return _resolve(self.frontend_dir)
+
+    @property
+    def rerank_lang_set(self) -> set[str]:
+        return {x.strip() for x in self.rerank_query_langs.split(",") if x.strip()}
 
     @property
     def ocr_language_list(self) -> list[str]:

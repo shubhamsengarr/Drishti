@@ -1,0 +1,6 @@
+-r phase2-nlp.txt
+sentence-transformers
+transformers
+# No official faiss-gpu wheel on Windows; flat inner-product search is instant at this scale.
+faiss-cpu
+rank_bm25

@@ -1,4 +1,4 @@
-"""Pipeline: file -> page images -> OCR -> layout regions -> NLP cleanup/entities -> regions.json."""
+"""Pipeline: file -> page images -> OCR -> layout regions -> NLP cleanup/entities -> RAG index -> regions.json."""
 from __future__ import annotations
 
 import logging
@@ -10,6 +10,7 @@ from .cv.layout import build_regions
 from .cv.ocr import ocr_device, ocr_image
 from .cv.pdf_render import render_document
 from .nlp.process import enrich_payload
+from .rag.index import build_index
 from .store.documents import doc_dir, new_doc_id, save_regions
 
 logger = logging.getLogger(__name__)
@@ -45,6 +46,10 @@ def process_document(src: Path, doc_id: str | None = None) -> dict:
         "regions": regions,
     }
     payload = enrich_payload(payload)  # cleaned text, language spans, entities (keeps text_raw)
+    t2 = time.perf_counter()
+    idx = build_index(doc_id, payload)  # chunks -> embeddings -> FAISS + BM25, persisted
+    payload["index"] = {"chunks": len(idx.chunks)}
+    payload["timings_s"]["index"] = round(time.perf_counter() - t2, 3)
     save_regions(doc_id, payload)
     logger.info("Processed %s -> %s: %d page(s), %d region(s)",
                 src.name, doc_id, len(pages), len(regions))
