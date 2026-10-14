@@ -50,10 +50,13 @@ def _units(regions: list[dict]) -> list[dict]:
             while j < len(regions) and regions[j]["type"] == "table_row" and regions[j]["page"] == r["page"]:
                 j += 1
             run = regions[i:j]
-            if len(run) >= 2:
-                units += [{"kind": "table", "header": run[0], "row": row} for row in run[1:]]
-            else:
-                units.append({"kind": "table", "header": None, "row": run[0]})
+            # The first row of a run is its header ONLY if it looks like one. A header carries labels,
+            # never numbers; if the real header was swallowed by the paragraph above (close spacing),
+            # the first row is data and must keep its own chunk. (Found by the Phase 6 eval: the
+            # Undergraduate row of a library table lost its chunk and its box.)
+            has_header = len(run) >= 2 and not _has_digit(run[0]["text"])
+            header, rows = (run[0], run[1:]) if has_header else (None, run)
+            units += [{"kind": "table", "header": header, "row": row} for row in rows]
             i = j
         elif (r["type"] == "heading" and i + 1 < len(regions)
               and regions[i + 1]["type"] == "paragraph" and regions[i + 1]["page"] == r["page"]):
@@ -120,6 +123,13 @@ def _table_chunk(header: dict | None, row: dict) -> dict:
 
 
 # ------------------------------------------------------------------ helpers
+_DIGIT = re.compile(r"[0-9०-९]")
+
+
+def _has_digit(text: str) -> bool:
+    return bool(_DIGIT.search(text))
+
+
 def _union(boxes: list[list[float]]) -> list[float]:
     return [min(b[0] for b in boxes), min(b[1] for b in boxes),
             max(b[2] for b in boxes), max(b[3] for b in boxes)]

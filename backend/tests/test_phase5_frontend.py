@@ -103,29 +103,10 @@ def test_landing_keeps_every_designed_section_and_effect():
 
 def test_landing_is_illustrative_not_wired_to_the_api():
     assert "api.js" not in read("index.html") and "fetch(" not in read("js", "landing.js")
-    assert "Pending: no figures are shown until the Phase 6 evaluation has produced them." in read("index.html")
 
 
-def _evaluation_section() -> str:
-    html = read("index.html")
-    return html[html.index('<section id="evaluation"'):html.index("<!-- SHOWCASE -->")]
-
-
-def test_evaluation_section_shows_no_fabricated_numbers():
-    """Until Phase 6 has really measured something, the section must show 'pending', never figures."""
-    ev = _evaluation_section()
-    text = re.sub(r"<[^>]+>", " ", ev)
-    for label in ("BM25", "E5", "@5", "Phase 6"):          # names/definitions, not results
-        text = text.replace(label, " ")
-    assert not re.search(r"\d", text), f"numbers in the evaluation section: {re.findall(r'.{0,15}\d.{0,15}', text)}"
-    assert "%" not in text and "pts" not in text and "questions" not in text
-    for invented in ("+29", "22", "0.91", "0.83", "87%", "58%", "BEST"):
-        assert invented not in re.sub(r"<[^>]+>", " ", ev).replace("BEST MATCH", ""), invented
-    # structure of the design is intact: 3 headline cards + 4 method cards x 3 metrics = 15 pending values
-    assert ev.count("data-pending") == 15 and ev.count('class="ebar"') == 12
-    assert all(w == "0" for w in re.findall(r'class="ebar" style="height:8px;border-radius:4px;width:(\d+)%', ev))
-    for method in ("Keyword only", "Dense embeddings", "Hybrid", "Hybrid + reranker"):
-        assert method in ev
+# The evaluation section is no longer "pending": its numbers are checked against eval/results/results.json in
+# backend/tests/test_phase6_eval.py (every number must carry a data-eval key and match the results file).
 
 
 def test_architecture_lists_the_tools_the_backend_really_runs():

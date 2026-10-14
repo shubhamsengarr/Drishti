@@ -34,8 +34,10 @@ class Settings(BaseSettings):
     log_level: str = "INFO"
 
     # RAG (used from Phase 3/4)
-    # PLACEHOLDER pending the Phase 6 sweep: raw bge-reranker-v2-m3 logit. Valid only for that model.
-    refusal_threshold: float = -3.0
+    # Calibrated in Phase 6 (eval/results/SUMMARY.md): raw bge-reranker-v2-m3 logit, valid only for that model.
+    # F1-optimal on the labeled set; it sits right above the highest-scoring unanswerable question, so
+    # re-calibrate (python -m eval.run_eval) when the reranker, the corpus or the OCR changes.
+    refusal_threshold: float = -4.26
     embed_model: str = "intfloat/multilingual-e5-small"
     rerank_model: str = "BAAI/bge-reranker-v2-m3"
     rrf_k: int = Field(60, ge=1)             # RRF constant: score = 1 / (rrf_k + rank)
