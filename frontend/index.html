@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Drishti — ask your scanned documents</title>
+  <meta name="description" content="Multilingual (Hindi / English / Hinglish) visual document Q&A: OCR, NLP and retrieval-augmented answers that cite the exact region on the page.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23000%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%276%27 fill=%27%23F5A524%27/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/landing.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="index.html" aria-label="Drishti home">Drishti <small lang="hi">दृष्टि</small></a>
+    <nav class="nav" aria-label="Sections">
+      <a class="hide-sm" href="#pipeline">Pipeline</a>
+      <a class="hide-sm" href="#features">Features</a>
+      <a class="hide-sm" href="#evaluation">Evaluation</a>
+      <a class="btn btn-primary btn-sm" href="workspace.html">Try it live</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow mono reveal"><span class="tag tag-cv">CV</span><span class="tag tag-nlp">NLP</span><span class="tag tag-rag">RAG</span></div>
+          <h1 class="reveal" style="--d:60ms">Read it. Understand it. <span class="accent">Ask it anything.</span></h1>
+          <p class="lede reveal" style="--d:140ms">Upload a scanned notice in Hindi, English or both. Drishti reads it with OCR, cleans up the noise, and answers your questions in <span lang="hi">हिन्दी</span>, English or Hinglish — pointing at the exact region of the page it used, and refusing to guess when the document doesn’t say.</p>
+          <div class="hero-actions reveal" style="--d:220ms">
+            <a class="btn btn-primary btn-lg" href="workspace.html">Open the workspace</a>
+            <a class="btn btn-ghost btn-lg" href="#pipeline">How it works</a>
+          </div>
+          <div class="hero-meta reveal" style="--d:300ms">
+            <span class="tag">EasyOCR hi+en</span><span class="tag">FAISS + BM25</span><span class="tag">bge reranker</span><span class="tag">Groq LLM</span>
+          </div>
+        </div>
+
+        <div class="demo reveal" style="--d:180ms" aria-label="Example of a question answered from a scanned notice">
+          <div class="demo-bar"><span class="mono">sample · notice_en_hi.png</span><span class="tag tag-cv">scanning</span></div>
+          <div class="paper" id="demoPaper">
+            <div class="scanline" aria-hidden="true"></div>
+            <h3>GOVERNMENT COLLEGE OF SCIENCE, PUNE</h3>
+            <h3 class="hi" lang="hi">राजकीय विज्ञान महाविद्यालय, पुणे</h3>
+            <div class="notice">NOTICE / <span lang="hi">सूचना</span></div>
+            <p>All students of B.Sc. Semester III must submit the examination form before the due date. Late submissions will not be accepted.</p>
+            <div class="mock-table">
+              <div class="mock-row head"><span>Fee Type / <span lang="hi">शुल्क</span></span><span>Amount</span><span>Last Date</span></div>
+              <div class="mock-row cite"><span>Exam Fee / <span lang="hi">परीक्षा शुल्क</span></span><span>₹1200</span><span>15 Nov 2025</span></div>
+              <div class="mock-row"><span>Late Fee / <span lang="hi">विलंब शुल्क</span></span><span>₹500</span><span>25 Nov 2025</span></div>
+              <div class="mock-row"><span>Marksheet Fee / <span lang="hi">अंकपत्र शुल्क</span></span><span>₹300</span><span>30 Nov 2025</span></div>
+            </div>
+          </div>
+          <div class="demo-qa">
+            <div class="bubble q">pariksha shulk kitna hai</div>
+            <div class="bubble a">
+              <span class="lang-hi">परीक्षा शुल्क ₹1200 है। [1]</span>
+              <div class="tags"><span class="tag tag-rag">hinglish → हिन्दी</span><span class="tag tag-cited">cited · p.1</span><span class="tag">rerank +1.83</span></div>
+            </div>
+          </div>
+          <div class="demo-note mono">Real output from the bundled sample notice</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PIPELINE -->
+    <section class="pipeline" id="pipeline">
+      <div class="wrap">
+        <div class="eyebrow mono reveal">Pipeline</div>
+        <h2 class="title reveal">Six steps from pixels to a cited answer.</h2>
+        <p class="lede reveal">Every stage below is what the backend actually runs today.</p>
+        <div class="steps">
+          <article class="step reveal"><div class="step-top"><span class="mono">01</span><span class="tag tag-cv">CV</span></div><h3>Upload</h3><p>PDF or image (Hindi, English or mixed). PDFs are rendered page by page, resolution-capped to fit a 4&nbsp;GB GPU.</p><span class="tech mono">PyMuPDF</span></article>
+          <article class="step reveal" style="--d:60ms"><div class="step-top"><span class="mono">02</span><span class="tag tag-cv">CV</span></div><h3>Layout detection</h3><p>OCR boxes are grouped into lines, then into headings, paragraphs and table rows by vertical-gap clustering. No heavy layout model.</p><span class="tech mono">Heuristics</span></article>
+          <article class="step reveal" style="--d:120ms"><div class="step-top"><span class="mono">03</span><span class="tag tag-cv">CV</span></div><h3>OCR</h3><p>Devanagari and Latin text read on the GPU. Every region keeps a normalized bounding box so answers can point back to it.</p><span class="tech mono">EasyOCR · hi + en</span></article>
+          <article class="step reveal"><div class="step-top"><span class="mono">04</span><span class="tag tag-nlp">NLP</span></div><h3>Clean + normalize</h3><p>Repairs OCR errors (digits, ₹, danda), tags each span’s language, and pulls out dates, amounts and deadlines.</p><span class="tech mono">Regex · indic-transliteration</span></article>
+          <article class="step reveal" style="--d:60ms"><div class="step-top"><span class="mono">05</span><span class="tag tag-rag">RAG</span></div><h3>Embed + index</h3><p>Layout-aware chunks are embedded and stored twice: as vectors for meaning, and as keywords for exact terms.</p><span class="tech mono">e5-small · FAISS · BM25</span></article>
+          <article class="step reveal" style="--d:120ms"><div class="step-top"><span class="mono">06</span><span class="tag tag-rag">RAG</span></div><h3>Retrieve + rerank + answer</h3><p>Hybrid search, a multilingual cross-encoder rerank, then an LLM that may only use the retrieved passages — or the system refuses.</p><span class="tech mono">RRF · bge-reranker-v2-m3 · Groq</span></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features">
+      <div class="wrap">
+        <div class="eyebrow mono reveal">What it does</div>
+        <h2 class="title reveal">Built for how people actually ask.</h2>
+        <div class="features">
+          <article class="feature reveal">
+            <span class="tag tag-nlp" style="justify-self:start">Hinglish</span>
+            <h3>Ask in Roman script, get Devanagari back.</h3>
+            <p>“<em>pariksha shulk kitna hai</em>” is detected as Hinglish and normalized to <span lang="hi">परीक्षा शुल्क कितना है</span> before search. The answer comes back in Devanagari Hindi.</p>
+            <p class="limit">Honest limit: Hinglish detection is a ~56-word lexicon heuristic, not a trained classifier; unknown Roman words stay as typed.</p>
+          </article>
+          <article class="feature reveal" style="--d:70ms">
+            <span class="tag tag-nlp" style="justify-self:start">Entities</span>
+            <h3>Facts pulled out of the noise.</h3>
+            <p>Dates, amounts and deadlines are extracted with regex, including Hindi month names and OCR slips like <code>र१२००</code> → <code>₹1200</code>. A table column headed “Last Date” turns its dates into deadlines.</p>
+            <p class="limit">Honest limit: rule-based. Hindi number words (“दो सौ”) are not parsed.</p>
+          </article>
+          <article class="feature reveal">
+            <span class="tag tag-rag" style="justify-self:start">Hybrid retrieval</span>
+            <h3>Keywords and meaning, then a second opinion.</h3>
+            <p>BM25 keyword search and FAISS vector search are fused with Reciprocal Rank Fusion, and the top candidates are re-scored by a multilingual cross-encoder.</p>
+            <p class="limit">Honest limit: numbers for how much each stage helps are still pending (see Evaluation below).</p>
+          </article>
+          <article class="feature reveal" style="--d:70ms">
+            <span class="tag tag-red" style="justify-self:start">Refusal</span>
+            <h3>It says “not found” instead of guessing.</h3>
+            <p>If the best passage scores below a relevance threshold, the answer is a refusal and the language model is never called. Otherwise the model may only use the retrieved passages.</p>
+            <p class="limit">Honest limit: the current threshold is a placeholder tuned on one sample document; it will be calibrated on the full test set.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- EVALUATION -->
+    <section class="pipeline" id="evaluation" style="border-bottom:0">
+      <div class="wrap">
+        <div class="eyebrow mono reveal">Evaluation</div>
+        <h2 class="title reveal">Measured, not claimed.</h2>
+        <p class="lede reveal">Four retrieval strategies compared on a Hindi / English / Hinglish test set.</p>
+        <div class="eval-card reveal">
+          <table class="eval">
+            <thead><tr><th>Method</th><th>Recall@k</th><th>Faithfulness</th><th>Hallucination rate</th></tr></thead>
+            <tbody>
+              <tr><td>BM25 only</td><td><span class="pending">pending</span></td><td><span class="pending">pending</span></td><td><span class="pending">pending</span></td></tr>
+              <tr><td>Dense only</td><td><span class="pending">pending</span></td><td><span class="pending">pending</span></td><td><span class="pending">pending</span></td></tr>
+              <tr><td>Hybrid (RRF)</td><td><span class="pending">pending</span></td><td><span class="pending">pending</span></td><td><span class="pending">pending</span></td></tr>
+              <tr><td>Hybrid + rerank</td><td><span class="pending">pending</span></td><td><span class="pending">pending</span></td><td><span class="pending">pending</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="eval-note reveal">No numbers are shown until the evaluation script has been run against a real test set.</p>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+      <div class="wrap">
+        <div class="cta-card reveal">
+          <h2>Bring a <span class="accent">scanned</span> page.</h2>
+          <p>Upload a notice, ask a question in any of the three languages, and see exactly where the answer came from.</p>
+          <a class="btn btn-primary btn-lg" href="workspace.html">Open the workspace</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap"><span>Drishti — final-year Computational Linguistics project</span><span class="mono">CV · NLP · RAG</span></div></footer>
+  <script type="module" src="js/landing.js"></script>
+</body>
+</html>
