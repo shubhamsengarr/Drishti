@@ -14,6 +14,8 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+from eval import metrics as M
+
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS_DIR = ROOT / "eval" / "results"
 MODES = ("bm25", "dense", "hybrid", "hybrid_rerank")
@@ -75,13 +77,43 @@ def render(results: dict, details: list[dict]) -> str:
     w("\n_Positive class = should refuse (unanswerable). Precision = of the refusals, how many were right; recall = of the "
       "unanswerable questions, how many were refused._\n")
 
+    from backend.app.config import get_settings
+
     pm, cm = tc["placeholder_metrics"], tc["calibrated_metrics"]
-    w(f"**Calibrated threshold for the shipped pipeline (hybrid + rerank): {tc['calibrated']:.2f}** "
-      f"(placeholder in force when this ran: {tc['placeholder_at_run_time']:.1f}).\n")
-    w(table(["Threshold", "Refused correctly", "Answerable questions refused", "Unanswerable answered", "Precision", "Recall", "F1", "Accuracy"],
-            [[f"{tc['placeholder_at_run_time']:.2f} (placeholder)", str(pm["tp"]), str(pm["fp"]), str(pm["fn"]), f"{pm['precision']:.2f}", f"{pm['recall']:.2f}", f"{pm['f1']:.3f}", f"{pm['accuracy']:.3f}"],
-             [f"{tc['calibrated']:.2f} (calibrated)", str(cm["tp"]), str(cm["fp"]), str(cm["fn"]), f"{cm['precision']:.2f}", f"{cm['recall']:.2f}", f"{cm['f1']:.3f}", f"{cm['accuracy']:.3f}"]]))
-    folds = F["hybrid_rerank"]["cv"]["fold_thresholds"]
+    shipped = get_settings().refusal_threshold
+    rr_rows = [r for r in details if r["mode"] == "hybrid_rerank"]
+    sm = M.refusal_counts([M.NEG_INF if r["top_score"] is None else r["top_score"] for r in rr_rows],
+                          [not r["answerable"] for r in rr_rows], shipped)      # exact, from the stored per-question top scores
+    worst = F["hybrid_rerank"]["separation"]["unanswerable_max"]
+    cvr = F["hybrid_rerank"]["cv"]
+    folds = cvr["fold_thresholds"]
+    n_ans = ts["answerable"]
+
+    def trow(label, c):
+        return [label, str(c["tp"]), str(c["fp"]), str(c["fn"]), f"{c['precision']:.2f}", f"{c['recall']:.2f}", f"{c['f1']:.3f}", f"{c['accuracy']:.3f}"]
+
+    hdr = ["Reranker threshold", "Unanswerable refused (of %d)" % ts["unanswerable"], "Answerable refused (of %d)" % n_ans,
+           "Unanswerable answered", "Precision", "Recall", "F1", "Accuracy"]
+    if abs(shipped - tc["calibrated"]) < 0.01:
+        w(f"**Calibrated and deployed threshold for the shipped pipeline (hybrid + rerank): {tc['calibrated']:.2f}** "
+          f"(placeholder in force when this ran: {tc['placeholder_at_run_time']:.1f}).\n")
+        w(table(hdr, [trow(f"{tc['placeholder_at_run_time']:.2f} (placeholder)", pm), trow(f"{tc['calibrated']:.2f} (calibrated, deployed)", cm)]))
+    else:
+        w(f"**The calibrated optimum is {tc['calibrated']:.2f}, but {shipped:g} is what ships.** "
+          f"{tc['calibrated']:.2f} maximizes refusal F1 on this set, and it was deliberately not deployed:\n")
+        w(f"- **The margin is razor-thin.** The highest-scoring unanswerable question scores {worst:.2f}, only {tc['calibrated'] - worst:.2f} below "
+          f"{tc['calibrated']:.2f}. At {shipped:g} the margin is {shipped - worst:.2f}. A new near-miss question scoring a little higher would be answered at "
+          f"{tc['calibrated']:.2f} and refused at {shipped:g}.")
+        w(f"- **The in-sample 100% does not hold out of sample.** Calibrating on the other documents and testing on the held-out one, the reranker refuses "
+          f"{pct(cvr['recall'])} of unanswerable questions (accuracy {cvr['accuracy']:.3f}, F1 {cvr['f1']:.3f}), not the 100% the in-sample table implies; the "
+          f"leave-one-document-out thresholds range from {min(folds.values()):.2f} to {max(folds.values()):.2f}.")
+        w(f"- **The price is coverage, not safety.** {shipped:g} still refuses {sm['tp']} of {ts['unanswerable']} unanswerable questions, but refuses "
+          f"{sm['fp'] - cm['fp']} more answerable ones than {tc['calibrated']:.2f} does ({sm['fp']} vs {cm['fp']} of {n_ans}); refusal F1 is {sm['f1']:.3f} vs {cm['f1']:.3f}.")
+        w("- **No figure here is cross-validated at the deployed value.** " f"{shipped:g} is a fixed operating point chosen for a safety margin, not a fitted one; "
+          "its protection is the margin above, not a cross-validation score.\n")
+        w(table(hdr, [trow(f"{tc['placeholder_at_run_time']:.2f} (old placeholder)", pm), trow(f"{shipped:g} (deployed)", sm), trow(f"{tc['calibrated']:.2f} (measured optimum, not deployed)", cm)]))
+        w("\n_The end-to-end and landing-page figures below use each mode's own calibrated threshold (hallucination: cross-validated by document), "
+          "not the deployed one; the deployed threshold was not re-run through the LLM._")
     w(f"\nLeave-one-document-out thresholds for the reranker range from {min(folds.values()):.2f} to {max(folds.values()):.2f}.\n")
 
     w("\n## End to end (real Groq answers)\n")
@@ -134,10 +166,10 @@ def render(results: dict, details: list[dict]) -> str:
           f"(answerable median {sep['hybrid_rerank']['answerable_median']:.2f} vs unanswerable max {sep['hybrid_rerank']['unanswerable_max']:.2f}); "
           f"BM25 finds no match at all for {sep['bm25']['unanswerable_without_any_hit']} of {ts['unanswerable']} unanswerable questions but its near-miss scores overlap the answerable range.")
     fc = F["hybrid_rerank"]["cv"]
-    w(f"5. **Threshold:** the calibrated reranker threshold {tc['calibrated']:.2f} raises refusal F1 from {pm['f1']:.3f} to {cm['f1']:.3f} and accuracy from "
-      f"{pm['accuracy']:.3f} to {cm['accuracy']:.3f} (it answers {pm['fp'] - cm['fp']} more answerable questions, with no unanswerable question answered at either value). "
-      f"It sits on a knife edge: the highest-scoring unanswerable question is only {cm['thr'] - results['modes']['hybrid_rerank']['refusal']['separation']['unanswerable_max']:.2f} below it, and "
-      f"cross-validated by document the reranker refuses {pct(fc['recall'])} of unanswerable questions (F1 {fc['f1']:.3f}), not {pct(cm['recall'])}.")
+    w(f"5. **Threshold:** the measured optimum {tc['calibrated']:.2f} raises refusal F1 from {pm['f1']:.3f} (old placeholder {tc['placeholder_at_run_time']:.1f}) to {cm['f1']:.3f}, "
+      f"but it is on a knife edge (only {cm['thr'] - worst:.2f} above the worst unanswerable question; cross-validated by document the reranker refuses "
+      f"{pct(fc['recall'])} of unanswerable questions, not {pct(cm['recall'])}). The deployed {shipped:g} gives F1 {sm['f1']:.3f} / accuracy {sm['accuracy']:.3f} "
+      f"with {shipped - worst:.2f} of margin, at the cost of {sm['fp'] - cm['fp']} more falsely refused answerable questions.")
     g = E["hybrid_rerank"]
     w(f"6. **Faithfulness is high everywhere ({min(E[k]['faithfulness'] for k in MODES):.2f}–{max(E[k]['faithfulness'] for k in MODES):.2f}) so it does not separate the modes:** given a passage, "
       f"the generator copies its numbers. The errors are upstream, in what was retrieved and in OCR.")

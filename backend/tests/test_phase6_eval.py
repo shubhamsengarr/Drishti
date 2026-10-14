@@ -219,9 +219,39 @@ class TestResultsFile:
         assert tc["calibrated"] == results["modes"]["hybrid_rerank"]["refusal"]["best"]["thr"]
         assert tc["calibrated_metrics"]["f1"] >= tc["placeholder_metrics"]["f1"]
 
-    def test_config_threshold_is_the_calibrated_one(self, results):
-        """If someone changes REFUSAL_THRESHOLD without re-running the calibration, this fails."""
-        assert get_settings().refusal_threshold == pytest.approx(results["threshold_comparison"]["calibrated"], abs=0.01)
+    def test_shipped_threshold_is_the_chosen_operating_point(self, results, details):
+        """-3.5 is deliberately NOT the measured optimum (-4.26). Config, .env.example and the documented numbers must agree.
+
+        The optimum is documented in results.json / SUMMARY.md as the thing that was measured and not shipped, for
+        demo safety: only 0.04 above the worst unanswerable score, and 83% unanswerable-refused when cross-validated."""
+        SHIPPED = -3.5
+        assert get_settings().refusal_threshold == SHIPPED
+        env_example = (ROOT / ".env.example").read_text(encoding="utf-8")
+        assert re.search(r"^REFUSAL_THRESHOLD=-3\.5$", env_example, re.M)
+        # the measured optimum is recorded, is different, and is the sweep's best
+        tc = results["threshold_comparison"]
+        assert tc["calibrated"] == pytest.approx(-4.26, abs=0.01) and SHIPPED != tc["calibrated"]
+        # -3.5 sits well above the worst unanswerable score (the point of choosing it) and below the answerable median
+        sep = results["modes"]["hybrid_rerank"]["refusal"]["separation"]
+        assert SHIPPED - sep["unanswerable_max"] >= 0.5 and tc["calibrated"] - sep["unanswerable_max"] < 0.1
+        assert SHIPPED < sep["answerable_median"]
+        # at the shipped value every unanswerable question in the labeled set is refused (exact, from stored scores)
+        rows = [r for r in details if r["mode"] == "hybrid_rerank"]
+        scores = [M.NEG_INF if r["top_score"] is None else r["top_score"] for r in rows]
+        c = M.refusal_counts(scores, [not r["answerable"] for r in rows], SHIPPED)
+        assert c["fn"] == 0 and c["tp"] == results["testset"]["unanswerable"]
+        # and the cross-validated figure that motivated the choice is the one on record
+        assert results["modes"]["hybrid_rerank"]["refusal"]["cv"]["recall"] < 0.9
+
+    def test_summary_states_the_decision_and_the_numbers(self, results, details):
+        text = (RESULTS_DIR / "SUMMARY.md").read_text(encoding="utf-8")
+        assert "The calibrated optimum is -4.26, but -3.5 is what ships." in text
+        assert "only 0.04 below -4.26" in text and "At -3.5 the margin is 0.80" in text
+        assert "refuses 83.3% of unanswerable questions" in text
+        rows = [r for r in details if r["mode"] == "hybrid_rerank"]
+        scores = [M.NEG_INF if r["top_score"] is None else r["top_score"] for r in rows]
+        c = M.refusal_counts(scores, [not r["answerable"] for r in rows], -3.5)
+        assert f"| -3.5 (deployed) | {c['tp']} | {c['fp']} | {c['fn']} | {c['precision']:.2f} | {c['recall']:.2f} | {c['f1']:.3f} | {c['accuracy']:.3f} |" in text
 
     def test_hybrid_rerank_wins_where_the_summary_says_it_does(self, results):
         r = {m: results["modes"][m]["retrieval"] for m in MODES}
