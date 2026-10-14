@@ -5,5 +5,5 @@ __pycache__/
 .pytest_cache/
 backend/data/*
 !backend/data/.gitkeep
-eval/results/
+eval/testset/docs/
 .EasyOCR/

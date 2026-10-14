@@ -290,3 +290,26 @@ class TestRerank:
         hits = retrieve(idx, "छात्रावास का समय क्या है", "hybrid_rerank", 9, force_rerank=True,
                         rerank_model="cross-encoder/ms-marco-MiniLM-L-6-v2")
         assert max(h["rerank_score"] for h in hits) < -5
+
+
+# ------------------------------------------------------------------ header detection (found by the Phase 6 eval)
+def _table_payload(first_row_text):
+    def reg(i, text, y):
+        cells = text.split(" | ")
+        return {"id": f"r{i}", "page": 1, "type": "table_row", "text": text, "bbox": [.1, y, .9, y + .02],
+                "spans": [{"text": c, "lang": "en"} for c in cells], "lang": "en"}
+    return {"doc_id": "d", "regions": [reg(0, first_row_text, .10), reg(1, "Postgraduate | 6 | 21 days | ₹2", .13),
+                                       reg(2, "Research scholar | 8 | 30 days | ₹2", .16)]}
+
+
+def test_first_table_row_with_numbers_is_data_not_a_header():
+    """If the real header was swallowed by the paragraph above, the first row is data and keeps its own chunk."""
+    chunks = build_chunks(_table_payload("Undergraduate | 4 | 14 days | ₹2"))
+    assert [c["source_region_ids"] for c in chunks] == [["r0"], ["r1"], ["r2"]]
+    assert "Undergraduate" in chunks[0]["text"] and chunks[0]["bbox"][1] == pytest.approx(.10)
+
+
+def test_label_only_first_row_is_still_the_header():
+    chunks = build_chunks(_table_payload("Member | Books | Loan period | Fine"))
+    assert [c["source_region_ids"] for c in chunks] == [["r0", "r1"], ["r0", "r2"]]
+    assert chunks[0]["text"].startswith("Member: Postgraduate")

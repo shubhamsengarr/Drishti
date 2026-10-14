@@ -1,0 +1,730 @@
+{
+"00529116412e577a7c392277f07f1ac1ab16e859": {
+"answer": "The late fine for an undergraduate is ₹2 per day [1].",
+"model": "openai/gpt-oss-120b"
+},
+"0207a39508e764f531e7cf9675e50a77a1a32e9a": {
+"answer": "रात का खाना 8:00 PM से 9:30 PM तक मिलता है। [1]",
+"model": "openai/gpt-oss-120b"
+},
+"022e05beb35d1054925a9bb3908bdd3257d674d8": {
+"answer": "डुप्लिकेट पास की कीमत ₹100 है।[1]",
+"model": "openai/gpt-oss-120b"
+},
+"028727c5b2068f50501ec73a900869e10e490c84": {
+"answer": "यह जानकारी अपलोड किए गए दस्तावेज़ में नहीं मिली।",
+"model": "openai/gpt-oss-120b"
+},
+"033b8eb958b4db30d7ee5fad3065afd96328cba2": {
+"answer": "डुप्लिकेट बस पास ₹100 में मिलता है।[1]",
+"model": "openai/gpt-oss-120b"
+},
+"035c9ceb0407ee3d3049535b280ac8faa8310891": {
+"answer": "यह जानकारी अपलोड किए गए दस्तावेज़ में नहीं मिली।",
+"model": "openai/gpt-oss-120b"
+},
+"05a94f029300e7f90bf632ecb453423c62946dea": {
+"answer": "प्रत्येक स्नातक दो अतिथि ला सकता है।[1]",
+"model": "openai/gpt-oss-120b"
+},
+"05e08aaa3107c61a6e35e0480e4a33d09bee2c1f": {
+"answer": "कंप्यूटर नेटवर्क्स का एग्ज़ाम रूम 101 में है। [1]",
+"model": "openai/gpt-oss-120b"
+},
+"07bc416b2dc66b9eb264d91d9b239d139f47045a": {
+"answer": "The application deadline is 5 December 2025[1]",
+"model": "openai/gpt-oss-120b"
+},
+"087da134c876f655bf6f397d15b1eba831a6207f": {
+"answer": "The last date to pay the re‑evaluation fee is 5 December 2025[1].",
+"model": "openai/gpt-oss-120b"
+},
+"0a834eb22df2cd48b72456b868eaac1096825b74": {
+"answer": "You can contact the Examination Section between 10:00 AM and 4:00 PM[1].",
+"model": "openai/gpt-oss-120b"
+},
+"0c96e61c2db2deda46ac7d9fb844047f87780008": {
+"answer": "The library is open Monday to Saturday from 9:00 AM to 7:00 PM. [1][2]",
+"model": "openai/gpt-oss-120b"
+},
+"0ca1b82a5c7015d1d220a1c94c1d1df59b895d09": {
+"answer": "पुस्तकालय सोमवार से शनिवार सुबह 9:00 बजे खुलता है। [1][2]",
+"model": "openai/gpt-oss-120b"
+},
+"0cb4972849b8e85d6c3dd2ba0d38227c3a31b571": {
+"answer": "Women students receive an annual scholarship of ₹14,000 [1].",
+"model": "openai/gpt-oss-120b"
+},
+"0db40fffdc72eaa83494253d7380856115171914": {
+"answer": "The online registration for graduates must be completed by 30 November 2025. [2]",
+"model": "openai/gpt-oss-120b"
+},
+"0e01b1fb88f02615703da73704c5d7d6be5dfee7": {
+"answer": "No, mobile phones are not allowed in the examination hall. [1]",
+"model": "openai/gpt-oss-120b"
+},
+"0e22e297337cd154f969a43ea6faf471355e2c68": {
+"answer": "हडपसर की बस 7:15 AM को निकलती है।[1]",
+"model": "openai/gpt-oss-120b"
+},
+"120f121a4b71c3620d7bc6b80b04a5447522d917": {
+"answer": "परीक्षा शुल्क ₹1200 है। [1]",
+"model": "openai/gpt-oss-120b"
+},
+"13d1c2f7e856fe3f85b6c62fcb00922e865f374c": {
+"answer": "पुस्तकालय सोमवार से शनिवार सुबह 9:00 बजे खुलता है। [1][2]",
+"model": "openai/gpt-oss-120b"
+},
+"1512020c663f15b51986d205e02f5c56b71bfca5": {
+"answer": "छात्रावासियों को रात 10ः00 बजे तक वापस आना अनिवार्य है।[2]",
+"model": "openai/gpt-oss-120b"
+},
+"16e8b89d81513d3e4db7f5999d5c5fb50bccac12": {
+"answer": "आवेदन की अंतिम तिथि 5 दिसंबर 2025 है।[1]",
+"model": "openai/gpt-oss-120b"
+},
+"1744643fdd7de0c2299e3d3d0fbbd7ffe64160a5": {
+"answer": "हडपसर की बस 7:15 AM को प्रस्थान करती है। [1]",
+"model": "openai/gpt-oss-120b"
+},
+"19b16769b6c8bef375c65a4767eaf0a1a8080146": {
+"answer": "I couldn't find this in the uploaded document.",
+"model": "openai/gpt-oss-120b"
+},
+"19ff0888490dc6cbc44e37b8b92feb5d5660a5d1": {
+"answer": "डिनर रात को 8:00 PM से 9:30 PM तक मिलता है। [2]",
+"model": "openai/gpt-oss-120b"
+},
+"1ca52167c49e1acf53bb948d570debec8ea35352": {
+"answer": "Wakad route की मासिक शुल्क ₹2,000 है। [1]",
+"model": "openai/gpt-oss-120b"
+},
+"1e2685769da2ac56bff11d081fdd67d690aefed6": {
+"answer": "आवेदन की अंतिम तिथि 5 दिसंबर 2025 है। [1]",
+"model": "openai/gpt-oss-120b"
+},
+"2205f5f65829785f01a2cbb229177805c04d8495": {
+"answer": "नहीं, परीक्षा कक्ष में मोबाइल फोन ले जाना मना है।[1]",
+"model": "openai/gpt-oss-120b"
+},
+"23354cb43d4a6ba1565ea196681a0de4b3efe4ad": {
+"answer": "यह जानकारी अपलोड किए गए दस्तावेज़ में नहीं मिली।",
+"model": "openai/gpt-oss-120b"
+},
+"233625d82e6ce86d80d14f45b378a3ed7dc555eb": {
+"answer": "जमानत राशि ₹5,000 है।[1]",
+"model": "openai/gpt-oss-120b"
+},
+"23a106b0efeb27bf7ebfd5c2421e6f45126333c1": {
+"answer": "यह जानकारी अपलोड किए गए दस्तावेज़ में नहीं मिली।",
+"model": "openai/gpt-oss-120b"
+},
+"274715c4f818646eee6bc0ffbb5c2d08718a25f4": {
+"answer": "परीक्षा शुल्क ₹1200 है। [1]",
+"model": "openai/gpt-oss-120b"
+},
+"275fc6fd32a512f924d3b9c0c6c1389c10a91b69": {
+"answer": "स्नातक छात्र के लिए प्रतिदिन विलंब शुल्क ₹2 है। [1]",
+"model": "openai/gpt-oss-120b"
+},
+"27c141d76798961b0b36510417d6dbbdbf61114b": {
+"answer": "दीक्षांत समारोह 20 December 2025 को होगा। [1][2]",
+"model": "openai/gpt-oss-120b"
+},
+"29ec911765a9cf48ce210f8aec0c829d9c535b5a": {
+"answer": "वाकड मार्ग का मासिक बस शुल्क ₹2,000 है। [1]",
+"model": "openai/gpt-oss-120b"
+},
+"2fed1ee21920d98e71f62d0061019acd0848d3bf": {
+"answer": "यह जानकारी अपलोड किए गए दस्तावेज़ में नहीं मिली।",
+"model": "openai/gpt-oss-120b"
+},
+"300aac9fdefc4c1d4ba990e50b56c08a7c7777a9": {
+"answer": "I couldn't find this in the uploaded document.",
+"model": "openai/gpt-oss-120b"
+},
+"3556de98521db91d50b8869ac7daad56f292a7c2": {
+"answer": "Dinner is served from 8:00 PM to 9:30 PM[1]",
+"model": "openai/gpt-oss-120b"
+},
+"37a5f770ace01cd8a875a18f493aa1c1c065fc2f": {
+"answer": "A duplicate pass costs ₹100 [1]",
+"model": "openai/gpt-oss-120b"
+},
+"381271d1f2ec98c569a7b1c19b1919b776a8a667": {
+"answer": "यह जानकारी अपलोड किए गए दस्तावेज़ में नहीं मिली।",
+"model": "openai/gpt-oss-120b"
+},
+"3abbb6855431cb21a7e0ac20b48fea94045c08b2": {
+"answer": "The annual convocation is on 20 December 2025[1]",
+"model": "openai/gpt-oss-120b"
+},
+"3ca39b0c8a4f4c0ec37368b38a975b37eccc5c04": {
+"answer": "पुनर्मूल्यांकन शुल्क की अंतिम तिथि 5 December 2025 है।[1]",
+"model": "openai/gpt-oss-120b"
+},
+"3cda9cf432517e1f4a6c7c9f4083de10caf26ca7": {
+"answer": "Mobile phones are not allowed in the examination hall. [1][2]",
+"model": "openai/gpt-oss-120b"
+},
+"3d030d16a10d0ed12c1dcb035b4c04a2d55f8ceb": {
+"answer": "यह जानकारी अपलोड किए गए दस्तावेज़ में नहीं मिली।",
+"model": "openai/gpt-oss-120b"
+},
+"3f3d6cff15218d095263355b97841cde00eb2980": {
+"answer": "नहीं, परीक्षा हॉल में मोबाइल फ़ोन की अनुमति नहीं है। [1]",
+"model": "openai/gpt-oss-120b"
+},
+"417cfd851f975b2811c90e0e23865bece7719616": {
+"answer": "यह जानकारी अपलोड किए गए दस्तावेज़ में नहीं मिली।",
+"model": "openai/gpt-oss-120b"
+},
+"424f6bf5412fbfa4c487c4c4fb7d022e4410522a": {
+"answer": "आप परीक्षा विभाग से सुबह 10:00 बजे से लेकर शाम 4:00 बजे तक संपर्क कर सकते हैं। [1]",
+"model": "openai/gpt-oss-120b"
+},
+"4466859d7c330047601279822d5249a01d5ad51e": {
+"answer": "छात्रावास में वापस आने का समय 10:00 PM है। [1]",
+"model": "openai/gpt-oss-120b"
+},
+"452a17bf04ba9fdfef40cf1ef9826ad4401a560a": {
+"answer": "डुप्लीकेट बस पास का शुल्क 2100 है। [1]",
+"model": "openai/gpt-oss-120b"
+},
+"4560f8dbca1bbfced9ffe28b460176aa8ae0befc": {
+"answer": "यह जानकारी अपलोड किए गए दस्तावेज़ में नहीं मिली।",
+"model": "openai/gpt-oss-120b"
+},
+"4950f8f629c68231bd514c60e283192e5135a146": {
+"answer": "हडपसर की बस 7:15 AM को निकलती है।[1]",
+"model": "openai/gpt-oss-120b"
+},
+"4abbf974c7b0d710297c4a3c17a89971a47b307c": {
+"answer": "परीक्षा शुल्क ₹1200 है। [1]",
+"model": "openai/gpt-oss-120b"
+},
+"4c0fc14c85daff6c2803bed34e75060656313bf9": {
+"answer": "₹100 [1]",
+"model": "openai/gpt-oss-120b"
+},
+"4ccc4afd0719e1981046b29c5e444244f6f2f4ee": {
+"answer": "पुनर्मूल्यांकन शुल्क की अंतिम तिथि 5 December 2025 है। [1]",
+"model": "openai/gpt-oss-120b"
+},
+"4f2cc22972725e605d10974efe30d33d1d110b48": {
+"answer": "छात्रावासियों को रात 10ः00 बजे तक वापस आना अनिवार्य है। [1]",
+"model": "openai/gpt-oss-120b"
+},
+"50533f6b5da79ae356def7d55bffb50f5b02be0f": {
+"answer": "वार्षिक खेल दिवस 14 Feb 2026 को है। [1]",
+"model": "openai/gpt-oss-120b"
+},
+"5166fcfe147e9c2547cd5820c31a8a5fc4466d2a": {
+"answer": "₹5,000 [1]",
+"model": "openai/gpt-oss-120b"
+},
+"5174b4750652e278b8cfeeeafdea3ba3c566d16e": {
+"answer": "I couldn't find this in the uploaded document.",
+"model": "openai/gpt-oss-120b"
+},
+"5344cceddfdb9c62b58e97ff158784ef7470beec": {
+"answer": "A graduate may bring two guests. [1]",
+"model": "openai/gpt-oss-120b"
+},
+"5429e20aaee1e588f8f9a166998dcce883987668": {
+"answer": "डुप्लीकेट पास का शुल्क ₹100 या 2100 है[1][2]",
+"model": "openai/gpt-oss-120b"
+},
+"54e732cc71642bfce179e9e7bbee0cf0ddaf832c": {
+"answer": "The annual sports day is on 14 Feb 2026[1].",
+"model": "openai/gpt-oss-120b"
+},
+"5dde4ae0c575a931ab929710d9dca639a0159ed8": {
+"answer": "यह जानकारी अपलोड किए गए दस्तावेज़ में नहीं मिली।",
+"model": "openai/gpt-oss-120b"
+},
+"5f1f087eece136c97f6e21c1feef7b14792c6dbb": {
+"answer": "Wakad मार्ग की मासिक बस शुल्क ₹2,000 है।[1]",
+"model": "openai/gpt-oss-120b"
+},
+"5f82750f94921b839f401f5fac9483c730c7c666": {
+"answer": "यह जानकारी अपलोड किए गए दस्तावेज़ में नहीं मिली।",
+"model": "openai/gpt-oss-120b"
+},
+"5ff89593227ab2418b31623311379f80d7005dd2": {
+"answer": "The Diwali break is from 20 Oct to 26 Oct 2025[1]",
+"model": "openai/gpt-oss-120b"
+},
+"607ec88596c617c149466298e5533c91cafd27b7": {
+"answer": "प्रत्येक स्नातक दो अतिथि ला सकता है। [1]",
+"model": "openai/gpt-oss-120b"
+},
+"6170658175fbe65e5681e20134c666cccb447ad6": {
+"answer": "छात्रावास में वापस आने का समय रात 10ः00 बजे है।[1][2]",
+"model": "openai/gpt-oss-120b"
+},
+"63d90ff75fb1e730f09b84e478cc38c36180609f": {
+"answer": "The duplicate bus pass costs ₹100 [1] and 2100 [2].",
+"model": "openai/gpt-oss-120b"
+},
+"672c7b7cf270cf4cb72fa57a06fa6696afea96be": {
+"answer": "You can contact the Examination Section between 10:00 AM and 4:00 PM. [1]",
+"model": "openai/gpt-oss-120b"
+},
+"673092857df1311ebaf8f146ee167f77cbb12471": {
+"answer": "यह जानकारी अपलोड किए गए दस्तावेज़ में नहीं मिली।",
+"model": "openai/gpt-oss-120b"
+},
+"68987173f7b5798defffdbb2d71c092e392ba044": {
+"answer": "The late fine per day for an undergraduate is ₹2[1]",
+"model": "openai/gpt-oss-120b"
+},
+"6b77bdc0aa1e30e5716528dfa5fd5e92dcc44986": {
+"answer": "आवेदन की अंतिम तिथि 5 दिसंबर 2025 है।[1]",
+"model": "openai/gpt-oss-120b"
+},
+"6e6175acaa8cc62b1339ca59703d9840ed12e5eb": {
+"answer": "The 12th Annual Convocation will be held on 20 December 2025. [2]",
+"model": "openai/gpt-oss-120b"
+},
+"6ea536944e0f87d84a42f093da3ddc702a5e3c7b": {
+"answer": "प्रत्येक स्नातक दो अतिथि ला सकता है। [1]",
+"model": "openai/gpt-oss-120b"
+},
+"6fa24fe8b853ca310a126c9c378e4fef942fb65b": {
+"answer": "एक छात्र दो मेहमान ला सकता है। [1][2]",
+"model": "openai/gpt-oss-120b"
+},
+"70cecb1296ee40457e59b6634501688e0d4afd8d": {
+"answer": "नहीं, परीक्षा कक्ष में मोबाइल फोन ले जाना मना है। [1][2]",
+"model": "openai/gpt-oss-120b"
+},
+"71be85e335514d8e052a62d5d00527c65ca8dc2d": {
+"answer": "Each graduate may bring two guests. [1]",
+"model": "openai/gpt-oss-120b"
+},
+"736e8bf102dca72fc8fed3d39b1e4ff7b09240d0": {
+"answer": "वाकड मार्ग का मासिक बस शुल्क ₹2,000 है।[1]",
+"model": "openai/gpt-oss-120b"
+},
+"7551972db22a4e2b31faef15cbea9e67806f5346": {
+"answer": "I couldn't find this in the uploaded document.",
+"model": "openai/gpt-oss-120b"
+},
+"763076db3c3b38440c5b271baad49fe9e2922efd": {
+"answer": "दीक्षांत समारोह 20 दिसंबर 2025 को होगा। [1]",
+"model": "openai/gpt-oss-120b"
+},
+"76dae5d9646c1846e4c569d272437cb5627ab371": {
+"answer": "The Database Management Systems exam is on 21 Nov[1]",
+"model": "openai/gpt-oss-120b"
+},
+"77d32bb11cf0af4cf5317d03699d5859b1481cfa": {
+"answer": "आप परीक्षा विभाग से सुबह 10 बजे से शाम 4 बजे के बीच संपर्क कर सकते हैं। [1][3]",
+"model": "openai/gpt-oss-120b"
+},
+"783f59653a0a2104c35653e3d89dc5b627da5360": {
+"answer": "यह जानकारी अपलोड किए गए दस्तावेज़ में नहीं मिली।",
+"model": "openai/gpt-oss-120b"
+},
+"7dbc15a759051ef1fe2bc0a9997d89c5318edeb6": {
+"answer": "छात्रवृत्ति के लिए आवेदन की अंतिम तिथि 5 दिसंबर 2025 है।[1]",
+"model": "openai/gpt-oss-120b"
+},
+"7dcc32bcdce1e94fa6f9e31ec97b307cf9fdfc65": {
+"answer": "पुस्तकालय प्रातः 9:00 बजे से खुलता है। [1]",
+"model": "openai/gpt-oss-120b"
+},
+"80455d6ded9257574b55360cba53c854653803ce": {
+"answer": "Semester 8 classes begin on 5 Jan 2026[1]",
+"model": "openai/gpt-oss-120b"
+},
+"80717518b4775e58248e4d24976c179ccae7a8cc": {
+"answer": "पिछले सेमेस्टर में कम से कम 75 % अंक प्राप्त किए हों और पारिवारिक वार्षिक आय 22.5 लाख से कम हो, ऐसे सभी छात्र मेधा छात्रवृत्ति के लिए आवेदन कर सकते हैं[1]",
+"model": "openai/gpt-oss-120b"
+},
+"80ab478ee5578d7439b65e1c9505d5f3dbfd79d6": {
+"answer": "यह जानकारी अपलोड किए गए दस्तावेज़ में नहीं मिली।",
+"model": "openai/gpt-oss-120b"
+},
+"8105ca29b6d6e9c522fbc17fb90e73b05fb408b5": {
+"answer": "Mobile phones are not allowed in the examination hall. [1]",
+"model": "openai/gpt-oss-120b"
+},
+"81e6d98c33ad7c727171081bf27a13a0c8b76a2d": {
+"answer": "यह जानकारी अपलोड किए गए दस्तावेज़ में नहीं मिली।",
+"model": "openai/gpt-oss-120b"
+},
+"82d39c30a0d1bba5f142d65e3a3895fce54f439e": {
+"answer": "डुप्लीकेट बस पास का शुल्क 2100 है।[1]",
+"model": "openai/gpt-oss-120b"
+},
+"8326d63dbce338c3fffe476476d36851396573eb": {
+"answer": "जमानत राशि ₹5,000 है।[2]",
+"model": "openai/gpt-oss-120b"
+},
+"83810106e3e7995254a03730b3d26142fdd8ba47": {
+"answer": "The last date to pay the re‑evaluation fee is 5 December 2025[1].",
+"model": "openai/gpt-oss-120b"
+},
+"8458b4598b38cfaaaaea48f8b814695a3d9ba983": {
+"answer": "I couldn't find this in the uploaded document.",
+"model": "openai/gpt-oss-120b"
+},
+"856d802ad4896f266d71444975059354e40f9f44": {
+"answer": "You can contact the Examination Section between 10:00 AM and 4:00 PM. [1]",
+"model": "openai/gpt-oss-120b"
+},
+"882e8065374d60bd6be2b41239d988dc3761b94d": {
+"answer": "I couldn't find this in the uploaded document.",
+"model": "openai/gpt-oss-120b"
+},
+"8a66eec707a005be4a59630d7befbe3cc1653ece": {
+"answer": "डेटाबेस प्रबंधन प्रणाली की परीक्षा 21 Nov को है।[1]",
+"model": "openai/gpt-oss-120b"
+},
+"8aad3111943a7640be5f2c38932bc1c737eda266": {
+"answer": "Students who secured at least 75 % marks in the previous semester and whose family’s annual income is less than ₹22.5 lakh can apply for the merit scholarship[1].",
+"model": "openai/gpt-oss-120b"
+},
+"8bbc0a7ec62e945524b5c791112ec927440e9b2e": {
+"answer": "The hostel caution deposit is ₹5,000[1].",
+"model": "openai/gpt-oss-120b"
+},
+"8be26f5cb10bbb1fa8bbc92538b9189acde02353": {
+"answer": "कंप्यूटर नेटवर्क की परीक्षा कक्ष 101 में है। [1]",
+"model": "openai/gpt-oss-120b"
+},
+"8c3e90771fba99036075efae29ef414c3b39fd3e": {
+"answer": "I couldn't find this in the uploaded document.",
+"model": "openai/gpt-oss-120b"
+},
+"8c68e6a6b9caafc28a7c305629fc437585a05156": {
+"answer": "डुप्लीकेट पास का शुल्क 2100 है।[1]",
+"model": "openai/gpt-oss-120b"
+},
+"8c8fe4db4ec26ddd2346fc5a2cd5597a28c68c9d": {
+"answer": "प्रत्येक स्नातक दो अतिथि ला सकता है।[1]",
+"model": "openai/gpt-oss-120b"
+},
+"8dbd1be351c6175c54bbb1d39d1a1ae94634efe6": {
+"answer": "यह जानकारी अपलोड किए गए दस्तावेज़ में नहीं मिली।",
+"model": "openai/gpt-oss-120b"
+},
+"8f58326a573964416e6090bec8cdbb45960b86f5": {
+"answer": "The exam fee is ₹1200[1]",
+"model": "openai/gpt-oss-120b"
+},
+"8f7d931331d866c8439ef2e3d7a62c53f0a501de": {
+"answer": "पुनर्मूल्यांकन शुल्क की अंतिम तिथि 5 December 2025 है। [1]",
+"model": "openai/gpt-oss-120b"
+},
+"9175a8e7179fc8763648a0917495c52cddcaaef2": {
+"answer": "स्नातकों को 30 नवंबर 2025 तक ऑनलाइन पंजीकरण करना होगा।[1]",
+"model": "openai/gpt-oss-120b"
+},
+"9352f48dc88aa54a9c1fa5b63159890c8c58f629": {
+"answer": "I couldn't find this in the uploaded document.",
+"model": "openai/gpt-oss-120b"
+},
+"93ed2ace00c4bd0a45e1fc1cdbc89ab9245da17b": {
+"answer": "I couldn't find this in the uploaded document.",
+"model": "openai/gpt-oss-120b"
+},
+"957e211880220958ea641f73c1dfd7db21d8999c": {
+"answer": "परिक्षा विभाग से आप सुबह 10:00 बजे से शाम 4:00 बजे तक संपर्क कर सकते हैं। [1]",
+"model": "openai/gpt-oss-120b"
+},
+"96d0bab0cefa50f6e60ffdd557f9b7c8fd73646c": {
+"answer": "You can contact the Examination Section between 10:00 AM and 4:00 PM. [1]",
+"model": "openai/gpt-oss-120b"
+},
+"9883b5d62e238c72d7387e45464c0017ce8a9f02": {
+"answer": "पंजीकरण की अंतिम तिथि 30 नवंबर 2025 है। [3]",
+"model": "openai/gpt-oss-120b"
+},
+"99d872a86688474dbae3ea6f17279ce909f7f79e": {
+"answer": "डिनर रात को 8:00 PM से 9:30 PM तक मिलता है। [2]",
+"model": "openai/gpt-oss-120b"
+},
+"9a8a3c516055d4d0965c9bee16db357e518344bf": {
+"answer": "सवेरे 10 बजे से शाम 4 बजे के बीच परीक्षा विभाग से संपर्क किया जा सकता है।[1]",
+"model": "openai/gpt-oss-120b"
+},
+"9c4064755a1b57ccff9df9a3046297909b7b4d5e": {
+"answer": "यह जानकारी अपलोड किए गए दस्तावेज़ में नहीं मिली।",
+"model": "openai/gpt-oss-120b"
+},
+"9ee4dd826bab7c48c34884c2b0fa4df6a6689769": {
+"answer": "The exam fee is ₹1200[1]",
+"model": "openai/gpt-oss-120b"
+},
+"9fbdcef6515ba6b02540fe74df61445e7c7180d7": {
+"answer": "छात्रावास में वापस आने का समय रात 10ः00 बजे है। [1][2]",
+"model": "openai/gpt-oss-120b"
+},
+"a11c9c68c8a139aace4e2636844b237cf7e74638": {
+"answer": "The hostel curfew is 10:00 PM. [1]",
+"model": "openai/gpt-oss-120b"
+},
+"a3ab51d3dd4504914fad276ed4536d379390e6a0": {
+"answer": "महिला छात्राओं को वार्षिक छात्रवृत्ति राशि ₹14,000 मिलती है।[1]",
+"model": "openai/gpt-oss-120b"
+},
+"a5c81747df0a47b2d9486309f284658383e77f14": {
+"answer": "परीक्षा शुल्क ₹1200 है। [1]",
+"model": "openai/gpt-oss-120b"
+},
+"a61c259c0ca93e05b4c731cd88100c123e2464e5": {
+"answer": "पुनर्मूल्यांकन शुल्क की अंतिम तिथि 5 December 2025 है। [1]",
+"model": "openai/gpt-oss-120b"
+},
+"a698dfc58b9744984043d9c686820d91cca9819e": {
+"answer": "यह जानकारी अपलोड किए गए दस्तावेज़ में नहीं मिली।",
+"model": "openai/gpt-oss-120b"
+},
+"a8364aa2f1a4a4c2e499944bae9bc53c753ccde9": {
+"answer": "Computer Networks का एग्जाम रूम 101 में है। [1]",
+"model": "openai/gpt-oss-120b"
+},
+"a997dd799fbadf507ddc3eb37872606d388b5182": {
+"answer": "यह जानकारी अपलोड किए गए दस्तावेज़ में नहीं मिली।",
+"model": "openai/gpt-oss-120b"
+},
+"acd2b01776360cb8bfc95b1f64f785731f28a4b4": {
+"answer": "स्नातक छात्र के लिए प्रतिदिन विलंब शुल्क ₹2 है।[1]",
+"model": "openai/gpt-oss-120b"
+},
+"ad15d574dd43bedc799a86791760b6ddab21e6af": {
+"answer": "यह जानकारी अपलोड किए गए दस्तावेज़ में नहीं मिली।",
+"model": "openai/gpt-oss-120b"
+},
+"b09365a184179dfb040e109af8d595b855b880b0": {
+"answer": "आप परीक्षा विभाग से सुबह 10:00 वजे से शाम 4:00 वजे तक संपर्क कर सकते हैं।[1]",
+"model": "openai/gpt-oss-120b"
+},
+"b20dac7d53611e73290acbd671933d59c0bcc603": {
+"answer": "Semester 8 classes begin on 5 Jan 2026[1]",
+"model": "openai/gpt-oss-120b"
+},
+"b34ef3f3b409f2f900fc208005018f85b65ab182": {
+"answer": "पात्रताः वे सभी छात्र आवेदन कर सकते हैं जिन्होंने पिछले सेमेस्टर में कम से कम 75% अंक प्राप्त किए हैं तथा जिनकी पारिवारिक वार्षिक आय 22 5 लाख से कम है। [2]",
+"model": "openai/gpt-oss-120b"
+},
+"b413d5aa0091d7db2e63684fd83cfe4d115040d8": {
+"answer": "यह जानकारी अपलोड किए गए दस्तावेज़ में नहीं मिली।",
+"model": "openai/gpt-oss-120b"
+},
+"b4f2594bec1531ddb7f9a58d9671e8139b4af363": {
+"answer": "कंप्यूटर नेटवर्क की परीक्षा कक्ष 101 में है। [1]",
+"model": "openai/gpt-oss-120b"
+},
+"b7e740c5019c7a212880c40bd008485569ea9312": {
+"answer": "Dinner is served from 8:00 PM to 9:30 PM [1]",
+"model": "openai/gpt-oss-120b"
+},
+"b898dcea367d5f974e52e4fa1ebfa633b7341cdc": {
+"answer": "सेमेस्टर 8 की कक्षाएँ 5 Jan 2026 को शुरू होंगी। [1]",
+"model": "openai/gpt-oss-120b"
+},
+"bcdb87d32e82228e48179ed1165c30a0f3ff1464": {
+"answer": "वार्षिक खेल दिवस 14 Feb 2026 को है। [1]",
+"model": "openai/gpt-oss-120b"
+},
+"bdc2d8536804c6aebd687560cc2b85bb51c3e280": {
+"answer": "No, mobile phones are not allowed in the examination hall. [1]",
+"model": "openai/gpt-oss-120b"
+},
+"bf57264625b5aba294b1b8c5ceacbdd05293169f": {
+"answer": "स्नातक छात्र के लिए प्रतिदिन विलंब शुल्क ₹2 है।[1]",
+"model": "openai/gpt-oss-120b"
+},
+"c069a6d081cff12f5a5e75b87c8b9c3a796dce37": {
+"answer": "The hostel curfew is 10:00 PM. [1]",
+"model": "openai/gpt-oss-120b"
+},
+"c0ec02f17f0fc2c3454f24fb64d48f06cec33c57": {
+"answer": "नहीं, परीक्षा कक्ष में मोबाइल फोन ले जाना मना है। [1][2]",
+"model": "openai/gpt-oss-120b"
+},
+"c122d5ec136eb1bddcd105630c075267da0dd2cd": {
+"answer": "रात का खाना 8:00 PM से 9:30 PM तक मिलता है। [1]",
+"model": "openai/gpt-oss-120b"
+},
+"c200ed8edb711d2f4bdba8bb8ec14a33cd7f986e": {
+"answer": "The annual sports day is on 14 Feb 2026[1]",
+"model": "openai/gpt-oss-120b"
+},
+"c2849cd69167035e12d8f600b6bd7a94f041d03f": {
+"answer": "यह जानकारी अपलोड किए गए दस्तावेज़ में नहीं मिली।",
+"model": "openai/gpt-oss-120b"
+},
+"c2bad1e72221f83c08efdfb49e614c3f2e239540": {
+"answer": "The Hadapsar bus leaves at 7:15 AM. [1]",
+"model": "openai/gpt-oss-120b"
+},
+"c37891d6aab752e5c6271ec60a77062478d427ab": {
+"answer": "नहीं, परीक्षा कक्ष में मोबाइल फोन ले जाना मना है।[1][2]",
+"model": "openai/gpt-oss-120b"
+},
+"c72ba51f31e03a7db7079964e512d3f6b4216302": {
+"answer": "The exam fee is ₹1200[1]",
+"model": "openai/gpt-oss-120b"
+},
+"c781011a9131dec66b3db8e036d743a1622006b4": {
+"answer": "परीक्षा शुल्क ₹1200 है। [1]",
+"model": "openai/gpt-oss-120b"
+},
+"c84d36c6eb051618dbdc3b126ab09c2d50f74890": {
+"answer": "यह जानकारी अपलोड किए गए दस्तावेज़ में नहीं मिली।",
+"model": "openai/gpt-oss-120b"
+},
+"c8a850d6102e773ed9b4e1eae62d91bea540cbac": {
+"answer": "I couldn't find this in the uploaded document.",
+"model": "openai/gpt-oss-120b"
+},
+"c992fbb260bb3ccc95803053cfa92a4c4c7c5804": {
+"answer": "Wakad मार्ग की मासिक शुल्क ₹2,000 है। [1]",
+"model": "openai/gpt-oss-120b"
+},
+"ca31c3824dcd9448f288bc5b14fc4eb0af2197a0": {
+"answer": "20 दिसंबर 2025 को है। [1][2]",
+"model": "openai/gpt-oss-120b"
+},
+"d1093bb5ceb76cbb112bc539ef4ed16edf43ded2": {
+"answer": "Diwali की छुट्टी 20 Oct 2025 से 26 Oct 2025 तक है। [1]",
+"model": "openai/gpt-oss-120b"
+},
+"d4df1cffe9c89304f15efd9af800a30c1b46b3ff": {
+"answer": "पुनर्मूल्यांकन शुल्क की अंतिम तिथि 5 December 2025 है।[1]",
+"model": "openai/gpt-oss-120b"
+},
+"d509e148579ccd645ab7fe77a1e7a59275c0cf8a": {
+"answer": "यह जानकारी अपलोड किए गए दस्तावेज़ में नहीं मिली।",
+"model": "openai/gpt-oss-120b"
+},
+"d583b94ec2e0df84c445157d7450ed9be812d165": {
+"answer": "वार्षिक खेल दिवस 14 Feb 2026 को है।[1]",
+"model": "openai/gpt-oss-120b"
+},
+"d7f8e500d598196017683a74336f7dbcfba31cda": {
+"answer": "कक्ष 101 में है।[1]",
+"model": "openai/gpt-oss-120b"
+},
+"d9f07c7e2cf04a4c456af22e0cb616208a5540dc": {
+"answer": "आप सुबह 10 बजे से शाम 4 बजे के बीच परीक्षा विभाग से संपर्क कर सकते हैं। [1]",
+"model": "openai/gpt-oss-120b"
+},
+"da2f9bab78775e79578da52b24d7ec6a8a28222d": {
+"answer": "20 December 2025 [1]",
+"model": "openai/gpt-oss-120b"
+},
+"db7a24853ad456c0a88536148d4f21a684bb480f": {
+"answer": "डुप्लीकेट पास का शुल्क ₹100 है[2]। यह जानकारी के अनुसार 2100 नहीं, बल्कि ₹100 है[1]।",
+"model": "openai/gpt-oss-120b"
+},
+"dbbd3773cb2161f1c292568f807b4b7d160032bf": {
+"answer": "I couldn't find this in the uploaded document.",
+"model": "openai/gpt-oss-120b"
+},
+"dd4a2a12a1ba7bacb99a2eb3a3aed8f541f6e9c4": {
+"answer": "आप सुबह 10 बजे से शाम 4 बजे के बीच संपर्क कर सकते हैं। [1]",
+"model": "openai/gpt-oss-120b"
+},
+"de1286fdad2d9d9c35ca02f56b53c4144c035813": {
+"answer": "Dinner is served from 8:00 PM to 9:30 PM [2].",
+"model": "openai/gpt-oss-120b"
+},
+"de72af85552c7fe3ea5547a2d4a1372aa2953b96": {
+"answer": "दिवाली अवकाश 20 Oct से 26 Oct 2025 तक है। [1]",
+"model": "openai/gpt-oss-120b"
+},
+"de8b3bf23b262bd9909be15b963932d561b20952": {
+"answer": "The monthly bus fee for the Wakad route is ₹2,000[1].",
+"model": "openai/gpt-oss-120b"
+},
+"dea31a0381d587a37438c64d9903bf21642f2cdd": {
+"answer": "यह जानकारी अपलोड किए गए दस्तावेज़ में नहीं मिली।",
+"model": "openai/gpt-oss-120b"
+},
+"e066e0a815f5a04ef033f64896bc795f51b12345": {
+"answer": "आठवें सेमेस्टर की कक्षाएँ 5 Jan 2026 को शुरू होंगी।[1]",
+"model": "openai/gpt-oss-120b"
+},
+"e0dcec0b746fee5506dc2fbba010441fce2bb12b": {
+"answer": "The monthly bus fee for the Wakad route is ₹2,000[1].",
+"model": "openai/gpt-oss-120b"
+},
+"e11b89a9a92a33624d916a9079c19c0732c7ea9f": {
+"answer": "The Computer Networks exam is in room 101[1].",
+"model": "openai/gpt-oss-120b"
+},
+"e42f9d6de7d629486b8980e28db6e294b954648e": {
+"answer": "The hostel caution deposit is ₹5,000[1].",
+"model": "openai/gpt-oss-120b"
+},
+"e6a9238dd8f16da4122e9025d899818df17a4f97": {
+"answer": "The library is open Monday to Saturday from 9:00 AM to 7:00 PM. [1]",
+"model": "openai/gpt-oss-120b"
+},
+"e88c121a5ee00605e01a87c8d4d06fbf6a5a2c3f": {
+"answer": "The last date to apply for the scholarship is 5 December 2025[1]",
+"model": "openai/gpt-oss-120b"
+},
+"e8ae9bbaa7047d227a96bd2b3d5ddcfbe459f35b": {
+"answer": "I couldn't find this in the uploaded document.",
+"model": "openai/gpt-oss-120b"
+},
+"e92748d2f0360d6e4882beb3c9faaa5394f52b97": {
+"answer": "डेटाबेस प्रबंधन प्रणाली का परीक्षा 21 Nov को है। [1]",
+"model": "openai/gpt-oss-120b"
+},
+"e9b69622f54e4300490fb41f61bd95d39ac60457": {
+"answer": "आप परीक्षा विभाग से सुबह 10 बजे से शाम 4 बजे के बीच संपर्क कर सकते हैं। [1]",
+"model": "openai/gpt-oss-120b"
+},
+"eae95541c713ef288a6925ba3bbcb557a1c60b22": {
+"answer": "I couldn't find this in the uploaded document.",
+"model": "openai/gpt-oss-120b"
+},
+"eb2ad277822811d6b23a48f06d3f6df946f59428": {
+"answer": "वाकड मार्ग का मासिक बस शुल्क ₹2,000 है।[1]",
+"model": "openai/gpt-oss-120b"
+},
+"ef2e86b5e11536efe751f8afb09a5502bb2a954c": {
+"answer": "वार्षिक खेल दिवस 14 Feb 2026 को है। [1]",
+"model": "openai/gpt-oss-120b"
+},
+"f0ea8f3f4ec5facaf1f39da61795dac78562f996": {
+"answer": "The registration must be completed by 30 November 2025[2]",
+"model": "openai/gpt-oss-120b"
+},
+"f4522306deec340362fa7d549128d79b58c35434": {
+"answer": "वाकड मार्ग का मासिक बस शुल्क ₹2,000 है।[1]",
+"model": "openai/gpt-oss-120b"
+},
+"f52a3de8e1675f6b55866d10ed6a1272d9a3b8d3": {
+"answer": "The late fine for an undergraduate is ₹2 per day[1].",
+"model": "openai/gpt-oss-120b"
+},
+"f5a4d5be63020cdf1a2f7135ebe3e4475a1673a8": {
+"answer": "पुस्तकालय सोमवार से शनिवार, प्रातः 9:00 बजे से खुलता है। [1]",
+"model": "openai/gpt-oss-120b"
+},
+"f6b67119241a9dbbe021c4fa4c7fbc02c338eb9b": {
+"answer": "A graduate may bring two guests. [1]",
+"model": "openai/gpt-oss-120b"
+},
+"f9006e387474bc0fbbe3839e7daeb5daf250b7c0": {
+"answer": "यह जानकारी अपलोड किए गए दस्तावेज़ में नहीं मिली।",
+"model": "openai/gpt-oss-120b"
+},
+"fb03e4f986445e1c668f9dbfe534860890ad1d77": {
+"answer": "20 December 2025 [1]",
+"model": "openai/gpt-oss-120b"
+},
+"fc9486a18bbb8f914ef22707aff9f4525057940a": {
+"answer": "यह जानकारी अपलोड किए गए दस्तावेज़ में नहीं मिली।",
+"model": "openai/gpt-oss-120b"
+}
+}
