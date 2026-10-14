@@ -38,12 +38,20 @@ Recall@5 by question language:
 
 _Positive class = should refuse (unanswerable). Precision = of the refusals, how many were right; recall = of the unanswerable questions, how many were refused._
 
-**Calibrated threshold for the shipped pipeline (hybrid + rerank): -4.26** (placeholder in force when this ran: -3.0).
+**The calibrated optimum is -4.26, but -3.5 is what ships.** -4.26 maximizes refusal F1 on this set, and it was deliberately not deployed:
 
-| Threshold | Refused correctly | Answerable questions refused | Unanswerable answered | Precision | Recall | F1 | Accuracy |
+- **The margin is razor-thin.** The highest-scoring unanswerable question scores -4.30, only 0.04 below -4.26. At -3.5 the margin is 0.80. A new near-miss question scoring a little higher would be answered at -4.26 and refused at -3.5.
+- **The in-sample 100% does not hold out of sample.** Calibrating on the other documents and testing on the held-out one, the reranker refuses 83.3% of unanswerable questions (accuracy 0.875, F1 0.769), not the 100% the in-sample table implies; the leave-one-document-out thresholds range from -5.89 to -4.26.
+- **The price is coverage, not safety.** -3.5 still refuses 24 of 24 unanswerable questions, but refuses 5 more answerable ones than -4.26 does (13 vs 8 of 72); refusal F1 is 0.787 vs 0.857.
+- **No figure here is cross-validated at the deployed value.** -3.5 is a fixed operating point chosen for a safety margin, not a fitted one; its protection is the margin above, not a cross-validation score.
+
+| Reranker threshold | Unanswerable refused (of 24) | Answerable refused (of 72) | Unanswerable answered | Precision | Recall | F1 | Accuracy |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| -3.00 (placeholder) | 24 | 16 | 0 | 0.60 | 1.00 | 0.750 | 0.833 |
-| -4.26 (calibrated) | 24 | 8 | 0 | 0.75 | 1.00 | 0.857 | 0.917 |
+| -3.00 (old placeholder) | 24 | 16 | 0 | 0.60 | 1.00 | 0.750 | 0.833 |
+| -3.5 (deployed) | 24 | 13 | 0 | 0.65 | 1.00 | 0.787 | 0.865 |
+| -4.26 (measured optimum, not deployed) | 24 | 8 | 0 | 0.75 | 1.00 | 0.857 | 0.917 |
+
+_The end-to-end and landing-page figures below use each mode's own calibrated threshold (hallucination: cross-validated by document), not the deployed one; the deployed threshold was not re-run through the LLM._
 
 Leave-one-document-out thresholds for the reranker range from -5.89 to -4.26.
 
@@ -79,7 +87,7 @@ _alpha = 0 weights only BM25 ranks, but dense-only candidates still fill the lis
 2. **Unexpected: hybrid fusion did not beat dense-only.** Recall@5 93.1% vs 94.4%, MRR 0.841 vs 0.842; it only ranks the right chunk first more often (79.2% vs 77.8%). Adding BM25 to a multilingual embedding model bought nothing measurable on this set; see the alpha sweep.
 3. **BM25 is weak exactly where the query script differs from the document:** Hinglish recall@5 75.0% vs Hindi 95.8%. The Roman-script words in a Hinglish question rarely match Devanagari text, so the Devanagari-normalized query only helps for the words in the Hinglish lexicon.
 4. **Only the reranker's score is a usable refusal signal.** For Dense only (e5) and Hybrid (RRF), the median top score of answerable questions (0.854, 0.016) is not above the highest top score of an unanswerable one (0.856, 0.016): cosine similarity and RRF scores cannot tell "relevant" from "on topic but not answered". The reranker's logits separate them (answerable median 0.72 vs unanswerable max -4.30); BM25 finds no match at all for 11 of 24 unanswerable questions but its near-miss scores overlap the answerable range.
-5. **Threshold:** the calibrated reranker threshold -4.26 raises refusal F1 from 0.750 to 0.857 and accuracy from 0.833 to 0.917 (it answers 8 more answerable questions, with no unanswerable question answered at either value). It sits on a knife edge: the highest-scoring unanswerable question is only 0.04 below it, and cross-validated by document the reranker refuses 83.3% of unanswerable questions (F1 0.769), not 100.0%.
+5. **Threshold:** the measured optimum -4.26 raises refusal F1 from 0.750 (old placeholder -3.0) to 0.857, but it is on a knife edge (only 0.04 above the worst unanswerable question; cross-validated by document the reranker refuses 83.3% of unanswerable questions, not 100.0%). The deployed -3.5 gives F1 0.787 / accuracy 0.865 with 0.80 of margin, at the cost of 5 more falsely refused answerable questions.
 6. **Faithfulness is high everywhere (0.98–1.00) so it does not separate the modes:** given a passage, the generator copies its numbers. The errors are upstream, in what was retrieved and in OCR.
 7. **Where the shipped pipeline still fails:** 10 answerable questions refused (by document: library 4, hostel_rules 3, scholarship 1, convocation 1, academic_calendar 1; by language: hinglish 7, hi 2, en 1), 1 answered with a missing or wrong key fact, 2 answers containing a number that is not in the retrieved text, and 1 flagged as answered without a supporting passage. The refusals are mostly Hinglish phrasing and table rows whose column headers were lost in layout (low reranker scores); the ungrounded numbers come from an OCR misread ("₹2.5 lakh" read as "22 5") that the generator then "repaired" wrongly.
 
