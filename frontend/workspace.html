@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Workspace — Drishti</title>
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23000%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%276%27 fill=%27%23F5A524%27/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/workspace.css">
+</head>
+<body class="ws-body">
+  <header class="site-header">
+    <a class="logo" href="index.html" aria-label="Drishti home">Drishti <small lang="hi">दृष्टि</small></a>
+    <nav class="nav">
+      <span class="status mono" id="apiStatus" role="status"><span class="dot" id="apiDot"></span><span id="apiText">connecting…</span></span>
+      <a class="btn btn-ghost btn-sm" href="index.html">Home</a>
+    </nav>
+  </header>
+
+  <div class="ws">
+    <!-- LEFT: upload, documents, pipeline, facts -->
+    <aside class="col" aria-label="Document and pipeline">
+      <div class="col-scroll">
+        <section>
+          <div class="block-title"><span class="mono">Upload</span></div>
+          <label class="drop" id="drop" for="fileInput">
+            <span class="drop-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0-4 4m4-4 4 4M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span>
+            <span class="big" id="dropTitle">Drop a scan here, or click to browse</span>
+            <span class="small" id="dropSub">PDF, PNG, JPG, TIFF · up to 25 MB · Hindi + English</span>
+            <span class="progress" id="progress" hidden><i></i></span>
+          </label>
+          <input id="fileInput" class="sr-only" type="file" accept=".pdf,.png,.jpg,.jpeg,.bmp,.tif,.tiff,.webp,application/pdf,image/*">
+          <p class="err" id="uploadError" role="alert" hidden style="margin-top:10px"></p>
+          <p style="margin-top:10px"><button class="link-btn" id="sampleBtn" type="button">No scan handy? Use the bundled sample notice</button></p>
+        </section>
+
+        <section>
+          <div class="block-title"><span class="mono">Documents</span></div>
+          <ul class="docs" id="docList"></ul>
+          <p class="empty" id="docEmpty">Nothing uploaded yet.</p>
+        </section>
+
+        <section>
+          <div class="block-title"><span class="mono">Pipeline</span></div>
+          <ul class="checks" id="checks"></ul>
+        </section>
+
+        <section>
+          <div class="block-title"><span class="mono">Extracted facts</span><span class="mono" id="factCount"></span></div>
+          <table class="facts" id="facts" hidden>
+            <thead><tr><th>Type</th><th>Value</th><th>Label</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <p class="empty" id="factsEmpty">Dates, amounts and deadlines found in the document appear here.</p>
+        </section>
+      </div>
+    </aside>
+
+    <!-- CENTER: the page -->
+    <main class="col" aria-label="Document viewer">
+      <div class="toolbar">
+        <div class="tb-group">
+          <button class="icon-btn" id="prevPage" aria-label="Previous page" disabled><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg></button>
+          <span class="mono tb-label" id="pageLabel">No document</span>
+          <button class="icon-btn" id="nextPage" aria-label="Next page" disabled><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg></button>
+        </div>
+        <div class="tb-group">
+          <button class="icon-btn" id="zoomOut" aria-label="Zoom out" disabled><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+          <span class="mono tb-label" id="zoomLabel">100%</span>
+          <button class="icon-btn" id="zoomIn" aria-label="Zoom in" disabled><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+          <button class="btn btn-ghost btn-sm" id="zoomFit" disabled>Fit</button>
+        </div>
+      </div>
+      <div class="viewer-wrap">
+      <div class="no-match" id="noMatch" hidden role="status">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></svg>
+          No matching region
+      </div>
+      <div class="viewer" id="viewer">
+        <div class="viewer-empty" id="viewerEmpty">
+          <div>
+            <h3>Your page appears here</h3>
+            <p>Upload a scanned notice. After you ask a question, the region the answer came from is highlighted on the page.</p>
+            <div class="actions"><button class="btn btn-primary" id="sampleBtn2" type="button">Use the sample notice</button></div>
+          </div>
+        </div>
+        <div class="stage" id="stage" hidden>
+          <img id="pageImg" alt="Scanned page">
+          <div class="hl" id="hl" hidden></div>
+          <div class="hl-preview" id="hlPreview" hidden></div>
+        </div>
+      </div>
+      </div>
+    </main>
+
+    <!-- RIGHT: chat -->
+    <aside class="col" aria-label="Chat">
+      <div class="chat-head">
+        <h2>Ask the document</h2>
+        <span class="tag" id="chatDoc">no document</span>
+      </div>
+      <div class="msgs" id="msgs" aria-live="polite"></div>
+      <form class="composer" id="composer" autocomplete="off">
+        <input id="question" type="text" placeholder="Ask a question…" aria-label="Your question" maxlength="1000" disabled>
+        <button class="btn btn-primary" id="send" type="submit" disabled>Ask</button>
+      </form>
+    </aside>
+  </div>
+
+  <script type="module" src="js/workspace.js"></script>
+</body>
+</html>

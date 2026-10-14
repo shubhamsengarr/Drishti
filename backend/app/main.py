@@ -3,6 +3,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 
 from .api import routes_ask, routes_health, routes_upload
 from .config import get_settings
@@ -37,6 +38,11 @@ def create_app() -> FastAPI:
     app.include_router(routes_health.router)
     app.include_router(routes_upload.router)
     app.include_router(routes_ask.router)
+
+    # Frontend: plain HTML/CSS/JS served from the same origin. Mounted LAST so the API routes above
+    # (/upload, /ask, /health, ...) always win; "/" serves index.html, "/workspace.html" the workspace.
+    if s.frontend_path.is_dir():
+        app.mount("/", StaticFiles(directory=s.frontend_path, html=True), name="frontend")
     return app
 
 

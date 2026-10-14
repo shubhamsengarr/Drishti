@@ -1,0 +1,55 @@
+/* Design tokens - the single source of truth for colour, type, shape and motion. */
+:root {
+  /* surfaces */
+  --bg: #000000;
+  --panel: #0A0A0B;
+  --panel-2: #0E0E10;
+  --paper: #F4F1EA;          /* the scanned page: deliberately real-paper against the black UI */
+  --paper-ink: #1B1B1B;
+
+  /* text */
+  --text: #F5F5F7;
+  --text-2: #A1A1A6;
+  --text-3: #8E8E93;
+
+  /* borders */
+  --border: #1F1F22;
+  --border-strong: #2C2C2E;
+
+  /* accents */
+  --gold: #F5A524;           /* primary action, NLP tags */
+  --teal: #5EEAD4;           /* CV tags, "cited" badges */
+  --periwinkle: #8FB0FF;     /* RAG tags */
+  --red: #FF6B6B;           /* refusal / error */
+
+  /* cited-region highlight on the paper */
+  --cite-bg: #FFE066;
+  --cite-border: #F5A524;
+
+  /* tints derived from the accents */
+  --gold-tint: color-mix(in srgb, var(--gold) 14%, transparent);
+  --teal-tint: color-mix(in srgb, var(--teal) 12%, transparent);
+  --peri-tint: color-mix(in srgb, var(--periwinkle) 13%, transparent);
+  --red-tint: color-mix(in srgb, var(--red) 12%, transparent);
+
+  /* type */
+  --font-ui: 'Geist', 'Noto Sans Devanagari', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-hi: 'Noto Sans Devanagari', 'Geist', system-ui, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  --font-serif: 'Instrument Serif', 'Noto Sans Devanagari', Georgia, serif;
+
+  /* shape */
+  --r-pill: 999px;
+  --r-sm: 16px;
+  --r-card: 24px;
+  --r-lg: 28px;
+
+  /* spacing */
+  --gutter: clamp(16px, 4vw, 40px);
+  --header-h: 64px;
+
+  /* motion */
+  --ease: cubic-bezier(.22, .61, .36, 1);
+  --t-fast: 160ms;
+  --t-med: 420ms;
+}
