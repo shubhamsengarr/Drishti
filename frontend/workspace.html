@@ -1,117 +1,142 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Workspace — Drishti</title>
-  <meta name="theme-color" content="#000000">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23000%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%276%27 fill=%27%23F5A524%27/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/tokens.css">
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/workspace.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drishti Workspace</title>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23000%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%276%27 fill=%27%23F5A524%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Tiro+Devanagari+Hindi:ital@0;1&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/workspace.css">
 </head>
-<body class="ws-body">
-  <header class="site-header">
-    <a class="logo" href="index.html" aria-label="Drishti home">Drishti <small lang="hi">दृष्टि</small></a>
-    <nav class="nav">
-      <span class="status mono" id="apiStatus" role="status"><span class="dot" id="apiDot"></span><span id="apiText">connecting…</span></span>
-      <a class="btn btn-ghost btn-sm" href="index.html">Home</a>
-    </nav>
-  </header>
+<body>
+<div style="min-height:100vh;background:#000;color:#F5F5F7;font-family:'Geist','Noto Sans Devanagari',system-ui,sans-serif;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased">
 
-  <div class="ws">
-    <!-- LEFT: upload, documents, pipeline, facts -->
-    <aside class="col" aria-label="Document and pipeline">
-      <div class="col-scroll">
-        <section>
-          <div class="block-title"><span class="mono">Upload</span></div>
-          <label class="drop" id="drop" for="fileInput">
-            <span class="drop-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0-4 4m4-4 4 4M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span>
-            <span class="big" id="dropTitle">Drop a scan here, or click to browse</span>
-            <span class="small" id="dropSub">PDF, PNG, JPG, TIFF · up to 25 MB · Hindi + English</span>
-            <span class="progress" id="progress" hidden><i></i></span>
-          </label>
-          <input id="fileInput" class="sr-only" type="file" accept=".pdf,.png,.jpg,.jpeg,.bmp,.tif,.tiff,.webp,application/pdf,image/*">
-          <p class="err" id="uploadError" role="alert" hidden style="margin-top:10px"></p>
-          <p style="margin-top:10px"><button class="link-btn" id="sampleBtn" type="button">No scan handy? Use the bundled sample notice</button></p>
-        </section>
+<!-- TOP BAR -->
+<header style="position:sticky;top:0;z-index:20;background:rgba(0,0,0,.72);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(255,255,255,.08)">
+<div style="padding:10px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px">
+<a href="index.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#F5F5F7;font-weight:600;font-size:17px;letter-spacing:-0.01em">
+<svg width="22" height="22" viewBox="0 0 28 28" aria-hidden="true"><rect x="4" y="2" width="20" height="24" rx="4" fill="none" stroke="#F5F5F7" stroke-width="2"></rect><rect x="8" y="10" width="12" height="5" rx="1.5" fill="#F5A524"></rect><rect x="8" y="18" width="8" height="2" rx="1" fill="#A1A1A6"></rect></svg>
+Drishti
+</a>
+<span style="color:#3A3A3C">/</span>
+<span style="font-size:14px;color:#D1D1D6">Workspace</span>
+<span id="docName" style="font-family:'Geist Mono',monospace;font-size:12px;color:#8E8E93">no document</span>
+<div style="margin-left:auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-family:'Geist Mono',monospace;font-size:12px">
+<span id="statusPill" role="status" style="display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;border:1px solid #2C2C2E;color:#D1D1D6"><span id="apiDot" class="pulse" style="width:7px;height:7px;border-radius:50%;background:#8E8E93;display:inline-block"></span><span id="apiText">connecting…</span></span>
+<span style="padding:6px 12px;border-radius:999px;border:1px solid #2C2C2E;color:#D1D1D6">Answer in: Auto</span>
+</div>
+</div>
+</header>
 
-        <section>
-          <div class="block-title"><span class="mono">Documents</span></div>
-          <ul class="docs" id="docList"></ul>
-          <p class="empty" id="docEmpty">Nothing uploaded yet.</p>
-        </section>
+<main style="padding:16px;display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start">
 
-        <section>
-          <div class="block-title"><span class="mono">Pipeline</span></div>
-          <ul class="checks" id="checks"></ul>
-        </section>
+<!-- LEFT -->
+<aside style="flex:1 1 280px;max-width:100%;min-width:0;display:flex;flex-direction:column;gap:16px">
+<section class="panel ld" style="padding:18px">
+<h2 class="label" style="margin:0 0 12px;font-weight:400">Upload</h2>
+<div class="drop" id="drop" style="border:1.5px dashed #2C2C2E;border-radius:16px;padding:26px 16px;text-align:center">
+<svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true" style="display:block;margin:0 auto 10px"><path d="M16 22V8M10 14l6-6 6 6M6 26h20" fill="none" stroke="#F5A524" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<div id="dropTitle" style="font-weight:500;font-size:16px">Drop a scan or PDF</div>
+<div id="dropSub" style="margin-top:2px;color:#8E8E93;font-size:13px">Hindi or English · PDF or image · up to 25 MB</div>
+<div id="progress" hidden style="margin-top:14px;height:4px;border-radius:2px;background:#1C1C1E;overflow:hidden"><div id="progressFill" style="height:4px;width:0;background:var(--accent);transition:width .2s linear"></div></div>
+<button class="btn" id="chooseBtn" type="button" style="margin-top:16px;min-height:44px;padding:0 22px;border-radius:999px;border:0;background:var(--accent);color:#1A1204;font:500 14px 'Geist',sans-serif;cursor:pointer">Choose file</button>
+</div>
+<input id="fileInput" class="sr-only" type="file" accept=".pdf,.png,.jpg,.jpeg,.bmp,.tif,.tiff,.webp,application/pdf,image/*" aria-label="Choose a scan or PDF">
+<p id="uploadError" role="alert" hidden style="margin:12px 0 0;color:#FF6B6B;font-size:13px"></p>
+<p style="margin:12px 0 0"><button class="linkbtn" id="sampleBtn" type="button">No scan handy? Use the bundled sample notice</button></p>
+</section>
 
-        <section>
-          <div class="block-title"><span class="mono">Extracted facts</span><span class="mono" id="factCount"></span></div>
-          <table class="facts" id="facts" hidden>
-            <thead><tr><th>Type</th><th>Value</th><th>Label</th></tr></thead>
-            <tbody></tbody>
-          </table>
-          <p class="empty" id="factsEmpty">Dates, amounts and deadlines found in the document appear here.</p>
-        </section>
-      </div>
-    </aside>
+<section class="panel ld" style="padding:18px;animation-delay:.1s">
+<h2 class="label" style="margin:0 0 12px;font-weight:400">Documents</h2>
+<div id="docList" style="display:flex;flex-direction:column;gap:10px"></div>
+<div id="docEmpty" style="color:#8E8E93;font-size:13px">Nothing uploaded yet.</div>
+</section>
 
-    <!-- CENTER: the page -->
-    <main class="col" aria-label="Document viewer">
-      <div class="toolbar">
-        <div class="tb-group">
-          <button class="icon-btn" id="prevPage" aria-label="Previous page" disabled><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg></button>
-          <span class="mono tb-label" id="pageLabel">No document</span>
-          <button class="icon-btn" id="nextPage" aria-label="Next page" disabled><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg></button>
-        </div>
-        <div class="tb-group">
-          <button class="icon-btn" id="zoomOut" aria-label="Zoom out" disabled><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
-          <span class="mono tb-label" id="zoomLabel">100%</span>
-          <button class="icon-btn" id="zoomIn" aria-label="Zoom in" disabled><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
-          <button class="btn btn-ghost btn-sm" id="zoomFit" disabled>Fit</button>
-        </div>
-      </div>
-      <div class="viewer-wrap">
-      <div class="no-match" id="noMatch" hidden role="status">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></svg>
-          No matching region
-      </div>
-      <div class="viewer" id="viewer">
-        <div class="viewer-empty" id="viewerEmpty">
-          <div>
-            <h3>Your page appears here</h3>
-            <p>Upload a scanned notice. After you ask a question, the region the answer came from is highlighted on the page.</p>
-            <div class="actions"><button class="btn btn-primary" id="sampleBtn2" type="button">Use the sample notice</button></div>
-          </div>
-        </div>
-        <div class="stage" id="stage" hidden>
-          <img id="pageImg" alt="Scanned page">
-          <div class="hl" id="hl" hidden></div>
-          <div class="hl-preview" id="hlPreview" hidden></div>
-        </div>
-      </div>
-      </div>
-    </main>
+<section class="panel ld" style="padding:18px;animation-delay:.2s">
+<h2 class="label" style="margin:0 0 14px;font-weight:400">Pipeline</h2>
+<ol id="checks" style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px"></ol>
+</section>
 
-    <!-- RIGHT: chat -->
-    <aside class="col" aria-label="Chat">
-      <div class="chat-head">
-        <h2>Ask the document</h2>
-        <span class="tag" id="chatDoc">no document</span>
-      </div>
-      <div class="msgs" id="msgs" aria-live="polite"></div>
-      <form class="composer" id="composer" autocomplete="off">
-        <input id="question" type="text" placeholder="Ask a question…" aria-label="Your question" maxlength="1000" disabled>
-        <button class="btn btn-primary" id="send" type="submit" disabled>Ask</button>
-      </form>
-    </aside>
-  </div>
+<section class="panel ld" style="padding:18px;animation-delay:.3s">
+<h2 class="label" style="margin:0 0 10px;font-weight:400">Extracted facts</h2>
+<div id="facts" style="display:flex;flex-direction:column;font-size:14px"></div>
+<div id="factsEmpty" style="color:#8E8E93;font-size:13px">Dates, amounts and deadlines found in the document appear here.</div>
+</section>
+</aside>
 
-  <script type="module" src="js/workspace.js"></script>
+<!-- CENTER -->
+<section class="panel ld" style="flex:2 1 520px;min-width:0;padding:16px;animation-delay:.15s;background-color:#0A0A0B;background-image:radial-gradient(#1C1C1E 1px,transparent 1px);background-size:18px 18px">
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:2px 4px 14px">
+<h2 class="label" style="margin:0;font-weight:400">Original page</h2>
+<div style="display:flex;align-items:center;gap:6px;font-family:'Geist Mono',monospace;font-size:12px;color:#A1A1A6">
+<button id="zoomOut" type="button" aria-label="Zoom out" disabled style="min-width:44px;min-height:44px;border-radius:12px;border:1px solid #2C2C2E;background:#111113;color:#F5F5F7;font-size:16px;cursor:pointer">−</button>
+<button id="zoomLabel" type="button" title="Reset zoom" disabled style="min-width:48px;text-align:center;border:0;background:none;color:inherit;font:inherit;cursor:pointer">100%</button>
+<button id="zoomIn" type="button" aria-label="Zoom in" disabled style="min-width:44px;min-height:44px;border-radius:12px;border:1px solid #2C2C2E;background:#111113;color:#F5F5F7;font-size:16px;cursor:pointer">+</button>
+</div>
+</div>
+
+<!-- empty state: shown until a document is loaded -->
+<div id="viewerEmpty" style="max-width:600px;margin:0 auto;padding:56px 24px;text-align:center;border:1px dashed #2C2C2E;border-radius:12px;color:#8E8E93">
+<div style="font-family:'Instrument Serif',serif;font-style:italic;font-size:28px;color:#F5F5F7">Your page appears here</div>
+<p style="margin:10px 0 0;font-size:14px">Upload a scanned notice. After you ask a question, the region the answer came from is highlighted on the page.</p>
+<button class="btn" id="sampleBtn2" type="button" style="margin-top:20px;min-height:44px;padding:0 22px;border-radius:999px;border:0;background:var(--accent);color:#1A1204;font:500 14px 'Geist',sans-serif;cursor:pointer">Use the sample notice</button>
+</div>
+
+<div id="pageScroll" hidden style="overflow-x:auto;padding:30px 4px 6px">
+<div id="pageWrap" style="position:relative;margin:0 auto;width:max-content">
+<div style="position:relative;overflow:hidden;background:#F4F1EA;color:#1B1B1B;border-radius:12px;box-shadow:0 40px 80px -30px rgba(0,0,0,.9)">
+<div class="scanbeam"></div>
+<img id="pageImg" alt="Scanned page" style="display:block;max-width:none;height:auto">
+</div>
+<!-- overlay layer: sits above the card (not clipped by its overflow) and is positioned in pixels by viewer.js -->
+<div id="overlay" style="position:absolute;inset:0;pointer-events:none"></div>
+<!-- centring lives on the outer box: the reference's .pop animation ends in transform:none and would cancel an inline translate(-50%,-50%) -->
+<div id="noMatch" hidden role="status" style="position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);display:flex;justify-content:center;pointer-events:none">
+<div class="pop" style="background:rgba(10,10,11,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid #FF6B6B;border-radius:16px;padding:14px 18px;text-align:center;font-size:14px;box-shadow:0 30px 60px -20px rgba(0,0,0,.9);max-width:90%">
+<div style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:0.1em;color:#FF6B6B">NO MATCHING REGION</div>
+<div style="margin-top:4px;color:#D1D1D6">Nothing on this page is relevant enough.</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="pager" hidden style="margin-top:16px;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:10px">
+<div id="thumbs" style="display:flex;gap:10px;max-width:100%;overflow-x:auto;padding:4px"></div>
+<div id="pageLabel" style="display:flex;align-items:center;font-family:'Geist Mono',monospace;font-size:11px;color:#8E8E93">Page 1 of 1</div>
+</div>
+</section>
+
+<!-- RIGHT -->
+<aside class="panel ld chatcol" style="flex:1 1 360px;min-width:0;padding:18px;display:flex;flex-direction:column;gap:18px;animation-delay:.25s">
+<div>
+<h2 style="margin:0;font-weight:600;font-size:26px;letter-spacing:-0.03em">Ask <span class="shine" style="font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;background-image:linear-gradient(110deg,var(--accent) 30%,#FFF4D6 50%,var(--accent) 70%)">anything.</span></h2>
+<div style="margin-top:2px;font-family:'Tiro Devanagari Hindi',serif;font-style:italic;font-size:16px;color:#8E8E93">हिन्दी · English · Hinglish</div>
+</div>
+
+<div>
+<div class="label" style="margin-bottom:10px">Try a question</div>
+<div id="chips" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+</div>
+
+<div id="exchanges" aria-live="polite">
+<div id="chatEmpty" class="label" style="color:#636366">Upload a document to start asking.</div>
+</div>
+
+<div style="margin-top:auto">
+<label for="question" class="label" style="display:block;margin-bottom:8px">Your question</label>
+<form id="composer" autocomplete="off" style="display:flex;gap:8px;padding:6px;border-radius:16px;border:1px solid #2C2C2E;background:#0A0A0B">
+<input id="question" type="text" maxlength="1000" disabled placeholder="Ask in Hindi, English or Hinglish" style="flex:1 1 auto;min-width:0;min-height:44px;padding:0 12px;border:0;background:transparent;color:#F5F5F7;font:15px 'Geist','Noto Sans Devanagari',sans-serif;outline-offset:2px">
+<button class="btn" id="send" type="submit" aria-label="Ask" disabled style="min-width:44px;min-height:44px;border-radius:12px;border:0;background:var(--accent);color:#1A1204;cursor:pointer;display:inline-flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+</form>
+</div>
+</aside>
+</main>
+</div>
+<script type="module" src="js/workspace.js"></script>
 </body>
 </html>

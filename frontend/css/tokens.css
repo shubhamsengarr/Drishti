@@ -1,4 +1,5 @@
-/* Design tokens - the single source of truth for colour, type, shape and motion. */
+/* Design tokens. The approved reference pages hard-code these hex values inline; this file keeps them
+   named in one place (and defines --accent, which replaces the reference's {{accent}}). */
 :root {
   /* surfaces */
   --bg: #000000;
@@ -17,6 +18,7 @@
   --border-strong: #2C2C2E;
 
   /* accents */
+  --accent: #F5A524;         /* the reference's {{accent}} (gold), baked in */
   --gold: #F5A524;           /* primary action, NLP tags */
   --teal: #5EEAD4;           /* CV tags, "cited" badges */
   --periwinkle: #8FB0FF;     /* RAG tags */

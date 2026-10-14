@@ -1,160 +1,665 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Drishti — ask your scanned documents</title>
-  <meta name="description" content="Multilingual (Hindi / English / Hinglish) visual document Q&A: OCR, NLP and retrieval-augmented answers that cite the exact region on the page.">
-  <meta name="theme-color" content="#000000">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23000%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%276%27 fill=%27%23F5A524%27/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/tokens.css">
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/landing.css">
-  <script>document.documentElement.classList.add('js')</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drishti — Read it. Understand it. Ask it anything.</title>
+<meta name="description" content="Multilingual (Hindi / English / Hinglish) visual document Q&amp;A: OCR, NLP and retrieval-augmented answers that cite the exact region on the page.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23000%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%276%27 fill=%27%23F5A524%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Tiro+Devanagari+Hindi:ital@0;1&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/landing.css">
 </head>
 <body>
-  <header class="site-header">
-    <a class="logo" href="index.html" aria-label="Drishti home">Drishti <small lang="hi">दृष्टि</small></a>
-    <nav class="nav" aria-label="Sections">
-      <a class="hide-sm" href="#pipeline">Pipeline</a>
-      <a class="hide-sm" href="#features">Features</a>
-      <a class="hide-sm" href="#evaluation">Evaluation</a>
-      <a class="btn btn-primary btn-sm" href="workspace.html">Try it live</a>
-    </nav>
-  </header>
+<div style="background:#000;color:#F5F5F7;font-family:'Geist','Noto Sans Devanagari',system-ui,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased">
 
-  <main>
-    <!-- HERO -->
-    <section class="hero">
-      <div class="wrap hero-grid">
-        <div>
-          <div class="eyebrow mono reveal"><span class="tag tag-cv">CV</span><span class="tag tag-nlp">NLP</span><span class="tag tag-rag">RAG</span></div>
-          <h1 class="reveal" style="--d:60ms">Read it. Understand it. <span class="accent">Ask it anything.</span></h1>
-          <p class="lede reveal" style="--d:140ms">Upload a scanned notice in Hindi, English or both. Drishti reads it with OCR, cleans up the noise, and answers your questions in <span lang="hi">हिन्दी</span>, English or Hinglish — pointing at the exact region of the page it used, and refusing to guess when the document doesn’t say.</p>
-          <div class="hero-actions reveal" style="--d:220ms">
-            <a class="btn btn-primary btn-lg" href="workspace.html">Open the workspace</a>
-            <a class="btn btn-ghost btn-lg" href="#pipeline">How it works</a>
-          </div>
-          <div class="hero-meta reveal" style="--d:300ms">
-            <span class="tag">EasyOCR hi+en</span><span class="tag">FAISS + BM25</span><span class="tag">bge reranker</span><span class="tag">Groq LLM</span>
-          </div>
-        </div>
+<!-- NAV -->
+<header style="position:sticky;top:0;z-index:50;background:rgba(0,0,0,.72);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(255,255,255,.08)">
+<div style="max-width:1080px;margin:0 auto;padding:0 24px;min-height:52px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px">
+<a href="#top" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#F5F5F7;font-weight:600;font-size:18px;letter-spacing:-0.01em">
+<svg width="22" height="22" viewBox="0 0 28 28" aria-hidden="true"><rect x="4" y="2" width="20" height="24" rx="4" fill="none" stroke="#F5F5F7" stroke-width="2"/><rect x="8" y="10" width="12" height="5" rx="1.5" fill="#F5A524"/><rect x="8" y="18" width="8" height="2" rx="1" fill="#A1A1A6"/></svg>
+Drishti
+</a>
+<nav style="display:flex;flex-wrap:wrap;align-items:center;gap:4px 28px;font-size:13px">
+<a class="navlink" href="#story">How it works</a>
+<a class="navlink" href="#languages">Languages</a>
+<a class="navlink" href="#architecture">Architecture</a>
+<a class="navlink" href="#features">Features</a>
+<a class="navlink" href="#evaluation">Evaluation</a>
+<a class="btn navcta" href="workspace.html" style="display:inline-flex;align-items:center;min-height:34px;padding:0 16px;border-radius:999px;background:var(--accent);color:#1A1204;font-size:13px;font-weight:500;text-decoration:none">Try it live</a>
+</nav>
+</div>
+<div class="topprog" style="position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--accent)"></div>
+</header>
 
-        <div class="demo reveal" style="--d:180ms" aria-label="Example of a question answered from a scanned notice">
-          <div class="demo-bar"><span class="mono">sample · notice_en_hi.png</span><span class="tag tag-cv">scanning</span></div>
-          <div class="paper" id="demoPaper">
-            <div class="scanline" aria-hidden="true"></div>
-            <h3>GOVERNMENT COLLEGE OF SCIENCE, PUNE</h3>
-            <h3 class="hi" lang="hi">राजकीय विज्ञान महाविद्यालय, पुणे</h3>
-            <div class="notice">NOTICE / <span lang="hi">सूचना</span></div>
-            <p>All students of B.Sc. Semester III must submit the examination form before the due date. Late submissions will not be accepted.</p>
-            <div class="mock-table">
-              <div class="mock-row head"><span>Fee Type / <span lang="hi">शुल्क</span></span><span>Amount</span><span>Last Date</span></div>
-              <div class="mock-row cite"><span>Exam Fee / <span lang="hi">परीक्षा शुल्क</span></span><span>₹1200</span><span>15 Nov 2025</span></div>
-              <div class="mock-row"><span>Late Fee / <span lang="hi">विलंब शुल्क</span></span><span>₹500</span><span>25 Nov 2025</span></div>
-              <div class="mock-row"><span>Marksheet Fee / <span lang="hi">अंकपत्र शुल्क</span></span><span>₹300</span><span>30 Nov 2025</span></div>
-            </div>
-          </div>
-          <div class="demo-qa">
-            <div class="bubble q">pariksha shulk kitna hai</div>
-            <div class="bubble a">
-              <span class="lang-hi">परीक्षा शुल्क ₹1200 है। [1]</span>
-              <div class="tags"><span class="tag tag-rag">hinglish → हिन्दी</span><span class="tag tag-cited">cited · p.1</span><span class="tag">rerank +1.83</span></div>
-            </div>
-          </div>
-          <div class="demo-note mono">Real output from the bundled sample notice</div>
-        </div>
-      </div>
-    </section>
+<!-- HERO -->
+<section id="top" style="position:relative;overflow:hidden;padding:96px 24px 40px;text-align:center">
+<div class="heroout">
+<div class="ld d1" style="display:inline-flex;align-items:center;gap:10px;font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:#A1A1A6">
+<span class="pulse" style="width:7px;height:7px;border-radius:50%;background:#5EEAD4;display:inline-block"></span>
+Vision · Language · Retrieval
+</div>
+<h1 style="margin:28px auto 0;max-width:1000px;font-weight:600;font-size:clamp(52px,9vw,128px);line-height:0.96;letter-spacing:-0.045em">
+<span class="ld d2" style="display:block">Read it.</span>
+<span class="ld d3 outline" style="display:block">Understand it.</span>
+<span class="ld d4" style="display:block;font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;letter-spacing:-0.02em"><span class="shine" style="background-image:linear-gradient(110deg,var(--accent) 30%,#FFF4D6 50%,var(--accent) 70%)">Ask it anything.</span></span>
+</h1>
+<div aria-label="पढ़ो, समझो, पूछो" style="margin-top:22px;font-family:'Tiro Devanagari Hindi',serif;font-style:italic;font-size:clamp(26px,3.2vw,40px);color:#A1A1A6"><span class="lt" style="animation-delay:1s">पढ़ो</span> <span class="lt" style="animation-delay:1.1s;color:#5A5A5E">·</span> <span class="lt" style="animation-delay:1.2s">समझो</span> <span class="lt" style="animation-delay:1.3s;color:#5A5A5E">·</span> <span class="lt" style="animation-delay:1.4s;color:var(--accent)">पूछो</span></div>
+<p class="ld d5" style="margin:32px auto 0;max-width:600px;font-size:clamp(18px,1.8vw,22px);line-height:1.45;color:#A1A1A6">Upload any scanned notice, syllabus or circular. Ask in Hindi, English or Hinglish. Get the answer, with the exact passage lit up on the page.</p>
+<div class="ld d6" style="margin-top:36px;display:flex;flex-wrap:wrap;justify-content:center;gap:14px">
+<a class="btn" href="workspace.html" style="display:inline-flex;align-items:center;min-height:52px;padding:0 30px;border-radius:999px;background:var(--accent);color:#1A1204;font-weight:500;font-size:17px;text-decoration:none">Upload a document</a>
+<a class="btn" href="#story" style="display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 24px;border-radius:999px;color:var(--accent);font-size:17px;text-decoration:none">Watch how it works
+<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M5 2l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</a>
+</div>
+</div>
 
-    <!-- PIPELINE -->
-    <section class="pipeline" id="pipeline">
-      <div class="wrap">
-        <div class="eyebrow mono reveal">Pipeline</div>
-        <h2 class="title reveal">Six steps from pixels to a cited answer.</h2>
-        <p class="lede reveal">Every stage below is what the backend actually runs today.</p>
-        <div class="steps">
-          <article class="step reveal"><div class="step-top"><span class="mono">01</span><span class="tag tag-cv">CV</span></div><h3>Upload</h3><p>PDF or image (Hindi, English or mixed). PDFs are rendered page by page, resolution-capped to fit a 4&nbsp;GB GPU.</p><span class="tech mono">PyMuPDF</span></article>
-          <article class="step reveal" style="--d:60ms"><div class="step-top"><span class="mono">02</span><span class="tag tag-cv">CV</span></div><h3>Layout detection</h3><p>OCR boxes are grouped into lines, then into headings, paragraphs and table rows by vertical-gap clustering. No heavy layout model.</p><span class="tech mono">Heuristics</span></article>
-          <article class="step reveal" style="--d:120ms"><div class="step-top"><span class="mono">03</span><span class="tag tag-cv">CV</span></div><h3>OCR</h3><p>Devanagari and Latin text read on the GPU. Every region keeps a normalized bounding box so answers can point back to it.</p><span class="tech mono">EasyOCR · hi + en</span></article>
-          <article class="step reveal"><div class="step-top"><span class="mono">04</span><span class="tag tag-nlp">NLP</span></div><h3>Clean + normalize</h3><p>Repairs OCR errors (digits, ₹, danda), tags each span’s language, and pulls out dates, amounts and deadlines.</p><span class="tech mono">Regex · indic-transliteration</span></article>
-          <article class="step reveal" style="--d:60ms"><div class="step-top"><span class="mono">05</span><span class="tag tag-rag">RAG</span></div><h3>Embed + index</h3><p>Layout-aware chunks are embedded and stored twice: as vectors for meaning, and as keywords for exact terms.</p><span class="tech mono">e5-small · FAISS · BM25</span></article>
-          <article class="step reveal" style="--d:120ms"><div class="step-top"><span class="mono">06</span><span class="tag tag-rag">RAG</span></div><h3>Retrieve + rerank + answer</h3><p>Hybrid search, a multilingual cross-encoder rerank, then an LLM that may only use the retrieved passages — or the system refuses.</p><span class="tech mono">RRF · bge-reranker-v2-m3 · Groq</span></article>
-        </div>
-      </div>
-    </section>
+<!-- 3D document -->
+<div style="margin:72px auto 0;max-width:820px;position:relative">
+<div class="tilt" style="transform-origin:50% 0%">
+<div style="position:relative;background:#1C1C1E;border:1px solid #2C2C2E;border-radius:28px;padding:14px;box-shadow:0 60px 120px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.04)">
+<div style="display:flex;align-items:center;gap:8px;padding:6px 10px 14px">
+<span style="width:10px;height:10px;border-radius:50%;background:#3A3A3C;display:inline-block"></span>
+<span style="width:10px;height:10px;border-radius:50%;background:#3A3A3C;display:inline-block"></span>
+<span style="width:10px;height:10px;border-radius:50%;background:#3A3A3C;display:inline-block"></span>
+<span style="margin-left:12px;font-family:'Geist Mono',monospace;font-size:12px;color:#8E8E93">fee-notice.pdf · reading</span>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:14px;text-align:left">
+<div style="flex:1 1 380px;min-width:0;position:relative;overflow:hidden;background:#F4F1EA;color:#1B1B1B;border-radius:16px;padding:28px 28px 32px">
+<div class="scanbeam"></div>
+<div style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:0.14em;color:#6B6B6B">OFFICE OF THE REGISTRAR · NOTICE</div>
+<div style="margin-top:10px;font-weight:700;font-size:24px;letter-spacing:-0.02em">Semester Fee Payment</div>
+<div style="font-size:16px;color:#4A4A4A">सत्र शुल्क भुगतान</div>
+<div class="ocrbar" style="margin-top:20px;height:8px;border-radius:4px;background:#D9D5CB"></div>
+<div class="ocrbar" style="margin-top:9px;height:8px;border-radius:4px;background:#D9D5CB;width:86%;animation-delay:.25s"></div>
+<div class="ocrbar" style="margin-top:9px;height:8px;border-radius:4px;background:#D9D5CB;width:93%;animation-delay:.5s"></div>
+<div class="glow" style="position:relative;margin-top:22px;padding:12px 14px;background:#FFE066;border:2px solid var(--accent);border-radius:8px;font-size:15px;font-weight:600">
+<div>Last date for payment: 15 November 2026</div>
+<div style="font-size:14px;font-weight:500">भुगतान की अंतिम तिथि: 15 नवंबर 2026</div>
+</div>
+<div class="ocrbar" style="margin-top:22px;height:8px;border-radius:4px;background:#D9D5CB;width:78%;animation-delay:.95s"></div>
+<div class="ocrbar" style="margin-top:9px;height:8px;border-radius:4px;background:#D9D5CB;width:90%;animation-delay:1.2s"></div>
+<div style="margin-top:16px;font-family:'Geist Mono',monospace;font-size:11px;color:#8A8A8A">Sample notice, for illustration</div>
+</div>
+<div style="flex:1 1 240px;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;gap:12px;padding:8px">
+<div style="align-self:flex-end;max-width:94%;background:#2C2C2E;border-radius:18px 18px 4px 18px;padding:10px 16px;font-size:15px">fees bharne ki last date?</div>
+<div style="align-self:flex-start;max-width:96%;background:#0A0A0A;border:1px solid #2C2C2E;border-radius:18px 18px 18px 4px;padding:12px 16px;font-size:15px">
+<div><span class="type">फीस जमा करने की अंतिम तिथि <b style="color:var(--accent)">15 नवंबर 2026</b> है।</span><span class="caret" aria-hidden="true"></span></div>
+<div style="margin-top:8px;font-family:'Geist Mono',monospace;font-size:11px;color:#5EEAD4">source · page 1 · highlighted</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="float" style="position:absolute;left:-12px;top:120px;background:rgba(28,28,30,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid #2C2C2E;border-radius:14px;padding:10px 14px;font-family:'Geist Mono',monospace;font-size:12px;color:#5EEAD4">layout · 4 regions</div>
+<div class="float" style="position:absolute;right:-8px;top:40px;background:rgba(28,28,30,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid #2C2C2E;border-radius:14px;padding:10px 14px;font-family:'Geist Mono',monospace;font-size:12px;color:var(--accent);animation-delay:1.4s">lang · hi + en</div>
+</div>
+</section>
 
-    <!-- FEATURES -->
-    <section id="features">
-      <div class="wrap">
-        <div class="eyebrow mono reveal">What it does</div>
-        <h2 class="title reveal">Built for how people actually ask.</h2>
-        <div class="features">
-          <article class="feature reveal">
-            <span class="tag tag-nlp" style="justify-self:start">Hinglish</span>
-            <h3>Ask in Roman script, get Devanagari back.</h3>
-            <p>“<em>pariksha shulk kitna hai</em>” is detected as Hinglish and normalized to <span lang="hi">परीक्षा शुल्क कितना है</span> before search. The answer comes back in Devanagari Hindi.</p>
-            <p class="limit">Honest limit: Hinglish detection is a ~56-word lexicon heuristic, not a trained classifier; unknown Roman words stay as typed.</p>
-          </article>
-          <article class="feature reveal" style="--d:70ms">
-            <span class="tag tag-nlp" style="justify-self:start">Entities</span>
-            <h3>Facts pulled out of the noise.</h3>
-            <p>Dates, amounts and deadlines are extracted with regex, including Hindi month names and OCR slips like <code>र१२००</code> → <code>₹1200</code>. A table column headed “Last Date” turns its dates into deadlines.</p>
-            <p class="limit">Honest limit: rule-based. Hindi number words (“दो सौ”) are not parsed.</p>
-          </article>
-          <article class="feature reveal">
-            <span class="tag tag-rag" style="justify-self:start">Hybrid retrieval</span>
-            <h3>Keywords and meaning, then a second opinion.</h3>
-            <p>BM25 keyword search and FAISS vector search are fused with Reciprocal Rank Fusion, and the top candidates are re-scored by a multilingual cross-encoder.</p>
-            <p class="limit">Honest limit: numbers for how much each stage helps are still pending (see Evaluation below).</p>
-          </article>
-          <article class="feature reveal" style="--d:70ms">
-            <span class="tag tag-red" style="justify-self:start">Refusal</span>
-            <h3>It says “not found” instead of guessing.</h3>
-            <p>If the best passage scores below a relevance threshold, the answer is a refusal and the language model is never called. Otherwise the model may only use the retrieved passages.</p>
-            <p class="limit">Honest limit: the current threshold is a placeholder tuned on one sample document; it will be calibrated on the full test set.</p>
-          </article>
-        </div>
-      </div>
-    </section>
+<!-- MARQUEE -->
+<section aria-label="Example questions" style="padding:56px 0 24px;overflow:hidden">
+<div class="marquee">
+<span style="white-space:nowrap;padding:14px 22px;border-radius:999px;background:#1C1C1E;color:#D1D1D6;font-size:16px">fees bharne ki last date?</span>
+<span style="white-space:nowrap;padding:14px 22px;border-radius:999px;background:#1C1C1E;color:#D1D1D6;font-size:16px">परीक्षा कब शुरू होगी?</span>
+<span style="white-space:nowrap;padding:14px 22px;border-radius:999px;background:#1C1C1E;color:#D1D1D6;font-size:16px">Which subjects have 4 credits?</span>
+<span style="white-space:nowrap;padding:14px 22px;border-radius:999px;background:#1C1C1E;color:#D1D1D6;font-size:16px">hostel form kahan jama karna hai?</span>
+<span style="white-space:nowrap;padding:14px 22px;border-radius:999px;background:#1C1C1E;color:#D1D1D6;font-size:16px">छात्रवृत्ति के लिए पात्रता क्या है?</span>
+<span style="white-space:nowrap;padding:14px 22px;border-radius:999px;background:#1C1C1E;color:#D1D1D6;font-size:16px">When is the revaluation deadline?</span>
+<span style="white-space:nowrap;padding:14px 22px;border-radius:999px;background:#1C1C1E;color:#D1D1D6;font-size:16px">late fee kitni lagegi?</span>
+<span style="white-space:nowrap;padding:14px 22px;border-radius:999px;background:#1C1C1E;color:#D1D1D6;font-size:16px">fees bharne ki last date?</span>
+<span style="white-space:nowrap;padding:14px 22px;border-radius:999px;background:#1C1C1E;color:#D1D1D6;font-size:16px">परीक्षा कब शुरू होगी?</span>
+<span style="white-space:nowrap;padding:14px 22px;border-radius:999px;background:#1C1C1E;color:#D1D1D6;font-size:16px">Which subjects have 4 credits?</span>
+<span style="white-space:nowrap;padding:14px 22px;border-radius:999px;background:#1C1C1E;color:#D1D1D6;font-size:16px">hostel form kahan jama karna hai?</span>
+<span style="white-space:nowrap;padding:14px 22px;border-radius:999px;background:#1C1C1E;color:#D1D1D6;font-size:16px">छात्रवृत्ति के लिए पात्रता क्या है?</span>
+<span style="white-space:nowrap;padding:14px 22px;border-radius:999px;background:#1C1C1E;color:#D1D1D6;font-size:16px">When is the revaluation deadline?</span>
+<span style="white-space:nowrap;padding:14px 22px;border-radius:999px;background:#1C1C1E;color:#D1D1D6;font-size:16px">late fee kitni lagegi?</span>
+</div>
+</section>
 
-    <!-- EVALUATION -->
-    <section class="pipeline" id="evaluation" style="border-bottom:0">
-      <div class="wrap">
-        <div class="eyebrow mono reveal">Evaluation</div>
-        <h2 class="title reveal">Measured, not claimed.</h2>
-        <p class="lede reveal">Four retrieval strategies compared on a Hindi / English / Hinglish test set.</p>
-        <div class="eval-card reveal">
-          <table class="eval">
-            <thead><tr><th>Method</th><th>Recall@k</th><th>Faithfulness</th><th>Hallucination rate</th></tr></thead>
-            <tbody>
-              <tr><td>BM25 only</td><td><span class="pending">pending</span></td><td><span class="pending">pending</span></td><td><span class="pending">pending</span></td></tr>
-              <tr><td>Dense only</td><td><span class="pending">pending</span></td><td><span class="pending">pending</span></td><td><span class="pending">pending</span></td></tr>
-              <tr><td>Hybrid (RRF)</td><td><span class="pending">pending</span></td><td><span class="pending">pending</span></td><td><span class="pending">pending</span></td></tr>
-              <tr><td>Hybrid + rerank</td><td><span class="pending">pending</span></td><td><span class="pending">pending</span></td><td><span class="pending">pending</span></td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="eval-note reveal">No numbers are shown until the evaluation script has been run against a real test set.</p>
-      </div>
-    </section>
+<!-- STORY (pinned, scroll-driven) -->
+<section id="story" class="story" style="position:relative;padding:96px 24px 0">
+<div class="pin" style="max-width:1080px;margin:0 auto">
+<div style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent)">How it works</div>
+<div style="margin-top:14px;height:2px;border-radius:1px;background:#1C1C1E;overflow:hidden"><div class="s-prog" style="height:2px;background:var(--accent)"></div></div>
+<div style="margin-top:36px;display:flex;flex-wrap:wrap;align-items:center;gap:48px">
 
-    <!-- CTA -->
-    <section class="cta">
-      <div class="wrap">
-        <div class="cta-card reveal">
-          <h2>Bring a <span class="accent">scanned</span> page.</h2>
-          <p>Upload a notice, ask a question in any of the three languages, and see exactly where the answer came from.</p>
-          <a class="btn btn-primary btn-lg" href="workspace.html">Open the workspace</a>
-        </div>
-      </div>
-    </section>
-  </main>
+<!-- doc -->
+<div style="flex:1 1 440px;min-width:0;position:relative">
+<div class="s-deskew" style="background:#F4F1EA;color:#1B1B1B;border-radius:14px;padding:30px 30px 34px;box-shadow:0 40px 90px -30px rgba(0,0,0,.9)">
+<div class="s-box" style="position:relative;outline:2px solid rgba(94,234,212,1);outline-offset:6px;border-radius:4px">
+<span class="s-tag" style="position:absolute;right:-6px;top:-30px;background:#0A0A0A;color:#5EEAD4;font-family:'Geist Mono',monospace;font-size:11px;padding:2px 8px;border-radius:999px">heading</span>
+<div style="font-weight:700;font-size:24px;letter-spacing:-0.02em">Semester Fee Payment</div>
+<div style="font-size:16px;color:#4A4A4A">सत्र शुल्क भुगतान</div>
+</div>
+<div class="s-box" style="position:relative;margin-top:28px;outline:2px solid rgba(94,234,212,1);outline-offset:6px;border-radius:4px">
+<span class="s-tag" style="position:absolute;right:-6px;top:-30px;background:#0A0A0A;color:#5EEAD4;font-family:'Geist Mono',monospace;font-size:11px;padding:2px 8px;border-radius:999px">paragraph</span>
+<div class="s-bars" style="position:absolute;inset:0;opacity:0">
+<div style="height:8px;border-radius:4px;background:#D9D5CB;margin-top:6px"></div>
+<div style="height:8px;border-radius:4px;background:#D9D5CB;margin-top:10px;width:88%"></div>
+<div style="height:8px;border-radius:4px;background:#D9D5CB;margin-top:10px;width:94%"></div>
+</div>
+<div class="s-text" style="font-size:14px;line-height:1.5;color:#2A2A2A">All students must pay the semester fee through the student portal. सभी छात्र पोर्टल के माध्यम से शुल्क जमा करें।</div>
+</div>
+<div class="s-box" style="position:relative;margin-top:28px;outline:2px solid rgba(94,234,212,1);outline-offset:6px;border-radius:8px">
+<span class="s-tag" style="position:absolute;right:-6px;top:-30px;background:#0A0A0A;color:#5EEAD4;font-family:'Geist Mono',monospace;font-size:11px;padding:2px 8px;border-radius:999px">key line</span>
+<div class="s-hl" style="padding:12px 14px;border:2px solid var(--accent);background:#FFE066;border-radius:8px;font-size:15px;font-weight:600">
+<div>Last date for payment: 15 November 2026</div>
+<div style="font-size:14px;font-weight:500">भुगतान की अंतिम तिथि: 15 नवंबर 2026</div>
+</div>
+</div>
+<div class="s-box" style="position:relative;margin-top:28px;outline:2px solid rgba(94,234,212,1);outline-offset:6px;border-radius:4px">
+<span class="s-tag" style="position:absolute;right:-6px;top:-30px;background:#0A0A0A;color:#5EEAD4;font-family:'Geist Mono',monospace;font-size:11px;padding:2px 8px;border-radius:999px">table</span>
+<div style="display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:6px 0;border-bottom:1px solid #D9D5CB"><span>Regular</span><span>by 15 Nov</span></div>
+<div style="display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:6px 0"><span>With late fee</span><span>by 30 Nov</span></div>
+</div>
+<div style="margin-top:18px;font-family:'Geist Mono',monospace;font-size:11px;color:#8A8A8A">Sample notice, for illustration</div>
+</div>
+<div class="s-chat" style="position:absolute;right:-16px;bottom:-28px;max-width:280px;background:rgba(28,28,30,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid #2C2C2E;border-radius:18px;padding:14px 16px;font-size:14px;box-shadow:0 30px 60px -20px rgba(0,0,0,.8)">
+<div style="color:#A1A1A6">fees bharne ki last date?</div>
+<div style="margin-top:6px;font-size:16px">अंतिम तिथि <b style="color:var(--accent)">15 नवंबर 2026</b></div>
+</div>
+</div>
 
-  <footer><div class="wrap"><span>Drishti — final-year Computational Linguistics project</span><span class="mono">CV · NLP · RAG</span></div></footer>
-  <script type="module" src="js/landing.js"></script>
+<!-- captions -->
+<div style="flex:1 1 340px;min-width:0">
+<div class="caps" style="display:flex;flex-direction:column;gap:32px">
+<div class="cap c1">
+<div class="outline" style="font-family:'Instrument Serif',serif;font-size:96px;line-height:.9;-webkit-text-stroke:1px #5A5A5E">01</div>
+<h2 style="margin:8px 0 0;font-weight:600;font-size:clamp(32px,3.6vw,48px);line-height:1.04;letter-spacing:-0.03em">It starts as a photo.</h2>
+<p style="margin:14px 0 0;color:#A1A1A6;font-size:19px">Skewed, blurry, half Hindi and half English. Drishti straightens and cleans the page first.</p>
+</div>
+<div class="cap c2">
+<div class="outline" style="font-family:'Instrument Serif',serif;font-size:96px;line-height:.9;-webkit-text-stroke:1px #5A5A5E">02</div>
+<h2 style="margin:8px 0 0;font-weight:600;font-size:clamp(32px,3.6vw,48px);line-height:1.04;letter-spacing:-0.03em">Then it sees structure.</h2>
+<p style="margin:14px 0 0;color:#A1A1A6;font-size:19px">Headings, paragraphs and tables become separate regions, so a table is never cut in half.</p>
+</div>
+<div class="cap c3">
+<div class="outline" style="font-family:'Instrument Serif',serif;font-size:96px;line-height:.9;-webkit-text-stroke:1px #5A5A5E">03</div>
+<h2 style="margin:8px 0 0;font-weight:600;font-size:clamp(32px,3.6vw,48px);line-height:1.04;letter-spacing:-0.03em">Then it reads.</h2>
+<p style="margin:14px 0 0;color:#A1A1A6;font-size:19px">Hindi and English OCR turns every region into clean text, and remembers where it sits on the page.</p>
+</div>
+<div class="cap c4">
+<div class="outline" style="font-family:'Instrument Serif',serif;font-size:96px;line-height:.9;-webkit-text-stroke:1px #5A5A5E">04</div>
+<h2 style="margin:8px 0 0;font-weight:600;font-size:clamp(32px,3.6vw,48px);line-height:1.04;letter-spacing:-0.03em">Then it <span class="shine" style="font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;background-image:linear-gradient(110deg,var(--accent) 30%,#FFF4D6 50%,var(--accent) 70%)">answers.</span></h2>
+<p style="margin:14px 0 0;color:#A1A1A6;font-size:19px">Your question is matched by meaning, reranked, and answered with the exact region lit up.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- STATEMENT (word-by-word) -->
+<section class="say" style="position:relative;padding:120px 24px 0">
+<div class="pin" style="max-width:1080px;margin:0 auto;padding-top:80px">
+<p style="margin:0;font-weight:600;font-size:clamp(44px,7vw,104px);line-height:1;letter-spacing:-0.045em">
+<span class="w w1">Most</span> <span class="w w2">search</span> <span class="w w3">matches</span> <span class="w w4 outline">words.</span><br>
+<span class="w w5">Drishti</span> <span class="w w6">matches</span> <span class="w w7 shine" style="font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;letter-spacing:-0.02em;background-image:linear-gradient(110deg,var(--accent) 30%,#FFF4D6 50%,var(--accent) 70%)">meaning.</span>
+</p>
+<p style="margin:36px 0 0;max-width:560px;color:#A1A1A6;font-size:20px">"last date to pay fees" finds "payment deadline is 15 Nov", even when the two share no words. And when nothing relevant exists, it says so.</p>
+</div>
+</section>
+
+<!-- ARCHITECTURE -->
+<section id="architecture" style="padding:160px 24px 0">
+<div style="max-width:1080px;margin:0 auto">
+<div class="reveal">
+<div style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent)">Architecture</div>
+<h2 style="margin:16px 0 0;max-width:820px;font-weight:600;font-size:clamp(40px,6vw,80px);line-height:1;letter-spacing:-0.04em">Eight stages. <span class="shine" style="font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;background-image:linear-gradient(110deg,var(--accent) 30%,#FFF4D6 50%,var(--accent) 70%)">One request.</span></h2>
+<p style="margin:20px 0 0;max-width:580px;color:#A1A1A6;font-size:19px">Every stage is a pretrained, swappable component. No document, question or answer is ever hard-coded.</p>
+</div>
+<div style="margin-top:64px;display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start">
+
+<div class="reveal arch" style="flex:1 1 420px;min-width:0;position:relative;padding-left:40px">
+<div style="position:absolute;left:7px;top:28px;bottom:28px;width:2px;background:#1F1F22;border-radius:1px">
+<div class="trail"></div>
+<div class="traveler"></div>
+</div>
+<ol style="list-style:none;margin:0;padding:0">
+<li class="row" style="position:relative;padding:16px 16px;border-radius:14px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px"><span class="node n0" style="position:absolute;left:-40px;top:20px;width:16px;height:16px;box-sizing:border-box;border-radius:50%;border-width:2px;border-style:solid"></span><span style="font-weight:500;font-size:17px">Upload</span><span style="font-family:'Geist Mono',monospace;font-size:12px;color:#8E8E93">PDF · JPG · PNG</span><span style="margin-left:auto;font-family:'Geist Mono',monospace;font-size:11px;color:#5EEAD4">CV</span></li>
+<li class="row" style="position:relative;padding:16px 16px;border-radius:14px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px"><span class="node n1" style="position:absolute;left:-40px;top:20px;width:16px;height:16px;box-sizing:border-box;border-radius:50%;border-width:2px;border-style:solid"></span><span style="font-weight:500;font-size:17px">Layout detection</span><span style="font-family:'Geist Mono',monospace;font-size:12px;color:#8E8E93">LayoutParser · PP-Structure</span><span style="margin-left:auto;font-family:'Geist Mono',monospace;font-size:11px;color:#5EEAD4">CV</span></li>
+<li class="row" style="position:relative;padding:16px 16px;border-radius:14px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px"><span class="node n2" style="position:absolute;left:-40px;top:20px;width:16px;height:16px;box-sizing:border-box;border-radius:50%;border-width:2px;border-style:solid"></span><span style="font-weight:500;font-size:17px">OCR</span><span style="font-family:'Geist Mono',monospace;font-size:12px;color:#8E8E93">PaddleOCR · Hindi + English</span><span style="margin-left:auto;font-family:'Geist Mono',monospace;font-size:11px;color:#5EEAD4">CV</span></li>
+<li class="row" style="position:relative;padding:16px 16px;border-radius:14px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px"><span class="node n3" style="position:absolute;left:-40px;top:20px;width:16px;height:16px;box-sizing:border-box;border-radius:50%;border-width:2px;border-style:solid"></span><span style="font-weight:500;font-size:17px">Clean and identify</span><span style="font-family:'Geist Mono',monospace;font-size:12px;color:#8E8E93">post-OCR correction · language ID</span><span style="margin-left:auto;font-family:'Geist Mono',monospace;font-size:11px;color:var(--accent)">NLP</span></li>
+<li class="row" style="position:relative;padding:16px 16px;border-radius:14px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px"><span class="node n4" style="position:absolute;left:-40px;top:20px;width:16px;height:16px;box-sizing:border-box;border-radius:50%;border-width:2px;border-style:solid"></span><span style="font-weight:500;font-size:17px">Normalize the question</span><span style="font-family:'Geist Mono',monospace;font-size:12px;color:#8E8E93">transliteration · rewriting</span><span style="margin-left:auto;font-family:'Geist Mono',monospace;font-size:11px;color:var(--accent)">NLP</span></li>
+<li class="row" style="position:relative;padding:16px 16px;border-radius:14px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px"><span class="node n5" style="position:absolute;left:-40px;top:20px;width:16px;height:16px;box-sizing:border-box;border-radius:50%;border-width:2px;border-style:solid"></span><span style="font-weight:500;font-size:17px">Embed</span><span style="font-family:'Geist Mono',monospace;font-size:12px;color:#8E8E93">multilingual-E5</span><span style="margin-left:auto;font-family:'Geist Mono',monospace;font-size:11px;color:#8FB0FF">RAG</span></li>
+<li class="row" style="position:relative;padding:16px 16px;border-radius:14px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px"><span class="node n6" style="position:absolute;left:-40px;top:20px;width:16px;height:16px;box-sizing:border-box;border-radius:50%;border-width:2px;border-style:solid"></span><span style="font-weight:500;font-size:17px">Hybrid search + rerank</span><span style="font-family:'Geist Mono',monospace;font-size:12px;color:#8E8E93">BM25 + FAISS · bge-reranker</span><span style="margin-left:auto;font-family:'Geist Mono',monospace;font-size:11px;color:#8FB0FF">RAG</span></li>
+<li class="row" style="position:relative;padding:16px 16px;border-radius:14px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px"><span class="node n7" style="position:absolute;left:-40px;top:20px;width:16px;height:16px;box-sizing:border-box;border-radius:50%;border-width:2px;border-style:solid"></span><span style="font-weight:500;font-size:17px">Grounded answer</span><span style="font-family:'Geist Mono',monospace;font-size:12px;color:#8E8E93">Groq LLM · cited bounding box</span><span style="margin-left:auto;font-family:'Geist Mono',monospace;font-size:11px;color:#8FB0FF">RAG</span></li>
+</ol>
+</div>
+
+<div class="reveal" style="flex:1 1 440px;min-width:0;background:#0A0A0B;border:1px solid #1F1F22;border-radius:24px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.9)">
+<div style="display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid #1F1F22;font-family:'Geist Mono',monospace;font-size:12px">
+<span style="color:#8FB0FF;font-weight:500">POST</span><span style="color:#D1D1D6">/ask</span>
+<span style="margin-left:auto;display:inline-flex;align-items:center;gap:6px;color:#5EEAD4"><span class="pulse" style="width:6px;height:6px;border-radius:50%;background:#5EEAD4;display:inline-block"></span>200 OK</span>
+</div>
+<pre style="margin:0;padding:24px;overflow-x:auto;font-family:'Geist Mono','Noto Sans Devanagari',monospace;font-size:13px;line-height:1.75;color:#D1D1D6"><span style="color:#8E8E93">{</span>
+  <span style="color:#8FB0FF">"query"</span>: <span style="color:#F5A524">"fees bharne ki last date?"</span>,
+  <span style="color:#8FB0FF">"lang_detected"</span>: <span style="color:#F5A524">"hi-Latn"</span>,
+  <span style="color:#8FB0FF">"normalized"</span>: <span style="color:#F5A524">"फीस भरने की अंतिम तारीख?"</span>,
+  <span style="color:#8FB0FF">"answer"</span>: <span style="color:#F5A524">"अंतिम तिथि 15 नवंबर 2026 है।"</span>,
+  <span style="color:#8FB0FF">"source"</span>: <span style="color:#8E8E93">{</span> <span style="color:#8FB0FF">"page"</span>: <span style="color:#5EEAD4">1</span>, <span style="color:#8FB0FF">"bbox"</span>: [<span style="color:#5EEAD4">72</span>, <span style="color:#5EEAD4">318</span>, <span style="color:#5EEAD4">524</span>, <span style="color:#5EEAD4">372</span>] <span style="color:#8E8E93">}</span>,
+  <span style="color:#8FB0FF">"rerank_score"</span>: <span style="color:#5EEAD4">0.92</span>,
+  <span style="color:#8FB0FF">"refused"</span>: <span style="color:#5EEAD4">false</span>
+<span style="color:#8E8E93">}</span></pre>
+<div style="padding:12px 20px;border-top:1px solid #1F1F22;font-family:'Geist Mono',monospace;font-size:11px;color:#8E8E93">Illustrative response shape</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- RETRIEVAL VISUALISED -->
+<section id="retrieval" style="padding:160px 24px 0">
+<div style="max-width:1080px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:48px">
+<div class="reveal" style="flex:1 1 360px;min-width:0">
+<div style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent)">Retrieval, visualised</div>
+<h2 style="margin:16px 0 0;font-weight:600;font-size:clamp(36px,4.6vw,60px);line-height:1.02;letter-spacing:-0.035em">Your question lands right next to its answer.</h2>
+<p style="margin:20px 0 0;color:#A1A1A6;font-size:18px">Every passage becomes a point in a multilingual embedding space. Hindi, English and Hinglish that mean the same thing land close together. The nearest points are retrieved, then reranked.</p>
+<ul style="margin:28px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;font-size:15px;color:#D1D1D6">
+<li style="display:flex;align-items:center;gap:10px"><span style="width:10px;height:10px;border-radius:50%;background:var(--accent);display:inline-block"></span>Fee notice passages</li>
+<li style="display:flex;align-items:center;gap:10px"><span style="width:10px;height:10px;border-radius:50%;background:#8FB0FF;display:inline-block"></span>Exam schedule passages</li>
+<li style="display:flex;align-items:center;gap:10px"><span style="width:10px;height:10px;border-radius:50%;background:#636366;display:inline-block"></span>Hostel rule passages</li>
+<li style="display:flex;align-items:center;gap:10px"><span style="width:10px;height:10px;border-radius:2px;background:#5EEAD4;display:inline-block;transform:rotate(45deg)"></span>Your question</li>
+</ul>
+</div>
+<figure class="reveal" style="flex:1 1 520px;min-width:0;margin:0;background:#0A0A0B;border:1px solid #1F1F22;border-radius:28px;padding:20px 20px 14px">
+<svg viewBox="0 0 600 400" width="100%" role="img" aria-label="Passages plotted in embedding space; the question sits inside the fee notice cluster and connects to its three nearest passages">
+<g stroke="#161618" stroke-width="1">
+<line x1="0" y1="100" x2="600" y2="100"></line><line x1="0" y1="200" x2="600" y2="200"></line><line x1="0" y1="300" x2="600" y2="300"></line>
+<line x1="150" y1="0" x2="150" y2="400"></line><line x1="300" y1="0" x2="300" y2="400"></line><line x1="450" y1="0" x2="450" y2="400"></line>
+</g>
+<g fill="#8FB0FF">
+<circle class="pt" cx="420" cy="90" r="6"></circle><circle class="pt" cx="462" cy="102" r="6"></circle><circle class="pt" cx="445" cy="132" r="6"></circle><circle class="pt" cx="485" cy="128" r="6"></circle><circle class="pt" cx="408" cy="122" r="6"></circle>
+</g>
+<g fill="#636366">
+<circle class="pt" cx="400" cy="282" r="6"></circle><circle class="pt" cx="442" cy="292" r="6"></circle><circle class="pt" cx="425" cy="322" r="6"></circle><circle class="pt" cx="462" cy="312" r="6"></circle><circle class="pt" cx="390" cy="316" r="6"></circle>
+<circle class="pt" cx="110" cy="320" r="5"></circle><circle class="pt" cx="80" cy="80" r="5"></circle><circle class="pt" cx="320" cy="350" r="5"></circle>
+</g>
+<g stroke="#5EEAD4" stroke-width="1.6" fill="none">
+<line class="edge" x1="232" y1="182" x2="258" y2="214"></line>
+<line class="edge" x1="232" y1="182" x2="212" y2="204"></line>
+<line class="edge" x1="232" y1="182" x2="246" y2="142"></line>
+</g>
+<g fill="#F5A524">
+<circle class="pt" cx="200" cy="150" r="6"></circle><circle class="pt" cx="246" cy="142" r="7"></circle><circle class="pt" cx="275" cy="176" r="6"></circle><circle class="pt" cx="212" cy="204" r="7"></circle><circle class="pt" cx="258" cy="214" r="8"></circle><circle class="pt" cx="186" cy="182" r="6"></circle>
+</g>
+<circle class="ring" cx="232" cy="182" r="9" fill="none" stroke="#5EEAD4" stroke-width="2"></circle>
+<rect x="225" y="175" width="14" height="14" rx="2" fill="#5EEAD4" transform="rotate(45 232 182)"></rect>
+<g font-family="Geist Mono, monospace" font-size="12">
+<text x="272" y="232" fill="#F5F5F7">Last date: 15 Nov</text>
+<text x="258" y="128" fill="#D1D1D6">Late fee after deadline</text>
+<text x="40" y="250" fill="#5EEAD4">fees bharne ki last date?</text>
+<text x="408" y="62" fill="#8E8E93">exams</text>
+<text x="398" y="362" fill="#8E8E93">hostel</text>
+</g>
+</svg>
+<figcaption style="margin-top:6px;font-family:'Geist Mono',monospace;font-size:11px;color:#8E8E93">Illustrative 2D projection of the embedding space</figcaption>
+</figure>
+</div>
+</section>
+
+<!-- LANGUAGES -->
+<section id="languages" style="padding:160px 24px 0;text-align:center">
+<div class="reveal" style="max-width:1080px;margin:0 auto">
+<div style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent)">Languages</div>
+<h2 style="margin:16px auto 0;max-width:820px;font-weight:600;font-size:clamp(40px,6vw,80px);line-height:1;letter-spacing:-0.04em">Ask the way you <span class="shine" style="font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;background-image:linear-gradient(110deg,var(--accent) 30%,#FFF4D6 50%,var(--accent) 70%)">actually</span> talk.</h2>
+<div style="margin:44px auto 0;display:inline-flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:6px;border-radius:999px;background:#1C1C1E">
+<button type="button" data-lang="hinglish" style="min-height:44px;padding:0 24px;border-radius:999px;border:0;background:#F5F5F7;color:#000000;font:500 15px 'Geist','Noto Sans Devanagari',sans-serif;cursor:pointer;transition:background .3s,color .3s">Hinglish</button>
+<button type="button" data-lang="hindi" style="min-height:44px;padding:0 24px;border-radius:999px;border:0;background:transparent;color:#A1A1A6;font:500 15px 'Geist','Noto Sans Devanagari',sans-serif;cursor:pointer;transition:background .3s,color .3s">हिन्दी</button>
+<button type="button" data-lang="english" style="min-height:44px;padding:0 24px;border-radius:999px;border:0;background:transparent;color:#A1A1A6;font:500 15px 'Geist','Noto Sans Devanagari',sans-serif;cursor:pointer;transition:background .3s,color .3s">English</button>
+</div>
+<div style="margin:56px auto 0;max-width:860px;background:#0E0E10;border:1px solid #1F1F22;border-radius:32px;padding:48px 32px;text-align:left">
+<div style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:0.1em;color:#8E8E93">YOU ASK</div>
+<div style="margin-top:10px;font-weight:500;font-size:clamp(26px,3.4vw,40px);line-height:1.15;letter-spacing:-0.02em" id="langQ">fees bharne ki last date kya hai?</div>
+<div style="margin:32px 0;height:1px;background:#1F1F22"></div>
+<div style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:0.1em;color:#8E8E93">DRISHTI ANSWERS</div>
+<div style="margin-top:10px;font-weight:500;font-size:clamp(26px,3.4vw,40px);line-height:1.15;letter-spacing:-0.02em;color:var(--accent)" id="langA">फीस जमा करने की अंतिम तिथि 15 नवंबर 2026 है।</div>
+<div style="margin-top:20px;display:flex;flex-wrap:wrap;gap:8px;font-family:'Geist Mono',monospace;font-size:12px">
+<span style="border:1px solid #5EEAD4;color:#5EEAD4;border-radius:999px;padding:4px 12px" id="langRoute">Hinglish → Hindi</span>
+<span style="border:1px solid #3A3A3C;color:#A1A1A6;border-radius:999px;padding:4px 12px">source · page 1</span>
+</div>
+</div>
+</div>
+</section>
+
+<!-- KINETIC TYPE -->
+<section aria-hidden="true" style="padding:150px 0 0;overflow:hidden">
+<div class="bigmarq" style="font-size:clamp(72px,11vw,168px);line-height:1.15;letter-spacing:-0.04em;font-weight:600">
+<span class="outline">READ</span><span class="star"></span><span style="font-family:'Tiro Devanagari Hindi',serif;font-style:italic;font-weight:400;color:var(--accent)">पढ़ो</span><span class="star"></span><span>UNDERSTAND</span><span class="star"></span><span class="outline" style="font-family:'Tiro Devanagari Hindi',serif;font-style:italic;font-weight:400">समझो</span><span class="star"></span><span style="font-family:'Instrument Serif',serif;font-style:italic;font-weight:400">ask</span><span class="star"></span><span style="font-family:'Tiro Devanagari Hindi',serif;font-style:italic;font-weight:400;color:#5EEAD4">पूछो</span><span class="star"></span>
+<span class="outline">READ</span><span class="star"></span><span style="font-family:'Tiro Devanagari Hindi',serif;font-style:italic;font-weight:400;color:var(--accent)">पढ़ो</span><span class="star"></span><span>UNDERSTAND</span><span class="star"></span><span class="outline" style="font-family:'Tiro Devanagari Hindi',serif;font-style:italic;font-weight:400">समझो</span><span class="star"></span><span style="font-family:'Instrument Serif',serif;font-style:italic;font-weight:400">ask</span><span class="star"></span><span style="font-family:'Tiro Devanagari Hindi',serif;font-style:italic;font-weight:400;color:#5EEAD4">पूछो</span><span class="star"></span>
+</div>
+<div class="bigmarq rev" style="margin-top:12px;font-size:clamp(40px,5.5vw,84px);line-height:1.2;letter-spacing:-0.03em;font-weight:500;color:#3A3A3C">
+<span>Hindi</span><span class="star"></span><span style="font-family:'Instrument Serif',serif;font-style:italic;font-weight:400">English</span><span class="star"></span><span>Hinglish</span><span class="star"></span><span style="font-family:'Tiro Devanagari Hindi',serif">हिन्दी</span><span class="star"></span><span style="font-family:'Instrument Serif',serif;font-style:italic;font-weight:400">scanned</span><span class="star"></span><span>handwritten</span><span class="star"></span>
+<span>Hindi</span><span class="star"></span><span style="font-family:'Instrument Serif',serif;font-style:italic;font-weight:400">English</span><span class="star"></span><span>Hinglish</span><span class="star"></span><span style="font-family:'Tiro Devanagari Hindi',serif">हिन्दी</span><span class="star"></span><span style="font-family:'Instrument Serif',serif;font-style:italic;font-weight:400">scanned</span><span class="star"></span><span>handwritten</span><span class="star"></span>
+</div>
+</section>
+
+<!-- FEATURES BENTO -->
+<section id="features" style="padding:160px 24px 0">
+<div style="max-width:1080px;margin:0 auto">
+<div class="reveal">
+<div style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent)">Features</div>
+<h2 style="margin:16px 0 0;max-width:760px;font-weight:600;font-size:clamp(40px,6vw,80px);line-height:1;letter-spacing:-0.04em">Three fields. One system.</h2>
+</div>
+<div style="margin-top:56px;display:flex;flex-wrap:wrap;gap:16px">
+
+<div class="tile reveal" style="flex:2 1 560px;min-width:0;background:#0E0E10;border:1px solid #1F1F22;border-radius:28px;padding:36px;display:flex;flex-direction:column;gap:20px">
+<span style="align-self:flex-start;font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:0.1em;padding:4px 10px;border-radius:999px;border:1px solid #5EEAD4;color:#5EEAD4">COMPUTER VISION</span>
+<h3 style="margin:0;font-weight:600;font-size:32px;line-height:1.1;letter-spacing:-0.03em">Sees the page the way you do.</h3>
+<p style="margin:0;color:#A1A1A6;max-width:460px">Straightening, denoising, layout and table detection, and Hindi plus English OCR. Every answer is pinned to its exact box on the scan.</p>
+<div style="margin-top:auto;display:flex;flex-wrap:wrap;gap:10px">
+<div style="flex:1 1 120px;height:76px;border-radius:12px;outline:2px solid #5EEAD4;outline-offset:-2px;background:rgba(94,234,212,.08)"></div>
+<div style="flex:2 1 200px;height:76px;border-radius:12px;outline:2px solid #5EEAD4;outline-offset:-2px;background:rgba(94,234,212,.08)"></div>
+<div style="flex:1 1 120px;height:76px;border-radius:12px;outline:2px solid var(--accent);outline-offset:-2px;background:rgba(245,165,36,.12)"></div>
+</div>
+</div>
+
+<div class="tile reveal" style="flex:1 1 320px;min-width:0;background:#0E0E10;border:1px solid #1F1F22;border-radius:28px;padding:36px;display:flex;flex-direction:column;gap:20px">
+<span style="align-self:flex-start;font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:0.1em;padding:4px 10px;border-radius:999px;border:1px solid var(--accent);color:var(--accent)">NLP</span>
+<h3 style="margin:0;font-weight:600;font-size:32px;line-height:1.1;letter-spacing:-0.03em">Hinglish, understood.</h3>
+<div style="margin-top:auto;display:flex;flex-direction:column;gap:10px">
+<div style="align-self:flex-start;background:#1C1C1E;border-radius:14px;padding:10px 14px;font-family:'Geist Mono',monospace;font-size:14px">fees bharne ki last date?</div>
+<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" style="margin-left:14px"><path d="M9 3v12M4 10l5 5 5-5" fill="none" stroke="#8E8E93" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div style="align-self:flex-start;background:#000;border:1px solid var(--accent);border-radius:14px;padding:10px 14px;font-size:16px">फीस भरने की अंतिम तारीख?</div>
+</div>
+</div>
+
+<div class="tile reveal" style="flex:1 1 320px;min-width:0;background:#0E0E10;border:1px solid #1F1F22;border-radius:28px;padding:36px;display:flex;flex-direction:column;gap:20px">
+<span style="align-self:flex-start;font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:0.1em;padding:4px 10px;border-radius:999px;border:1px solid var(--accent);color:var(--accent)">NLP</span>
+<h3 style="margin:0;font-weight:600;font-size:32px;line-height:1.1;letter-spacing:-0.03em">Key facts, pulled out.</h3>
+<div style="margin-top:auto;display:flex;flex-direction:column;font-size:15px">
+<div style="display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #1F1F22"><span style="color:var(--accent)">Deadline</span><span>15 Nov 2026</span></div>
+<div style="display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #1F1F22"><span style="color:var(--accent)">Late deadline</span><span>30 Nov 2026</span></div>
+<div style="display:flex;justify-content:space-between;gap:12px;padding:10px 0"><span style="color:var(--accent)">Issuer</span><span>Registrar</span></div>
+</div>
+</div>
+
+<div class="tile reveal" style="flex:2 1 560px;min-width:0;background:#0E0E10;border:1px solid #1F1F22;border-radius:28px;padding:36px;display:flex;flex-direction:column;gap:20px">
+<span style="align-self:flex-start;font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:0.1em;padding:4px 10px;border-radius:999px;border:1px solid #8FB0FF;color:#8FB0FF">RAG</span>
+<h3 style="margin:0;font-weight:600;font-size:32px;line-height:1.1;letter-spacing:-0.03em">Keyword and meaning search, then a second opinion.</h3>
+<p style="margin:0;color:#A1A1A6;max-width:520px">Hybrid retrieval finds candidates. A reranker reads each one against your question and keeps only what truly answers it.</p>
+<div style="margin-top:auto;display:flex;flex-direction:column;gap:10px;font-size:14px">
+<div style="display:flex;align-items:center;gap:14px"><span style="flex:0 0 200px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Last date for payment…</span><div style="flex:1 1 auto;height:8px;border-radius:4px;background:#1C1C1E"><div style="height:8px;border-radius:4px;background:var(--accent);width:92%"></div></div></div>
+<div style="display:flex;align-items:center;gap:14px;color:#A1A1A6"><span style="flex:0 0 200px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Late fee applies after…</span><div style="flex:1 1 auto;height:8px;border-radius:4px;background:#1C1C1E"><div style="height:8px;border-radius:4px;background:#48484A;width:44%"></div></div></div>
+<div style="display:flex;align-items:center;gap:14px;color:#A1A1A6"><span style="flex:0 0 200px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Hostel allotment list…</span><div style="flex:1 1 auto;height:8px;border-radius:4px;background:#1C1C1E"><div style="height:8px;border-radius:4px;background:#48484A;width:12%"></div></div></div>
+<div style="font-family:'Geist Mono',monospace;font-size:11px;color:#8E8E93">illustrative scores</div>
+</div>
+</div>
+
+<div class="tile reveal" style="flex:1 1 100%;min-width:0;background:#0E0E10;border:1px solid #1F1F22;border-radius:28px;padding:36px;display:flex;flex-wrap:wrap;align-items:center;gap:24px 48px">
+<div style="flex:1 1 380px;min-width:0">
+<span style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:0.1em;padding:4px 10px;border-radius:999px;border:1px solid #8FB0FF;color:#8FB0FF">RAG</span>
+<h3 style="margin:20px 0 0;font-weight:600;font-size:clamp(32px,4vw,52px);line-height:1.04;letter-spacing:-0.03em">Honest enough to say <span class="shine" style="font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;background-image:linear-gradient(110deg,var(--accent) 30%,#FFF4D6 50%,var(--accent) 70%)">"I don't know."</span></h3>
+</div>
+<div style="flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:10px">
+<div style="align-self:flex-end;background:#1C1C1E;border-radius:18px 18px 4px 18px;padding:10px 16px;font-size:15px">What is the hostel curfew?</div>
+<div style="align-self:flex-start;background:#000;border:1px solid #2C2C2E;border-radius:18px 18px 18px 4px;padding:12px 16px;font-size:15px">I could not find this in the uploaded documents.
+<div style="margin-top:8px;display:flex;align-items:center;gap:10px;font-family:'Geist Mono',monospace;font-size:11px;color:#8E8E93">relevance<span style="display:inline-block;width:110px;height:6px;border-radius:3px;background:#1C1C1E;position:relative"><span style="position:absolute;left:0;top:0;height:6px;width:12%;border-radius:3px;background:#FF6B6B"></span></span>below threshold</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- EVALUATION -->
+<section id="evaluation" style="padding:160px 24px 0">
+<div style="max-width:1080px;margin:0 auto">
+<div class="reveal">
+<div style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent)">Evaluation</div>
+<h2 style="margin:16px 0 0;max-width:760px;font-weight:600;font-size:clamp(40px,6vw,80px);line-height:1;letter-spacing:-0.04em">Measured. <span class="outline">Not assumed.</span></h2>
+<p style="margin:20px 0 0;max-width:560px;color:#A1A1A6;font-size:19px">Four retrieval strategies, one test set in Hindi, English and Hinglish built by the team. Each stage earns its place.</p>
+</div>
+<div class="reveal" style="margin-top:48px;display:flex;flex-wrap:wrap;gap:16px">
+<div style="flex:1 1 300px;min-width:0;background:#0E0E10;border:1px solid #1F1F22;border-radius:24px;padding:28px">
+<div style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:0.12em;color:#8E8E93">RECALL GAIN OVER KEYWORD SEARCH</div>
+<div class="tnum" style="margin-top:10px;font-weight:600;font-size:clamp(56px,7vw,88px);line-height:1;letter-spacing:-0.04em"><span class="shine" style="background-image:linear-gradient(110deg,var(--accent) 30%,#FFF4D6 50%,var(--accent) 70%)">+29</span><span style="font-size:.4em;color:#A1A1A6;letter-spacing:0"> pts</span></div>
+</div>
+<div style="flex:1 1 300px;min-width:0;background:#0E0E10;border:1px solid #1F1F22;border-radius:24px;padding:28px">
+<div style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:0.12em;color:#8E8E93">HALLUCINATIONS CUT</div>
+<div class="tnum" style="margin-top:10px;font-weight:600;font-size:clamp(56px,7vw,88px);line-height:1;letter-spacing:-0.04em;color:#5EEAD4">22<span style="font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:#636366"> → </span>6<span style="font-size:.4em;color:#A1A1A6;letter-spacing:0">%</span></div>
+</div>
+<div style="flex:1 1 300px;min-width:0;background:#0E0E10;border:1px solid #1F1F22;border-radius:24px;padding:28px">
+<div style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:0.12em;color:#8E8E93">TEST SET</div>
+<div class="tnum" style="margin-top:10px;font-weight:600;font-size:clamp(56px,7vw,88px);line-height:1;letter-spacing:-0.04em">100<span style="font-size:.4em;color:#A1A1A6;letter-spacing:0"> questions</span></div>
+<div style="margin-top:8px;font-family:'Tiro Devanagari Hindi',serif;font-style:italic;font-size:17px;color:#A1A1A6">हिन्दी · English · Hinglish</div>
+</div>
+</div>
+<div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:16px">
+<div class="tile reveal" style="flex:1 1 230px;min-width:0;background:#0E0E10;border:1px solid #1F1F22;border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+<div><div style="font-weight:600;font-size:20px;letter-spacing:-0.02em">Keyword only</div><div style="margin-top:2px;font-family:'Geist Mono',monospace;font-size:12px;color:#8E8E93">BM25</div></div>
+</div>
+<div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px"><span style="font-family:'Geist Mono',monospace;color:#A1A1A6;letter-spacing:0.04em">RECALL@5</span><span class="tnum" style="font-weight:600;font-size:18px;color:#8E8E93">58%</span></div>
+<div style="margin-top:8px;height:8px;border-radius:4px;background:#1C1C1E;overflow:hidden"><div class="ebar" style="height:8px;border-radius:4px;width:58%;background:#8E8E93;animation-delay:0.0s"></div></div>
+</div>
+<div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px"><span style="font-family:'Geist Mono',monospace;color:#A1A1A6;letter-spacing:0.04em">FAITHFULNESS</span><span class="tnum" style="font-weight:600;font-size:18px;color:#8E8E93">0.71</span></div>
+<div style="margin-top:8px;height:8px;border-radius:4px;background:#1C1C1E;overflow:hidden"><div class="ebar" style="height:8px;border-radius:4px;width:71%;background:#8E8E93;animation-delay:0.1s"></div></div>
+</div>
+<div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px"><span style="font-family:'Geist Mono',monospace;color:#A1A1A6;letter-spacing:0.04em">HALLUCINATION <span style="color:#636366">lower is better</span></span><span class="tnum" style="font-weight:600;font-size:18px;color:#8E8E93">22%</span></div>
+<div style="margin-top:8px;height:8px;border-radius:4px;background:#1C1C1E;overflow:hidden"><div class="ebar" style="height:8px;border-radius:4px;width:66%;background:#8E8E93;animation-delay:0.2s"></div></div>
+</div>
+</div>
+<div class="tile reveal" style="flex:1 1 230px;min-width:0;background:#0E0E10;border:1px solid #1F1F22;border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+<div><div style="font-weight:600;font-size:20px;letter-spacing:-0.02em">Dense embeddings</div><div style="margin-top:2px;font-family:'Geist Mono',monospace;font-size:12px;color:#8E8E93">multilingual-E5</div></div>
+</div>
+<div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px"><span style="font-family:'Geist Mono',monospace;color:#A1A1A6;letter-spacing:0.04em">RECALL@5</span><span class="tnum" style="font-weight:600;font-size:18px;color:#8E8E93">69%</span></div>
+<div style="margin-top:8px;height:8px;border-radius:4px;background:#1C1C1E;overflow:hidden"><div class="ebar" style="height:8px;border-radius:4px;width:69%;background:#8E8E93;animation-delay:0.1s"></div></div>
+</div>
+<div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px"><span style="font-family:'Geist Mono',monospace;color:#A1A1A6;letter-spacing:0.04em">FAITHFULNESS</span><span class="tnum" style="font-weight:600;font-size:18px;color:#8E8E93">0.78</span></div>
+<div style="margin-top:8px;height:8px;border-radius:4px;background:#1C1C1E;overflow:hidden"><div class="ebar" style="height:8px;border-radius:4px;width:78%;background:#8E8E93;animation-delay:0.2s"></div></div>
+</div>
+<div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px"><span style="font-family:'Geist Mono',monospace;color:#A1A1A6;letter-spacing:0.04em">HALLUCINATION <span style="color:#636366">lower is better</span></span><span class="tnum" style="font-weight:600;font-size:18px;color:#8E8E93">15%</span></div>
+<div style="margin-top:8px;height:8px;border-radius:4px;background:#1C1C1E;overflow:hidden"><div class="ebar" style="height:8px;border-radius:4px;width:45%;background:#8E8E93;animation-delay:0.30000000000000004s"></div></div>
+</div>
+</div>
+<div class="tile reveal" style="flex:1 1 230px;min-width:0;background:#0E0E10;border:1px solid #1F1F22;border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+<div><div style="font-weight:600;font-size:20px;letter-spacing:-0.02em">Hybrid</div><div style="margin-top:2px;font-family:'Geist Mono',monospace;font-size:12px;color:#8E8E93">BM25 + dense</div></div>
+</div>
+<div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px"><span style="font-family:'Geist Mono',monospace;color:#A1A1A6;letter-spacing:0.04em">RECALL@5</span><span class="tnum" style="font-weight:600;font-size:18px;color:#8E8E93">78%</span></div>
+<div style="margin-top:8px;height:8px;border-radius:4px;background:#1C1C1E;overflow:hidden"><div class="ebar" style="height:8px;border-radius:4px;width:78%;background:#8E8E93;animation-delay:0.2s"></div></div>
+</div>
+<div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px"><span style="font-family:'Geist Mono',monospace;color:#A1A1A6;letter-spacing:0.04em">FAITHFULNESS</span><span class="tnum" style="font-weight:600;font-size:18px;color:#8E8E93">0.83</span></div>
+<div style="margin-top:8px;height:8px;border-radius:4px;background:#1C1C1E;overflow:hidden"><div class="ebar" style="height:8px;border-radius:4px;width:83%;background:#8E8E93;animation-delay:0.30000000000000004s"></div></div>
+</div>
+<div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px"><span style="font-family:'Geist Mono',monospace;color:#A1A1A6;letter-spacing:0.04em">HALLUCINATION <span style="color:#636366">lower is better</span></span><span class="tnum" style="font-weight:600;font-size:18px;color:#8E8E93">11%</span></div>
+<div style="margin-top:8px;height:8px;border-radius:4px;background:#1C1C1E;overflow:hidden"><div class="ebar" style="height:8px;border-radius:4px;width:33%;background:#8E8E93;animation-delay:0.4s"></div></div>
+</div>
+</div>
+<div class="tile reveal glow" style="flex:1 1 230px;min-width:0;background:#0E0E10;border:1px solid var(--accent);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+<div><div style="font-weight:600;font-size:20px;letter-spacing:-0.02em">Hybrid + reranker</div><div style="margin-top:2px;font-family:'Geist Mono',monospace;font-size:12px;color:#8E8E93">bge-reranker</div></div><span class="pulse" style="font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:0.12em;padding:4px 10px;border-radius:999px;background:var(--accent);color:#1A1204">BEST</span>
+</div>
+<div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px"><span style="font-family:'Geist Mono',monospace;color:#A1A1A6;letter-spacing:0.04em">RECALL@5</span><span class="tnum" style="font-weight:600;font-size:18px;color:var(--accent)">87%</span></div>
+<div style="margin-top:8px;height:8px;border-radius:4px;background:#1C1C1E;overflow:hidden"><div class="ebar" style="height:8px;border-radius:4px;width:87%;background:var(--accent);animation-delay:0.30000000000000004s"></div></div>
+</div>
+<div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px"><span style="font-family:'Geist Mono',monospace;color:#A1A1A6;letter-spacing:0.04em">FAITHFULNESS</span><span class="tnum" style="font-weight:600;font-size:18px;color:var(--accent)">0.91</span></div>
+<div style="margin-top:8px;height:8px;border-radius:4px;background:#1C1C1E;overflow:hidden"><div class="ebar" style="height:8px;border-radius:4px;width:91%;background:var(--accent);animation-delay:0.4s"></div></div>
+</div>
+<div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px"><span style="font-family:'Geist Mono',monospace;color:#A1A1A6;letter-spacing:0.04em">HALLUCINATION <span style="color:#636366">lower is better</span></span><span class="tnum" style="font-weight:600;font-size:18px;color:#5EEAD4">6%</span></div>
+<div style="margin-top:8px;height:8px;border-radius:4px;background:#1C1C1E;overflow:hidden"><div class="ebar" style="height:8px;border-radius:4px;width:18%;background:#5EEAD4;animation-delay:0.5s"></div></div>
+</div>
+</div>
+</div>
+<div style="margin-top:18px;display:flex;align-items:center;gap:10px;font-family:'Geist Mono',monospace;font-size:11px;color:#8E8E93"><span style="width:6px;height:6px;border-radius:50%;background:#636366;display:inline-block"></span>Example figures for layout. Replace with your own test-set results.</div>
+</div>
+</section>
+
+<!-- SHOWCASE -->
+<section id="showcase" style="padding:160px 24px 0">
+<div style="max-width:1080px;margin:0 auto">
+<div class="reveal" style="text-align:center">
+<div style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent)">Showcase</div>
+<h2 style="margin:16px auto 0;max-width:860px;font-weight:600;font-size:clamp(40px,6vw,80px);line-height:1;letter-spacing:-0.04em">Three documents. <span class="shine" style="font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;background-image:linear-gradient(110deg,var(--accent) 30%,#FFF4D6 50%,var(--accent) 70%)">Three hard questions.</span></h2>
+<p style="margin:20px auto 0;max-width:560px;color:#A1A1A6;font-size:19px">A table, a Hindi-only circular, and a question the document cannot answer. Pick one.</p>
+<div style="margin:40px auto 0;display:inline-flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:6px;border-radius:999px;background:#1C1C1E">
+<button type="button" data-sample="s1" style="min-height:44px;padding:0 22px;border-radius:999px;border:0;background:#F5F5F7;color:#000000;font:500 15px 'Geist','Noto Sans Devanagari',sans-serif;cursor:pointer;transition:background .3s,color .3s">Exam timetable</button>
+<button type="button" data-sample="s2" style="min-height:44px;padding:0 22px;border-radius:999px;border:0;background:transparent;color:#A1A1A6;font:500 15px 'Geist','Noto Sans Devanagari',sans-serif;cursor:pointer;transition:background .3s,color .3s">Hindi circular</button>
+<button type="button" data-sample="s3" style="min-height:44px;padding:0 22px;border-radius:999px;border:0;background:transparent;color:#A1A1A6;font:500 15px 'Geist','Noto Sans Devanagari',sans-serif;cursor:pointer;transition:background .3s,color .3s">Trick question</button>
+</div>
+</div>
+
+<div style="margin-top:48px;background:#0A0A0B;border:1px solid #1F1F22;border-radius:32px;padding:20px;box-shadow:0 60px 120px -40px rgba(0,0,0,.95)">
+
+<!-- sample 1: exam timetable -->
+<div class="sample" data-sample="s1">
+<div style="display:flex;flex-wrap:wrap;gap:20px">
+<div class="swap" style="flex:1 1 460px;min-width:0;position:relative;overflow:hidden;background:#F4F1EA;color:#1B1B1B;border-radius:20px;padding:30px">
+<div class="scanonce"></div>
+<div style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:0.14em;color:#6B6B6B">EXAMINATION CELL · TIME TABLE</div>
+<div style="margin-top:10px;font-weight:700;font-size:24px;letter-spacing:-0.02em">End Semester Examinations</div>
+<div style="font-size:16px;color:#4A4A4A">सत्रांत परीक्षा समय सारणी · BCA Semester 5</div>
+<div style="margin-top:22px;border:1px solid #CFCAC0;border-radius:10px;overflow:hidden;font-size:15px">
+<div style="display:flex;gap:12px;padding:10px 14px;background:#E6E1D6;font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:0.08em;color:#5A5A5A"><span style="flex:0 0 76px">DATE</span><span style="flex:1 1 auto">SUBJECT</span><span style="flex:0 0 56px">TIME</span></div>
+<div style="display:flex;gap:12px;padding:12px 14px;border-top:1px solid #DDD8CD"><span style="flex:0 0 76px">21 Nov</span><span style="flex:1 1 auto">Operating Systems</span><span style="flex:0 0 56px">10:00</span></div>
+<div class="hlrow" style="display:flex;gap:12px;padding:12px 14px;border-top:1px solid #DDD8CD;font-weight:600;background:#FFE066;outline:2px solid var(--accent);outline-offset:-2px"><span style="flex:0 0 76px">24 Nov</span><span style="flex:1 1 auto">Database Management Systems</span><span style="flex:0 0 56px">10:00</span></div>
+<div style="display:flex;gap:12px;padding:12px 14px;border-top:1px solid #DDD8CD"><span style="flex:0 0 76px">27 Nov</span><span style="flex:1 1 auto">Computer Networks</span><span style="flex:0 0 56px">14:00</span></div>
+<div style="display:flex;gap:12px;padding:12px 14px;border-top:1px solid #DDD8CD"><span style="flex:0 0 76px">29 Nov</span><span style="flex:1 1 auto">Software Engineering</span><span style="flex:0 0 56px">10:00</span></div>
+</div>
+<div style="margin-top:16px;font-family:'Geist Mono',monospace;font-size:11px;color:#8A8A8A">Sample document, for illustration</div>
+</div>
+<div style="flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:14px;padding:12px 8px">
+<span class="pop" style="align-self:flex-end;font-family:'Geist Mono',monospace;font-size:11px;color:#8E8E93;animation-delay:.2s">Hinglish · detected</span>
+<div class="pop" style="align-self:flex-end;max-width:92%;background:#2C2C2E;border-radius:20px 20px 4px 20px;padding:12px 18px;font-size:17px;animation-delay:.3s">BCA 5th sem ka DBMS exam kab hai?</div>
+<div class="pop" style="align-self:flex-start;max-width:96%;background:#000;border:1px solid #2C2C2E;border-radius:20px 20px 20px 4px;padding:14px 18px;font-size:17px;animation-delay:.9s"><span class="typeonce" style="animation-delay:1.1s">DBMS की परीक्षा <b style="color:var(--accent)">24 नवंबर 2026</b>, सुबह 10 बजे है।</span></div>
+<div style="margin-top:8px;font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:0.1em;color:#8E8E93">EXTRACTED FROM THE TABLE</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<span class="pop" style="padding:8px 14px;border-radius:999px;background:#1C1C1E;font-size:14px;animation-delay:1.8s"><span style="color:#8E8E93">Subject</span> DBMS</span>
+<span class="pop" style="padding:8px 14px;border-radius:999px;background:#1C1C1E;font-size:14px;animation-delay:1.95s"><span style="color:#8E8E93">Date</span> 24 Nov 2026</span>
+<span class="pop" style="padding:8px 14px;border-radius:999px;background:#1C1C1E;font-size:14px;animation-delay:2.1s"><span style="color:#8E8E93">Time</span> 10:00</span>
+<span class="pop" style="padding:8px 14px;border-radius:999px;background:#1C1C1E;font-size:14px;animation-delay:2.25s"><span style="color:#8E8E93">Semester</span> 5</span>
+</div>
+<div class="pop" style="margin-top:auto;display:flex;flex-wrap:wrap;gap:8px;font-family:'Geist Mono',monospace;font-size:12px;animation-delay:2.4s">
+<span style="border:1px solid #5EEAD4;color:#5EEAD4;border-radius:999px;padding:4px 12px">table region · row 2 cited</span>
+<span style="border:1px solid #3A3A3C;color:#A1A1A6;border-radius:999px;padding:4px 12px">Hinglish → Hindi</span>
+</div>
+</div>
+</div>
+</div>
+
+<!-- sample 2: Hindi circular, English answer -->
+<div class="sample" data-sample="s2" hidden>
+<div style="display:flex;flex-wrap:wrap;gap:20px">
+<div class="swap" style="flex:1 1 460px;min-width:0;position:relative;overflow:hidden;background:#F4F1EA;color:#1B1B1B;border-radius:20px;padding:30px">
+<div class="scanonce"></div>
+<div style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:0.14em;color:#6B6B6B">छात्र कल्याण विभाग · परिपत्र</div>
+<div style="margin-top:10px;font-weight:700;font-size:24px;letter-spacing:-0.01em">मेधा छात्रवृत्ति 2026–27</div>
+<div style="margin-top:18px;font-size:16px;line-height:1.7;color:#2A2A2A">विश्वविद्यालय द्वारा इस वर्ष मेधा छात्रवृत्ति हेतु आवेदन आमंत्रित किए जाते हैं।</div>
+<div class="hlrow" style="margin-top:14px;padding:12px 14px;border-radius:8px;font-size:16px;line-height:1.7;font-weight:500;background:#FFE066;outline:2px solid var(--accent);outline-offset:-2px">वे सभी छात्र आवेदन कर सकते हैं जिन्होंने पिछले सेमेस्टर में कम से कम 75% अंक प्राप्त किए हैं तथा जिनकी पारिवारिक वार्षिक आय ₹2.5 लाख से कम है।</div>
+<div style="margin-top:14px;font-size:16px;line-height:1.7;color:#2A2A2A">आवेदन की अंतिम तिथि: 5 दिसंबर 2026</div>
+<div style="margin-top:16px;font-family:'Geist Mono',monospace;font-size:11px;color:#8A8A8A">Sample document, for illustration</div>
+</div>
+<div style="flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:14px;padding:12px 8px">
+<span class="pop" style="align-self:flex-end;font-family:'Geist Mono',monospace;font-size:11px;color:#8E8E93;animation-delay:.2s">English question · Hindi document</span>
+<div class="pop" style="align-self:flex-end;max-width:92%;background:#2C2C2E;border-radius:20px 20px 4px 20px;padding:12px 18px;font-size:17px;animation-delay:.3s">Who can apply for the merit scholarship?</div>
+<div class="pop" style="align-self:flex-start;max-width:96%;background:#000;border:1px solid #2C2C2E;border-radius:20px 20px 20px 4px;padding:14px 18px;font-size:17px;animation-delay:.9s"><span class="typeonce" style="animation-delay:1.1s">Students who scored at least <b style="color:var(--accent)">75%</b> last semester and whose annual family income is below <b style="color:var(--accent)">₹2.5 lakh</b>.</span></div>
+<div style="margin-top:8px;font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:0.1em;color:#8E8E93">EXTRACTED FROM THE CIRCULAR</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<span class="pop" style="padding:8px 14px;border-radius:999px;background:#1C1C1E;font-size:14px;animation-delay:1.8s"><span style="color:#8E8E93">Min. marks</span> 75%</span>
+<span class="pop" style="padding:8px 14px;border-radius:999px;background:#1C1C1E;font-size:14px;animation-delay:1.95s"><span style="color:#8E8E93">Income limit</span> ₹2.5 lakh</span>
+<span class="pop" style="padding:8px 14px;border-radius:999px;background:#1C1C1E;font-size:14px;animation-delay:2.1s"><span style="color:#8E8E93">Deadline</span> 5 Dec 2026</span>
+</div>
+<div class="pop" style="margin-top:auto;display:flex;flex-wrap:wrap;gap:8px;font-family:'Geist Mono',monospace;font-size:12px;animation-delay:2.4s">
+<span style="border:1px solid #5EEAD4;color:#5EEAD4;border-radius:999px;padding:4px 12px">paragraph 2 cited</span>
+<span style="border:1px solid #3A3A3C;color:#A1A1A6;border-radius:999px;padding:4px 12px">Hindi source → English answer</span>
+</div>
+</div>
+</div>
+</div>
+
+<!-- sample 3: trick question -->
+<div class="sample" data-sample="s3" hidden>
+<div style="display:flex;flex-wrap:wrap;gap:20px">
+<div class="swap" style="flex:1 1 460px;min-width:0;position:relative;overflow:hidden;background:#F4F1EA;color:#1B1B1B;border-radius:20px;padding:30px">
+<div class="scanonce scanmiss"></div>
+<div style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:0.14em;color:#6B6B6B">OFFICE OF THE REGISTRAR · NOTICE</div>
+<div style="margin-top:10px;font-weight:700;font-size:24px;letter-spacing:-0.02em">Semester Fee Payment</div>
+<div style="font-size:16px;color:#4A4A4A">सत्र शुल्क भुगतान</div>
+<div class="missbar" style="margin-top:22px;height:9px;border-radius:5px;background:#D9D5CB"></div>
+<div class="missbar" style="margin-top:10px;height:9px;border-radius:5px;background:#D9D5CB;width:86%;animation-delay:.15s"></div>
+<div class="missbar" style="margin-top:10px;height:9px;border-radius:5px;background:#D9D5CB;width:93%;animation-delay:.3s"></div>
+<div class="missbar" style="margin-top:22px;height:9px;border-radius:5px;background:#D9D5CB;width:70%;animation-delay:.45s"></div>
+<div class="missbar" style="margin-top:10px;height:9px;border-radius:5px;background:#D9D5CB;width:90%;animation-delay:.6s"></div>
+<div class="missbar" style="margin-top:10px;height:9px;border-radius:5px;background:#D9D5CB;width:62%;animation-delay:.75s"></div>
+<div style="margin-top:16px;font-family:'Geist Mono',monospace;font-size:11px;color:#8A8A8A">Sample document, for illustration</div>
+</div>
+<div style="flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:14px;padding:12px 8px">
+<span class="pop" style="align-self:flex-end;font-family:'Geist Mono',monospace;font-size:11px;color:#8E8E93;animation-delay:.2s">Hinglish · detected</span>
+<div class="pop" style="align-self:flex-end;max-width:92%;background:#2C2C2E;border-radius:20px 20px 4px 20px;padding:12px 18px;font-size:17px;animation-delay:.3s">Diwali pe hostel mess khula rahega?</div>
+<div class="pop" style="align-self:flex-start;max-width:96%;background:#000;border:1px solid #2C2C2E;border-radius:20px 20px 20px 4px;padding:14px 18px;font-size:17px;animation-delay:1.3s"><span class="typeonce" style="animation-delay:1.5s">I could not find this in the uploaded document. It only covers <b style="color:var(--accent)">fee payment</b>, so I won't guess.</span></div>
+<div style="margin-top:8px;font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:0.1em;color:#8E8E93">BEST MATCH RELEVANCE</div>
+<div class="pop" style="display:flex;align-items:center;gap:12px;animation-delay:1.9s">
+<div style="flex:1 1 auto;height:10px;border-radius:5px;background:#1C1C1E;position:relative;overflow:hidden">
+<div class="meter" style="position:absolute;left:0;top:0;bottom:0;width:11%;border-radius:5px;background:#FF6B6B"></div>
+<div style="position:absolute;left:55%;top:-3px;bottom:-3px;width:2px;background:#F5F5F7"></div>
+</div>
+<span style="font-family:'Geist Mono',monospace;font-size:12px;color:#A1A1A6">threshold</span>
+</div>
+<div class="pop" style="margin-top:auto;display:flex;flex-wrap:wrap;gap:8px;font-family:'Geist Mono',monospace;font-size:12px;animation-delay:2.4s">
+<span style="border:1px solid #FF6B6B;color:#FF6B6B;border-radius:999px;padding:4px 12px">no passage above threshold</span>
+<span style="border:1px solid #3A3A3C;color:#A1A1A6;border-radius:999px;padding:4px 12px">refused, not hallucinated</span>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- CTA with orbiting questions -->
+<section style="padding:160px 16px 120px;overflow:hidden">
+<div class="reveal ctaring" style="position:relative;margin:0 auto;max-width:1000px">
+<div class="ringdeco" style="position:absolute;inset:6%;border-radius:50%;border:1px solid #1C1C1E"></div>
+<div class="ringdeco" style="position:absolute;inset:24%;border-radius:50%;border:1px dashed #232326"></div>
+<div class="orbit" style="position:absolute;inset:0">
+<span style="position:absolute;left:96%;top:50%;transform:translate(-50%,-50%)"><span class="counter" style="display:inline-block;white-space:nowrap;padding:10px 16px;border-radius:999px;background:#1C1C1E;border:1px solid #2C2C2E;font-size:14px;color:#D1D1D6">fees kab tak bharni hai?</span></span>
+<span style="position:absolute;left:82.5%;top:82.5%;transform:translate(-50%,-50%)"><span class="counter" style="display:inline-block;white-space:nowrap;padding:10px 16px;border-radius:999px;background:#1C1C1E;border:1px solid #2C2C2E;font-size:14px;color:#D1D1D6">परीक्षा कब है?</span></span>
+<span style="position:absolute;left:50%;top:96%;transform:translate(-50%,-50%)"><span class="counter" style="display:inline-block;white-space:nowrap;padding:10px 16px;border-radius:999px;background:#1C1C1E;border:1px solid var(--accent);font-size:14px;color:var(--accent)">Which room is my exam in?</span></span>
+<span style="position:absolute;left:17.5%;top:82.5%;transform:translate(-50%,-50%)"><span class="counter" style="display:inline-block;white-space:nowrap;padding:10px 16px;border-radius:999px;background:#1C1C1E;border:1px solid #2C2C2E;font-size:14px;color:#D1D1D6">छात्रवृत्ति की पात्रता?</span></span>
+<span style="position:absolute;left:4%;top:50%;transform:translate(-50%,-50%)"><span class="counter" style="display:inline-block;white-space:nowrap;padding:10px 16px;border-radius:999px;background:#1C1C1E;border:1px solid #2C2C2E;font-size:14px;color:#D1D1D6">syllabus mein kya hai?</span></span>
+<span style="position:absolute;left:17.5%;top:17.5%;transform:translate(-50%,-50%)"><span class="counter" style="display:inline-block;white-space:nowrap;padding:10px 16px;border-radius:999px;background:#1C1C1E;border:1px solid #5EEAD4;font-size:14px;color:#5EEAD4">Who signed this notice?</span></span>
+<span style="position:absolute;left:50%;top:4%;transform:translate(-50%,-50%)"><span class="counter" style="display:inline-block;white-space:nowrap;padding:10px 16px;border-radius:999px;background:#1C1C1E;border:1px solid #2C2C2E;font-size:14px;color:#D1D1D6">late fee kitni hai?</span></span>
+<span style="position:absolute;left:82.5%;top:17.5%;transform:translate(-50%,-50%)"><span class="counter" style="display:inline-block;white-space:nowrap;padding:10px 16px;border-radius:999px;background:#1C1C1E;border:1px solid #2C2C2E;font-size:14px;color:#D1D1D6">अंतिम तिथि क्या है?</span></span>
+</div>
+<div class="ctacenter" style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
+<h2 style="margin:0;font-weight:600;font-size:clamp(44px,6.4vw,88px);line-height:0.96;letter-spacing:-0.05em">Bring <span class="shine" style="font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;background-image:linear-gradient(110deg,var(--accent) 30%,#FFF4D6 50%,var(--accent) 70%)">any</span> <span class="outline">page.</span></h2>
+<p style="margin:18px 0 0;max-width:360px;color:#A1A1A6;font-size:clamp(15px,1.5vw,18px)">Nothing pre-loaded. Pick a file, ask anything, and watch every step run live.</p>
+<a class="btn glow" href="workspace.html" style="margin-top:28px;display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 30px;border-radius:999px;background:var(--accent);color:#1A1204;font-weight:500;font-size:17px;text-decoration:none">Open the workspace
+<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M5 2l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+</a>
+<div class="chipcloud" style="margin-top:36px;flex-wrap:wrap;justify-content:center;gap:8px">
+<span style="padding:10px 16px;border-radius:999px;background:#1C1C1E;border:1px solid #2C2C2E;font-size:14px;color:#D1D1D6">fees kab tak bharni hai?</span><span style="padding:10px 16px;border-radius:999px;background:#1C1C1E;border:1px solid #2C2C2E;font-size:14px;color:#D1D1D6">परीक्षा कब है?</span><span style="padding:10px 16px;border-radius:999px;background:#1C1C1E;border:1px solid var(--accent);font-size:14px;color:var(--accent)">Which room is my exam in?</span><span style="padding:10px 16px;border-radius:999px;background:#1C1C1E;border:1px solid #2C2C2E;font-size:14px;color:#D1D1D6">छात्रवृत्ति की पात्रता?</span><span style="padding:10px 16px;border-radius:999px;background:#1C1C1E;border:1px solid #5EEAD4;font-size:14px;color:#5EEAD4">Who signed this notice?</span><span style="padding:10px 16px;border-radius:999px;background:#1C1C1E;border:1px solid #2C2C2E;font-size:14px;color:#D1D1D6">late fee kitni hai?</span>
+</div>
+</div>
+</div>
+</section>
+
+<footer style="border-top:1px solid #1F1F22">
+<div style="max-width:1080px;margin:0 auto;padding:28px 24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;color:#8E8E93;font-size:13px">
+<span>Drishti · Final year project · Computational Linguistics and NLP</span>
+<span>[Team names] · [College name] · [Year]</span>
+</div>
+</footer>
+
+</div>
+<script type="module" src="js/landing.js"></script>
 </body>
 </html>

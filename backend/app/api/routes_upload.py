@@ -25,7 +25,9 @@ def summarize(payload: dict) -> dict:
     return {"doc_id": payload["doc_id"], "filename": payload.get("filename"),
             "page_count": len(pages), "pages": pages,
             "stages": {"ocr": "done", "nlp": "done", "indexed": "done"},
-            "entities": payload.get("entities", []), "regions_count": len(payload["regions"])}
+            "entities": payload.get("entities", []), "regions_count": len(payload["regions"]),
+            "regions": [{"id": r["id"], "page": r["page"], "type": r["type"], "bbox": r["bbox"]}
+                        for r in payload["regions"]]}
 
 
 @router.post("/upload", response_model=DocumentSummary)

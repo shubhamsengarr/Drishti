@@ -37,6 +37,13 @@ class PageInfo(BaseModel):
     height: int
 
 
+class RegionInfo(BaseModel):
+    id: str
+    page: int
+    type: str                  # heading | paragraph | table_row
+    bbox: list[float]          # normalized 0-1
+
+
 class DocumentSummary(BaseModel):
     doc_id: str
     filename: str | None = None
@@ -45,3 +52,4 @@ class DocumentSummary(BaseModel):
     stages: dict[str, str]
     entities: list[dict]
     regions_count: int
+    regions: list[RegionInfo] = []     # layout regions, so the viewer can outline them
