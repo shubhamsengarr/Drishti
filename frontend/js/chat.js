@@ -1,220 +1,203 @@
-// Chat: ask flow, message rendering, typewriter answers, relevance bars.
+// Chat: real /ask flow. REAL behaviour (unchanged): POST /ask, relevance bars from the real rerank
+// scores, refusal handling, 502 / network errors. VISUALS come from the reference's markup: the
+// pop-in bubbles, the `typeonce` + `caret` answer, the tag pills and the passage cards with bars.
 import { ask, ApiError } from './api.js';
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// bge-reranker-v2-m3 raw logits ran roughly -11 .. +5 on real queries (Phase 4); map that to 0-100%.
+// bge-reranker-v2-m3 raw logits ran roughly -11 .. +5 on real queries; map that to 0-100%, clamped
 const SCORE_MIN = -11;
 const SCORE_MAX = 5;
 const barPct = (s) => Math.round(Math.min(1, Math.max(0, (s - SCORE_MIN) / (SCORE_MAX - SCORE_MIN))) * 100);
 
-const LANG_LABEL = { hi: 'Hindi', en: 'English', hinglish: 'Hinglish' };
+const LANG_NAME = { hi: 'Hindi', en: 'English', hinglish: 'Hinglish' };
+const ANSWER_LANG = { hi: 'Hindi', hinglish: 'Hindi', en: 'English' };   // the backend's language policy
+const MONO = "font-family:'Geist Mono',monospace";
 
-const el = (tag, cls, text) => {
-  const n = document.createElement(tag);
-  if (cls) n.className = cls;
-  if (text != null) n.textContent = text;
-  return n;
-};
-const tag = (text, cls = '') => el('span', `tag ${cls}`.trim(), text);
-const isHindi = (s) => (s.match(/[ऀ-ॿ]/g) || []).length > s.length * 0.3;
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const fmtScore = (s) => (s == null ? '–' : (s > 0 ? '+' : '') + s.toFixed(2));
+const pill = (text, color, border) =>
+  `<span style="border:1px solid ${border || color};color:${color};border-radius:999px;padding:4px 12px">${esc(text)}</span>`;
 
-export function initChat({ list, form, input, sendBtn, viewer, getDocId, getThreshold, onNeedDocument }) {
+// "[1]" in an answer -> a small clickable chip that previews the matching retrieved passage
+const withCitations = (text) =>
+  esc(text).replace(/\[(\d+)\]/g, (_, n) => `<button type="button" class="cite" data-i="${n}" title="Show passage ${n} on the page">${n}</button>`);
+
+function passagesBlock(passages, { refused, threshold }) {
+  const cards = passages.map((p, i) => {
+    const top = i === 0 && !refused;
+    const delay = `${(1.8 + i * 0.15).toFixed(2)}s`;
+    const bd = top ? 'var(--accent)' : '#1F1F22';
+    const fg = top ? '#F5F5F7' : '#A1A1A6';
+    const col = top ? 'var(--accent)' : '#48484A';
+    const tick = threshold != null
+      ? `<div title="refusal threshold" style="position:absolute;left:${barPct(threshold)}%;top:0;bottom:0;width:2px;background:#F5F5F7"></div>` : '';
+    return `<div class="pop pcard" data-i="${i}" style="background:#0A0A0B;border:1px solid ${bd};border-radius:14px;padding:10px 14px;animation-delay:${delay}">
+<div style="display:flex;justify-content:space-between;gap:10px;font-size:14px"><span class="ptext" style="color:${fg}">${esc(p.text.replace(/\n/g, ' · '))}</span><span style="${MONO};font-size:11px;color:#8E8E93;white-space:nowrap">#${i + 1} · ${fmtScore(p.score)}</span></div>
+<div style="margin-top:8px;position:relative;height:6px;border-radius:3px;background:#1C1C1E;overflow:hidden"><div class="bar" style="height:6px;border-radius:3px;width:${barPct(p.score ?? SCORE_MIN)}%;background:${col};animation-delay:${delay}"></div>${tick}</div>
+</div>`;
+  }).join('');
+  const foot = refused
+    ? `<div style="margin-top:8px;display:flex;align-items:center;gap:8px;${MONO};font-size:10px;color:#FF6B6B"><span style="width:14px;height:2px;background:#FF6B6B;display:inline-block"></span>all below the relevance threshold</div>`
+    : `<div style="margin-top:8px;${MONO};font-size:10px;color:#636366">bar = reranker score · white tick = refusal threshold</div>`;
+  return `<div>
+<div class="label" style="margin:6px 0 10px">Retrieved · after rerank</div>
+<div style="display:flex;flex-direction:column;gap:8px">${cards}</div>
+${foot}
+</div>`;
+}
+
+export function initChat({ list, form, input, sendBtn, chipsEl, chips, viewer, getDocId, getThreshold, onNeedDocument }) {
   let busy = false;
+  let hasDoc = false;
+  const chipBtns = [];
 
-  const scrollDown = () => { list.scrollTop = list.scrollHeight; };
-
-  function clearEmpty() { list.querySelector('.chat-empty')?.remove(); }
-
-  function showEmpty(docName) {
-    list.replaceChildren();
-    const box = el('div', 'chat-empty');
-    box.append(el('h3', '', docName ? 'Ask this document anything' : 'Upload a document first'));
-    box.append(el('p', '', docName
-      ? 'Type a question in Hindi, English or Hinglish. These are just shortcuts to the real input:'
-      : 'Drop a scanned PDF or image on the left, then ask a question here.'));
-    if (docName) {
-      const row = el('div', 'suggest');
-      for (const q of ['pariksha shulk kitna hai', 'What is the late fee?', 'अंतिम तिथि क्या है?', 'hostel curfew timing']) {
-        const b = el('button', 'chip', q);
-        b.type = 'button';
-        if (isHindi(q)) b.classList.add('lang-hi');
-        b.addEventListener('click', () => { input.value = q; submit(); });
-        row.append(b);
-      }
-      box.append(row);
-    }
-    list.append(box);
-  }
-
-  // keep the question at the top of the pane so a long answer + passage list reads from its start
-  const showFrom = (node) => requestAnimationFrame(() => list.scrollTo({ top: node.offsetTop - 14, behavior: reduceMotion ? 'auto' : 'smooth' }));
-
-  function addQuestion(text) {
-    clearEmpty();
-    const m = el('div', 'msg q');
-    const b = el('div', 'bubble-q', text);
-    if (isHindi(text)) b.classList.add('lang-hi');
-    m.append(b);
-    list.append(m);
-    return m;
-  }
-
-  function addThinking() {
-    const m = el('div', 'msg a');
-    const b = el('div', 'bubble-a');
-    b.setAttribute('aria-label', 'Thinking');
-    const dots = el('span', 'dots');
-    dots.append(el('i'), el('i'), el('i'));
-    b.append(dots);
-    m.append(b);
-    list.append(m);
-    scrollDown();
-    return m;
-  }
-
-  // [1] markers -> clickable chips that preview the matching retrieved passage
-  function renderWithCitations(node, text, passages, passageEls) {
-    node.replaceChildren();
-    for (const part of text.split(/(\[\d+\])/)) {
-      const m = /^\[(\d+)\]$/.exec(part);
-      if (!m) { node.append(document.createTextNode(part)); continue; }
-      const idx = Number(m[1]) - 1;
-      const chip = el('span', 'cite-chip', m[1]);
-      chip.setAttribute('role', 'button');
-      chip.tabIndex = 0;
-      chip.title = `Show passage ${m[1]} on the page`;
-      const go = () => {
-        if (!passages[idx]) return;
-        viewer.showPreview(passages[idx]);
-        passageEls[idx]?.classList.add('focus');
-        setTimeout(() => passageEls[idx]?.classList.remove('focus'), 1500);
-      };
-      chip.addEventListener('click', go);
-      chip.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
-      node.append(chip);
-    }
-  }
-
-  function typewriter(node, text, done) {
-    if (reduceMotion || text.length > 400) { node.textContent = text; done(); return; }
-    let i = 0;
-    const step = Math.max(1, Math.ceil(text.length / 90)); // ~1.2s total whatever the length
-    const tick = () => {
-      i = Math.min(text.length, i + step);
-      node.textContent = text.slice(0, i);
-      if (i < text.length) setTimeout(tick, 14); else done();
-    };
-    tick();
-  }
-
-  function passageList(passages, { refused }) {
-    const wrap = el('div', `passages${refused ? ' refused-passages' : ''}`);
-    const title = el('div', 'passages-title');
-    title.append(el('span', 'mono', `Retrieved passages · ${passages.length}`));
-    if (refused) title.append(el('span', 'mono', 'none cleared threshold'));
-    wrap.append(title);
-
-    const thr = getThreshold();
-    const nodes = passages.map((p, i) => {
-      const row = el('div', 'pass');
-      const below = thr != null && p.score != null && p.score < thr;
-      if (below || refused) row.classList.add('below');
-      const top = el('div', 'pass-top');
-      top.append(el('span', 'mono pass-num', `[${i + 1}] · p.${p.page}`), el('span', 'mono', `score ${fmtScore(p.score)}`));
-      const text = el('div', 'pass-text', p.text.replace(/\n/g, ' · '));
-      if (isHindi(p.text)) text.classList.add('lang-hi');
-      const bar = el('div', 'bar');
-      bar.setAttribute('role', 'meter');
-      bar.setAttribute('aria-valuenow', String(barPct(p.score ?? SCORE_MIN)));
-      bar.setAttribute('aria-label', 'Relevance');
-      const fill = el('i');
-      fill.style.width = '0%';
-      bar.append(fill);
-      if (thr != null) { const t = el('b'); t.style.left = `${barPct(thr)}%`; t.title = `refusal threshold ${thr}`; bar.append(t); }
-      requestAnimationFrame(() => requestAnimationFrame(() => { fill.style.width = `${barPct(p.score ?? SCORE_MIN)}%`; }));
-      row.append(top, text, bar);
-      row.addEventListener('click', () => {
-        row.classList.toggle('open');
-        viewer.showPreview(p);
-      });
-      wrap.append(row);
-      return row;
+  // ---- the "Try a question" chips: shortcuts that run the REAL /ask call
+  chips.forEach((c) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip';
+    b.textContent = c.label;
+    b.addEventListener('click', () => { if (hasDoc) submit(c.q, b); });
+    chipsEl.append(b);
+    chipBtns.push(b);
+  });
+  function styleChips(active) {
+    chipBtns.forEach((b) => {
+      const on = b === active;
+      b.style.cssText = `min-height:40px;padding:0 14px;border-radius:999px;border:1px solid ${on ? '#F5F5F7' : '#2C2C2E'};background:${on ? '#F5F5F7' : '#111113'};color:${on ? '#000000' : '#D1D1D6'};font:500 13px 'Geist','Noto Sans Devanagari',sans-serif;cursor:${hasDoc ? 'pointer' : 'not-allowed'};opacity:${hasDoc ? 1 : .45}`;
     });
-    return { wrap, nodes };
   }
 
-  function renderAnswer(slot, res) {
+  const scrollToExchange = (node) => requestAnimationFrame(() =>
+    list.scrollTo({ top: Math.max(0, node.offsetTop - 4), behavior: reduceMotion ? 'auto' : 'smooth' }));
+
+  function reset(docName) {
+    list.replaceChildren();
+    const empty = document.createElement('div');
+    empty.id = 'chatEmpty';
+    empty.className = 'label';
+    empty.style.color = '#636366';
+    empty.textContent = docName ? 'Pick a question above or type your own.' : 'Upload a document to start asking.';
+    list.append(empty);
+  }
+
+  function newExchange(question) {
+    list.querySelector('#chatEmpty')?.remove();
+    list.querySelectorAll('.caret').forEach((c) => c.remove());   // only the newest answer keeps its blinking caret
+    const root = document.createElement('div');
+    root.className = 'xq';
+    root.style.cssText = 'display:flex;flex-direction:column;gap:14px';
+    root.innerHTML = `<div class="pop xlang" style="align-self:flex-end;${MONO};font-size:11px;color:#8E8E93;min-height:16px"></div>
+<div class="pop" style="align-self:flex-end;max-width:92%;background:#2C2C2E;border-radius:18px 18px 4px 18px;padding:10px 16px;font-size:15px;animation-delay:.1s;overflow-wrap:anywhere">${esc(question)}</div>
+<div class="pop xans" style="align-self:flex-start;max-width:96%;background:#000;border:1px solid #2C2C2E;border-radius:18px 18px 18px 4px;padding:12px 16px;font-size:16px;animation-delay:.3s" aria-label="Thinking"><span class="pulse" style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#8E8E93;margin-right:5px"></span><span class="pulse" style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#8E8E93;margin-right:5px;animation-delay:.2s"></span><span class="pulse" style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#8E8E93;animation-delay:.4s"></span></div>`;
+    list.append(root);
+    scrollToExchange(root);
+    return root;
+  }
+
+  function fill(root, { lang, answer, border, tags, passages, refused }) {
+    root.querySelector('.xlang').textContent = lang;
+    const ans = root.querySelector('.xans');
+    ans.removeAttribute('aria-label');
+    ans.style.border = `1px solid ${border}`;
+    ans.style.animationDelay = '.2s';
+    ans.innerHTML = `<span class="typeonce" style="animation-delay:.4s">${answer}</span><span class="caret" aria-hidden="true"></span>`;
+    const t = document.createElement('div');
+    t.className = 'pop';
+    t.style.cssText = `display:flex;flex-wrap:wrap;gap:8px;${MONO};font-size:11px;animation-delay:1.2s`;
+    t.innerHTML = tags;
+    root.append(t);
+    if (passages.length) {
+      const wrap = document.createElement('div');
+      wrap.innerHTML = passagesBlock(passages, { refused, threshold: getThreshold() });
+      root.append(wrap);
+      root._passages = passages;
+    }
+  }
+
+  function renderAnswer(root, res) {
+    const ql = res.query_language;
     const refused = res.refused;
-    const bubble = el('div', `bubble-a${refused ? ' refused' : ''}`);
-    const text = el('div', 'answer-text');
-    if (isHindi(res.answer)) text.classList.add('lang-hi');
-    bubble.append(text);
-
-    const tags = el('div', 'tags');
-    tags.style.marginTop = '12px';
-    tags.append(tag(LANG_LABEL[res.query_language] || res.query_language, 'tag-rag'));
-    tags.append(tag(res.route, 'tag-rag'));
-    tags.append(tag(`rerank ${fmtScore(res.rerank_score)}`));
-    if (refused) tags.append(tag('no source', 'tag-red'));
-    else if (res.source) tags.append(tag(`cited · p.${res.source.page}`, 'tag-cited'));
-    bubble.append(tags);
-
-    slot.replaceChildren(bubble);
-    const { wrap, nodes } = passageList(res.retrieved_passages || [], { refused });
-    const after = () => renderWithCitations(text, res.answer, res.retrieved_passages || [], nodes);
-    typewriter(text, res.answer, after);
-    if (res.retrieved_passages?.length) slot.append(wrap);
+    let tag, route;
+    if (!refused) {
+      tag = pill(`cited · page ${res.source.page}`, '#5EEAD4');
+      route = pill(`${LANG_NAME[ql] || ql} → ${ANSWER_LANG[ql] || 'English'}`, '#A1A1A6', '#3A3A3C');
+    } else if (res.route === 'refused') {
+      tag = pill('refused · below threshold', '#FF6B6B');
+      route = pill('no answer generated', '#A1A1A6', '#3A3A3C');
+    } else if (res.route.endsWith('->refused') && res.route.includes('llm')) {
+      tag = pill('refused · not in passages', '#FF6B6B');
+      route = pill('model found no answer', '#A1A1A6', '#3A3A3C');
+    } else {
+      tag = pill('refused · no rerank score', '#FF6B6B');
+      route = pill('no answer generated', '#A1A1A6', '#3A3A3C');
+    }
+    const detail = pill(`rerank ${fmtScore(res.rerank_score)} · ${res.route}`, '#8E8E93', '#2C2C2E');
+    fill(root, {
+      lang: `${LANG_NAME[ql] || ql} · detected`, answer: withCitations(res.answer),
+      border: refused ? '#FF6B6B' : '#2C2C2E', tags: tag + route + detail,
+      passages: res.retrieved_passages || [], refused,
+    });
   }
 
-  function renderError(slot, err) {
-    const bubble = el('div', 'bubble-a error');
-    const msg = el('div', 'answer-text');
-    msg.textContent = err.message;
-    bubble.append(msg);
-    const tags = el('div', 'tags');
-    tags.style.marginTop = '12px';
-    tags.append(tag(err.status ? `HTTP ${err.status}` : 'network', 'tag-red'));
-    if (err.code) tags.append(tag(err.code, 'tag-red'));
-    bubble.append(tags);
-    slot.replaceChildren(bubble);
-    // a 502 (Groq failed) still returns the retrieved passages: show them so the work isn't lost
-    const passages = err.body?.retrieved_passages;
-    if (passages?.length) slot.append(passageList(passages, { refused: true }).wrap);
-    scrollDown();
+  function renderError(root, err) {
+    const code = err.status ? `HTTP ${err.status}${err.code ? ' · ' + err.code : ''}` : 'network';
+    fill(root, {
+      lang: 'error', answer: esc(err.message), border: '#FF6B6B',
+      tags: pill(code, '#FF6B6B') + pill('no answer generated', '#A1A1A6', '#3A3A3C'),
+      passages: err.body?.retrieved_passages || [], refused: true,   // a 502 still carries the retrieved passages
+    });
   }
 
-  async function submit() {
-    const question = input.value.trim();
+  async function submit(text, chip = null) {
+    const question = (text ?? input.value).trim();
     if (!question || busy) return;
     const docId = getDocId();
     if (!docId) { onNeedDocument?.(); return; }
     busy = true;
     sendBtn.disabled = input.disabled = true;
     input.value = '';
-    const qNode = addQuestion(question);
-    const slot = addThinking();
-    scrollDown();
+    styleChips(chip);
+    const root = newExchange(question);
     try {
       const res = await ask(docId, question);
-      renderAnswer(slot, res);
-      showFrom(qNode);
+      renderAnswer(root, res);
       viewer.showCited(res.source, { refused: res.refused });
     } catch (e) {
-      renderError(slot, e instanceof ApiError ? e : new ApiError(String(e)));
-      showFrom(qNode);
+      renderError(root, e instanceof ApiError ? e : new ApiError(String(e)));
       viewer.clearHighlights();
     } finally {
       busy = false;
       sendBtn.disabled = input.disabled = false;
       input.focus();
+      scrollToExchange(root);
     }
   }
 
+  // passage cards / citation chips -> preview that passage's region on the page
+  list.addEventListener('click', (e) => {
+    const root = e.target.closest('.xq');
+    if (!root?._passages) return;
+    const cite = e.target.closest('.cite');
+    const card = e.target.closest('.pcard');
+    const i = cite ? Number(cite.dataset.i) - 1 : card ? Number(card.dataset.i) : -1;
+    if (i < 0 || !root._passages[i]) return;
+    viewer.showPreview(root._passages[i]);
+    if (card) card.classList.toggle('open');
+  });
+
   form.addEventListener('submit', (e) => { e.preventDefault(); submit(); });
 
+  styleChips(null);
+  reset(null);
   return {
-    setDocument(doc) { showEmpty(doc ? doc.filename || doc.doc_id : null); input.disabled = sendBtn.disabled = !doc; },
+    setDocument(doc) {
+      hasDoc = !!doc;
+      input.disabled = sendBtn.disabled = !hasDoc;
+      input.placeholder = hasDoc ? 'Ask in Hindi, English or Hinglish' : 'Upload a document first';
+      styleChips(null);
+      reset(doc ? doc.filename || doc.doc_id : null);
+    },
   };
 }

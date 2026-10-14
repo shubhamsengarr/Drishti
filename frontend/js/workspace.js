@@ -1,4 +1,6 @@
-// Workspace controller: upload flow, document list, pipeline checklist, facts table, wiring.
+// Workspace controller. REAL behaviour (unchanged): upload -> pipeline checklist from the real
+// `stages`, facts table from the real `entities`, document list (localStorage + GET /documents),
+// health status. VISUALS (markup/inline styles) are the reference's, re-created in the templates below.
 import { ApiError, getDocument, health, uploadDocument } from './api.js';
 import { initChat } from './chat.js';
 import { Viewer } from './viewer.js';
@@ -7,134 +9,123 @@ const $ = (id) => document.getElementById(id);
 const STORE = { docs: 'drishti.docs', active: 'drishti.active' };
 const MAX_MB = 25;
 const ALLOWED = /\.(pdf|png|jpe?g|bmp|tiff?|webp)$/i;
+const MONO = "font-family:'Geist Mono',monospace";
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+// The three "Try a question" chips from the reference. They only pre-fill the REAL /ask request;
+// the answer, cited region and scores all come back from the backend.
+const CHIPS = [
+  { label: 'exam fee ki last date?', q: 'exam fee ki last date kya hai' },
+  { label: 'What is the late fee?', q: 'What is the late fee?' },
+  { label: 'hostel curfew kab hai?', q: 'hostel curfew kab hai?' },
+];
 
 // ---- localStorage (may be unavailable: private mode, blocked storage)
 const store = {
   get(key, fallback) { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } },
   set(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* ignore */ } },
 };
-
 const state = { docs: store.get(STORE.docs, []), active: null, threshold: null };
 
 // ---- viewer + chat
 const viewer = new Viewer({
-  viewer: $('viewer'), stage: $('stage'), img: $('pageImg'), hl: $('hl'), hlPreview: $('hlPreview'),
-  noMatch: $('noMatch'), empty: $('viewerEmpty'), pageLabel: $('pageLabel'), zoomLabel: $('zoomLabel'),
-  prevBtn: $('prevPage'), nextBtn: $('nextPage'), zoomIn: $('zoomIn'), zoomOut: $('zoomOut'), zoomFit: $('zoomFit'),
+  scroll: $('pageScroll'), wrap: $('pageWrap'), img: $('pageImg'), overlay: $('overlay'), noMatch: $('noMatch'),
+  empty: $('viewerEmpty'), pager: $('pager'), thumbs: $('thumbs'), pageLabel: $('pageLabel'),
+  zoomIn: $('zoomIn'), zoomOut: $('zoomOut'), zoomLabel: $('zoomLabel'),
 });
 const chat = initChat({
-  list: $('msgs'), form: $('composer'), input: $('question'), sendBtn: $('send'), viewer,
+  list: $('exchanges'), form: $('composer'), input: $('question'), sendBtn: $('send'),
+  chipsEl: $('chips'), chips: CHIPS, viewer,
   getDocId: () => state.active?.doc_id ?? null,
   getThreshold: () => state.threshold,
   onNeedDocument: () => showUploadError('Upload a document first.'),
 });
 
-// ---- API status pill (also gives us the refusal threshold to draw on the relevance bars)
+// ---- status pill (also gives us the refusal threshold for the relevance bars)
 async function checkHealth() {
+  const dot = $('apiDot');
   try {
     const h = await health();
     state.threshold = h.refusal_threshold ?? null;
-    $('apiDot').className = 'dot ok';
-    const rr = h.reranker_model ? h.reranker_model.split('/').pop() : 'reranker idle';
-    $('apiText').textContent = `${h.gpu ? 'GPU' : 'CPU'} · ${rr}${h.groq_configured ? '' : ' · no groq key'}`;
+    dot.style.background = '#5EEAD4';
+    $('apiText').textContent = h.groq_configured ? 'Groq · connected' : 'Groq · no API key';
+    if (!h.groq_configured) dot.style.background = '#F5A524';
+    $('statusPill').title = `${h.gpu ? 'GPU' : 'CPU'} · ${h.reranker_model || 'reranker idle'} · ${h.groq_model}`;
   } catch {
-    $('apiDot').className = 'dot bad';
+    dot.style.background = '#FF6B6B';
     $('apiText').textContent = 'server offline';
   }
 }
 
-// ---- pipeline checklist: every state is derived from the real /upload response
+// ---- pipeline checklist: every state derives from the real /upload response
+const TEAL = '#5EEAD4', GOLD = 'var(--accent)', PERI = '#8FB0FF';
 const STEPS = [
-  { id: 'layout', label: 'Layout detected', tag: ['CV', 'tag-cv'], done: (d) => d.stages.ocr === 'done' && d.regions_count > 0, meta: (d) => `${d.regions_count} regions` },
-  { id: 'ocr', label: 'OCR complete', tag: ['CV', 'tag-cv'], done: (d) => d.stages.ocr === 'done', meta: (d) => `${d.page_count} page${d.page_count === 1 ? '' : 's'}` },
-  { id: 'nlp', label: 'Text cleaned', tag: ['NLP', 'tag-nlp'], done: (d) => d.stages.nlp === 'done', meta: () => '' },
-  { id: 'entities', label: 'Entities extracted', tag: ['NLP', 'tag-nlp'], done: (d) => d.stages.nlp === 'done' && Array.isArray(d.entities), meta: (d) => `${d.entities.length} facts` },
-  { id: 'embed', label: 'Chunks embedded', tag: ['RAG', 'tag-rag'], done: (d) => d.stages.indexed === 'done', meta: () => '' },
-  { id: 'index', label: 'Index ready', tag: ['RAG', 'tag-rag'], done: (d) => d.stages.indexed === 'done', meta: () => '' },
+  { name: 'Layout detected', tag: 'CV', color: TEAL, done: (d) => d.stages.ocr === 'done' && d.regions_count > 0 },
+  { name: 'OCR complete', tag: 'CV', color: TEAL, done: (d) => d.stages.ocr === 'done' },
+  { name: 'Text corrected', tag: 'NLP', color: GOLD, done: (d) => d.stages.nlp === 'done' },
+  { name: 'Facts extracted', tag: 'NLP', color: GOLD, done: (d) => d.stages.nlp === 'done' && Array.isArray(d.entities) },
+  { name: 'Chunks embedded', tag: 'RAG', color: PERI, done: (d) => d.stages.indexed === 'done' },
+  { name: 'Index ready', tag: 'RAG', color: PERI, done: (d) => d.stages.indexed === 'done' },
 ];
-const CHECK_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
 
-// mode: 'idle' (nothing loaded) | 'working' (request in flight) | doc object (reflect real stages)
+// mode: 'idle' | 'working' (request in flight) | a document summary (reflect its real stages)
 function renderChecks(mode) {
-  const ul = $('checks');
-  ul.replaceChildren();
-  for (const s of STEPS) {
-    const li = document.createElement('li');
-    const isDoc = mode && typeof mode === 'object';
+  const isDoc = mode && typeof mode === 'object';
+  $('checks').innerHTML = STEPS.map((s, i) => {
     const done = isDoc && s.done(mode);
-    li.className = `check${done ? ' done' : mode === 'working' ? ' working' : ''}`;
-    li.innerHTML = `<span class="box">${CHECK_ICON}</span><span>${s.label}</span><span class="meta"></span>`;
-    li.querySelector('.meta').textContent = done ? s.meta(mode) : s.tag[0];
-    ul.append(li);
-  }
+    const working = mode === 'working';
+    const bg = done ? s.color : '#1C1C1E';
+    const delay = `${(0.4 + i * 0.22).toFixed(2)}s`;   // stagger of the check-pop animation only; the state itself is real
+    return `<li style="display:flex;align-items:center;gap:12px">
+<span class="${done ? 'chk' : working ? 'pulse' : ''}" style="flex:0 0 22px;width:22px;height:22px;border-radius:50%;background:${bg};display:inline-flex;align-items:center;justify-content:center;${done ? `animation-delay:${delay}` : ''}"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" style="opacity:${done ? 1 : 0}"><path d="M2.5 6.2l2.3 2.3 4.7-5" fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+<span style="flex:1 1 auto;font-size:14px;color:${done ? '#F5F5F7' : '#8E8E93'}">${s.name}</span>
+<span style="${MONO};font-size:10px;letter-spacing:0.08em;color:${done ? s.color : '#636366'}">${s.tag}</span>
+</li>`;
+  }).join('');
 }
 
-// ---- facts table
-const fmtDate = (iso) => {
+// ---- facts
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+function fmtDate(iso) {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso) || /^--(\d{2})-(\d{2})$/.exec(iso);
   if (!m) return iso;
-  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  return m.length === 4 ? `${+m[3]} ${months[+m[2] - 1]} ${m[1]}` : `${+m[2]} ${months[+m[1] - 1]}`;
-};
+  return m.length === 4 ? `${+m[3]} ${MONTHS[+m[2] - 1]} ${m[1]}` : `${+m[2]} ${MONTHS[+m[1] - 1]}`;
+}
 const fmtValue = (e) => (e.type === 'amount' ? `₹${Number(e.value).toLocaleString('en-IN')}` : fmtDate(String(e.value)));
-const TYPE_TAG = { amount: 'tag-nlp', deadline: 'tag-red', date: 'tag-cv' };
+const TYPE_NAME = { amount: 'Amount', deadline: 'Deadline', date: 'Date' };
 
 function renderFacts(entities) {
-  const table = $('facts');
-  const body = table.querySelector('tbody');
-  body.replaceChildren();
   const list = entities || [];
-  table.hidden = !list.length;
-  $('factsEmpty').hidden = !!list.length;
-  $('factCount').textContent = list.length ? String(list.length) : '';
-  for (const e of list) {
-    const tr = document.createElement('tr');
-    const type = document.createElement('td');
-    const chip = document.createElement('span');
-    chip.className = `tag ${TYPE_TAG[e.type] || ''}`;
-    chip.textContent = e.type;
-    type.append(chip);
-    const val = document.createElement('td');
-    val.className = 'val';
-    val.textContent = fmtValue(e);
-    const lbl = document.createElement('td');
-    lbl.className = 'lbl';
-    lbl.textContent = e.label || e.text || '';
-    if (/[ऀ-ॿ]/.test(lbl.textContent)) lbl.classList.add('lang-hi');
-    tr.append(type, val, lbl);
-    body.append(tr);
-  }
+  $('factsEmpty').hidden = list.length > 0;
+  $('facts').innerHTML = list.map((e, i) => {
+    const last = i === list.length - 1;
+    const left = `${TYPE_NAME[e.type] || e.type}${e.label ? ` · ${e.label}` : ''}`;
+    return `<div style="display:flex;justify-content:space-between;gap:10px;padding:9px 0;${last ? '' : 'border-bottom:1px solid #1F1F22'}"><span style="color:#8E8E93;min-width:0">${esc(left)}</span><span style="white-space:nowrap;text-align:right">${esc(fmtValue(e))}</span></div>`;
+  }).join('');
 }
 
 // ---- document list
 function renderDocs() {
-  const ul = $('docList');
-  ul.replaceChildren();
   $('docEmpty').hidden = state.docs.length > 0;
-  for (const d of state.docs) {
-    const li = document.createElement('li');
-    li.className = `doc${state.active?.doc_id === d.doc_id ? ' active' : ''}`;
-    const name = document.createElement('span');
-    name.className = 'name';
-    name.textContent = d.filename || d.doc_id;
-    name.title = d.doc_id;
-    const pages = document.createElement('span');
-    pages.className = 'mono';
-    pages.textContent = `${d.page_count}p`;
-    const x = document.createElement('button');
-    x.className = 'x';
-    x.type = 'button';
-    x.setAttribute('aria-label', `Remove ${d.filename || d.doc_id} from the list`);
-    x.textContent = '✕';
-    x.addEventListener('click', (ev) => { ev.stopPropagation(); removeDoc(d.doc_id); });
-    li.append(name, pages, x);
-    li.addEventListener('click', () => openDoc(d.doc_id));
-    ul.append(li);
-  }
+  $('docList').innerHTML = state.docs.map((d) => {
+    const active = state.active?.doc_id === d.doc_id;
+    const meta = `${d.page_count} page${d.page_count === 1 ? '' : 's'}${d.regions_count != null ? ` · ${d.regions_count} regions` : ''}`;
+    return `<div class="docrow" data-id="${esc(d.doc_id)}" style="border:1px solid ${active ? 'var(--accent)' : '#1F1F22'};border-radius:14px;padding:12px 14px;background:#0A0A0B">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span style="font-weight:500;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(d.doc_id)}">${esc(d.filename || d.doc_id)}</span><span style="display:flex;align-items:center;gap:4px"><span style="${MONO};font-size:11px;color:#5EEAD4">indexed</span><button class="x" type="button" data-remove="${esc(d.doc_id)}" aria-label="Remove ${esc(d.filename || d.doc_id)} from the list">✕</button></span></div>
+<div style="margin-top:10px;height:4px;border-radius:2px;background:#1C1C1E;overflow:hidden"><div ${active ? 'class="fill"' : ''} style="height:4px;background:${active ? 'var(--accent)' : '#48484A'};${active ? 'animation-delay:.3s' : ''}"></div></div>
+<div style="margin-top:8px;${MONO};font-size:11px;color:#8E8E93">${meta}</div>
+</div>`;
+  }).join('');
 }
+$('docList').addEventListener('click', (e) => {
+  const rm = e.target.closest('[data-remove]');
+  if (rm) { e.stopPropagation(); removeDoc(rm.dataset.remove); return; }
+  const row = e.target.closest('.docrow');
+  if (row) openDoc(row.dataset.id);
+});
 
 function rememberDoc(doc) {
-  const entry = { doc_id: doc.doc_id, filename: doc.filename, page_count: doc.page_count };
+  const entry = { doc_id: doc.doc_id, filename: doc.filename, page_count: doc.page_count, regions_count: doc.regions_count };
   state.docs = [entry, ...state.docs.filter((d) => d.doc_id !== doc.doc_id)].slice(0, 12);
   store.set(STORE.docs, state.docs);
 }
@@ -142,16 +133,15 @@ function rememberDoc(doc) {
 function removeDoc(docId) {
   state.docs = state.docs.filter((d) => d.doc_id !== docId);
   store.set(STORE.docs, state.docs);
-  if (state.active?.doc_id === docId) { state.active = null; store.set(STORE.active, null); activate(null); }
-  renderDocs();
+  if (state.active?.doc_id === docId) activate(null); else renderDocs();
 }
 
 function activate(doc) {
   state.active = doc;
   store.set(STORE.active, doc ? doc.doc_id : null);
-  viewer.setDocument(doc ? doc.doc_id : null, doc ? doc.pages : []);
+  viewer.setDocument(doc ? doc.doc_id : null, doc ? doc.pages : [], doc ? doc.regions || [] : []);
   chat.setDocument(doc);
-  $('chatDoc').textContent = doc ? (doc.filename || doc.doc_id) : 'no document';
+  $('docName').textContent = doc ? (doc.filename || doc.doc_id) : 'no document';
   renderChecks(doc || 'idle');
   renderFacts(doc ? doc.entities : []);
   renderDocs();
@@ -174,11 +164,9 @@ function showUploadError(msg) {
 }
 
 function setBusy(busy, title, sub) {
-  $('drop').classList.toggle('busy', busy);
-  $('fileInput').disabled = busy;
-  $('sampleBtn').disabled = $('sampleBtn2').disabled = busy;
-  $('dropTitle').textContent = title || 'Drop a scan here, or click to browse';
-  $('dropSub').textContent = sub || 'PDF, PNG, JPG, TIFF · up to 25 MB · Hindi + English';
+  $('fileInput').disabled = $('chooseBtn').disabled = $('sampleBtn').disabled = $('sampleBtn2').disabled = busy;
+  $('dropTitle').textContent = title || 'Drop a scan or PDF';
+  $('dropSub').textContent = sub || 'Hindi or English · PDF or image · up to 25 MB';
 }
 
 async function handleFile(file) {
@@ -188,17 +176,18 @@ async function handleFile(file) {
   if (file.size > MAX_MB * 1024 * 1024) return showUploadError(`That file is larger than ${MAX_MB} MB.`);
 
   const bar = $('progress');
-  const fill = bar.querySelector('i');
+  const fill = $('progressFill');
   bar.hidden = false;
-  bar.classList.remove('indeterminate');
+  fill.classList.remove('pulse');
   fill.style.width = '0%';
   setBusy(true, `Uploading ${file.name}`, '0%');
   renderChecks('working');
   try {
     const doc = await uploadDocument(file, {
       onProgress: (f) => { fill.style.width = `${Math.round(f * 100)}%`; $('dropSub').textContent = `${Math.round(f * 100)}%`; },
-      onSent: () => {   // bytes are up; the server now runs OCR -> NLP -> indexing (no progress events exist for that)
-        bar.classList.add('indeterminate');
+      onSent: () => {   // bytes are up; the server now runs OCR -> NLP -> indexing (no progress events exist for that part)
+        fill.style.width = '100%';
+        fill.classList.add('pulse');
         setBusy(true, 'Reading the document…', 'OCR, cleanup and indexing run on the server');
       },
     });
@@ -209,7 +198,7 @@ async function handleFile(file) {
     showUploadError(e.message);
   } finally {
     bar.hidden = true;
-    bar.classList.remove('indeterminate');
+    fill.classList.remove('pulse');
     setBusy(false);
     $('fileInput').value = '';
   }
@@ -219,20 +208,21 @@ async function useSample() {
   try {
     const res = await fetch('assets/sample_notice.png');
     if (!res.ok) throw new Error('sample missing');
-    const blob = await res.blob();
-    await handleFile(new File([blob], 'notice_en_hi.png', { type: 'image/png' }));
+    await handleFile(new File([await res.blob()], 'notice_en_hi.png', { type: 'image/png' }));
   } catch {
     showUploadError('Could not load the bundled sample notice.');
   }
 }
 
 // ---- wiring
+$('chooseBtn').addEventListener('click', () => $('fileInput').click());
 $('fileInput').addEventListener('change', (e) => handleFile(e.target.files[0]));
 $('sampleBtn').addEventListener('click', useSample);
 $('sampleBtn2').addEventListener('click', useSample);
 const drop = $('drop');
-['dragenter', 'dragover'].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.add('over'); }));
-['dragleave', 'drop'].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.remove('over'); }));
+const dropStyle = (on) => { drop.style.background = on ? '#111113' : ''; };
+['dragenter', 'dragover'].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); dropStyle(true); }));
+['dragleave', 'drop'].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); dropStyle(false); }));
 drop.addEventListener('drop', (e) => handleFile(e.dataTransfer.files[0]));
 window.addEventListener('dragover', (e) => e.preventDefault());   // a missed drop must not navigate away
 window.addEventListener('drop', (e) => e.preventDefault());
@@ -241,8 +231,6 @@ window.addEventListener('drop', (e) => e.preventDefault());
   renderChecks('idle');
   renderFacts([]);
   renderDocs();
-  chat.setDocument(null);
-  viewer.setDocument(null, []);
   checkHealth();
   const last = store.get(STORE.active, null);
   if (last) await openDoc(last);   // a reload must not lose the active document

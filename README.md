@@ -27,6 +27,12 @@ on each backend change, so it is slow.
 In the workspace click **Use the sample notice**, then ask e.g. `pariksha shulk kitna hai`,
 `What is the late fee?` or `hostel curfew timing` (this one is refused).
 
+## Frontend design source
+`design_reference/` holds the approved design (`Main.reference.html` -> `frontend/index.html`, `App.reference.html`
+-> `frontend/workspace.html`; see its README). The landing page is ported from it as-is (illustrative content, not
+wired to the API); the workspace keeps the reference's markup and styles but every number, answer, region and
+score comes from the real backend. `tests/test_phase5_frontend.py` checks the reference CSS is ported verbatim.
+
 ## Tests
 ```
 pytest                                   # unit + integration (needs GPU, network for Groq tests)
