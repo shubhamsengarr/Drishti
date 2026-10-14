@@ -103,7 +103,43 @@ def test_landing_keeps_every_designed_section_and_effect():
 
 def test_landing_is_illustrative_not_wired_to_the_api():
     assert "api.js" not in read("index.html") and "fetch(" not in read("js", "landing.js")
-    assert "Example figures for layout. Replace with your own test-set results." in read("index.html")
+    assert "Pending: no figures are shown until the Phase 6 evaluation has produced them." in read("index.html")
+
+
+def _evaluation_section() -> str:
+    html = read("index.html")
+    return html[html.index('<section id="evaluation"'):html.index("<!-- SHOWCASE -->")]
+
+
+def test_evaluation_section_shows_no_fabricated_numbers():
+    """Until Phase 6 has really measured something, the section must show 'pending', never figures."""
+    ev = _evaluation_section()
+    text = re.sub(r"<[^>]+>", " ", ev)
+    for label in ("BM25", "E5", "@5", "Phase 6"):          # names/definitions, not results
+        text = text.replace(label, " ")
+    assert not re.search(r"\d", text), f"numbers in the evaluation section: {re.findall(r'.{0,15}\d.{0,15}', text)}"
+    assert "%" not in text and "pts" not in text and "questions" not in text
+    for invented in ("+29", "22", "0.91", "0.83", "87%", "58%", "BEST"):
+        assert invented not in re.sub(r"<[^>]+>", " ", ev).replace("BEST MATCH", ""), invented
+    # structure of the design is intact: 3 headline cards + 4 method cards x 3 metrics = 15 pending values
+    assert ev.count("data-pending") == 15 and ev.count('class="ebar"') == 12
+    assert all(w == "0" for w in re.findall(r'class="ebar" style="height:8px;border-radius:4px;width:(\d+)%', ev))
+    for method in ("Keyword only", "Dense embeddings", "Hybrid", "Hybrid + reranker"):
+        assert method in ev
+
+
+def test_architecture_lists_the_tools_the_backend_really_runs():
+    html = read("index.html")
+    assert "EasyOCR · Hindi + English" in html
+    assert "Heuristic layout clustering · vertical-gap grouping" in html
+    assert "PaddleOCR" not in html and "LayoutParser" not in html and "PP-Structure" not in html
+
+
+def test_footer_credits():
+    footer = read("index.html").split("<footer")[1]
+    assert "Shubham Sengar (23CSU408) · Avijal Lakhera (23CSU412) · Ritik Yadav (23CSU422)" in footer
+    assert "The NorthCap University · 4th Year, Semester 7 · 2026" in footer
+    assert "[Team names]" not in footer and "[College name]" not in footer
 
 
 def test_design_tokens_exact_values():

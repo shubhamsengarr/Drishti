@@ -221,8 +221,8 @@ Vision · Language · Retrieval
 </div>
 <ol style="list-style:none;margin:0;padding:0">
 <li class="row" style="position:relative;padding:16px 16px;border-radius:14px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px"><span class="node n0" style="position:absolute;left:-40px;top:20px;width:16px;height:16px;box-sizing:border-box;border-radius:50%;border-width:2px;border-style:solid"></span><span style="font-weight:500;font-size:17px">Upload</span><span style="font-family:'Geist Mono',monospace;font-size:12px;color:#8E8E93">PDF · JPG · PNG</span><span style="margin-left:auto;font-family:'Geist Mono',monospace;font-size:11px;color:#5EEAD4">CV</span></li>
-<li class="row" style="position:relative;padding:16px 16px;border-radius:14px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px"><span class="node n1" style="position:absolute;left:-40px;top:20px;width:16px;height:16px;box-sizing:border-box;border-radius:50%;border-width:2px;border-style:solid"></span><span style="font-weight:500;font-size:17px">Layout detection</span><span style="font-family:'Geist Mono',monospace;font-size:12px;color:#8E8E93">LayoutParser · PP-Structure</span><span style="margin-left:auto;font-family:'Geist Mono',monospace;font-size:11px;color:#5EEAD4">CV</span></li>
-<li class="row" style="position:relative;padding:16px 16px;border-radius:14px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px"><span class="node n2" style="position:absolute;left:-40px;top:20px;width:16px;height:16px;box-sizing:border-box;border-radius:50%;border-width:2px;border-style:solid"></span><span style="font-weight:500;font-size:17px">OCR</span><span style="font-family:'Geist Mono',monospace;font-size:12px;color:#8E8E93">PaddleOCR · Hindi + English</span><span style="margin-left:auto;font-family:'Geist Mono',monospace;font-size:11px;color:#5EEAD4">CV</span></li>
+<li class="row" style="position:relative;padding:16px 16px;border-radius:14px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px"><span class="node n1" style="position:absolute;left:-40px;top:20px;width:16px;height:16px;box-sizing:border-box;border-radius:50%;border-width:2px;border-style:solid"></span><span style="font-weight:500;font-size:17px">Layout detection</span><span style="font-family:'Geist Mono',monospace;font-size:12px;color:#8E8E93">Heuristic layout clustering · vertical-gap grouping</span><span style="margin-left:auto;font-family:'Geist Mono',monospace;font-size:11px;color:#5EEAD4">CV</span></li>
+<li class="row" style="position:relative;padding:16px 16px;border-radius:14px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px"><span class="node n2" style="position:absolute;left:-40px;top:20px;width:16px;height:16px;box-sizing:border-box;border-radius:50%;border-width:2px;border-style:solid"></span><span style="font-weight:500;font-size:17px">OCR</span><span style="font-family:'Geist Mono',monospace;font-size:12px;color:#8E8E93">EasyOCR · Hindi + English</span><span style="margin-left:auto;font-family:'Geist Mono',monospace;font-size:11px;color:#5EEAD4">CV</span></li>
 <li class="row" style="position:relative;padding:16px 16px;border-radius:14px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px"><span class="node n3" style="position:absolute;left:-40px;top:20px;width:16px;height:16px;box-sizing:border-box;border-radius:50%;border-width:2px;border-style:solid"></span><span style="font-weight:500;font-size:17px">Clean and identify</span><span style="font-family:'Geist Mono',monospace;font-size:12px;color:#8E8E93">post-OCR correction · language ID</span><span style="margin-left:auto;font-family:'Geist Mono',monospace;font-size:11px;color:var(--accent)">NLP</span></li>
 <li class="row" style="position:relative;padding:16px 16px;border-radius:14px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px"><span class="node n4" style="position:absolute;left:-40px;top:20px;width:16px;height:16px;box-sizing:border-box;border-radius:50%;border-width:2px;border-style:solid"></span><span style="font-weight:500;font-size:17px">Normalize the question</span><span style="font-family:'Geist Mono',monospace;font-size:12px;color:#8E8E93">transliteration · rewriting</span><span style="margin-left:auto;font-family:'Geist Mono',monospace;font-size:11px;color:var(--accent)">NLP</span></li>
 <li class="row" style="position:relative;padding:16px 16px;border-radius:14px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px"><span class="node n5" style="position:absolute;left:-40px;top:20px;width:16px;height:16px;box-sizing:border-box;border-radius:50%;border-width:2px;border-style:solid"></span><span style="font-weight:500;font-size:17px">Embed</span><span style="font-family:'Geist Mono',monospace;font-size:12px;color:#8E8E93">multilingual-E5</span><span style="margin-left:auto;font-family:'Geist Mono',monospace;font-size:11px;color:#8FB0FF">RAG</span></li>
@@ -416,15 +416,15 @@ Vision · Language · Retrieval
 <div class="reveal" style="margin-top:48px;display:flex;flex-wrap:wrap;gap:16px">
 <div style="flex:1 1 300px;min-width:0;background:#0E0E10;border:1px solid #1F1F22;border-radius:24px;padding:28px">
 <div style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:0.12em;color:#8E8E93">RECALL GAIN OVER KEYWORD SEARCH</div>
-<div class="tnum" style="margin-top:10px;font-weight:600;font-size:clamp(56px,7vw,88px);line-height:1;letter-spacing:-0.04em"><span class="shine" style="background-image:linear-gradient(110deg,var(--accent) 30%,#FFF4D6 50%,var(--accent) 70%)">+29</span><span style="font-size:.4em;color:#A1A1A6;letter-spacing:0"> pts</span></div>
+<div class="tnum" style="margin-top:10px;font-weight:600;font-size:clamp(56px,7vw,88px);line-height:1;letter-spacing:-0.04em"><span class="pending" data-pending style="display:inline-block;padding:8px 20px;border-radius:999px;border:1px dashed #3A3A3C;font-family:'Geist Mono',monospace;font-size:14px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:#8E8E93;vertical-align:middle">pending</span></div>
 </div>
 <div style="flex:1 1 300px;min-width:0;background:#0E0E10;border:1px solid #1F1F22;border-radius:24px;padding:28px">
 <div style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:0.12em;color:#8E8E93">HALLUCINATIONS CUT</div>
-<div class="tnum" style="margin-top:10px;font-weight:600;font-size:clamp(56px,7vw,88px);line-height:1;letter-spacing:-0.04em;color:#5EEAD4">22<span style="font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:#636366"> → </span>6<span style="font-size:.4em;color:#A1A1A6;letter-spacing:0">%</span></div>
+<div class="tnum" style="margin-top:10px;font-weight:600;font-size:clamp(56px,7vw,88px);line-height:1;letter-spacing:-0.04em;color:#5EEAD4"><span class="pending" data-pending style="display:inline-block;padding:8px 20px;border-radius:999px;border:1px dashed #3A3A3C;font-family:'Geist Mono',monospace;font-size:14px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:#8E8E93;vertical-align:middle">pending</span></div>
 </div>
 <div style="flex:1 1 300px;min-width:0;background:#0E0E10;border:1px solid #1F1F22;border-radius:24px;padding:28px">
 <div style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:0.12em;color:#8E8E93">TEST SET</div>
-<div class="tnum" style="margin-top:10px;font-weight:600;font-size:clamp(56px,7vw,88px);line-height:1;letter-spacing:-0.04em">100<span style="font-size:.4em;color:#A1A1A6;letter-spacing:0"> questions</span></div>
+<div class="tnum" style="margin-top:10px;font-weight:600;font-size:clamp(56px,7vw,88px);line-height:1;letter-spacing:-0.04em"><span class="pending" data-pending style="display:inline-block;padding:8px 20px;border-radius:999px;border:1px dashed #3A3A3C;font-family:'Geist Mono',monospace;font-size:14px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:#8E8E93;vertical-align:middle">pending</span></div>
 <div style="margin-top:8px;font-family:'Tiro Devanagari Hindi',serif;font-style:italic;font-size:17px;color:#A1A1A6">हिन्दी · English · Hinglish</div>
 </div>
 </div>
@@ -434,16 +434,16 @@ Vision · Language · Retrieval
 <div><div style="font-weight:600;font-size:20px;letter-spacing:-0.02em">Keyword only</div><div style="margin-top:2px;font-family:'Geist Mono',monospace;font-size:12px;color:#8E8E93">BM25</div></div>
 </div>
 <div>
-<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px"><span style="font-family:'Geist Mono',monospace;color:#A1A1A6;letter-spacing:0.04em">RECALL@5</span><span class="tnum" style="font-weight:600;font-size:18px;color:#8E8E93">58%</span></div>
-<div style="margin-top:8px;height:8px;border-radius:4px;background:#1C1C1E;overflow:hidden"><div class="ebar" style="height:8px;border-radius:4px;width:58%;background:#8E8E93;animation-delay:0.0s"></div></div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px"><span style="font-family:'Geist Mono',monospace;color:#A1A1A6;letter-spacing:0.04em">RECALL@5</span><span class="tnum pending" data-pending style="font-family:'Geist Mono',monospace;font-size:11px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:#636366">pending</span></div>
+<div style="margin-top:8px;height:8px;border-radius:4px;background:#1C1C1E;overflow:hidden"><div class="ebar" style="height:8px;border-radius:4px;width:0%;background:#8E8E93;animation-delay:0.0s"></div></div>
 </div>
 <div>
-<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px"><span style="font-family:'Geist Mono',monospace;color:#A1A1A6;letter-spacing:0.04em">FAITHFULNESS</span><span class="tnum" style="font-weight:600;font-size:18px;color:#8E8E93">0.71</span></div>
-<div style="margin-top:8px;height:8px;border-radius:4px;background:#1C1C1E;overflow:hidden"><div class="ebar" style="height:8px;border-radius:4px;width:71%;background:#8E8E93;animation-delay:0.1s"></div></div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px"><span style="font-family:'Geist Mono',monospace;color:#A1A1A6;letter-spacing:0.04em">FAITHFULNESS</span><span class="tnum pending" data-pending style="font-family:'Geist Mono',monospace;font-size:11px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:#636366">pending</span></div>
+<div style="margin-top:8px;height:8px;border-radius:4px;background:#1C1C1E;overflow:hidden"><div class="ebar" style="height:8px;border-radius:4px;width:0%;background:#8E8E93;animation-delay:0.1s"></div></div>
 </div>
 <div>
-<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px"><span style="font-family:'Geist Mono',monospace;color:#A1A1A6;letter-spacing:0.04em">HALLUCINATION <span style="color:#636366">lower is better</span></span><span class="tnum" style="font-weight:600;font-size:18px;color:#8E8E93">22%</span></div>
-<div style="margin-top:8px;height:8px;border-radius:4px;background:#1C1C1E;overflow:hidden"><div class="ebar" style="height:8px;border-radius:4px;width:66%;background:#8E8E93;animation-delay:0.2s"></div></div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px"><span style="font-family:'Geist Mono',monospace;color:#A1A1A6;letter-spacing:0.04em">HALLUCINATION <span style="color:#636366">lower is better</span></span><span class="tnum pending" data-pending style="font-family:'Geist Mono',monospace;font-size:11px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:#636366">pending</span></div>
+<div style="margin-top:8px;height:8px;border-radius:4px;background:#1C1C1E;overflow:hidden"><div class="ebar" style="height:8px;border-radius:4px;width:0%;background:#8E8E93;animation-delay:0.2s"></div></div>
 </div>
 </div>
 <div class="tile reveal" style="flex:1 1 230px;min-width:0;background:#0E0E10;border:1px solid #1F1F22;border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:18px">
@@ -451,16 +451,16 @@ Vision · Language · Retrieval
 <div><div style="font-weight:600;font-size:20px;letter-spacing:-0.02em">Dense embeddings</div><div style="margin-top:2px;font-family:'Geist Mono',monospace;font-size:12px;color:#8E8E93">multilingual-E5</div></div>
 </div>
 <div>
-<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px"><span style="font-family:'Geist Mono',monospace;color:#A1A1A6;letter-spacing:0.04em">RECALL@5</span><span class="tnum" style="font-weight:600;font-size:18px;color:#8E8E93">69%</span></div>
-<div style="margin-top:8px;height:8px;border-radius:4px;background:#1C1C1E;overflow:hidden"><div class="ebar" style="height:8px;border-radius:4px;width:69%;background:#8E8E93;animation-delay:0.1s"></div></div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px"><span style="font-family:'Geist Mono',monospace;color:#A1A1A6;letter-spacing:0.04em">RECALL@5</span><span class="tnum pending" data-pending style="font-family:'Geist Mono',monospace;font-size:11px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:#636366">pending</span></div>
+<div style="margin-top:8px;height:8px;border-radius:4px;background:#1C1C1E;overflow:hidden"><div class="ebar" style="height:8px;border-radius:4px;width:0%;background:#8E8E93;animation-delay:0.1s"></div></div>
 </div>
 <div>
-<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px"><span style="font-family:'Geist Mono',monospace;color:#A1A1A6;letter-spacing:0.04em">FAITHFULNESS</span><span class="tnum" style="font-weight:600;font-size:18px;color:#8E8E93">0.78</span></div>
-<div style="margin-top:8px;height:8px;border-radius:4px;background:#1C1C1E;overflow:hidden"><div class="ebar" style="height:8px;border-radius:4px;width:78%;background:#8E8E93;animation-delay:0.2s"></div></div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px"><span style="font-family:'Geist Mono',monospace;color:#A1A1A6;letter-spacing:0.04em">FAITHFULNESS</span><span class="tnum pending" data-pending style="font-family:'Geist Mono',monospace;font-size:11px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:#636366">pending</span></div>
+<div style="margin-top:8px;height:8px;border-radius:4px;background:#1C1C1E;overflow:hidden"><div class="ebar" style="height:8px;border-radius:4px;width:0%;background:#8E8E93;animation-delay:0.2s"></div></div>
 </div>
 <div>
-<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px"><span style="font-family:'Geist Mono',monospace;color:#A1A1A6;letter-spacing:0.04em">HALLUCINATION <span style="color:#636366">lower is better</span></span><span class="tnum" style="font-weight:600;font-size:18px;color:#8E8E93">15%</span></div>
-<div style="margin-top:8px;height:8px;border-radius:4px;background:#1C1C1E;overflow:hidden"><div class="ebar" style="height:8px;border-radius:4px;width:45%;background:#8E8E93;animation-delay:0.30000000000000004s"></div></div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px"><span style="font-family:'Geist Mono',monospace;color:#A1A1A6;letter-spacing:0.04em">HALLUCINATION <span style="color:#636366">lower is better</span></span><span class="tnum pending" data-pending style="font-family:'Geist Mono',monospace;font-size:11px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:#636366">pending</span></div>
+<div style="margin-top:8px;height:8px;border-radius:4px;background:#1C1C1E;overflow:hidden"><div class="ebar" style="height:8px;border-radius:4px;width:0%;background:#8E8E93;animation-delay:0.30000000000000004s"></div></div>
 </div>
 </div>
 <div class="tile reveal" style="flex:1 1 230px;min-width:0;background:#0E0E10;border:1px solid #1F1F22;border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:18px">
@@ -468,37 +468,37 @@ Vision · Language · Retrieval
 <div><div style="font-weight:600;font-size:20px;letter-spacing:-0.02em">Hybrid</div><div style="margin-top:2px;font-family:'Geist Mono',monospace;font-size:12px;color:#8E8E93">BM25 + dense</div></div>
 </div>
 <div>
-<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px"><span style="font-family:'Geist Mono',monospace;color:#A1A1A6;letter-spacing:0.04em">RECALL@5</span><span class="tnum" style="font-weight:600;font-size:18px;color:#8E8E93">78%</span></div>
-<div style="margin-top:8px;height:8px;border-radius:4px;background:#1C1C1E;overflow:hidden"><div class="ebar" style="height:8px;border-radius:4px;width:78%;background:#8E8E93;animation-delay:0.2s"></div></div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px"><span style="font-family:'Geist Mono',monospace;color:#A1A1A6;letter-spacing:0.04em">RECALL@5</span><span class="tnum pending" data-pending style="font-family:'Geist Mono',monospace;font-size:11px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:#636366">pending</span></div>
+<div style="margin-top:8px;height:8px;border-radius:4px;background:#1C1C1E;overflow:hidden"><div class="ebar" style="height:8px;border-radius:4px;width:0%;background:#8E8E93;animation-delay:0.2s"></div></div>
 </div>
 <div>
-<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px"><span style="font-family:'Geist Mono',monospace;color:#A1A1A6;letter-spacing:0.04em">FAITHFULNESS</span><span class="tnum" style="font-weight:600;font-size:18px;color:#8E8E93">0.83</span></div>
-<div style="margin-top:8px;height:8px;border-radius:4px;background:#1C1C1E;overflow:hidden"><div class="ebar" style="height:8px;border-radius:4px;width:83%;background:#8E8E93;animation-delay:0.30000000000000004s"></div></div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px"><span style="font-family:'Geist Mono',monospace;color:#A1A1A6;letter-spacing:0.04em">FAITHFULNESS</span><span class="tnum pending" data-pending style="font-family:'Geist Mono',monospace;font-size:11px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:#636366">pending</span></div>
+<div style="margin-top:8px;height:8px;border-radius:4px;background:#1C1C1E;overflow:hidden"><div class="ebar" style="height:8px;border-radius:4px;width:0%;background:#8E8E93;animation-delay:0.30000000000000004s"></div></div>
 </div>
 <div>
-<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px"><span style="font-family:'Geist Mono',monospace;color:#A1A1A6;letter-spacing:0.04em">HALLUCINATION <span style="color:#636366">lower is better</span></span><span class="tnum" style="font-weight:600;font-size:18px;color:#8E8E93">11%</span></div>
-<div style="margin-top:8px;height:8px;border-radius:4px;background:#1C1C1E;overflow:hidden"><div class="ebar" style="height:8px;border-radius:4px;width:33%;background:#8E8E93;animation-delay:0.4s"></div></div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px"><span style="font-family:'Geist Mono',monospace;color:#A1A1A6;letter-spacing:0.04em">HALLUCINATION <span style="color:#636366">lower is better</span></span><span class="tnum pending" data-pending style="font-family:'Geist Mono',monospace;font-size:11px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:#636366">pending</span></div>
+<div style="margin-top:8px;height:8px;border-radius:4px;background:#1C1C1E;overflow:hidden"><div class="ebar" style="height:8px;border-radius:4px;width:0%;background:#8E8E93;animation-delay:0.4s"></div></div>
 </div>
 </div>
 <div class="tile reveal glow" style="flex:1 1 230px;min-width:0;background:#0E0E10;border:1px solid var(--accent);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:18px">
 <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
-<div><div style="font-weight:600;font-size:20px;letter-spacing:-0.02em">Hybrid + reranker</div><div style="margin-top:2px;font-family:'Geist Mono',monospace;font-size:12px;color:#8E8E93">bge-reranker</div></div><span class="pulse" style="font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:0.12em;padding:4px 10px;border-radius:999px;background:var(--accent);color:#1A1204">BEST</span>
+<div><div style="font-weight:600;font-size:20px;letter-spacing:-0.02em">Hybrid + reranker</div><div style="margin-top:2px;font-family:'Geist Mono',monospace;font-size:12px;color:#8E8E93">bge-reranker</div></div><span class="pulse" style="font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:0.12em;padding:4px 10px;border-radius:999px;background:var(--accent);color:#1A1204">PENDING</span>
 </div>
 <div>
-<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px"><span style="font-family:'Geist Mono',monospace;color:#A1A1A6;letter-spacing:0.04em">RECALL@5</span><span class="tnum" style="font-weight:600;font-size:18px;color:var(--accent)">87%</span></div>
-<div style="margin-top:8px;height:8px;border-radius:4px;background:#1C1C1E;overflow:hidden"><div class="ebar" style="height:8px;border-radius:4px;width:87%;background:var(--accent);animation-delay:0.30000000000000004s"></div></div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px"><span style="font-family:'Geist Mono',monospace;color:#A1A1A6;letter-spacing:0.04em">RECALL@5</span><span class="tnum pending" data-pending style="font-family:'Geist Mono',monospace;font-size:11px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:#636366">pending</span></div>
+<div style="margin-top:8px;height:8px;border-radius:4px;background:#1C1C1E;overflow:hidden"><div class="ebar" style="height:8px;border-radius:4px;width:0%;background:var(--accent);animation-delay:0.30000000000000004s"></div></div>
 </div>
 <div>
-<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px"><span style="font-family:'Geist Mono',monospace;color:#A1A1A6;letter-spacing:0.04em">FAITHFULNESS</span><span class="tnum" style="font-weight:600;font-size:18px;color:var(--accent)">0.91</span></div>
-<div style="margin-top:8px;height:8px;border-radius:4px;background:#1C1C1E;overflow:hidden"><div class="ebar" style="height:8px;border-radius:4px;width:91%;background:var(--accent);animation-delay:0.4s"></div></div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px"><span style="font-family:'Geist Mono',monospace;color:#A1A1A6;letter-spacing:0.04em">FAITHFULNESS</span><span class="tnum pending" data-pending style="font-family:'Geist Mono',monospace;font-size:11px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:#636366">pending</span></div>
+<div style="margin-top:8px;height:8px;border-radius:4px;background:#1C1C1E;overflow:hidden"><div class="ebar" style="height:8px;border-radius:4px;width:0%;background:var(--accent);animation-delay:0.4s"></div></div>
 </div>
 <div>
-<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px"><span style="font-family:'Geist Mono',monospace;color:#A1A1A6;letter-spacing:0.04em">HALLUCINATION <span style="color:#636366">lower is better</span></span><span class="tnum" style="font-weight:600;font-size:18px;color:#5EEAD4">6%</span></div>
-<div style="margin-top:8px;height:8px;border-radius:4px;background:#1C1C1E;overflow:hidden"><div class="ebar" style="height:8px;border-radius:4px;width:18%;background:#5EEAD4;animation-delay:0.5s"></div></div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px"><span style="font-family:'Geist Mono',monospace;color:#A1A1A6;letter-spacing:0.04em">HALLUCINATION <span style="color:#636366">lower is better</span></span><span class="tnum pending" data-pending style="font-family:'Geist Mono',monospace;font-size:11px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:#636366">pending</span></div>
+<div style="margin-top:8px;height:8px;border-radius:4px;background:#1C1C1E;overflow:hidden"><div class="ebar" style="height:8px;border-radius:4px;width:0%;background:#5EEAD4;animation-delay:0.5s"></div></div>
 </div>
 </div>
 </div>
-<div style="margin-top:18px;display:flex;align-items:center;gap:10px;font-family:'Geist Mono',monospace;font-size:11px;color:#8E8E93"><span style="width:6px;height:6px;border-radius:50%;background:#636366;display:inline-block"></span>Example figures for layout. Replace with your own test-set results.</div>
+<div style="margin-top:18px;display:flex;align-items:center;gap:10px;font-family:'Geist Mono',monospace;font-size:11px;color:#8E8E93"><span style="width:6px;height:6px;border-radius:50%;background:#636366;display:inline-block"></span>Pending: no figures are shown until the Phase 6 evaluation has produced them.</div>
 </div>
 </section>
 
@@ -655,7 +655,7 @@ Vision · Language · Retrieval
 <footer style="border-top:1px solid #1F1F22">
 <div style="max-width:1080px;margin:0 auto;padding:28px 24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;color:#8E8E93;font-size:13px">
 <span>Drishti · Final year project · Computational Linguistics and NLP</span>
-<span>[Team names] · [College name] · [Year]</span>
+<span style="text-align:right">Shubham Sengar (23CSU408) · Avijal Lakhera (23CSU412) · Ritik Yadav (23CSU422)<br>The NorthCap University · 4th Year, Semester 7 · 2026</span>
 </div>
 </footer>
 
