@@ -59,7 +59,11 @@ class Settings(BaseSettings):
     pdf_dpi: int = Field(200, ge=72, le=600)
     max_image_side: int = Field(2200, ge=512)
     ocr_langs: str = "hi,en"
-    layout_gap_factor: float = Field(1.0, gt=0)
+    layout_gap_factor: float = Field(1.0, gt=0)   # upper bound on the paragraph-break gap, x median line-box height
+    # A gap this far (x median line-box height) above the page's own within-paragraph line gap starts a new
+    # region. Found in Phase 7: dense letters have ~0px between lines and ~25px between paragraphs, which the
+    # old fixed 1.0 x line-box-height limit (42px) never split, fusing whole pages into one region.
+    layout_para_margin: float = Field(0.35, gt=0)
     preload_models: bool = True
 
     # NLP: "latin" converts Devanagari digits (१२००) to Latin (1200); "keep" leaves them.

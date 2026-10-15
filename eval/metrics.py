@@ -54,6 +54,17 @@ def first_hit_rank(hits: list[dict], golds: list[dict]) -> int | None:
     return None
 
 
+def first_text_rank(hits: list[dict], keys: list[str]) -> int | None:
+    """1-based rank of the first retrieved chunk whose TEXT contains the answer's key facts (see answer_has_keys),
+    regardless of its box. A granularity-independent companion to the box-based rank: when a layout change makes boxes
+    tighter (or chunks smaller), the box rank gets stricter for a reason that has nothing to do with retrieval quality,
+    while "is the evidence in the retrieved text" does not change. Lenient where a key number also occurs elsewhere."""
+    for i, h in enumerate(hits, start=1):
+        if answer_has_keys(h["chunk"]["text"], keys):
+            return i
+    return None
+
+
 def recall_at(ranks: list[int | None], k: int) -> float:
     return sum(1 for r in ranks if r is not None and r <= k) / len(ranks) if ranks else 0.0
 

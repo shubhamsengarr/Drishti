@@ -83,14 +83,15 @@ def build_regions(boxes: list[OCRBox], page: int, page_size: tuple[int, int]) ->
         y0 = min(ln.y0 for ln in grp)
         y1 = max(ln.y1 for ln in grp)
         confs = [c.conf for ln in grp for c in ln.cells]
-        regions.append({
+        region = {
             "id": f"p{page}_r{idx:03d}",
             "page": page,
             "type": rtype,
             "text": text,
             "bbox": [round(x0 / w, 4), round(y0 / h, 4), round(x1 / w, 4), round(y1 / h, 4)],
             "conf": round(sum(confs) / len(confs), 4),
-        })
+        }
+        regions.append(region)
     return regions
 
 
@@ -153,8 +154,29 @@ def _mark_table_lines(lines: list[_Line], page_w: float) -> None:
                 break
 
 
+MIN_GAPS_FOR_ADAPTIVE = 8      # below this the page has too few line pairs to estimate its own spacing
+WITHIN_PARAGRAPH_SHARE = 0.6   # the smallest 60% of gaps are taken as "lines inside a paragraph"
+
+
+def paragraph_gap_limit(lines: list[_Line], median_h: float) -> float:
+    """Gap (px) above which two consecutive lines belong to different regions.
+
+    The old rule was a fixed fraction of the median line-box height. OCR boxes are taller than the glyphs, so for
+    single-spaced prose that limit (42px on a 200dpi page) is larger than a normal paragraph gap (~25px) and whole
+    pages fused into one region. Now the page's OWN within-paragraph gap is estimated (median of the smallest 60%
+    of gaps between non-table lines) and a paragraph break is a gap clearly above it. Never more lenient than the
+    fixed limit; falls back to it when there are too few lines to estimate."""
+    s = get_settings()
+    fixed = s.layout_gap_factor * median_h
+    gaps = sorted(b.y0 - a.y1 for a, b in zip(lines, lines[1:]) if not a.table_like and not b.table_like)
+    if len(gaps) < MIN_GAPS_FOR_ADAPTIVE:
+        return fixed
+    within = gaps[: max(3, int(len(gaps) * WITHIN_PARAGRAPH_SHARE))]
+    return min(fixed, statistics.median(within) + s.layout_para_margin * median_h)
+
+
 def _cluster(lines: list[_Line], median_h: float) -> list[list[_Line]]:
-    gap_limit = get_settings().layout_gap_factor * median_h
+    gap_limit = paragraph_gap_limit(lines, median_h)
     groups: list[list[_Line]] = []
     for ln in lines:
         if groups:

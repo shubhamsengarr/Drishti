@@ -35,10 +35,11 @@ b { font-weight: bold; }
 @dataclass
 class Block:
     id: str
-    kind: str                       # h1 | h1hi | h2 | p | hdr | row
+    kind: str                       # h1 | h1hi | h2 | p | prose | letterhead | hdr | row | pagebreak
     text: str = ""                  # for non-table blocks
-    cells: tuple[str, ...] = ()     # for table blocks
+    cells: tuple[str, ...] = ()     # for table blocks (letterhead: the tagline)
     rect: tuple[float, float, float, float] = (0, 0, 0, 0)   # filled in by layout (pt)
+    page: int = 1                   # filled in by layout
 
 
 @dataclass
@@ -48,45 +49,89 @@ class Doc:
     blocks: list[Block]
     cols: list[tuple[float, float]] = field(default_factory=list)   # x-ranges of table columns (pt)
     seed: int = 0
+    family: str = "notice"          # notice (short structured blocks) | prose (dense paragraphs)
+
+    @property
+    def n_pages(self) -> int:
+        return max(b.page for b in self.blocks)
 
 
 def _p(i, text):  return Block(i, "p", text=text)
+def _prose(i, text): return Block(i, "prose", text=text)
+def _letterhead(i, name, tagline): return Block(i, "letterhead", text=name, cells=(tagline,))
+def _pagebreak(): return Block("pagebreak", "pagebreak")
 def _h1(i, text): return Block(i, "h1", text=text)
 def _h1hi(i, t):  return Block(i, "h1hi", text=t)
 def _h2(i, text): return Block(i, "h2", text=text)
+def _h3(i, text): return Block(i, "h3", text=text)   # left-aligned section heading
 def _hdr(i, *cells): return Block(i, "hdr", cells=cells)
 def _row(i, *cells): return Block(i, "row", cells=cells)
 
 
+PROSE_GAP = 8        # tight paragraph spacing, like a real letter
+_scratch: dict = {}
+
+
+def _measure_prose(text: str) -> float:
+    """Real rendered height (pt) of a dense paragraph, measured with the same HTML engine that draws it.
+    (The notice-style "p" blocks keep their padded estimate so the original eight documents are unchanged.)"""
+    import fitz
+
+    if "page" not in _scratch:
+        doc = fitz.open()
+        _scratch.update(doc=doc, page=doc.new_page(width=PAGE_W, height=4000), arch=fitz.Archive(str(FONT_DIR)),
+                        css="@font-face { font-family: nirmala; src: url(Nirmala.ttc); }\n" + CSS, cache={})
+    if text not in _scratch["cache"]:
+        spare, _ = _scratch["page"].insert_htmlbox(fitz.Rect(0, 0, X1 - X0, 3900), f'<div>{_html.escape(text)}</div>',
+                                                   css=_scratch["css"], archive=_scratch["arch"])
+        _scratch["cache"][text] = 3900 - spare + 3
+    return _scratch["cache"][text]
+
+
 def _height(b: Block) -> float:
-    if b.kind == "h1":
-        return 26
-    if b.kind == "h1hi":
+    if b.kind in ("h1", "h1hi"):
         return 26
     if b.kind == "h2":
         return 24
+    if b.kind == "h3":
+        return 20
     if b.kind in ("hdr", "row"):
         return ROW_H
+    if b.kind == "letterhead":
+        return 52
+    if b.kind == "prose":
+        return _measure_prose(b.text)
     lines = max(1, math.ceil(len(b.text) / 74))     # ~74 chars per 495pt line at 11pt (Hindi is the tighter case)
     return 15.5 * lines + 6
 
 
 def layout(doc: Doc) -> None:
-    """Stack blocks top to bottom and record each block's rectangle (pt)."""
+    """Stack blocks top to bottom (page by page) and record each block's rectangle (pt) and page."""
     y = 48.0
+    page = 1
     prev_kind = None
     for b in doc.blocks:
+        if b.kind == "pagebreak":
+            page += 1
+            y, prev_kind = 48.0, None
+            b.page, b.rect = page, (0, 0, 0, 0)
+            continue
         gap = ROW_GAP if (b.kind in ("hdr", "row") and prev_kind in ("hdr", "row")) else 9
         if b.kind == "h2":
             gap = 14
+        if b.kind == "h3":
+            gap = 12
+        if b.kind == "prose" and prev_kind == "prose":
+            gap = PROSE_GAP
         if prev_kind is None:
             gap = 0
         y += gap
         h = _height(b)
+        b.page = page
         b.rect = (X0, y, X1, y + h)
         y += h
         prev_kind = b.kind
-    assert y < PAGE_H - 36, f"{doc.id}: content overflows the page ({y:.0f}pt)"
+        assert y < PAGE_H - 36, f"{doc.id}: page {page} overflows ({y:.0f}pt)"
 
 
 # ------------------------------------------------------------------ the eight documents
@@ -229,6 +274,9 @@ DOCS: list[Doc] = [
                        "तिथियों में परिवर्तन संभव है; कृपया सूचना पट्ट देखें।"),
     ]),
 ]
+from eval.documents_prose import PROSE_DOCS  # noqa: E402  (dense-paragraph documents + their questions)
+
+DOCS = DOCS + PROSE_DOCS
 for _d in DOCS:
     layout(_d)
 DOC_BY_ID = {d.id: d for d in DOCS}
@@ -345,52 +393,76 @@ UNANSWERABLE = [
 LANGS = ("en", "hi", "hinglish")
 
 
+from eval.documents_prose import FACTS_PROSE, UNANSWERABLE_PROSE  # noqa: E402
+
+
 def norm_rect(rect) -> list[float]:
     x0, y0, x1, y1 = rect
     return [round(x0 / PAGE_W, 4), round(y0 / PAGE_H, 4), round(x1 / PAGE_W, 4), round(y1 / PAGE_H, 4)]
 
 
 # ------------------------------------------------------------------ rendering
-def render_doc(doc: Doc):
-    """-> PIL image of the degraded 'scan' (200dpi A4)."""
+def render_pages(doc: Doc) -> list:
+    """-> list of PIL images, one degraded 'scan' (200dpi A4) per page."""
     import fitz  # PyMuPDF
     from PIL import Image, ImageFilter
 
     arch = fitz.Archive(str(FONT_DIR))
     css = "@font-face { font-family: nirmala; src: url(Nirmala.ttc); }\n" + CSS
     pdf = fitz.open()
-    page = pdf.new_page(width=PAGE_W, height=PAGE_H)
+    for _ in range(doc.n_pages):
+        pdf.new_page(width=PAGE_W, height=PAGE_H)      # fetched by index below: PyMuPDF orphans earlier page objects
+    esc = _html.escape
 
-    def box(rect, inner, style=""):
+    def box(page, rect, inner, style=""):
         spare, scale = page.insert_htmlbox(fitz.Rect(*rect), f'<div style="{style}">{inner}</div>', css=css, archive=arch)
         if spare < 0:
             raise RuntimeError(f"{doc.id}: text does not fit its box {rect} ({inner[:40]!r})")
-        return scale
 
-    esc = _html.escape
     for b in doc.blocks:
+        if b.kind == "pagebreak":
+            continue
+        page = pdf[b.page - 1]
         x0, y0, x1, y1 = b.rect
         if b.kind == "h1":
-            box(b.rect, esc(b.text), "text-align:center;font-size:15pt;font-weight:bold")
+            box(page, b.rect, esc(b.text), "text-align:center;font-size:15pt;font-weight:bold")
         elif b.kind == "h1hi":
-            box(b.rect, esc(b.text), "text-align:center;font-size:14pt;font-weight:bold")
+            box(page, b.rect, esc(b.text), "text-align:center;font-size:14pt;font-weight:bold")
         elif b.kind == "h2":
-            box(b.rect, esc(b.text), "text-align:center;font-size:12pt;font-weight:bold")
-        elif b.kind == "p":
-            box(b.rect, esc(b.text))
+            box(page, b.rect, esc(b.text), "text-align:center;font-size:12pt;font-weight:bold")
+        elif b.kind == "h3":
+            box(page, b.rect, esc(b.text), "font-size:11.5pt;font-weight:bold")
+        elif b.kind in ("p", "prose"):
+            box(page, b.rect, esc(b.text))
+        elif b.kind == "letterhead":
+            h = y1 - y0
+            page.draw_rect(fitz.Rect(x0, y0, x0 + h, y0 + h), color=None, fill=(0.12, 0.23, 0.54))      # logo mark
+            box(page, (x0 + 5, y0 + 9, x0 + h - 5, y0 + h - 2), esc(b.text[0]), "color:#ffffff;font-size:24pt;text-align:center")
+            box(page, (x0 + h + 14, y0 + 1, x1, y0 + 31), esc(b.text), "font-size:19pt;color:#1F3A8A")
+            box(page, (x0 + h + 14, y0 + 32, x1, y1), esc(b.cells[0]), "font-size:10pt;color:#555")
+            page.draw_line((x0, y1 + 5), (x1, y1 + 5), color=(0.6, 0.6, 0.6), width=0.8)
         else:  # hdr / row: one box per cell, columns fixed per document
             weight = "font-weight:bold;font-size:10pt;color:#333" if b.kind == "hdr" else "font-size:10.5pt"
             for (cx0, cx1), cell in zip(doc.cols, b.cells):
-                box((cx0, y0, cx1, y1), esc(cell), weight)
-    pix = page.get_pixmap(matrix=fitz.Matrix(200 / 72, 200 / 72), alpha=False)
-    img = Image.open(io.BytesIO(pix.tobytes("png"))).convert("RGB")
-    # scanned look: slight rotation, blur, noise (seeded -> deterministic)
-    rnd = random.Random(doc.seed)
-    img = img.rotate(rnd.uniform(-0.3, 0.3), resample=Image.BICUBIC, fillcolor=(244, 241, 234))
-    img = img.filter(ImageFilter.GaussianBlur(0.6))
-    px = img.load()
-    for _ in range(img.width * img.height // 400):
-        x, y = rnd.randrange(img.width), rnd.randrange(img.height)
-        v = rnd.randint(150, 230)
-        px[x, y] = (v, v, v)
-    return img
+                box(page, (cx0, y0, cx1, y1), esc(cell), weight)
+
+    out = []
+    for n in range(doc.n_pages):
+        pix = pdf[n].get_pixmap(matrix=fitz.Matrix(200 / 72, 200 / 72), alpha=False)
+        img = Image.open(io.BytesIO(pix.tobytes("png"))).convert("RGB")
+        # scanned look: slight rotation, blur, noise (seeded -> deterministic)
+        rnd = random.Random(doc.seed + n)
+        img = img.rotate(rnd.uniform(-0.3, 0.3), resample=Image.BICUBIC, fillcolor=(244, 241, 234))
+        img = img.filter(ImageFilter.GaussianBlur(0.6))
+        px = img.load()
+        for _ in range(img.width * img.height // 400):
+            x, y = rnd.randrange(img.width), rnd.randrange(img.height)
+            v = rnd.randint(150, 230)
+            px[x, y] = (v, v, v)
+        out.append(img)
+    return out
+
+
+def render_doc(doc: Doc):
+    """First page only (the single-page notices)."""
+    return render_pages(doc)[0]
