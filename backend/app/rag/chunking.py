@@ -24,6 +24,7 @@ from __future__ import annotations
 import re
 
 from ..config import get_settings
+from .quality import chunk_ocr_conf
 from ..nlp.clean import CELL_SEP
 
 # split after . ? ! । when whitespace follows; abbreviations are re-glued in _sentences()
@@ -37,7 +38,8 @@ def build_chunks(payload: dict, max_chars: int | None = None) -> list[dict]:
     drafts: list[dict] = []
     for unit in _units(payload["regions"]):
         drafts.extend(_unit_chunks(unit, max_chars))
-    return [{"id": f"{doc_id}_c{i:03d}", "doc_id": doc_id, **d} for i, d in enumerate(drafts)]
+    by_id = {r["id"]: r for r in payload["regions"]}
+    return [{"id": f"{doc_id}_c{i:03d}", "doc_id": doc_id, **d, "ocr_conf": chunk_ocr_conf(d, by_id)} for i, d in enumerate(drafts)]
 
 
 # ------------------------------------------------------------------ grouping regions -> units

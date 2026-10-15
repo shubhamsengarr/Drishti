@@ -223,6 +223,81 @@ What happened, from the stored regions and answers (diagnosis only; nothing was 
 - **Gap against the synthetic numbers:** 25% answerable accuracy here against 86.8% on the synthetic set and 77.8% on the earlier clean real documents. Three documents is far too few to tune on; the reading-order and handwriting findings are the actionable part, and they are limitations of this version.
 
 
+## Phase 10: confident wrong answers on skewed or garbled OCR
+
+**The failure (Phase 8b).** On skewed phone photos the OCR text was reordered or garbled, and because the reranker scores topical relevance, not legibility, the junk still scored above the refusal threshold and was quoted with a correct citation. Two independent defences were added; neither touches retrieval, the reranker or the -3.5 threshold.
+
+### 1. In-plane deskew (backend/app/cv/deskew.py)
+
+Rotation only: the page is binarised with a local threshold and rotated through a grid of angles, and the angle at which the row sums are sharpest is the text-line angle. It is applied only when the tilt is at least 0.75 degrees and the rotated page is clearly sharper, so flat scans are never touched. Perspective (keystone) is not corrected.
+
+Pages whose only defect is a known tilt (the ten single-page evaluation documents, rotated; reading order against the text the generator drew):
+
+| Tilt | Adjacent-pair recall (off -> on) | Word-order LCS (off -> on) | Word recall (off -> on) | Mean correction applied |
+|---|---:|---:|---:|---:|
+| 0 (control) | 0.963 -> 0.963 | 0.980 -> 0.980 | 0.989 -> 0.989 | +0.00 |
+| -6 degrees | 0.697 -> 0.959 | 0.550 -> 0.977 | 0.986 -> 0.987 | +6.04 |
+| -3 degrees | 0.879 -> 0.962 | 0.776 -> 0.977 | 0.986 -> 0.988 | +3.03 |
+| +3 degrees | 0.899 -> 0.960 | 0.810 -> 0.977 | 0.988 -> 0.987 | -2.97 |
+| +6 degrees | 0.745 -> 0.959 | 0.567 -> 0.976 | 0.988 -> 0.988 | -5.97 |
+
+On pure in-plane tilt it restores reading order completely (LCS 0.55 -> 0.98 at 6 degrees) and leaves an untilted page byte-for-byte alone. On the real photographs, where tilt is mixed with perspective and handwriting, the result is mixed:
+
+| Photo | Angle found | Pair recall | LCS | Word recall | Regions |
+|---|---:|---:|---:|---:|---:|
+| phone_lab | +0.00 | 0.841 -> 0.841 | 0.827 -> 0.827 | 0.990 -> 0.990 | 26 -> 26 |
+| phone_vakalatnama | -4.70 | 0.598 -> 0.634 | 0.602 -> 0.735 | 0.928 -> 0.867 | 16 -> 20 |
+| phone_whiteboard | +0.00 | 0.000 -> 0.000 | 0.037 -> 0.037 | 0.333 -> 0.333 | 2 -> 2 |
+
+The three clean real documents (letter scan, screenshot, infographic) had no measurable tilt and were not touched.
+
+### 2. OCR-quality gate on the top passage (backend/app/rag/quality.py)
+
+A question is refused, with no LLM call, when the top retrieved passage has an OCR confidence below 0.30 or a garble ratio of at least 0.20 (share of tokens that mix Devanagari with Latin letters, Latin letters with Devanagari digits, bury a single digit in a word, or contain stray symbols; a lone logo-mark glyph such as "$" and e-mail addresses are exempt). Route: refused_low_ocr_quality.
+
+**What the evidence says about the signals (this is why the confidence limit is so low):**
+
+- EasyOCR confidence is a weak legibility signal. Over answered questions its AUC for separating correct from wrong is only 0.60 pooled (0.90 on the single synthetic wrong answer), because the OCR is as confident about junk as about text: the garbled lab-sheet roll number and group chunk has a confidence of 0.65 and a garble ratio of 0.09, while the legible passages' median is 0.60.
+- A first limit of 0.40, fitted to the original 112 correct answers (lowest 0.41), would have refused 6 of 96 legible training positives ("In case of fire use the exit near Room 204...", rerank score +4.96): lines with digits and the rupee sign read at 0.32-0.36. Over all 261 answer-bearing passages in the training, validation and evaluation documents the lowest legible confidence is 0.32, so the limit was set at 0.30.
+- Cost of the gate as shipped: 0 of 112 correctly answered synthetic questions, 0 of 96 training positives and 0 correct real-document answers would be refused.
+- Benefit: it catches 2 of the 6 wrong or hallucinated answers the Phase 8b configuration produced (phone_lab: What is the name of the student?; photo_b: What is the registration number of the gaushala?: the circular stamp read as "Reg8xo" (confidence 0.22, garble ratio 0.25) and the handwritten name read as "Snb2nimm S6^/" (garble ratio 0.33)). It cannot catch the others: the roll number and group (junk that is 1 token in 11 of a longer chunk) and a misread e-mail look like normal text to both measures.
+
+### 3. The Phase 8b real-document evaluation, re-run (same photos, same questions, live server)
+
+| Document | Phase 8b behaviour | + deskew | + deskew + quality gate |
+|---|---:|---:|---:|
+| photo_a | 5/6 correct, 1 bad, 3/3 refused | 5/6 correct, 1 bad, 3/3 refused | 5/6 correct, 1 bad, 3/3 refused |
+| photo_b | 3/6 correct, 1 bad, 3/3 refused | 3/6 correct, 2 bad, 2/3 refused | 3/6 correct, 1 bad, 2/3 refused |
+| photo_c | 6/6 correct, 0 bad, 3/3 refused | 6/6 correct, 0 bad, 3/3 refused | 6/6 correct, 0 bad, 3/3 refused |
+| phone_lab | 0/6 correct, 3 bad, 3/3 refused | 0/6 correct, 3 bad, 3/3 refused | 0/6 correct, 2 bad, 3/3 refused |
+| phone_vakalatnama | 4/6 correct, 1 bad, 3/3 refused | 1/6 correct, 0 bad, 3/3 refused | 1/6 correct, 0 bad, 3/3 refused |
+| phone_whiteboard | 0/4 correct, 0 bad, 3/3 refused | 0/4 correct, 0 bad, 3/3 refused | 0/4 correct, 0 bad, 3/3 refused |
+
+Totals over the six real documents: correct 18/34 -> 15/34; wrong or hallucinated answers 6 -> 4; unanswerable refused 18/18 -> 17/18. ("Bad" counts answers that are wrong plus unanswerable questions that were answered.)
+
+**Honest reading.**
+
+- **The lab sheet's garbled answers are only partly gone.** Its tilt is 0.6 degrees, below the 0.75 degree floor, so deskew leaves it alone: its wrong answers come from handwritten fields, not rotation. The quality gate now refuses the name question cleanly (it was answered with "Snb2nimm S6^/ 702"), but the roll number and the group are still answered with junk ("2 3c9750?", "classAtG mm..."), because the junk sits in a longer chunk and the OCR is as confident about it (0.65) as about real text. It is a handwriting limit, not a rotation one.
+- **Deskew helped the Vakalatnama's body text but cost its header answers.** The boilerplate paragraphs become readable and the order-sensitive LCS rises from 0.60 to 0.74, but the re-OCR of the rotated page dropped the "Enrol No." line and merged the contact lines differently, and 3 of the 4 previously correct answers became refusals (4/6 -> 1/6). On a single photo with perspective this is a net loss; deskew is on by default because it is a clear win for in-plane tilt (scanner and flat PDF scans) and a no-op on flat pages, and it can be turned off with DESKEW_ENABLED=false. More tilted real photographs are needed before trusting it on camera shots.
+- **One unanswerable question flips between runs for a reason unrelated to this phase.** "How many cows in total?" (photo_b) is refused in the baseline run and answered in the other two, although that page is untouched by deskew (no tilt found, identical regions): its passage scores 0.51, above the threshold, so the outcome rests on the LLM's own judgement, which is not deterministic. It was also answered in the original Phase 8b run. Treat the 18/18 -> 17/18 above as that noise, not as an effect of the changes.\n- **The gate is a narrow safety net, not a fix.** It stops two of the six bad answers and costs nothing measurable; it does not make the system safe on handwriting.
+- **Tested and not adopted: telling the LLM to refuse noisy text.** Adding a rule to the prompt ("if the text that would answer the question is OCR noise, reply not found") turned one hallucinated answer and one wrong lab answer into refusals and broke none of the 14 correct real-document answers, but it also turned one refusal into a wrong answer (net 6 bad outcomes -> 5) on 52 questions. It changes the prompt for every document, so adopting it means re-running the whole evaluation; it is left as a candidate.
+
+## Phase 10 part B: the reranker fine-tuning dataset (assembled, not trained on)
+
+Twenty-one new synthetic documents (16 train, 5 validation; split by document, so no document, fact or exact question crosses a split) plus two held-out test sets: the original eleven evaluation documents (with a terse form of each fact added) and the six real documents (kept local: they contain personal data). Pairs are made with the real pipeline; a positive is a chunk on the answer's box that contains the answer, a negative is a wrong chunk the current reranker ranks highest, or the top chunks for a question the document does not answer. In train and validation, shortened keyword-style variants of every question were generated and kept only if the current reranker scores them near the refusal threshold (-5 to -2), and negatives it already scores below -9 were pruned.
+
+| Split | Docs | Distinct facts | Queries | Pairs | Positive / negative | Near threshold (-5..-2) | Letterhead/stamp-noise chunks | Current reranker AUC | Positives below -3.5 / negatives above |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Train | 16 | 73 | 530 | 1195 | 341 / 854 | 210 (17.6%) | 89 | 0.825 | 109 / 85 |
+| Validation | 5 | 23 | 160 | 356 | 104 / 252 | 55 (15.4%) | 27 | 0.837 | 33 / 12 |
+| Held-out test (original 11 docs) | 11 | 41 | 182 | 710 | 164 / 546 | 115 (16.2%) | 4 | 0.935 | 31 / 53 |
+| Real test (6 real docs) | 6 | 23 | 41 | 151 | 31 / 120 | 20 (13.2%) | 8 | 0.782 | 14 / 8 |
+
+Train pairs by kind: {'positive': 341, 'hard_negative': 532, 'unanswerable_neg': 321, 'near_threshold_neg': 1}; by query form: {'en': 263, 'hi': 235, 'hinglish': 216, 'terse': 263, 'kw_en': 127, 'short_hinglish': 47, 'short_hi': 44}. Near-threshold share before this phase: about 5% of train. The current reranker already fails the new documents more than the old ones (AUC 0.825 on train against 0.935 on the original eleven), so there is headroom.
+
+Caveats: all training documents are synthetic and render with the same fonts and scan degradation as the test documents, so a gain on the held-out test is not evidence of a gain on photographs (the real test set exists for that); a few facts are skipped because the OCR lost their answer text; and the mined shortened queries were selected by the model being trained, so they over-represent its weak spots by design.
+
+
 ## What the numbers say
 
 1. **Hybrid + rerank has the best retrieval:** recall@5 98.4% versus 72.1% for BM25 (+26.4 points), 96.9% dense-only (+1.6) and 96.1% hybrid (+2.3); the right passage is ranked first 89.9% of the time (dense 81.4%, hybrid 81.4%, BM25 58.1%).

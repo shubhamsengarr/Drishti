@@ -6,6 +6,7 @@ import shutil
 import time
 from pathlib import Path
 
+from .cv.deskew import deskew_file
 from .cv.layout import build_regions
 from .cv.ocr import ocr_device, ocr_image
 from .cv.pdf_render import render_document
@@ -31,10 +32,11 @@ def process_document(src: Path, doc_id: str | None = None) -> dict:
     t1 = time.perf_counter()
     page_meta, regions = [], []
     for p in pages:
+        angle = deskew_file(p.path)      # in-plane rotation only; the page image served to the UI is the straightened one
         boxes, size = ocr_image(p.path)
         regions.extend(build_regions(boxes, p.page, size))
         page_meta.append({"page": p.page, "width": p.width, "height": p.height,
-                          "image": f"pages/{p.path.name}", "ocr_boxes": len(boxes)})
+                          "image": f"pages/{p.path.name}", "ocr_boxes": len(boxes), "deskew_deg": angle})
     t_ocr = time.perf_counter() - t1
 
     payload = {

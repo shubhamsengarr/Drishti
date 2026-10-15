@@ -62,6 +62,18 @@ class Settings(BaseSettings):
     # Phase 8: re-read digit-bearing lines with the English-only recognizer and adopt its NUMBERS where the two readings
     # differ only by a known confusion (rupee sign / comma / script of digits). See backend/app/cv/numeric.py.
     ocr_number_pass: bool = True
+    # Phase 10: in-plane deskew of each page image before OCR (rotation only, no perspective correction). See cv/deskew.py.
+    deskew_enabled: bool = True
+    deskew_max_deg: float = Field(15.0, gt=0)
+    deskew_min_deg: float = Field(0.75, ge=0)    # smaller tilts are left alone: a flat scan carries +-0.3, and rotating by 0.4 blurred a page enough to lose a number
+    deskew_min_gain: float = Field(1.05, gt=0)   # the rotated page must be at least this much sharper than the original
+    # Phase 10: refuse (no LLM call) when the TOP passage's text is not trustworthy, even if its rerank score clears the threshold.
+    # Both limits come from the measured distributions (eval/results/SUMMARY.md, Phase 10): ocr_conf_min sits just under the lowest
+    # confidence of any legible answer-bearing passage (0.32 over 261 of them; a first limit of 0.40, fitted to the original 112 correct
+    # answers, would have refused 6% of the new training positives); garble_ratio_max sits above every legible top passage (<= 0.04).
+    ocr_quality_gate: bool = True
+    ocr_conf_min: float = Field(0.30, ge=0, le=1)
+    garble_ratio_max: float = Field(0.20, gt=0, le=1)
     layout_gap_factor: float = Field(1.0, gt=0)   # upper bound on the paragraph-break gap, x median line-box height
     # A gap this far (x median line-box height) above the page's own within-paragraph line gap starts a new
     # region. Found in Phase 7: dense letters have ~0px between lines and ~25px between paragraphs, which the

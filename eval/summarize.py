@@ -372,6 +372,112 @@ def render(results: dict, details: list[dict]) -> str:
               "- **Gap against the synthetic numbers:** 25% answerable accuracy here against 86.8% on the synthetic set and 77.8% on the earlier clean real documents. "
               "Three documents is far too few to tune on; the reading-order and handwriting findings are the actionable part, and they are limitations of this version.\n")
         w("")
+    # ------------------------------------------------------------------ Phase 10
+    gate = _load_optional(RESULTS_DIR / "phase10_gate.json")
+    dsyn = _load_optional(RESULTS_DIR / "deskew_synthetic.json")
+    dreal = _load_optional(RESULTS_DIR / "deskew.json")
+    if gate is not None and dsyn is not None and dreal is not None:
+        def cfg(c, k):
+            return json.loads((RESULTS_DIR / "phase10" / f"{c}_{k}.json").read_text(encoding="utf-8"))["documents"]
+
+        w("## Phase 10: confident wrong answers on skewed or garbled OCR\n")
+        w("**The failure (Phase 8b).** On skewed phone photos the OCR text was reordered or garbled, and because the reranker scores topical relevance, not legibility, "
+          "the junk still scored above the refusal threshold and was quoted with a correct citation. Two independent defences were added; neither touches retrieval, the reranker or the -3.5 threshold.\n")
+        w("### 1. In-plane deskew (backend/app/cv/deskew.py)\n")
+        w("Rotation only: the page is binarised with a local threshold and rotated through a grid of angles, and the angle at which the row sums are sharpest is the text-line angle. "
+          "It is applied only when the tilt is at least 0.75 degrees and the rotated page is clearly sharper, so flat scans are never touched. Perspective (keystone) is not corrected.\n")
+        w("Pages whose only defect is a known tilt (the ten single-page evaluation documents, rotated; reading order against the text the generator drew):\n")
+        rows = []
+        for t, v in dsyn["by_tilt"].items():
+            rows.append([f"{int(t):+d} degrees" if int(t) else "0 (control)", f"{v['off']['bigram_recall']:.3f} -> {v['on']['bigram_recall']:.3f}",
+                         f"{v['off']['lcs_ratio']:.3f} -> {v['on']['lcs_ratio']:.3f}", f"{v['off']['word_recall']:.3f} -> {v['on']['word_recall']:.3f}",
+                         f"{v['on']['mean_angle_applied']:+.2f}"])
+        w(table(["Tilt", "Adjacent-pair recall (off -> on)", "Word-order LCS (off -> on)", "Word recall (off -> on)", "Mean correction applied"], rows))
+        w("\nOn pure in-plane tilt it restores reading order completely (LCS 0.55 -> 0.98 at 6 degrees) and leaves an untilted page byte-for-byte alone. "
+          "On the real photographs, where tilt is mixed with perspective and handwriting, the result is mixed:\n")
+        rr = []
+        for name, v in dreal.items():
+            if name in ("photo_a", "photo_b", "photo_c"):
+                continue
+            o, n = v["off"], v["on"]
+            rr.append([name, f"{n['deskew_deg']:+.2f}", f"{o['bigram_recall']:.3f} -> {n['bigram_recall']:.3f}", f"{o['lcs_ratio']:.3f} -> {n['lcs_ratio']:.3f}",
+                       f"{o['word_recall']:.3f} -> {n['word_recall']:.3f}", f"{o['regions']} -> {n['regions']}"])
+        w(table(["Photo", "Angle found", "Pair recall", "LCS", "Word recall", "Regions"], rr))
+        w("\nThe three clean real documents (letter scan, screenshot, infographic) had no measurable tilt and were not touched.\n")
+        g = gate
+        w("### 2. OCR-quality gate on the top passage (backend/app/rag/quality.py)\n")
+        w(f"A question is refused, with no LLM call, when the top retrieved passage has an OCR confidence below {g['thresholds']['ocr_conf_min']:.2f} or a garble ratio of at least "
+          f"{g['thresholds']['garble_ratio_max']:.2f} (share of tokens that mix Devanagari with Latin letters, Latin letters with Devanagari digits, bury a single digit in a word, or contain stray symbols; "
+          "a lone logo-mark glyph such as \"$\" and e-mail addresses are exempt). Route: refused_low_ocr_quality.\n")
+        sy = g["synthetic"]
+        w("**What the evidence says about the signals (this is why the confidence limit is so low):**\n")
+        w(f"- EasyOCR confidence is a weak legibility signal. Over answered questions its AUC for separating correct from wrong is only 0.60 pooled (0.90 on the single synthetic wrong answer), "
+          f"because the OCR is as confident about junk as about text: the garbled lab-sheet roll number and group chunk has a confidence of 0.65 and a garble ratio of 0.09, "
+          f"while the legible passages' median is {sy['conf_median_correct']:.2f}.")
+        w(f"- A first limit of 0.40, fitted to the original {sy['answered_correct']} correct answers (lowest 0.41), would have refused 6 of 96 legible training positives "
+          "(\"In case of fire use the exit near Room 204...\", rerank score +4.96): lines with digits and the rupee sign read at 0.32-0.36. "
+          "Over all 261 answer-bearing passages in the training, validation and evaluation documents the lowest legible confidence is 0.32, so the limit was set at 0.30.")
+        w(f"- Cost of the gate as shipped: {sy['gate_would_refuse_correct']} of {sy['answered_correct']} correctly answered synthetic questions, "
+          f"{g['train_positives']['gate_would_refuse']} of {g['train_positives']['checked']} training positives and {len(g['correct_answers_lost_to_gate'])} correct real-document answers would be refused.")
+        w(f"- Benefit: it catches {len(g['caught_by_gate'])} of the {g['phase8b_bad_answers_in_base']} wrong or hallucinated answers the Phase 8b configuration produced "
+          f"({'; '.join(g['caught_by_gate'])}: the circular stamp read as \"Reg8xo\" (confidence 0.22, garble ratio 0.25) and the handwritten name read as \"Snb2nimm S6^/\" (garble ratio 0.33)). "
+          "It cannot catch the others: the roll number and group (junk that is 1 token in 11 of a longer chunk) and a misread e-mail look like normal text to both measures.\n")
+        w("### 3. The Phase 8b real-document evaluation, re-run (same photos, same questions, live server)\n")
+        rows3 = []
+        for kind in ("clean", "phone"):
+            for name in cfg("base", kind):
+                cells = []
+                for c in ("base", "deskew", "final"):
+                    d = cfg(c, kind)[name]["questions"]
+                    a = [q for q in d if q["answerable"]]
+                    u = [q for q in d if not q["answerable"]]
+                    cells.append(f"{sum(q['verdict'] == 'correct' for q in a)}/{len(a)} correct, {sum(q['verdict'] in ('wrong', 'ANSWERED (hallucination)') for q in d)} bad, {sum(q['refused'] for q in u)}/{len(u)} refused")
+                rows3.append([name] + cells)
+        w(table(["Document", "Phase 8b behaviour", "+ deskew", "+ deskew + quality gate"], rows3))
+        rb, rf = g["real"]["base"], g["real"]["final"]
+        w(f"\nTotals over the six real documents: correct {rb['correct']}/{rb['answerable']} -> {rf['correct']}/{rf['answerable']}; wrong or hallucinated answers {rb['wrong_or_hallucinated']} -> {rf['wrong_or_hallucinated']}; "
+          f"unanswerable refused {rb['unanswerable_refused']}/{rb['unanswerable']} -> {rf['unanswerable_refused']}/{rf['unanswerable']}. "
+          "(\"Bad\" counts answers that are wrong plus unanswerable questions that were answered.)\n")
+        w("**Honest reading.**\n")
+        w("- **The lab sheet's garbled answers are only partly gone.** Its tilt is 0.6 degrees, below the 0.75 degree floor, so deskew leaves it alone: its wrong answers come from handwritten fields, not rotation. "
+          "The quality gate now refuses the name question cleanly (it was answered with \"Snb2nimm S6^/ 702\"), but the roll number and the group are still answered with junk (\"2 3c9750?\", \"classAtG mm...\"), "
+          "because the junk sits in a longer chunk and the OCR is as confident about it (0.65) as about real text. It is a handwriting limit, not a rotation one.\n"
+          "- **Deskew helped the Vakalatnama's body text but cost its header answers.** The boilerplate paragraphs become readable and the order-sensitive LCS rises from 0.60 to 0.74, "
+          "but the re-OCR of the rotated page dropped the \"Enrol No.\" line and merged the contact lines differently, and 3 of the 4 previously correct answers became refusals (4/6 -> 1/6). "
+          "On a single photo with perspective this is a net loss; deskew is on by default because it is a clear win for in-plane tilt (scanner and flat PDF scans) and a no-op on flat pages, "
+          "and it can be turned off with DESKEW_ENABLED=false. More tilted real photographs are needed before trusting it on camera shots.\n"
+          "- **One unanswerable question flips between runs for a reason unrelated to this phase.** \"How many cows in total?\" (photo_b) is refused in the baseline run and answered in the other two, "
+          "although that page is untouched by deskew (no tilt found, identical regions): its passage scores 0.51, above the threshold, so the outcome rests on the LLM's own judgement, which is not deterministic. "
+          "It was also answered in the original Phase 8b run. Treat the 18/18 -> 17/18 above as that noise, not as an effect of the changes.\\n"
+          "- **The gate is a narrow safety net, not a fix.** It stops two of the six bad answers and costs nothing measurable; it does not make the system safe on handwriting.\n"
+          "- **Tested and not adopted: telling the LLM to refuse noisy text.** Adding a rule to the prompt (\"if the text that would answer the question is OCR noise, reply not found\") turned one hallucinated answer "
+          "and one wrong lab answer into refusals and broke none of the 14 correct real-document answers, but it also turned one refusal into a wrong answer (net 6 bad outcomes -> 5) on 52 questions. "
+          "It changes the prompt for every document, so adopting it means re-running the whole evaluation; it is left as a candidate.\n")
+
+        ds = _load_optional(RESULTS_DIR / "phase9_dataset.json")
+        if ds is not None:
+            comp = ds["composition"]
+            w("## Phase 10 part B: the reranker fine-tuning dataset (assembled, not trained on)\n")
+            w("Twenty-one new synthetic documents (16 train, 5 validation; split by document, so no document, fact or exact question crosses a split) plus two held-out test sets: "
+              "the original eleven evaluation documents (with a terse form of each fact added) and the six real documents (kept local: they contain personal data). "
+              "Pairs are made with the real pipeline; a positive is a chunk on the answer's box that contains the answer, a negative is a wrong chunk the current reranker ranks highest, "
+              "or the top chunks for a question the document does not answer. In train and validation, shortened keyword-style variants of every question were generated and kept only if the current reranker "
+              "scores them near the refusal threshold (-5 to -2), and negatives it already scores below -9 were pruned.\n")
+            rows = []
+            for k, lab in (("train", "Train"), ("val", "Validation"), ("test", "Held-out test (original 11 docs)"), ("real_test", "Real test (6 real docs)")):
+                v = comp[k]
+                b = v["baseline_current_reranker"]
+                rows.append([lab, str(v["documents"]), str(v["distinct_facts"]), str(v["queries"]), str(v["pairs"]), f"{v['positives']} / {v['negatives']}",
+                             f"{v['near_threshold_pairs']} ({v['near_threshold_share'] * 100:.1f}%)", str(v["noise_chunk_pairs"]), f"{b['auc_pos_vs_neg']:.3f}",
+                             f"{b['positives_below_-3.5']} / {b['negatives_above_-3.5']}"])
+            w(table(["Split", "Docs", "Distinct facts", "Queries", "Pairs", "Positive / negative", "Near threshold (-5..-2)", "Letterhead/stamp-noise chunks", "Current reranker AUC", "Positives below -3.5 / negatives above"], rows))
+            tr = comp["train"]
+            w(f"\nTrain pairs by kind: {tr['by_kind']}; by query form: {tr['by_query_form']}. "
+              "Near-threshold share before this phase: about 5% of train. The current reranker already fails the new documents more than the old ones "
+              f"(AUC {tr['baseline_current_reranker']['auc_pos_vs_neg']:.3f} on train against {comp['test']['baseline_current_reranker']['auc_pos_vs_neg']:.3f} on the original eleven), so there is headroom.\n")
+            w("Caveats: all training documents are synthetic and render with the same fonts and scan degradation as the test documents, so a gain on the held-out test is not evidence of a gain on photographs "
+              "(the real test set exists for that); a few facts are skipped because the OCR lost their answer text; and the mined shortened queries were selected by the model being trained, so they over-represent its weak spots by design.\n")
+        w("")
     w("## What the numbers say\n")
     best_r5 = max(MODES, key=lambda k: R[k]["recall@5"])
     rr = R["hybrid_rerank"]

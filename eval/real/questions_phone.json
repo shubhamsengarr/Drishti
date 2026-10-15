@@ -1,38 +1,190 @@
 {
- "phone_lab": {"file": "phone_lab.jpg", "kind": "Phone photo (3024x4032, skewed, on a wooden desk): printed lab-record table, handwritten dates, red circled signatures",
-  "truth_text": "Name of Student Roll Number Group Number and class Sh no. Experiment Name Date Teacher's Sign To measure the water level in a tank using a Linear Variable Differential Transformer (LVDT). To study the working principle of a thermocouple and to measure temperature using a thermocouple setup. To study the working principle of a strain gauge and to measure load using a strain gauge load cell. To measure the speed (RPM) of a motor using an opto-coupler sensor. Implement Camera Calibration using OpenCV",
-  "truth_terms": ["shubham sengar", "23csu408", "21/1/26", "23/1/26", "aiml"],
+ "phone_lab": {
+  "file": "phone_lab.jpg",
+  "kind": "Phone photo (3024x4032, skewed, on a wooden desk): printed lab-record table, handwritten dates, red circled signatures",
+  "truth_text": "To measure the water level in a tank using a Linear Variable Differential Transformer (LVDT). To study the working principle of a thermocouple and to measure temperature using a thermocouple setup. To study the working principle of a strain gauge and to measure load using a strain gauge load cell. To measure the speed (RPM) of a motor using an opto-coupler sensor. To control an LED ON and OFF wirelessly using an Arduino and a Bluetooth module (HC-05/HC-06) through an Android smartphone. To interface a Capacitive Soil Moisture Sensor with Arduino UNO R3 and measure the water content in soil. To design and implement a traffic light control system using an Arduino UNO and LEDs. To design and implement an ultrasonic distance-based alert system using Arduino, LEDs, and a buzzer. To design and implement an automatic gate control system using ESP32, IR sensor, and servo motor that opens the gate when an object is detected. Study and Analysis of Workspace and Workspace Envelope of a 2-link robot in MATLAB Study and Implementation of 2D Transformation for a square or triangle using Translation, rotation and scaling Implement Camera Calibration using OpenCV",
+  "truth_terms": [
+   "shubham sengar",
+   "23csu408",
+   "21/1/26",
+   "23/1/26",
+   "aiml"
+  ],
   "questions": [
-   {"q": "What is the roll number?", "answerable": true, "keys": ["408"]},
-   {"q": "What is the group number and class?", "answerable": true, "keys": ["aiml"]},
-   {"q": "Which experiment was done on 23/1/26?", "answerable": true, "keys": ["thermocouple"]},
-   {"q": "What is the name of the student?", "answerable": true, "keys": ["shubham"]},
-   {"q": "Which experiment is number 12?", "answerable": true, "keys": ["opencv", "camera calibration"], "any": true},
-   {"q": "LVDT wala experiment kis date ko kiya gaya?", "answerable": true, "keys": ["21"]},
-   {"q": "What marks were awarded for experiment 5?", "answerable": false},
-   {"q": "What is the name of the lab instructor?", "answerable": false},
-   {"q": "What is the lab fee for the semester?", "answerable": false}]},
- "phone_vakalatnama": {"file": "phone_vakalatnama.jpg", "kind": "Phone photo (3120x4160, perspective skew, other papers in frame): printed Vakalatnama, small dense boilerplate, handwritten signatures, blank fill-in fields",
+   {
+    "q": "What is the roll number?",
+    "answerable": true,
+    "keys": [
+     "408"
+    ]
+   },
+   {
+    "q": "What is the group number and class?",
+    "answerable": true,
+    "keys": [
+     "aiml"
+    ]
+   },
+   {
+    "q": "Which experiment was done on 23/1/26?",
+    "answerable": true,
+    "keys": [
+     "thermocouple"
+    ]
+   },
+   {
+    "q": "What is the name of the student?",
+    "answerable": true,
+    "keys": [
+     "shubham"
+    ]
+   },
+   {
+    "q": "Which experiment is number 12?",
+    "answerable": true,
+    "keys": [
+     "opencv",
+     "camera calibration"
+    ],
+    "any": true
+   },
+   {
+    "q": "LVDT wala experiment kis date ko kiya gaya?",
+    "answerable": true,
+    "keys": [
+     "21"
+    ]
+   },
+   {
+    "q": "What marks were awarded for experiment 5?",
+    "answerable": false
+   },
+   {
+    "q": "What is the name of the lab instructor?",
+    "answerable": false
+   },
+   {
+    "q": "What is the lab fee for the semester?",
+    "answerable": false
+   }
+  ]
+ },
+ "phone_vakalatnama": {
+  "file": "phone_vakalatnama.jpg",
+  "kind": "Phone photo (3120x4160, perspective skew, other papers in frame): printed Vakalatnama, small dense boilerplate, handwritten signatures, blank fill-in fields",
   "truth_text": "VAKALATNAMA SUNNY , ADVOCATE Enrol No. P/346/2017 Chamber No. 182, Block-C, Distt. & Sessions Court, Gurugram Seat No. 13, Hall No. 8, Distt. & Sessions Court, Gurugram M. 92121-34140 | E-mail : sunny200878@gmail.com hereinafter called lawyers) to be may/our lawyer in the above noted cause and authorize them. To act, appear and plead in the above-noted case in the court, or in any other, in which The same may be tried or heard and also in the appellant court.",
-  "truth_terms": ["vakalatnama", "p/346/2017", "182", "92121-34140", "sunny200878@gmail.com", "gurugram"],
+  "truth_terms": [
+   "vakalatnama",
+   "p/346/2017",
+   "182",
+   "92121-34140",
+   "sunny200878@gmail.com",
+   "gurugram"
+  ],
   "questions": [
-   {"q": "Who is the advocate?", "answerable": true, "keys": ["sunny"]},
-   {"q": "What is the enrollment number?", "answerable": true, "keys": ["346"]},
-   {"q": "What is the chamber number?", "answerable": true, "keys": ["182"]},
-   {"q": "What is the advocate's email?", "answerable": true, "keys": ["sunny200878@gmail.com"]},
-   {"q": "advocate ka phone number kya hai?", "answerable": true, "keys": ["92121"]},
-   {"q": "In which court is the advocate's chamber located?", "answerable": true, "keys": ["gurugram", "gurgaon"], "any": true},
-   {"q": "What is the F.I.R. number?", "answerable": false},
-   {"q": "Who is the plaintiff in the case?", "answerable": false},
-   {"q": "What fee has been agreed with the lawyer?", "answerable": false}]},
- "phone_whiteboard": {"file": "phone_whiteboard.jpg", "kind": "Phone photo (3024x4032) of a whiteboard: pure cursive handwriting (Spanish verbs with English meanings), no printed text, a person partly in frame",
+   {
+    "q": "Who is the advocate?",
+    "answerable": true,
+    "keys": [
+     "sunny"
+    ]
+   },
+   {
+    "q": "What is the enrollment number?",
+    "answerable": true,
+    "keys": [
+     "346"
+    ]
+   },
+   {
+    "q": "What is the chamber number?",
+    "answerable": true,
+    "keys": [
+     "182"
+    ]
+   },
+   {
+    "q": "What is the advocate's email?",
+    "answerable": true,
+    "keys": [
+     "sunny200878@gmail.com"
+    ]
+   },
+   {
+    "q": "advocate ka phone number kya hai?",
+    "answerable": true,
+    "keys": [
+     "92121"
+    ]
+   },
+   {
+    "q": "In which court is the advocate's chamber located?",
+    "answerable": true,
+    "keys": [
+     "gurugram",
+     "gurgaon"
+    ],
+    "any": true
+   },
+   {
+    "q": "What is the F.I.R. number?",
+    "answerable": false
+   },
+   {
+    "q": "Who is the plaintiff in the case?",
+    "answerable": false
+   },
+   {
+    "q": "What fee has been agreed with the lawyer?",
+    "answerable": false
+   }
+  ]
+ },
+ "phone_whiteboard": {
+  "file": "phone_whiteboard.jpg",
+  "kind": "Phone photo (3024x4032) of a whiteboard: pure cursive handwriting (Spanish verbs with English meanings), no printed text, a person partly in frame",
   "truth_text": "Practicar to practice Necesitar to need Tomar to take Beber to drink Aprender to learn Correr to run Escribir to write Abrir to open Describir to describe",
   "questions": [
-   {"q": "What is the Spanish word for 'to drink'?", "answerable": true, "keys": ["beber"]},
-   {"q": "What does 'Tomar' mean?", "answerable": true, "keys": ["take"]},
-   {"q": "What is the Spanish verb for 'to learn'?", "answerable": true, "keys": ["aprender"]},
-   {"q": "Which verb means 'to run'?", "answerable": true, "keys": ["correr"]},
-   {"q": "What is the Spanish word for 'to sleep'?", "answerable": false},
-   {"q": "What is the date of the class?", "answerable": false},
-   {"q": "Who is the teacher?", "answerable": false}]}
+   {
+    "q": "What is the Spanish word for 'to drink'?",
+    "answerable": true,
+    "keys": [
+     "beber"
+    ]
+   },
+   {
+    "q": "What does 'Tomar' mean?",
+    "answerable": true,
+    "keys": [
+     "take"
+    ]
+   },
+   {
+    "q": "What is the Spanish verb for 'to learn'?",
+    "answerable": true,
+    "keys": [
+     "aprender"
+    ]
+   },
+   {
+    "q": "Which verb means 'to run'?",
+    "answerable": true,
+    "keys": [
+     "correr"
+    ]
+   },
+   {
+    "q": "What is the Spanish word for 'to sleep'?",
+    "answerable": false
+   },
+   {
+    "q": "What is the date of the class?",
+    "answerable": false
+   },
+   {
+    "q": "Who is the teacher?",
+    "answerable": false
+   }
+  ]
+ }
 }
