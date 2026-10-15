@@ -60,6 +60,7 @@ def _p(i, text):  return Block(i, "p", text=text)
 def _prose(i, text): return Block(i, "prose", text=text)
 def _letterhead(i, name, tagline): return Block(i, "letterhead", text=name, cells=(tagline,))
 def _pagebreak(): return Block("pagebreak", "pagebreak")
+def _stamp(i, text): return Block(i, "stamp", text=text)    # a tilted circular office stamp (noise for OCR/layout)
 def _h1(i, text): return Block(i, "h1", text=text)
 def _h1hi(i, t):  return Block(i, "h1hi", text=t)
 def _h2(i, text): return Block(i, "h2", text=text)
@@ -99,6 +100,8 @@ def _height(b: Block) -> float:
         return ROW_H
     if b.kind == "letterhead":
         return 52
+    if b.kind == "stamp":
+        return 72
     if b.kind == "prose":
         return _measure_prose(b.text)
     lines = max(1, math.ceil(len(b.text) / 74))     # ~74 chars per 495pt line at 11pt (Hindi is the tighter case)
@@ -441,6 +444,17 @@ def render_pages(doc: Doc) -> list:
             box(page, (x0 + h + 14, y0 + 1, x1, y0 + 31), esc(b.text), "font-size:19pt;color:#1F3A8A")
             box(page, (x0 + h + 14, y0 + 32, x1, y1), esc(b.cells[0]), "font-size:10pt;color:#555")
             page.draw_line((x0, y1 + 5), (x1, y1 + 5), color=(0.6, 0.6, 0.6), width=0.8)
+        elif b.kind == "stamp":
+            cx, cy = x1 - 48, (y0 + y1) / 2
+            blue = (0.10, 0.25, 0.66)
+            page.draw_circle(fitz.Point(cx, cy), 34, color=blue, width=1.8)
+            page.draw_circle(fitz.Point(cx, cy), 28, color=blue, width=0.8)
+            words = b.text.split()
+            lines = [" ".join(words[i:i + 2]) for i in range(0, len(words), 2)][:3]
+            rot = fitz.Matrix(-14)
+            for k, line in enumerate(lines):
+                page.insert_text(fitz.Point(cx - 4.0 * len(line) / 1.6, cy - 8 + 9 * k), line, fontsize=7.5, color=blue,
+                                 morph=(fitz.Point(cx, cy), rot))
         else:  # hdr / row: one box per cell, columns fixed per document
             weight = "font-weight:bold;font-size:10pt;color:#333" if b.kind == "hdr" else "font-size:10.5pt"
             for (cx0, cx1), cell in zip(doc.cols, b.cells):

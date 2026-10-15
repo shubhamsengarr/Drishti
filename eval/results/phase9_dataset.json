@@ -1,0 +1,399 @@
+{
+ "composition": {
+  "train": {
+   "pairs": 632,
+   "positives": 124,
+   "negatives": 508,
+   "queries": 180,
+   "documents": 7,
+   "by_kind": {
+    "positive": 124,
+    "hard_negative": 348,
+    "unanswerable_neg": 160
+   },
+   "by_query_form": {
+    "en": 158,
+    "hi": 158,
+    "hinglish": 158,
+    "terse": 158
+   },
+   "terse_pairs": 158,
+   "hinglish_pairs": 158,
+   "near_threshold_pairs": 33,
+   "noise_doc_pairs": 344,
+   "noise_chunk_pairs": 48,
+   "by_family": {
+    "train_notice": 288,
+    "train_letter": 344
+   },
+   "baseline_current_reranker": {
+    "auc_pos_vs_neg": 0.8759,
+    "positives_below_-3.5": 43,
+    "negatives_above_-3.5": 12
+   },
+   "queries_asked": 192,
+   "queries_skipped": 12
+  },
+  "val": {
+   "pairs": 296,
+   "positives": 56,
+   "negatives": 240,
+   "queries": 80,
+   "documents": 3,
+   "by_kind": {
+    "positive": 56,
+    "hard_negative": 168,
+    "unanswerable_neg": 72
+   },
+   "by_query_form": {
+    "en": 74,
+    "hi": 74,
+    "hinglish": 74,
+    "terse": 74
+   },
+   "terse_pairs": 74,
+   "hinglish_pairs": 74,
+   "near_threshold_pairs": 19,
+   "noise_doc_pairs": 208,
+   "noise_chunk_pairs": 68,
+   "by_family": {
+    "train_notice": 88,
+    "train_letter": 208
+   },
+   "baseline_current_reranker": {
+    "auc_pos_vs_neg": 0.8635,
+    "positives_below_-3.5": 19,
+    "negatives_above_-3.5": 6
+   },
+   "queries_asked": 84,
+   "queries_skipped": 4
+  },
+  "test": {
+   "pairs": 710,
+   "positives": 164,
+   "negatives": 546,
+   "queries": 182,
+   "documents": 11,
+   "by_kind": {
+    "positive": 164,
+    "hard_negative": 420,
+    "unanswerable_neg": 126
+   },
+   "by_query_form": {
+    "en": 210,
+    "hi": 212,
+    "hinglish": 210,
+    "terse": 78
+   },
+   "terse_pairs": 78,
+   "hinglish_pairs": 210,
+   "near_threshold_pairs": 115,
+   "noise_doc_pairs": 147,
+   "noise_chunk_pairs": 4,
+   "by_family": {
+    "notice": 367,
+    "prose": 343
+   },
+   "baseline_current_reranker": {
+    "auc_pos_vs_neg": 0.9351,
+    "positives_below_-3.5": 31,
+    "negatives_above_-3.5": 53
+   },
+   "queries_asked": 191,
+   "queries_skipped": 9
+  },
+  "real_test": {
+   "pairs": 151,
+   "positives": 31,
+   "negatives": 120,
+   "queries": 41,
+   "documents": 6,
+   "by_kind": {
+    "positive": 31,
+    "hard_negative": 69,
+    "unanswerable_neg": 51
+   },
+   "by_query_form": {
+    "natural": 151
+   },
+   "terse_pairs": 0,
+   "hinglish_pairs": 0,
+   "near_threshold_pairs": 20,
+   "noise_doc_pairs": 35,
+   "noise_chunk_pairs": 8,
+   "by_family": {
+    "real": 151
+   },
+   "baseline_current_reranker": {
+    "auc_pos_vs_neg": 0.782,
+    "positives_below_-3.5": 14,
+    "negatives_above_-3.5": 8
+   },
+   "queries_asked": 52,
+   "queries_skipped": 11
+  }
+ },
+ "skipped_queries": {
+  "train": [
+   {
+    "qid": "t033",
+    "doc": "lab_safety",
+    "question": "What are the lab hours?",
+    "why": "no chunk on the gold box contains the answer (OCR)"
+   },
+   {
+    "qid": "t034",
+    "doc": "lab_safety",
+    "question": "लैब का समय क्या है?",
+    "why": "no chunk on the gold box contains the answer (OCR)"
+   },
+   {
+    "qid": "t035",
+    "doc": "lab_safety",
+    "question": "lab ka time kya hai?",
+    "why": "no chunk on the gold box contains the answer (OCR)"
+   },
+   {
+    "qid": "t036",
+    "doc": "lab_safety",
+    "question": "lab hours?",
+    "why": "no chunk on the gold box contains the answer (OCR)"
+   },
+   {
+    "qid": "t065",
+    "doc": "medical_camp",
+    "question": "When is the health camp?",
+    "why": "no chunk on the gold box contains the answer (OCR)"
+   },
+   {
+    "qid": "t066",
+    "doc": "medical_camp",
+    "question": "स्वास्थ्य शिविर कब लगेगा?",
+    "why": "no chunk on the gold box contains the answer (OCR)"
+   },
+   {
+    "qid": "t067",
+    "doc": "medical_camp",
+    "question": "health camp kab lagega?",
+    "why": "no chunk on the gold box contains the answer (OCR)"
+   },
+   {
+    "qid": "t068",
+    "doc": "medical_camp",
+    "question": "camp date?",
+    "why": "no chunk on the gold box contains the answer (OCR)"
+   },
+   {
+    "qid": "t101",
+    "doc": "rent_notice",
+    "question": "From when does the revised rent apply?",
+    "why": "no chunk on the gold box contains the answer (OCR)"
+   },
+   {
+    "qid": "t102",
+    "doc": "rent_notice",
+    "question": "संशोधित किराया कब से लागू होगा?",
+    "why": "no chunk on the gold box contains the answer (OCR)"
+   },
+   {
+    "qid": "t103",
+    "doc": "rent_notice",
+    "question": "naya rent kab se lagu hoga?",
+    "why": "no chunk on the gold box contains the answer (OCR)"
+   },
+   {
+    "qid": "t104",
+    "doc": "rent_notice",
+    "question": "rent effective date?",
+    "why": "no chunk on the gold box contains the answer (OCR)"
+   }
+  ],
+  "val": [
+   {
+    "qid": "t153",
+    "doc": "purchase_order",
+    "question": "What is the total order value?",
+    "why": "no chunk on the gold box contains the answer (OCR)"
+   },
+   {
+    "qid": "t154",
+    "doc": "purchase_order",
+    "question": "कुल ऑर्डर मूल्य कितना है?",
+    "why": "no chunk on the gold box contains the answer (OCR)"
+   },
+   {
+    "qid": "t155",
+    "doc": "purchase_order",
+    "question": "total order value kitna hai?",
+    "why": "no chunk on the gold box contains the answer (OCR)"
+   },
+   {
+    "qid": "t156",
+    "doc": "purchase_order",
+    "question": "order total?",
+    "why": "no chunk on the gold box contains the answer (OCR)"
+   }
+  ],
+  "test": [
+   {
+    "qid": "q028",
+    "doc": "hostel_rules",
+    "question": "What is the hostel curfew time?",
+    "why": "no chunk on the gold box contains the answer (OCR)"
+   },
+   {
+    "qid": "q037",
+    "doc": "library",
+    "question": "How many books can an undergraduate student borrow?",
+    "why": "no chunk on the gold box contains the answer (OCR)"
+   },
+   {
+    "qid": "q038",
+    "doc": "library",
+    "question": "स्नातक छात्र कितनी पुस्तकें ले सकते हैं?",
+    "why": "no chunk on the gold box contains the answer (OCR)"
+   },
+   {
+    "qid": "q039",
+    "doc": "library",
+    "question": "UG students kitni books issue kara sakte hain?",
+    "why": "no chunk on the gold box contains the answer (OCR)"
+   },
+   {
+    "qid": "q081",
+    "doc": "offer_letter",
+    "question": "candidate name kya hai?",
+    "why": "no chunk on the gold box contains the answer (OCR)"
+   },
+   {
+    "qid": "q121",
+    "doc": "parking_order",
+    "question": "What are the parking hours for two-wheelers?",
+    "why": "no chunk on the gold box contains the answer (OCR)"
+   },
+   {
+    "qid": "q122",
+    "doc": "parking_order",
+    "question": "दोपहिया वाहनों के लिए पार्किंग का समय क्या है?",
+    "why": "no chunk on the gold box contains the answer (OCR)"
+   },
+   {
+    "qid": "q123",
+    "doc": "parking_order",
+    "question": "two-wheeler parking ka time kya hai?",
+    "why": "no chunk on the gold box contains the answer (OCR)"
+   },
+   {
+    "qid": "q121t",
+    "doc": "parking_order",
+    "question": "parking hours?",
+    "why": "no chunk on the gold box contains the answer (OCR)"
+   }
+  ],
+  "real_test": [
+   {
+    "qid": "photo_a_1",
+    "doc": "photo_a",
+    "question": "What file stores the healing memory?",
+    "why": "no chunk on the gold box contains the answer (OCR)"
+   },
+   {
+    "qid": "photo_a_5",
+    "doc": "photo_a",
+    "question": "retry agent ka output kya hai?",
+    "why": "no chunk on the gold box contains the answer (OCR)"
+   },
+   {
+    "qid": "phone_lab_0",
+    "doc": "phone_lab",
+    "question": "What is the roll number?",
+    "why": "no chunk on the gold box contains the answer (OCR)"
+   },
+   {
+    "qid": "phone_lab_1",
+    "doc": "phone_lab",
+    "question": "What is the group number and class?",
+    "why": "no chunk on the gold box contains the answer (OCR)"
+   },
+   {
+    "qid": "phone_lab_3",
+    "doc": "phone_lab",
+    "question": "What is the name of the student?",
+    "why": "no chunk on the gold box contains the answer (OCR)"
+   },
+   {
+    "qid": "phone_lab_5",
+    "doc": "phone_lab",
+    "question": "LVDT wala experiment kis date ko kiya gaya?",
+    "why": "no chunk on the gold box contains the answer (OCR)"
+   },
+   {
+    "qid": "phone_vakalatnama_3",
+    "doc": "phone_vakalatnama",
+    "question": "What is the advocate's email?",
+    "why": "no chunk on the gold box contains the answer (OCR)"
+   },
+   {
+    "qid": "phone_whiteboard_0",
+    "doc": "phone_whiteboard",
+    "question": "What is the Spanish word for 'to drink'?",
+    "why": "no chunk on the gold box contains the answer (OCR)"
+   },
+   {
+    "qid": "phone_whiteboard_1",
+    "doc": "phone_whiteboard",
+    "question": "What does 'Tomar' mean?",
+    "why": "no chunk on the gold box contains the answer (OCR)"
+   },
+   {
+    "qid": "phone_whiteboard_2",
+    "doc": "phone_whiteboard",
+    "question": "What is the Spanish verb for 'to learn'?",
+    "why": "no chunk on the gold box contains the answer (OCR)"
+   },
+   {
+    "qid": "phone_whiteboard_3",
+    "doc": "phone_whiteboard",
+    "question": "Which verb means 'to run'?",
+    "why": "no chunk on the gold box contains the answer (OCR)"
+   }
+  ]
+ },
+ "documents": {
+  "train": [
+   "admission_letter",
+   "experience_cert",
+   "internship_drive",
+   "lab_safety",
+   "medical_camp",
+   "rent_notice",
+   "sports_day"
+  ],
+  "val": [
+   "bonafide_hi",
+   "canteen_rates",
+   "purchase_order"
+  ],
+  "test": [
+   "academic_calendar",
+   "attendance_circular",
+   "bus_service",
+   "convocation",
+   "exam_timetable",
+   "fee_notice",
+   "hostel_rules",
+   "library",
+   "offer_letter",
+   "parking_order",
+   "scholarship"
+  ],
+  "real_test": [
+   "phone_lab",
+   "phone_vakalatnama",
+   "phone_whiteboard",
+   "photo_a",
+   "photo_b",
+   "photo_c"
+  ]
+ }
+}
