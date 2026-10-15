@@ -1,0 +1,95 @@
+{
+ "pretrained at -3.5 (shipped)": {
+  "threshold": -3.5,
+  "answerable": 129,
+  "correct": 106,
+  "wrong": 1,
+  "refused": 22,
+  "unanswerable": 42,
+  "unanswerable_refused": 42,
+  "unanswerable_answered": 0,
+  "refusal_f1_score_threshold": 0.792,
+  "refusal_accuracy": 0.871,
+  "by_family": {
+   "notice": {
+    "answerable": 72,
+    "correct": 58,
+    "wrong": 0,
+    "refused": 14,
+    "unanswerable_answered": 0
+   },
+   "prose": {
+    "answerable": 57,
+    "correct": 48,
+    "wrong": 1,
+    "refused": 8,
+    "unanswerable_answered": 0
+   }
+  },
+  "recall@5": 0.9844961240310077,
+  "recall@1": 0.8992248062015504,
+  "mrr": 0.9343669250645995
+ },
+ "fine-tuned at the calibration operating point (primary)": {
+  "threshold": 3.456,
+  "answerable": 129,
+  "correct": 89,
+  "wrong": 1,
+  "refused": 39,
+  "unanswerable": 42,
+  "unanswerable_refused": 42,
+  "unanswerable_answered": 0,
+  "refusal_f1_score_threshold": 0.683,
+  "refusal_accuracy": 0.772,
+  "by_family": {
+   "notice": {
+    "answerable": 72,
+    "correct": 41,
+    "wrong": 0,
+    "refused": 31,
+    "unanswerable_answered": 0
+   },
+   "prose": {
+    "answerable": 57,
+    "correct": 48,
+    "wrong": 1,
+    "refused": 8,
+    "unanswerable_answered": 0
+   }
+  },
+  "recall@5": 0.9844961240310077,
+  "recall@1": 0.9224806201550387,
+  "mrr": 0.9496124031007752
+ },
+ "fine-tuned at the calibration optimum (secondary)": {
+  "threshold": -3.146,
+  "answerable": 129,
+  "correct": 114,
+  "wrong": 1,
+  "refused": 14,
+  "unanswerable": 42,
+  "unanswerable_refused": 42,
+  "unanswerable_answered": 0,
+  "refusal_f1_score_threshold": 0.863,
+  "refusal_accuracy": 0.924,
+  "by_family": {
+   "notice": {
+    "answerable": 72,
+    "correct": 59,
+    "wrong": 0,
+    "refused": 13,
+    "unanswerable_answered": 0
+   },
+   "prose": {
+    "answerable": 57,
+    "correct": 55,
+    "wrong": 1,
+    "refused": 1,
+    "unanswerable_answered": 0
+   }
+  },
+  "recall@5": 0.9844961240310077,
+  "recall@1": 0.9224806201550387,
+  "mrr": 0.9496124031007752
+ }
+}

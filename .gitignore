@@ -13,3 +13,4 @@ eval/real/*.png
 eval/real/*.jpg
 eval/trainset/docs/
 eval/trainset/real_test.jsonl
+eval/calibset/docs/

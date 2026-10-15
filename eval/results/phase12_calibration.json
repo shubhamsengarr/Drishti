@@ -1,0 +1,55 @@
+{
+ "documents": [
+  "gym_notice",
+  "revaluation",
+  "blood_camp_hi",
+  "scholarship_award",
+  "service_invoice",
+  "seminar_circular",
+  "appointment_hi",
+  "tender_notice"
+ ],
+ "questions": 144,
+ "unanswerable": 48,
+ "margin_fraction_from_phase6": 0.1426,
+ "models": {
+  "pretrained": {
+   "optimum": -3.554,
+   "f1_at_optimum": 0.778,
+   "unanswerable_max": -1.031,
+   "answerable_median": -0.288,
+   "margin": 0.106,
+   "operating_threshold": -0.925,
+   "at_operating": {
+    "thr": -0.925,
+    "tp": 48,
+    "fp": 39,
+    "fn": 0,
+    "tn": 57,
+    "precision": 0.552,
+    "recall": 1.0,
+    "f1": 0.711,
+    "accuracy": 0.729
+   }
+  },
+  "finetuned": {
+   "optimum": -3.146,
+   "f1_at_optimum": 0.925,
+   "unanswerable_max": 3.029,
+   "answerable_median": 6.021,
+   "margin": 0.427,
+   "operating_threshold": 3.456,
+   "at_operating": {
+    "thr": 3.456,
+    "tp": 48,
+    "fp": 26,
+    "fn": 0,
+    "tn": 70,
+    "precision": 0.649,
+    "recall": 1.0,
+    "f1": 0.787,
+    "accuracy": 0.819
+   }
+  }
+ }
+}

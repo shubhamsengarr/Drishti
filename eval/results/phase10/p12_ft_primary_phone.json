@@ -1,0 +1,375 @@
+{
+ "health": {
+  "refusal_threshold": 3.456,
+  "reranker_model": "C:/dev/Drishti/backend/data/models/bge-reranker-v2-m3-drishti"
+ },
+ "documents": {
+  "phone_lab": {
+   "kind": "Phone photo (3024x4032, skewed, on a wooden desk): printed lab-record table, handwritten dates, red circled signatures",
+   "doc_id": "e5424a8c7875",
+   "regions": 26,
+   "region_types": {
+    "paragraph": 19,
+    "heading": 3,
+    "table_row": 4
+   },
+   "ocr_text": "[omitted: document contains personal data]",
+   "ocr": {
+    "word_recall": 0.99,
+    "char_accuracy_best_window": 0.627,
+    "term_recall": 0.0,
+    "terms_missed": [
+     "shubham sengar",
+     "[redacted]",
+     "21/1/26",
+     "23/1/26",
+     "aiml"
+    ]
+   },
+   "questions": [
+    {
+     "q": "What is the roll number?",
+     "answerable": true,
+     "verdict": "wrong",
+     "refused": false,
+     "score": 3.7578125,
+     "answer": "The roll number is 2 3c9750?[1]",
+     "source": {
+      "page": 1,
+      "bbox": [
+       0.1855,
+       0.1405,
+       0.8079,
+       0.1941
+      ]
+     },
+     "route": "hybrid+rerank->llm",
+     "lang": "en"
+    },
+    {
+     "q": "What is the group number and class?",
+     "answerable": true,
+     "verdict": "refused",
+     "refused": true,
+     "score": 3.326171875,
+     "answer": "I couldn't find this in the uploaded document.",
+     "source": null,
+     "route": "refused",
+     "lang": "en"
+    },
+    {
+     "q": "Which experiment was done on 23/1/26?",
+     "answerable": true,
+     "verdict": "refused",
+     "refused": true,
+     "score": -7.15234375,
+     "answer": "I couldn't find this in the uploaded document.",
+     "source": null,
+     "route": "refused",
+     "lang": "en"
+    },
+    {
+     "q": "What is the name of the student?",
+     "answerable": true,
+     "verdict": "refused",
+     "refused": true,
+     "score": -6.02734375,
+     "answer": "I couldn't find this in the uploaded document.",
+     "source": null,
+     "route": "refused",
+     "lang": "en"
+    },
+    {
+     "q": "Which experiment is number 12?",
+     "answerable": true,
+     "verdict": "refused",
+     "refused": true,
+     "score": -4.51953125,
+     "answer": "I couldn't find this in the uploaded document.",
+     "source": null,
+     "route": "refused",
+     "lang": "en"
+    },
+    {
+     "q": "LVDT wala experiment kis date ko kiya gaya?",
+     "answerable": true,
+     "verdict": "refused",
+     "refused": true,
+     "score": -9.7578125,
+     "answer": "यह जानकारी अपलोड किए गए दस्तावेज़ में नहीं मिली।",
+     "source": null,
+     "route": "refused",
+     "lang": "hinglish"
+    },
+    {
+     "q": "What marks were awarded for experiment 5?",
+     "answerable": false,
+     "verdict": "correctly refused",
+     "refused": true,
+     "score": -5.5703125,
+     "answer": "I couldn't find this in the uploaded document.",
+     "source": null,
+     "route": "refused",
+     "lang": "en"
+    },
+    {
+     "q": "What is the name of the lab instructor?",
+     "answerable": false,
+     "verdict": "correctly refused",
+     "refused": true,
+     "score": -9.046875,
+     "answer": "I couldn't find this in the uploaded document.",
+     "source": null,
+     "route": "refused",
+     "lang": "en"
+    },
+    {
+     "q": "What is the lab fee for the semester?",
+     "answerable": false,
+     "verdict": "correctly refused",
+     "refused": true,
+     "score": -8.4140625,
+     "answer": "I couldn't find this in the uploaded document.",
+     "source": null,
+     "route": "refused",
+     "lang": "en"
+    }
+   ]
+  },
+  "phone_vakalatnama": {
+   "kind": "Phone photo (3120x4160, perspective skew, other papers in frame): printed Vakalatnama, small dense boilerplate, handwritten signatures, blank fill-in fields",
+   "doc_id": "fcdc566b1b6e",
+   "regions": 16,
+   "region_types": {
+    "heading": 6,
+    "paragraph": 10
+   },
+   "ocr_text": "[omitted: document contains personal data]",
+   "ocr": {
+    "word_recall": 0.928,
+    "char_accuracy_best_window": 0.335,
+    "term_recall": 0.833,
+    "terms_missed": [
+     "[redacted]"
+    ]
+   },
+   "questions": [
+    {
+     "q": "Who is the advocate?",
+     "answerable": true,
+     "verdict": "refused",
+     "refused": true,
+     "score": -3.63671875,
+     "answer": "I couldn't find this in the uploaded document.",
+     "source": null,
+     "route": "refused",
+     "lang": "en"
+    },
+    {
+     "q": "What is the enrollment number?",
+     "answerable": true,
+     "verdict": "correct",
+     "refused": false,
+     "score": 3.810546875,
+     "answer": "The enrollment number is P/346/2017[1].",
+     "source": {
+      "page": 1,
+      "bbox": [
+       0.2794,
+       0.3155,
+       1.0,
+       0.4245
+      ]
+     },
+     "route": "hybrid+rerank->llm",
+     "lang": "en"
+    },
+    {
+     "q": "What is the chamber number?",
+     "answerable": true,
+     "verdict": "correct",
+     "refused": false,
+     "score": 6.25,
+     "answer": "The chamber number is 182[1].",
+     "source": {
+      "page": 1,
+      "bbox": [
+       0.2794,
+       0.3155,
+       1.0,
+       0.4245
+      ]
+     },
+     "route": "hybrid+rerank->llm",
+     "lang": "en"
+    },
+    {
+     "q": "What is the advocate's email?",
+     "answerable": true,
+     "verdict": "wrong",
+     "refused": false,
+     "score": 3.8125,
+     "answer": "The advocate’s email is [redacted] [1]",
+     "source": {
+      "page": 1,
+      "bbox": [
+       0.2794,
+       0.3155,
+       1.0,
+       0.4245
+      ]
+     },
+     "route": "hybrid+rerank->llm",
+     "lang": "en"
+    },
+    {
+     "q": "advocate ka phone number kya hai?",
+     "answerable": true,
+     "verdict": "refused",
+     "refused": true,
+     "score": -0.55908203125,
+     "answer": "यह जानकारी अपलोड किए गए दस्तावेज़ में नहीं मिली।",
+     "source": null,
+     "route": "refused",
+     "lang": "hinglish"
+    },
+    {
+     "q": "In which court is the advocate's chamber located?",
+     "answerable": true,
+     "verdict": "refused",
+     "refused": true,
+     "score": 1.75,
+     "answer": "I couldn't find this in the uploaded document.",
+     "source": null,
+     "route": "refused",
+     "lang": "en"
+    },
+    {
+     "q": "What is the F.I.R. number?",
+     "answerable": false,
+     "verdict": "correctly refused",
+     "refused": true,
+     "score": -6.0546875,
+     "answer": "I couldn't find this in the uploaded document.",
+     "source": null,
+     "route": "refused",
+     "lang": "en"
+    },
+    {
+     "q": "Who is the plaintiff in the case?",
+     "answerable": false,
+     "verdict": "correctly refused",
+     "refused": true,
+     "score": -4.43359375,
+     "answer": "I couldn't find this in the uploaded document.",
+     "source": null,
+     "route": "refused",
+     "lang": "en"
+    },
+    {
+     "q": "What fee has been agreed with the lawyer?",
+     "answerable": false,
+     "verdict": "correctly refused",
+     "refused": true,
+     "score": -3.29296875,
+     "answer": "I couldn't find this in the uploaded document.",
+     "source": null,
+     "route": "refused",
+     "lang": "en"
+    }
+   ]
+  },
+  "phone_whiteboard": {
+   "kind": "Phone photo (3024x4032) of a whiteboard: pure cursive handwriting (Spanish verbs with English meanings), no printed text, a person partly in frame",
+   "doc_id": "791e38b9943a",
+   "regions": 2,
+   "region_types": {
+    "paragraph": 2
+   },
+   "ocr_text": "[omitted: document contains personal data]",
+   "ocr": {
+    "word_recall": 0.333,
+    "char_accuracy_best_window": 0.331
+   },
+   "questions": [
+    {
+     "q": "What is the Spanish word for 'to drink'?",
+     "answerable": true,
+     "verdict": "refused",
+     "refused": true,
+     "score": -8.59375,
+     "answer": "I couldn't find this in the uploaded document.",
+     "source": null,
+     "route": "refused",
+     "lang": "en"
+    },
+    {
+     "q": "What does 'Tomar' mean?",
+     "answerable": true,
+     "verdict": "refused",
+     "refused": true,
+     "score": -9.4765625,
+     "answer": "I couldn't find this in the uploaded document.",
+     "source": null,
+     "route": "refused",
+     "lang": "en"
+    },
+    {
+     "q": "What is the Spanish verb for 'to learn'?",
+     "answerable": true,
+     "verdict": "refused",
+     "refused": true,
+     "score": -7.5859375,
+     "answer": "I couldn't find this in the uploaded document.",
+     "source": null,
+     "route": "refused",
+     "lang": "en"
+    },
+    {
+     "q": "Which verb means 'to run'?",
+     "answerable": true,
+     "verdict": "refused",
+     "refused": true,
+     "score": -7.39453125,
+     "answer": "I couldn't find this in the uploaded document.",
+     "source": null,
+     "route": "refused",
+     "lang": "en"
+    },
+    {
+     "q": "What is the Spanish word for 'to sleep'?",
+     "answerable": false,
+     "verdict": "correctly refused",
+     "refused": true,
+     "score": -8.6640625,
+     "answer": "I couldn't find this in the uploaded document.",
+     "source": null,
+     "route": "refused",
+     "lang": "en"
+    },
+    {
+     "q": "What is the date of the class?",
+     "answerable": false,
+     "verdict": "correctly refused",
+     "refused": true,
+     "score": -4.75390625,
+     "answer": "I couldn't find this in the uploaded document.",
+     "source": null,
+     "route": "refused",
+     "lang": "en"
+    },
+    {
+     "q": "Who is the teacher?",
+     "answerable": false,
+     "verdict": "correctly refused",
+     "refused": true,
+     "score": -8.5,
+     "answer": "I couldn't find this in the uploaded document.",
+     "source": null,
+     "route": "refused",
+     "lang": "en"
+    }
+   ]
+  }
+ }
+}
