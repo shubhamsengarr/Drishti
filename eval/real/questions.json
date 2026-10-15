@@ -1,0 +1,210 @@
+{
+ "photo_a": {
+  "file": "photo_a.png",
+  "kind": "AI-generated English infographic (dense diagram, icons, small text)",
+  "truth_terms": [
+   "Chroma DB",
+   "Playwright",
+   "Pytest",
+   "LangGraph",
+   "Healed Locator",
+   "Retry Decision",
+   "RCA Report",
+   "Higher Test Stability",
+   "UI Discovery",
+   "healing_history.json"
+  ],
+  "questions": [
+   {
+    "q": "Which vector database does the framework use?",
+    "answerable": true,
+    "keys": [
+     "chroma"
+    ]
+   },
+   {
+    "q": "What file stores the healing memory?",
+    "answerable": true,
+    "keys": [
+     "healing_history.json"
+    ]
+   },
+   {
+    "q": "What is the output of the Healing Agent?",
+    "answerable": true,
+    "keys": [
+     "healed locator"
+    ]
+   },
+   {
+    "q": "What does the RCA Agent output?",
+    "answerable": true,
+    "keys": [
+     "rca report"
+    ]
+   },
+   {
+    "q": "Which framework does the Script Agent generate automation scripts for?",
+    "answerable": true,
+    "keys": [
+     "playwright"
+    ]
+   },
+   {
+    "q": "retry agent ka output kya hai?",
+    "answerable": true,
+    "keys": [
+     "retry decision"
+    ]
+   },
+   {
+    "q": "Which cloud provider hosts the deployment?",
+    "answerable": false
+   },
+   {
+    "q": "What is the license cost of the framework?",
+    "answerable": false
+   },
+   {
+    "q": "Who is the author of this framework?",
+    "answerable": false
+   }
+  ],
+  "truth_text": "Understands natural language requirements Retrieves context using RAG Extracts key scenarios & test scope Launches application and navigates Captures screenshots & DOM Discovers and extracts reliable UI locators Generates detailed test cases Covers positive, negative & edge cases Ensures test coverage & completeness Generates Playwright automation scripts Uses Page Object Model Creates reusable & maintainable code Runs Pytest automation Captures results (Pass/Fail) Detects failures & errors Generates execution logs"
+ },
+ "photo_b": {
+  "file": "photo_b.jpg",
+  "kind": "Hindi certificate letter on printed letterhead (logo, stamp, handwritten signature)",
+  "truth_text": "बाबा कनाला गौशाला गांव कांकरौला, सैक्टर-87, जिला - गुड़गांव (हरि.) Reg. No 7589 यह प्रमाणित किया जाता है कि शुभम सेंगर ने 30 घंटे से ज़्यादा सामुदायिक सेवा में सक्रिय रूप से भाग लिया है और समाज कल्याण के उद्देश्य से महत्वपूर्ण योगदान दिया है। इन्होंने बाबा कनाला गौशाला में कार्य करते हुए गौ संरक्षण एवं सड़क सुरक्षा से संबंधित गतिविधियों में हिस्सा लिया। इनके द्वारा कुल 60 गौओं पर प्रतिबिंबित पट्टियाँ लगाई गईं ताकि रात्रि के समय सड़क दुर्घटनाओं को रोका जा सके और वाहनों के चालकों को समय रहते पशुओं की उपस्थिति का संकेत मिल सके।",
+  "questions": [
+   {
+    "q": "कितने घंटे से ज़्यादा सामुदायिक सेवा की गई?",
+    "answerable": true,
+    "keys": [
+     "30"
+    ]
+   },
+   {
+    "q": "कुल कितनी गौओं पर प्रतिबिंबित पट्टियाँ लगाई गईं?",
+    "answerable": true,
+    "keys": [
+     "60"
+    ]
+   },
+   {
+    "q": "What is the registration number of the gaushala?",
+    "answerable": true,
+    "keys": [
+     "7589"
+    ]
+   },
+   {
+    "q": "Who is this certificate given to?",
+    "answerable": true,
+    "keys": [
+     "शुभम",
+     "shubham"
+    ],
+    "any": true
+   },
+   {
+    "q": "gaushala ka naam kya hai?",
+    "answerable": true,
+    "keys": [
+     "कनाला",
+     "kanala"
+    ],
+    "any": true
+   },
+   {
+    "q": "ye gaushala kis jile mein hai?",
+    "answerable": true,
+    "keys": [
+     "गुड़गांव",
+     "गुड़गाँव",
+     "gurgaon",
+     "gurugram"
+    ],
+    "any": true
+   },
+   {
+    "q": "इस प्रमाणपत्र की तिथि क्या है?",
+    "answerable": false
+   },
+   {
+    "q": "गौशाला में कुल कितनी गायें हैं?",
+    "answerable": false
+   },
+   {
+    "q": "What grade or marks did the volunteer receive?",
+    "answerable": false
+   }
+  ]
+ },
+ "photo_c": {
+  "file": "photo_c.jpg",
+  "kind": "English assessment brief, dense justified prose, WhatsApp-compressed screenshot with a grey status bar",
+  "truth_text": "ICPC Internship Programme - Round 3 Assessment Problem Statement The National Manufacturing Mission, announced in the 2025-26 Union Budget, targets raising manufacturing's share of India's GDP from approximately 17% to 25% by 2035, alongside the creation of 143 million manufacturing jobs. Despite flagship initiatives like Make in India and Production-Linked Incentive schemes, India's manufacturing employment has stagnated while countries like Vietnam and Bangladesh have gained ground as competing destinations.",
+  "questions": [
+   {
+    "q": "How many slides must the deck have?",
+    "answerable": true,
+    "keys": [
+     "5"
+    ]
+   },
+   {
+    "q": "By which year should manufacturing's share of GDP reach 25%?",
+    "answerable": true,
+    "keys": [
+     "2035"
+    ]
+   },
+   {
+    "q": "How many manufacturing jobs does the mission aim to create?",
+    "answerable": true,
+    "keys": [
+     "143"
+    ]
+   },
+   {
+    "q": "At least how many reports or studies must be referenced?",
+    "answerable": true,
+    "keys": [
+     "2",
+     "two"
+    ],
+    "any": true
+   },
+   {
+    "q": "Where should citations be placed?",
+    "answerable": true,
+    "keys": [
+     "footnote"
+    ]
+   },
+   {
+    "q": "deck mein kitni slides honi chahiye?",
+    "answerable": true,
+    "keys": [
+     "5",
+     "paanch",
+     "five"
+    ],
+    "any": true
+   },
+   {
+    "q": "What is the submission deadline?",
+    "answerable": false
+   },
+   {
+    "q": "What stipend does the internship pay?",
+    "answerable": false
+   },
+   {
+    "q": "Who is the CEO of ICPC?",
+    "answerable": false
+   }
+  ]
+ }
+}

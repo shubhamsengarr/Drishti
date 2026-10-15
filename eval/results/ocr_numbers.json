@@ -1,0 +1,1940 @@
+{
+ "facts": [
+  {
+   "fact": "fee_exam_amount",
+   "doc": "fee_notice",
+   "family": "notice",
+   "gold": [
+    {
+     "page": 1,
+     "bbox": [
+      0.084,
+      0.3599,
+      0.916,
+      0.386
+     ],
+     "block": "fee_exam"
+    }
+   ],
+   "keys": [
+    "1200"
+   ],
+   "expected": "The exam fee is ₹1200.",
+   "money": true
+  },
+  {
+   "fact": "fee_reeval_date",
+   "doc": "fee_notice",
+   "family": "notice",
+   "gold": [
+    {
+     "page": 1,
+     "bbox": [
+      0.084,
+      0.4454,
+      0.916,
+      0.4715
+     ],
+     "block": "fee_reeval"
+    }
+   ],
+   "keys": [
+    "5"
+   ],
+   "expected": "The last date for the re-evaluation fee is 5 December 2025.",
+   "money": false
+  },
+  {
+   "fact": "fee_contact_hours",
+   "doc": "fee_notice",
+   "family": "notice",
+   "gold": [
+    {
+     "page": 1,
+     "bbox": [
+      0.084,
+      0.5392,
+      0.916,
+      0.6015
+     ],
+     "block": "contact"
+    }
+   ],
+   "keys": [
+    "10",
+    "4"
+   ],
+   "expected": "Contact the Examination Section between 10:00 AM and 4:00 PM.",
+   "money": false
+  },
+  {
+   "fact": "tt_dbms",
+   "doc": "exam_timetable",
+   "family": "notice",
+   "gold": [
+    {
+     "page": 1,
+     "bbox": [
+      0.084,
+      0.4169,
+      0.916,
+      0.443
+     ],
+     "block": "ex_dbms"
+    }
+   ],
+   "keys": [
+    "21"
+   ],
+   "expected": "The Database Management Systems exam is on 21 Nov at 14:00.",
+   "money": false
+  },
+  {
+   "fact": "tt_cn_room",
+   "doc": "exam_timetable",
+   "family": "notice",
+   "gold": [
+    {
+     "page": 1,
+     "bbox": [
+      0.084,
+      0.4454,
+      0.916,
+      0.4715
+     ],
+     "block": "ex_cn"
+    }
+   ],
+   "keys": [
+    "101"
+   ],
+   "expected": "The Computer Networks exam is in room 101.",
+   "money": false
+  },
+  {
+   "fact": "sch_elig",
+   "doc": "scholarship",
+   "family": "notice",
+   "gold": [
+    {
+     "page": 1,
+     "bbox": [
+      0.084,
+      0.1948,
+      0.916,
+      0.2571
+     ],
+     "block": "elig"
+    }
+   ],
+   "keys": [
+    "75"
+   ],
+   "expected": "Students with at least 75% marks and family income below ₹2.5 lakh.",
+   "money": true
+  },
+  {
+   "fact": "sch_lastdate",
+   "doc": "scholarship",
+   "family": "notice",
+   "gold": [
+    {
+     "page": 1,
+     "bbox": [
+      0.084,
+      0.3587,
+      0.916,
+      0.3842
+     ],
+     "block": "lastdate"
+    }
+   ],
+   "keys": [
+    "5"
+   ],
+   "expected": "The last date to apply is 5 December 2025.",
+   "money": false
+  },
+  {
+   "fact": "sch_women",
+   "doc": "scholarship",
+   "family": "notice",
+   "gold": [
+    {
+     "page": 1,
+     "bbox": [
+      0.084,
+      0.4804,
+      0.916,
+      0.5065
+     ],
+     "block": "sc_women"
+    }
+   ],
+   "keys": [
+    "14000"
+   ],
+   "expected": "Women students get ₹14,000 per year.",
+   "money": true
+  },
+  {
+   "fact": "hs_curfew",
+   "doc": "hostel_rules",
+   "family": "notice",
+   "gold": [
+    {
+     "page": 1,
+     "bbox": [
+      0.084,
+      0.1401,
+      0.916,
+      0.1841
+     ],
+     "block": "curfew_en"
+    },
+    {
+     "page": 1,
+     "bbox": [
+      0.084,
+      0.1948,
+      0.916,
+      0.2387
+     ],
+     "block": "curfew_hi"
+    }
+   ],
+   "keys": [
+    "10"
+   ],
+   "expected": "Residents must return by 10:00 PM.",
+   "money": false
+  },
+  {
+   "fact": "hs_dinner",
+   "doc": "hostel_rules",
+   "family": "notice",
+   "gold": [
+    {
+     "page": 1,
+     "bbox": [
+      0.084,
+      0.5178,
+      0.916,
+      0.5439
+     ],
+     "block": "mess_dinner"
+    }
+   ],
+   "keys": [
+    "8"
+   ],
+   "expected": "Dinner is served from 8:00 PM to 9:30 PM.",
+   "money": false
+  },
+  {
+   "fact": "hs_caution",
+   "doc": "hostel_rules",
+   "family": "notice",
+   "gold": [
+    {
+     "page": 1,
+     "bbox": [
+      0.084,
+      0.6283,
+      0.916,
+      0.6544
+     ],
+     "block": "hf_caution"
+    }
+   ],
+   "keys": [
+    "5000"
+   ],
+   "expected": "The refundable caution deposit is ₹5,000.",
+   "money": true
+  },
+  {
+   "fact": "lib_ug_limit",
+   "doc": "library",
+   "family": "notice",
+   "gold": [
+    {
+     "page": 1,
+     "bbox": [
+      0.084,
+      0.1686,
+      0.916,
+      0.1948
+     ],
+     "block": "lib_ug"
+    }
+   ],
+   "keys": [
+    "4"
+   ],
+   "expected": "Undergraduates can borrow 4 books.",
+   "money": false
+  },
+  {
+   "fact": "lib_hours",
+   "doc": "library",
+   "family": "notice",
+   "gold": [
+    {
+     "page": 1,
+     "bbox": [
+      0.084,
+      0.291,
+      0.916,
+      0.3349
+     ],
+     "block": "hours_en"
+    },
+    {
+     "page": 1,
+     "bbox": [
+      0.084,
+      0.3456,
+      0.916,
+      0.3895
+     ],
+     "block": "hours_hi"
+    }
+   ],
+   "keys": [
+    "9"
+   ],
+   "expected": "The library is open 9:00 AM to 7:00 PM, Monday to Saturday.",
+   "money": false
+  },
+  {
+   "fact": "lib_fine",
+   "doc": "library",
+   "family": "notice",
+   "gold": [
+    {
+     "page": 1,
+     "bbox": [
+      0.084,
+      0.1686,
+      0.916,
+      0.1948
+     ],
+     "block": "lib_ug"
+    }
+   ],
+   "keys": [
+    "2"
+   ],
+   "expected": "The fine is ₹2 per day for undergraduates.",
+   "money": true
+  },
+  {
+   "fact": "cv_date",
+   "doc": "convocation",
+   "family": "notice",
+   "gold": [
+    {
+     "page": 1,
+     "bbox": [
+      0.084,
+      0.1401,
+      0.916,
+      0.1841
+     ],
+     "block": "date_en"
+    },
+    {
+     "page": 1,
+     "bbox": [
+      0.084,
+      0.1948,
+      0.916,
+      0.2387
+     ],
+     "block": "date_hi"
+    }
+   ],
+   "keys": [
+    "20"
+   ],
+   "expected": "The convocation is on 20 December 2025.",
+   "money": false
+  },
+  {
+   "fact": "cv_register",
+   "doc": "convocation",
+   "family": "notice",
+   "gold": [
+    {
+     "page": 1,
+     "bbox": [
+      0.084,
+      0.2494,
+      0.916,
+      0.2933
+     ],
+     "block": "reg_en"
+    },
+    {
+     "page": 1,
+     "bbox": [
+      0.084,
+      0.304,
+      0.916,
+      0.348
+     ],
+     "block": "reg_hi"
+    }
+   ],
+   "keys": [
+    "30"
+   ],
+   "expected": "Register by 30 November 2025.",
+   "money": false
+  },
+  {
+   "fact": "bus_wakad_fee",
+   "doc": "bus_service",
+   "family": "notice",
+   "gold": [
+    {
+     "page": 1,
+     "bbox": [
+      0.084,
+      0.2257,
+      0.916,
+      0.2518
+     ],
+     "block": "bus_wakad"
+    }
+   ],
+   "keys": [
+    "2000"
+   ],
+   "expected": "The Wakad route costs ₹2,000 per month.",
+   "money": true
+  },
+  {
+   "fact": "bus_hadapsar_time",
+   "doc": "bus_service",
+   "family": "notice",
+   "gold": [
+    {
+     "page": 1,
+     "bbox": [
+      0.084,
+      0.1971,
+      0.916,
+      0.2233
+     ],
+     "block": "bus_hadapsar"
+    }
+   ],
+   "keys": [
+    "7",
+    "15"
+   ],
+   "expected": "The Hadapsar bus leaves at 7:15 AM.",
+   "money": false
+  },
+  {
+   "fact": "bus_duplicate",
+   "doc": "bus_service",
+   "family": "notice",
+   "gold": [
+    {
+     "page": 1,
+     "bbox": [
+      0.084,
+      0.348,
+      0.916,
+      0.3919
+     ],
+     "block": "pass_en"
+    },
+    {
+     "page": 1,
+     "bbox": [
+      0.084,
+      0.4026,
+      0.916,
+      0.4466
+     ],
+     "block": "pass_hi"
+    }
+   ],
+   "keys": [
+    "100"
+   ],
+   "expected": "A duplicate bus pass costs ₹100.",
+   "money": true
+  },
+  {
+   "fact": "cal_diwali",
+   "doc": "academic_calendar",
+   "family": "notice",
+   "gold": [
+    {
+     "page": 1,
+     "bbox": [
+      0.084,
+      0.1686,
+      0.916,
+      0.1948
+     ],
+     "block": "cal_diwali"
+    }
+   ],
+   "keys": [
+    "20",
+    "26"
+   ],
+   "expected": "The Diwali break is 20 to 26 October 2025.",
+   "money": false
+  },
+  {
+   "fact": "cal_sports",
+   "doc": "academic_calendar",
+   "family": "notice",
+   "gold": [
+    {
+     "page": 1,
+     "bbox": [
+      0.084,
+      0.3397,
+      0.916,
+      0.3658
+     ],
+     "block": "cal_sports"
+    }
+   ],
+   "keys": [
+    "14"
+   ],
+   "expected": "The annual sports day is on 14 February 2026.",
+   "money": false
+  },
+  {
+   "fact": "cal_sem8",
+   "doc": "academic_calendar",
+   "family": "notice",
+   "gold": [
+    {
+     "page": 1,
+     "bbox": [
+      0.084,
+      0.2542,
+      0.916,
+      0.2803
+     ],
+     "block": "cal_sem8"
+    }
+   ],
+   "keys": [
+    "5"
+   ],
+   "expected": "Semester 8 classes begin on 5 January 2026.",
+   "money": false
+  },
+  {
+   "fact": "ol_joining",
+   "doc": "offer_letter",
+   "family": "prose",
+   "gold": [
+    {
+     "page": 1,
+     "bbox": [
+      0.084,
+      0.4688,
+      0.916,
+      0.5453
+     ],
+     "block": "para_join"
+    }
+   ],
+   "keys": [
+    "30"
+   ],
+   "expected": "The date of joining is 30 June 2026.",
+   "money": false
+  },
+  {
+   "fact": "ol_ctc",
+   "doc": "offer_letter",
+   "family": "prose",
+   "gold": [
+    {
+     "page": 1,
+     "bbox": [
+      0.084,
+      0.5548,
+      0.916,
+      0.6313
+     ],
+     "block": "para_ctc"
+    }
+   ],
+   "keys": [
+    "840000"
+   ],
+   "expected": "The annual CTC is ₹8,40,000.",
+   "money": true
+  },
+  {
+   "fact": "ol_accept",
+   "doc": "offer_letter",
+   "family": "prose",
+   "gold": [
+    {
+     "page": 2,
+     "bbox": [
+      0.084,
+      0.2797,
+      0.916,
+      0.3385
+     ],
+     "block": "para_accept"
+    }
+   ],
+   "keys": [
+    "22"
+   ],
+   "expected": "The signed copy is due by 22 June 2026.",
+   "money": false
+  },
+  {
+   "fact": "ac_attend",
+   "doc": "attendance_circular",
+   "family": "prose",
+   "gold": [
+    {
+     "page": 1,
+     "bbox": [
+      0.084,
+      0.2179,
+      0.916,
+      0.2944
+     ],
+     "block": "ac_min"
+    }
+   ],
+   "keys": [
+    "75"
+   ],
+   "expected": "The minimum attendance is 75 percent.",
+   "money": false
+  },
+  {
+   "fact": "ac_fee",
+   "doc": "attendance_circular",
+   "family": "prose",
+   "gold": [
+    {
+     "page": 1,
+     "bbox": [
+      0.084,
+      0.3431,
+      0.916,
+      0.4196
+     ],
+     "block": "ac_cond"
+    }
+   ],
+   "keys": [
+    "500"
+   ],
+   "expected": "The condonation fee is ₹500 per course.",
+   "money": true
+  },
+  {
+   "fact": "ac_below",
+   "doc": "attendance_circular",
+   "family": "prose",
+   "gold": [
+    {
+     "page": 1,
+     "bbox": [
+      0.084,
+      0.3431,
+      0.916,
+      0.4196
+     ],
+     "block": "ac_cond"
+    }
+   ],
+   "keys": [
+    "65"
+   ],
+   "expected": "Below 65 percent a student cannot appear in the examination.",
+   "money": false
+  },
+  {
+   "fact": "ac_reexam",
+   "doc": "attendance_circular",
+   "family": "prose",
+   "gold": [
+    {
+     "page": 1,
+     "bbox": [
+      0.084,
+      0.5935,
+      0.916,
+      0.6523
+     ],
+     "block": "ac_exam"
+    }
+   ],
+   "keys": [
+    "1000"
+   ],
+   "expected": "The re-examination fee is ₹1,000 per paper.",
+   "money": true
+  },
+  {
+   "fact": "pk_reg",
+   "doc": "parking_order",
+   "family": "prose",
+   "gold": [
+    {
+     "page": 1,
+     "bbox": [
+      0.084,
+      0.1764,
+      0.916,
+      0.2352
+     ],
+     "block": "pk1"
+    }
+   ],
+   "keys": [
+    "150"
+   ],
+   "expected": "The annual vehicle registration fee is ₹150.",
+   "money": true
+  },
+  {
+   "fact": "pk_sticker",
+   "doc": "parking_order",
+   "family": "prose",
+   "gold": [
+    {
+     "page": 1,
+     "bbox": [
+      0.084,
+      0.2447,
+      0.916,
+      0.3036
+     ],
+     "block": "pk2"
+    }
+   ],
+   "keys": [
+    "50"
+   ],
+   "expected": "A replacement sticker costs ₹50.",
+   "money": true
+  },
+  {
+   "fact": "pk_time",
+   "doc": "parking_order",
+   "family": "prose",
+   "gold": [
+    {
+     "page": 1,
+     "bbox": [
+      0.084,
+      0.3131,
+      0.916,
+      0.3719
+     ],
+     "block": "pk3"
+    }
+   ],
+   "keys": [
+    "7",
+    "6"
+   ],
+   "expected": "Two-wheeler parking hours are 7:30 AM to 6:30 PM.",
+   "money": false
+  },
+  {
+   "fact": "pk_speed",
+   "doc": "parking_order",
+   "family": "prose",
+   "gold": [
+    {
+     "page": 1,
+     "bbox": [
+      0.084,
+      0.3131,
+      0.916,
+      0.3719
+     ],
+     "block": "pk3"
+    }
+   ],
+   "keys": [
+    "15"
+   ],
+   "expected": "The speed limit on campus is 15 km/h.",
+   "money": false
+  },
+  {
+   "fact": "pk_fine",
+   "doc": "parking_order",
+   "family": "prose",
+   "gold": [
+    {
+     "page": 1,
+     "bbox": [
+      0.084,
+      0.3814,
+      0.916,
+      0.4226
+     ],
+     "block": "pk4"
+    }
+   ],
+   "keys": [
+    "200"
+   ],
+   "expected": "The fine for a first violation is ₹200.",
+   "money": true
+  }
+ ],
+ "summary": {
+  "primary only": {
+   "all": {
+    "n_facts": 34,
+    "accuracy_per_run": [
+     0.7941,
+     0.7941,
+     0.7941
+    ],
+    "accuracy_mean": 0.7941
+   },
+   "money": {
+    "n_facts": 13,
+    "accuracy_per_run": [
+     0.6154,
+     0.6154,
+     0.6154
+    ],
+    "accuracy_mean": 0.6154
+   },
+   "other_numbers": {
+    "n_facts": 21,
+    "accuracy_per_run": [
+     0.9048,
+     0.9048,
+     0.9048
+    ],
+    "accuracy_mean": 0.9048
+   },
+   "notice": {
+    "n_facts": 22,
+    "accuracy_per_run": [
+     0.9545,
+     0.9545,
+     0.9545
+    ],
+    "accuracy_mean": 0.9545
+   },
+   "prose": {
+    "n_facts": 12,
+    "accuracy_per_run": [
+     0.5,
+     0.5,
+     0.5
+    ],
+    "accuracy_mean": 0.5
+   }
+  },
+  "+ number reading": {
+   "all": {
+    "n_facts": 34,
+    "accuracy_per_run": [
+     0.9412,
+     0.9412,
+     0.9412
+    ],
+    "accuracy_mean": 0.9412
+   },
+   "money": {
+    "n_facts": 13,
+    "accuracy_per_run": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "accuracy_mean": 1.0
+   },
+   "other_numbers": {
+    "n_facts": 21,
+    "accuracy_per_run": [
+     0.9048,
+     0.9048,
+     0.9048
+    ],
+    "accuracy_mean": 0.9048
+   },
+   "notice": {
+    "n_facts": 22,
+    "accuracy_per_run": [
+     0.9545,
+     0.9545,
+     0.9545
+    ],
+    "accuracy_mean": 0.9545
+   },
+   "prose": {
+    "n_facts": 12,
+    "accuracy_per_run": [
+     0.9167,
+     0.9167,
+     0.9167
+    ],
+    "accuracy_mean": 0.9167
+   }
+  }
+ },
+ "runs": {
+  "primary only": [
+   [
+    {
+     "fact": "fee_exam_amount",
+     "ok": true,
+     "text": "Fee Type शुल्क: Exam Fee परीक्षा शुल्क; Amount राशि: ₹1200; Last Date अंतिम तिथि: 15 November 2025"
+    },
+    {
+     "fact": "fee_reeval_date",
+     "ok": true,
+     "text": "Fee Type शुल्क: Re-evaluation Fee पुनर्मूल्यांकन शुल्क; Amount राशि: ₹800; Last Date अंतिम तिथि: 5 December 2025"
+    },
+    {
+     "fact": "fee_contact_hours",
+     "ok": true,
+     "text": "For any queries contact the Examination Section between 10:00 AM and 4:00 PM. किसी भी प्रश्न के लिए परीक्षा विभाग से सुबह 10 बजे से शाम 4 बजे के बीच संपर्क करें।"
+    },
+    {
+     "fact": "tt_dbms",
+     "ok": true,
+     "text": "DATE ताथ | SUBJECT विषय | TIME समय कक्ष ROOM | 21 Nov | Database Management Systems डेटाबेस प्रबंधन प्रणाली | 14:00 | 305"
+    },
+    {
+     "fact": "tt_cn_room",
+     "ok": true,
+     "text": "DATE ताथ | SUBJECT विषय | TIME समय कक्ष ROOM | 24 Nov | Computer Networks कंप्यूटर नेटवर्क | 10:00 | 101"
+    },
+    {
+     "fact": "sch_elig",
+     "ok": true,
+     "text": "मेधा छात्रवृत्ति 2025-26 विश्वविद्यालय द्वारा सत्र 2025226 के लिए मेधा छात्रवृत्ति हेतु आवेदन आमंत्रित किए जाते हैं।\nपात्रताः वे सभी छात्र आवेदन कर सकते हैं जिन्होंने पिछले सेमेस्टर में कम से कम 75% अंक प्राप्त किए हैं तथा जिनकी पारिवारिक वार्षिक आय 22 5 लाख से कम हैl"
+    },
+    {
+     "fact": "sch_lastdate",
+     "ok": true,
+     "text": "आवेदन की अंतिम तिथिः 5 दिसंबर 2025"
+    },
+    {
+     "fact": "sch_women",
+     "ok": true,
+     "text": "श्रेणी: महिला छात्राएँ; वार्षिक छात्रवृत्ति राशि: ₹14,000"
+    },
+    {
+     "fact": "hs_curfew",
+     "ok": true,
+     "text": "warden. छात्रावासियों को रात 10ः00 बजे तक वापस आना अनिवार्य है। देर से प्रवेश के लिए वार्डन की लिखित अनुमति आवश्यक है"
+    },
+    {
+     "fact": "hs_dinner",
+     "ok": true,
+     "text": "Meal भोजन: Dinner रात का खाना; Time समय: 8:00 PM 9:30 PM"
+    },
+    {
+     "fact": "hs_caution",
+     "ok": true,
+     "text": "Caution deposit (refundable) जमानत राशि (वापसी योग्य) | ₹5,000"
+    },
+    {
+     "fact": "lib_ug_limit",
+     "ok": false,
+     "text": "Undergraduate स्नातक | 14 days | ₹2"
+    },
+    {
+     "fact": "lib_hours",
+     "ok": true,
+     "text": "Library hoursः Monday to Saturday 9:00 AM to 7:00 PM. The library remains closed on Sundays and public holidays पुस्तकालय समयः सोमवार से शनिवार, प्रातः 9:00 बजे से सायं 7:00 बजे तक। रविवार और सार्वजनिक अवकाश पर पुस्तकालय बंद रहगा।"
+    },
+    {
+     "fact": "lib_fine",
+     "ok": true,
+     "text": "Undergraduate स्नातक | 14 days | ₹2"
+    },
+    {
+     "fact": "cv_date",
+     "ok": true,
+     "text": "सूचनाः 12वाँ वार्षिक दीक्षांत समारोह\nThe 12th Annual Convocation will be held on 20 December 2025 at the Main Auditorium. Graduates must report at 9:00 AM. सूचनाः 12वाँ वार्षिक दीक्षांत समारोह\n12वाँ वार्षिक दीक्षांत समारोह 20 दिसंबर 2025 को मुख्य सभागार में आयोजित किया जाएगा। स्नातकों को प्रातः 9:00"
+    },
+    {
+     "fact": "cv_register",
+     "ok": true,
+     "text": "Graduates must register online and pay the gown fee of ₹5O0 on or before 30 November 2025. स्नातकों को 30 नवंबर 2025 तक ऑनलाइन पंजीकरण करना और 2500 गाउन शुल्क जमा करना होगा।"
+    },
+    {
+     "fact": "bus_wakad_fee",
+     "ok": true,
+     "text": "Route / मार्ग Pickup point स्थान | Departure प्रस्थान | Monthly fee मासिक शुल्क | 3 | Wakad वाकड | 7:00 AM | ₹2,000"
+    },
+    {
+     "fact": "bus_hadapsar_time",
+     "ok": true,
+     "text": "Route / मार्ग Pickup point स्थान | Departure प्रस्थान | Monthly fee मासिक शुल्क | 2 | Hadapsar हडपसर | 7:15 AM | ₹1,800"
+    },
+    {
+     "fact": "bus_duplicate",
+     "ok": true,
+     "text": "The bus pass must be renewed on or before the Sth of every month. A duplicate pass costs ₹100. बस पास का नवीनीकरण प्रत्येक माह की 5 तारीख तक कराना अनिवार्य है। डुप्लीकेट पास का शुल्क 2100 है"
+    },
+    {
+     "fact": "cal_diwali",
+     "ok": true,
+     "text": "Event कार्यक्रम: Diwali break दिवाली अवकाश; Date तिथि: 20 Oct 26 Oct 2025"
+    },
+    {
+     "fact": "cal_sports",
+     "ok": true,
+     "text": "Event कार्यक्रम: Annual sports day / वार्षिक खेल दिवस; Date तिथि: 14 Feb 2026"
+    },
+    {
+     "fact": "cal_sem8",
+     "ok": true,
+     "text": "Event कार्यक्रम: Semester 8 classes begin / आठवें सेमेस्टर की कक्षाएँ; Date तिथि: 5 Jan 2026"
+    },
+    {
+     "fact": "ol_joining",
+     "ok": true,
+     "text": "Your date of joining will be 30 June 2026. You are requested to report to the Human Resources department at 10ः00 AM on the date of joining and to bring the documents listed in Annexure A. If you are unable to join on the stated date you must inform us in writing at least seven days in advance, fail"
+    },
+    {
+     "fact": "ol_ctc",
+     "ok": false,
+     "text": "Your annual cost to company (CTC) will be ₹8 40;000. This comprises a basic salary of ₹3,36,000, house rent allowance of ₹1,68,000, special allowance of ₹2 40,000 and the Companys contribution to the provident fund. The salary will be credited to your bank account on the last working day of every mo"
+    },
+    {
+     "fact": "ol_accept",
+     "ok": true,
+     "text": "Please sign and return the duplicate copy of this letter by 22 June 2026 as a token of your acceptance of the terms of this offer. We look forward to welcoming you to the Nexora team and wish you a long and rewarding career with us."
+    },
+    {
+     "fact": "ac_attend",
+     "ok": true,
+     "text": "With effect from the academic year 2026-27, every student must maintain a minimum attendance of 75 percent in each course to be eligible to appear in the end-semester examination. Attendance wili be calculated separately for theory and practical sessions and the consolidated figure will be displayed"
+    },
+    {
+     "fact": "ac_fee",
+     "ok": false,
+     "text": "A student whose attendance is between 65 and 75 percent may apply for condonation to the Head of the Department provided the shortage is supported by a valid medical certificate or a letter from the sports or cultural coordinator A condonation fee of 35O0 per course will be charged. Students with at"
+    },
+    {
+     "fact": "ac_below",
+     "ok": true,
+     "text": "A student whose attendance is between 65 and 75 percent may apply for condonation to the Head of the Department provided the shortage is supported by a valid medical certificate or a letter from the sports or cultural coordinator A condonation fee of 35O0 per course will be charged. Students with at"
+    },
+    {
+     "fact": "ac_reexam",
+     "ok": true,
+     "text": "A student who remains absent from an examination due to illness must inform the Controller of Examinations within 24 hours and submit a medical certificate within three working days. A reexamination if granted will be conducted within twenty one days at a fee of ₹1,000 per paper"
+    },
+    {
+     "fact": "pk_reg",
+     "ok": false,
+     "text": "महाविद्यालय परिसर में वाहन पार्किंग की सुविधा केवल पंजीकृत विद्यार्थियों और कर्मचारियों के लिए उपलब्ध है सभी वाहन स्वामियों को अपने वाहन का पंजीकरण सुरक्षा कार्यालय में कराना अनिवार्य है और पंजीकरण के लिए 2150 वार्षिक शुल्क देय होगा।"
+    },
+    {
+     "fact": "pk_sticker",
+     "ok": false,
+     "text": "पंजीकृत वाहनों को एक स्टिकर जारी किया जाएगा जिसे वाहन के आगे के शीशे पर चिपकाना आवश्यक है। बिना स्टिकर वाले वाहनों को परिसर में प्रवेश की अनुमति नहीं दी जाएगी। स्टिकर खो जाने पर नया स्टिकर 250 के शुल्क पर प्राप्त किया जा सकता है।"
+    },
+    {
+     "fact": "pk_time",
+     "ok": false,
+     "text": "दोपहिया वाहनों के लिए पार्किंग का समय प्रातः 730 बजे से सायं 6:30 बजे तक निर्धारित है। चार पहिया वाहनों को केवल कर्मचारियों और दिव्यांग विद्यार्थियों के लिए आरक्षित स्थान पर खडा करने की अनुमति है। परिसर में वाहन की अधिकतम गति सीमा 15 किलोमीटर प्रति घंटा है।"
+    },
+    {
+     "fact": "pk_speed",
+     "ok": true,
+     "text": "दोपहिया वाहनों के लिए पार्किंग का समय प्रातः 730 बजे से सायं 6:30 बजे तक निर्धारित है। चार पहिया वाहनों को केवल कर्मचारियों और दिव्यांग विद्यार्थियों के लिए आरक्षित स्थान पर खडा करने की अनुमति है। परिसर में वाहन की अधिकतम गति सीमा 15 किलोमीटर प्रति घंटा है।"
+    },
+    {
+     "fact": "pk_fine",
+     "ok": false,
+     "text": "नियमों का उल्लंघन करने पर पहली बार 2200 का जुर्माना लगाया जाएगा और दूसरी बार उल्लंघन करने पर वाहन का पंजीकरण एक माह के लिए निलंबित कर दिया जाएगा। यह आदेश 1 अगस्त 2026 से प्रभावी होगा।"
+    }
+   ],
+   [
+    {
+     "fact": "fee_exam_amount",
+     "ok": true,
+     "text": "Fee Type शुल्क: Exam Fee परीक्षा शुल्क; Amount राशि: ₹1200; Last Date अंतिम तिथि: 15 November 2025"
+    },
+    {
+     "fact": "fee_reeval_date",
+     "ok": true,
+     "text": "Fee Type शुल्क: Re-evaluation Fee पुनर्मूल्यांकन शुल्क; Amount राशि: ₹800; Last Date अंतिम तिथि: 5 December 2025"
+    },
+    {
+     "fact": "fee_contact_hours",
+     "ok": true,
+     "text": "For any queries contact the Examination Section between 10:00 AM and 4:00 PM. किसी भी प्रश्न के लिए परीक्षा विभाग से सुबह 10 बजे से शाम 4 बजे के बीच संपर्क करें।"
+    },
+    {
+     "fact": "tt_dbms",
+     "ok": true,
+     "text": "DATE ताथ | SUBJECT विषय | TIME समय कक्ष ROOM | 21 Nov | Database Management Systems डेटाबेस प्रबंधन प्रणाली | 14:00 | 305"
+    },
+    {
+     "fact": "tt_cn_room",
+     "ok": true,
+     "text": "DATE ताथ | SUBJECT विषय | TIME समय कक्ष ROOM | 24 Nov | Computer Networks कंप्यूटर नेटवर्क | 10:00 | 101"
+    },
+    {
+     "fact": "sch_elig",
+     "ok": true,
+     "text": "मेधा छात्रवृत्ति 2025-26 विश्वविद्यालय द्वारा सत्र 2025226 के लिए मेधा छात्रवृत्ति हेतु आवेदन आमंत्रित किए जाते हैं।\nपात्रताः वे सभी छात्र आवेदन कर सकते हैं जिन्होंने पिछले सेमेस्टर में कम से कम 75% अंक प्राप्त किए हैं तथा जिनकी पारिवारिक वार्षिक आय 22 5 लाख से कम हैl"
+    },
+    {
+     "fact": "sch_lastdate",
+     "ok": true,
+     "text": "आवेदन की अंतिम तिथिः 5 दिसंबर 2025"
+    },
+    {
+     "fact": "sch_women",
+     "ok": true,
+     "text": "श्रेणी: महिला छात्राएँ; वार्षिक छात्रवृत्ति राशि: ₹14,000"
+    },
+    {
+     "fact": "hs_curfew",
+     "ok": true,
+     "text": "warden. छात्रावासियों को रात 10ः00 बजे तक वापस आना अनिवार्य है। देर से प्रवेश के लिए वार्डन की लिखित अनुमति आवश्यक है"
+    },
+    {
+     "fact": "hs_dinner",
+     "ok": true,
+     "text": "Meal भोजन: Dinner रात का खाना; Time समय: 8:00 PM 9:30 PM"
+    },
+    {
+     "fact": "hs_caution",
+     "ok": true,
+     "text": "Caution deposit (refundable) जमानत राशि (वापसी योग्य) | ₹5,000"
+    },
+    {
+     "fact": "lib_ug_limit",
+     "ok": false,
+     "text": "Undergraduate स्नातक | 14 days | ₹2"
+    },
+    {
+     "fact": "lib_hours",
+     "ok": true,
+     "text": "Library hoursः Monday to Saturday 9:00 AM to 7:00 PM. The library remains closed on Sundays and public holidays पुस्तकालय समयः सोमवार से शनिवार, प्रातः 9:00 बजे से सायं 7:00 बजे तक। रविवार और सार्वजनिक अवकाश पर पुस्तकालय बंद रहगा।"
+    },
+    {
+     "fact": "lib_fine",
+     "ok": true,
+     "text": "Undergraduate स्नातक | 14 days | ₹2"
+    },
+    {
+     "fact": "cv_date",
+     "ok": true,
+     "text": "सूचनाः 12वाँ वार्षिक दीक्षांत समारोह\nThe 12th Annual Convocation will be held on 20 December 2025 at the Main Auditorium. Graduates must report at 9:00 AM. सूचनाः 12वाँ वार्षिक दीक्षांत समारोह\n12वाँ वार्षिक दीक्षांत समारोह 20 दिसंबर 2025 को मुख्य सभागार में आयोजित किया जाएगा। स्नातकों को प्रातः 9:00"
+    },
+    {
+     "fact": "cv_register",
+     "ok": true,
+     "text": "Graduates must register online and pay the gown fee of ₹5O0 on or before 30 November 2025. स्नातकों को 30 नवंबर 2025 तक ऑनलाइन पंजीकरण करना और 2500 गाउन शुल्क जमा करना होगा।"
+    },
+    {
+     "fact": "bus_wakad_fee",
+     "ok": true,
+     "text": "Route / मार्ग Pickup point स्थान | Departure प्रस्थान | Monthly fee मासिक शुल्क | 3 | Wakad वाकड | 7:00 AM | ₹2,000"
+    },
+    {
+     "fact": "bus_hadapsar_time",
+     "ok": true,
+     "text": "Route / मार्ग Pickup point स्थान | Departure प्रस्थान | Monthly fee मासिक शुल्क | 2 | Hadapsar हडपसर | 7:15 AM | ₹1,800"
+    },
+    {
+     "fact": "bus_duplicate",
+     "ok": true,
+     "text": "The bus pass must be renewed on or before the Sth of every month. A duplicate pass costs ₹100. बस पास का नवीनीकरण प्रत्येक माह की 5 तारीख तक कराना अनिवार्य है। डुप्लीकेट पास का शुल्क 2100 है"
+    },
+    {
+     "fact": "cal_diwali",
+     "ok": true,
+     "text": "Event कार्यक्रम: Diwali break दिवाली अवकाश; Date तिथि: 20 Oct 26 Oct 2025"
+    },
+    {
+     "fact": "cal_sports",
+     "ok": true,
+     "text": "Event कार्यक्रम: Annual sports day / वार्षिक खेल दिवस; Date तिथि: 14 Feb 2026"
+    },
+    {
+     "fact": "cal_sem8",
+     "ok": true,
+     "text": "Event कार्यक्रम: Semester 8 classes begin / आठवें सेमेस्टर की कक्षाएँ; Date तिथि: 5 Jan 2026"
+    },
+    {
+     "fact": "ol_joining",
+     "ok": true,
+     "text": "Your date of joining will be 30 June 2026. You are requested to report to the Human Resources department at 10ः00 AM on the date of joining and to bring the documents listed in Annexure A. If you are unable to join on the stated date you must inform us in writing at least seven days in advance, fail"
+    },
+    {
+     "fact": "ol_ctc",
+     "ok": false,
+     "text": "Your annual cost to company (CTC) will be ₹8 40;000. This comprises a basic salary of ₹3,36,000, house rent allowance of ₹1,68,000, special allowance of ₹2 40,000 and the Companys contribution to the provident fund. The salary will be credited to your bank account on the last working day of every mo"
+    },
+    {
+     "fact": "ol_accept",
+     "ok": true,
+     "text": "Please sign and return the duplicate copy of this letter by 22 June 2026 as a token of your acceptance of the terms of this offer. We look forward to welcoming you to the Nexora team and wish you a long and rewarding career with us."
+    },
+    {
+     "fact": "ac_attend",
+     "ok": true,
+     "text": "With effect from the academic year 2026-27, every student must maintain a minimum attendance of 75 percent in each course to be eligible to appear in the end-semester examination. Attendance wili be calculated separately for theory and practical sessions and the consolidated figure will be displayed"
+    },
+    {
+     "fact": "ac_fee",
+     "ok": false,
+     "text": "A student whose attendance is between 65 and 75 percent may apply for condonation to the Head of the Department provided the shortage is supported by a valid medical certificate or a letter from the sports or cultural coordinator A condonation fee of 35O0 per course will be charged. Students with at"
+    },
+    {
+     "fact": "ac_below",
+     "ok": true,
+     "text": "A student whose attendance is between 65 and 75 percent may apply for condonation to the Head of the Department provided the shortage is supported by a valid medical certificate or a letter from the sports or cultural coordinator A condonation fee of 35O0 per course will be charged. Students with at"
+    },
+    {
+     "fact": "ac_reexam",
+     "ok": true,
+     "text": "A student who remains absent from an examination due to illness must inform the Controller of Examinations within 24 hours and submit a medical certificate within three working days. A reexamination if granted will be conducted within twenty one days at a fee of ₹1,000 per paper"
+    },
+    {
+     "fact": "pk_reg",
+     "ok": false,
+     "text": "महाविद्यालय परिसर में वाहन पार्किंग की सुविधा केवल पंजीकृत विद्यार्थियों और कर्मचारियों के लिए उपलब्ध है सभी वाहन स्वामियों को अपने वाहन का पंजीकरण सुरक्षा कार्यालय में कराना अनिवार्य है और पंजीकरण के लिए 2150 वार्षिक शुल्क देय होगा।"
+    },
+    {
+     "fact": "pk_sticker",
+     "ok": false,
+     "text": "पंजीकृत वाहनों को एक स्टिकर जारी किया जाएगा जिसे वाहन के आगे के शीशे पर चिपकाना आवश्यक है। बिना स्टिकर वाले वाहनों को परिसर में प्रवेश की अनुमति नहीं दी जाएगी। स्टिकर खो जाने पर नया स्टिकर 250 के शुल्क पर प्राप्त किया जा सकता है।"
+    },
+    {
+     "fact": "pk_time",
+     "ok": false,
+     "text": "दोपहिया वाहनों के लिए पार्किंग का समय प्रातः 730 बजे से सायं 6:30 बजे तक निर्धारित है। चार पहिया वाहनों को केवल कर्मचारियों और दिव्यांग विद्यार्थियों के लिए आरक्षित स्थान पर खडा करने की अनुमति है। परिसर में वाहन की अधिकतम गति सीमा 15 किलोमीटर प्रति घंटा है।"
+    },
+    {
+     "fact": "pk_speed",
+     "ok": true,
+     "text": "दोपहिया वाहनों के लिए पार्किंग का समय प्रातः 730 बजे से सायं 6:30 बजे तक निर्धारित है। चार पहिया वाहनों को केवल कर्मचारियों और दिव्यांग विद्यार्थियों के लिए आरक्षित स्थान पर खडा करने की अनुमति है। परिसर में वाहन की अधिकतम गति सीमा 15 किलोमीटर प्रति घंटा है।"
+    },
+    {
+     "fact": "pk_fine",
+     "ok": false,
+     "text": "नियमों का उल्लंघन करने पर पहली बार 2200 का जुर्माना लगाया जाएगा और दूसरी बार उल्लंघन करने पर वाहन का पंजीकरण एक माह के लिए निलंबित कर दिया जाएगा। यह आदेश 1 अगस्त 2026 से प्रभावी होगा।"
+    }
+   ],
+   [
+    {
+     "fact": "fee_exam_amount",
+     "ok": true,
+     "text": "Fee Type शुल्क: Exam Fee परीक्षा शुल्क; Amount राशि: ₹1200; Last Date अंतिम तिथि: 15 November 2025"
+    },
+    {
+     "fact": "fee_reeval_date",
+     "ok": true,
+     "text": "Fee Type शुल्क: Re-evaluation Fee पुनर्मूल्यांकन शुल्क; Amount राशि: ₹800; Last Date अंतिम तिथि: 5 December 2025"
+    },
+    {
+     "fact": "fee_contact_hours",
+     "ok": true,
+     "text": "For any queries contact the Examination Section between 10:00 AM and 4:00 PM. किसी भी प्रश्न के लिए परीक्षा विभाग से सुबह 10 बजे से शाम 4 बजे के बीच संपर्क करें।"
+    },
+    {
+     "fact": "tt_dbms",
+     "ok": true,
+     "text": "DATE ताथ | SUBJECT विषय | TIME समय कक्ष ROOM | 21 Nov | Database Management Systems डेटाबेस प्रबंधन प्रणाली | 14:00 | 305"
+    },
+    {
+     "fact": "tt_cn_room",
+     "ok": true,
+     "text": "DATE ताथ | SUBJECT विषय | TIME समय कक्ष ROOM | 24 Nov | Computer Networks कंप्यूटर नेटवर्क | 10:00 | 101"
+    },
+    {
+     "fact": "sch_elig",
+     "ok": true,
+     "text": "मेधा छात्रवृत्ति 2025-26 विश्वविद्यालय द्वारा सत्र 2025226 के लिए मेधा छात्रवृत्ति हेतु आवेदन आमंत्रित किए जाते हैं।\nपात्रताः वे सभी छात्र आवेदन कर सकते हैं जिन्होंने पिछले सेमेस्टर में कम से कम 75% अंक प्राप्त किए हैं तथा जिनकी पारिवारिक वार्षिक आय 22 5 लाख से कम हैl"
+    },
+    {
+     "fact": "sch_lastdate",
+     "ok": true,
+     "text": "आवेदन की अंतिम तिथिः 5 दिसंबर 2025"
+    },
+    {
+     "fact": "sch_women",
+     "ok": true,
+     "text": "श्रेणी: महिला छात्राएँ; वार्षिक छात्रवृत्ति राशि: ₹14,000"
+    },
+    {
+     "fact": "hs_curfew",
+     "ok": true,
+     "text": "warden. छात्रावासियों को रात 10ः00 बजे तक वापस आना अनिवार्य है। देर से प्रवेश के लिए वार्डन की लिखित अनुमति आवश्यक है"
+    },
+    {
+     "fact": "hs_dinner",
+     "ok": true,
+     "text": "Meal भोजन: Dinner रात का खाना; Time समय: 8:00 PM 9:30 PM"
+    },
+    {
+     "fact": "hs_caution",
+     "ok": true,
+     "text": "Caution deposit (refundable) जमानत राशि (वापसी योग्य) | ₹5,000"
+    },
+    {
+     "fact": "lib_ug_limit",
+     "ok": false,
+     "text": "Undergraduate स्नातक | 14 days | ₹2"
+    },
+    {
+     "fact": "lib_hours",
+     "ok": true,
+     "text": "Library hoursः Monday to Saturday 9:00 AM to 7:00 PM. The library remains closed on Sundays and public holidays पुस्तकालय समयः सोमवार से शनिवार, प्रातः 9:00 बजे से सायं 7:00 बजे तक। रविवार और सार्वजनिक अवकाश पर पुस्तकालय बंद रहगा।"
+    },
+    {
+     "fact": "lib_fine",
+     "ok": true,
+     "text": "Undergraduate स्नातक | 14 days | ₹2"
+    },
+    {
+     "fact": "cv_date",
+     "ok": true,
+     "text": "सूचनाः 12वाँ वार्षिक दीक्षांत समारोह\nThe 12th Annual Convocation will be held on 20 December 2025 at the Main Auditorium. Graduates must report at 9:00 AM. सूचनाः 12वाँ वार्षिक दीक्षांत समारोह\n12वाँ वार्षिक दीक्षांत समारोह 20 दिसंबर 2025 को मुख्य सभागार में आयोजित किया जाएगा। स्नातकों को प्रातः 9:00"
+    },
+    {
+     "fact": "cv_register",
+     "ok": true,
+     "text": "Graduates must register online and pay the gown fee of ₹5O0 on or before 30 November 2025. स्नातकों को 30 नवंबर 2025 तक ऑनलाइन पंजीकरण करना और 2500 गाउन शुल्क जमा करना होगा।"
+    },
+    {
+     "fact": "bus_wakad_fee",
+     "ok": true,
+     "text": "Route / मार्ग Pickup point स्थान | Departure प्रस्थान | Monthly fee मासिक शुल्क | 3 | Wakad वाकड | 7:00 AM | ₹2,000"
+    },
+    {
+     "fact": "bus_hadapsar_time",
+     "ok": true,
+     "text": "Route / मार्ग Pickup point स्थान | Departure प्रस्थान | Monthly fee मासिक शुल्क | 2 | Hadapsar हडपसर | 7:15 AM | ₹1,800"
+    },
+    {
+     "fact": "bus_duplicate",
+     "ok": true,
+     "text": "The bus pass must be renewed on or before the Sth of every month. A duplicate pass costs ₹100. बस पास का नवीनीकरण प्रत्येक माह की 5 तारीख तक कराना अनिवार्य है। डुप्लीकेट पास का शुल्क 2100 है"
+    },
+    {
+     "fact": "cal_diwali",
+     "ok": true,
+     "text": "Event कार्यक्रम: Diwali break दिवाली अवकाश; Date तिथि: 20 Oct 26 Oct 2025"
+    },
+    {
+     "fact": "cal_sports",
+     "ok": true,
+     "text": "Event कार्यक्रम: Annual sports day / वार्षिक खेल दिवस; Date तिथि: 14 Feb 2026"
+    },
+    {
+     "fact": "cal_sem8",
+     "ok": true,
+     "text": "Event कार्यक्रम: Semester 8 classes begin / आठवें सेमेस्टर की कक्षाएँ; Date तिथि: 5 Jan 2026"
+    },
+    {
+     "fact": "ol_joining",
+     "ok": true,
+     "text": "Your date of joining will be 30 June 2026. You are requested to report to the Human Resources department at 10ः00 AM on the date of joining and to bring the documents listed in Annexure A. If you are unable to join on the stated date you must inform us in writing at least seven days in advance, fail"
+    },
+    {
+     "fact": "ol_ctc",
+     "ok": false,
+     "text": "Your annual cost to company (CTC) will be ₹8 40;000. This comprises a basic salary of ₹3,36,000, house rent allowance of ₹1,68,000, special allowance of ₹2 40,000 and the Companys contribution to the provident fund. The salary will be credited to your bank account on the last working day of every mo"
+    },
+    {
+     "fact": "ol_accept",
+     "ok": true,
+     "text": "Please sign and return the duplicate copy of this letter by 22 June 2026 as a token of your acceptance of the terms of this offer. We look forward to welcoming you to the Nexora team and wish you a long and rewarding career with us."
+    },
+    {
+     "fact": "ac_attend",
+     "ok": true,
+     "text": "With effect from the academic year 2026-27, every student must maintain a minimum attendance of 75 percent in each course to be eligible to appear in the end-semester examination. Attendance wili be calculated separately for theory and practical sessions and the consolidated figure will be displayed"
+    },
+    {
+     "fact": "ac_fee",
+     "ok": false,
+     "text": "A student whose attendance is between 65 and 75 percent may apply for condonation to the Head of the Department provided the shortage is supported by a valid medical certificate or a letter from the sports or cultural coordinator A condonation fee of 35O0 per course will be charged. Students with at"
+    },
+    {
+     "fact": "ac_below",
+     "ok": true,
+     "text": "A student whose attendance is between 65 and 75 percent may apply for condonation to the Head of the Department provided the shortage is supported by a valid medical certificate or a letter from the sports or cultural coordinator A condonation fee of 35O0 per course will be charged. Students with at"
+    },
+    {
+     "fact": "ac_reexam",
+     "ok": true,
+     "text": "A student who remains absent from an examination due to illness must inform the Controller of Examinations within 24 hours and submit a medical certificate within three working days. A reexamination if granted will be conducted within twenty one days at a fee of ₹1,000 per paper"
+    },
+    {
+     "fact": "pk_reg",
+     "ok": false,
+     "text": "महाविद्यालय परिसर में वाहन पार्किंग की सुविधा केवल पंजीकृत विद्यार्थियों और कर्मचारियों के लिए उपलब्ध है सभी वाहन स्वामियों को अपने वाहन का पंजीकरण सुरक्षा कार्यालय में कराना अनिवार्य है और पंजीकरण के लिए 2150 वार्षिक शुल्क देय होगा।"
+    },
+    {
+     "fact": "pk_sticker",
+     "ok": false,
+     "text": "पंजीकृत वाहनों को एक स्टिकर जारी किया जाएगा जिसे वाहन के आगे के शीशे पर चिपकाना आवश्यक है। बिना स्टिकर वाले वाहनों को परिसर में प्रवेश की अनुमति नहीं दी जाएगी। स्टिकर खो जाने पर नया स्टिकर 250 के शुल्क पर प्राप्त किया जा सकता है।"
+    },
+    {
+     "fact": "pk_time",
+     "ok": false,
+     "text": "दोपहिया वाहनों के लिए पार्किंग का समय प्रातः 730 बजे से सायं 6:30 बजे तक निर्धारित है। चार पहिया वाहनों को केवल कर्मचारियों और दिव्यांग विद्यार्थियों के लिए आरक्षित स्थान पर खडा करने की अनुमति है। परिसर में वाहन की अधिकतम गति सीमा 15 किलोमीटर प्रति घंटा है।"
+    },
+    {
+     "fact": "pk_speed",
+     "ok": true,
+     "text": "दोपहिया वाहनों के लिए पार्किंग का समय प्रातः 730 बजे से सायं 6:30 बजे तक निर्धारित है। चार पहिया वाहनों को केवल कर्मचारियों और दिव्यांग विद्यार्थियों के लिए आरक्षित स्थान पर खडा करने की अनुमति है। परिसर में वाहन की अधिकतम गति सीमा 15 किलोमीटर प्रति घंटा है।"
+    },
+    {
+     "fact": "pk_fine",
+     "ok": false,
+     "text": "नियमों का उल्लंघन करने पर पहली बार 2200 का जुर्माना लगाया जाएगा और दूसरी बार उल्लंघन करने पर वाहन का पंजीकरण एक माह के लिए निलंबित कर दिया जाएगा। यह आदेश 1 अगस्त 2026 से प्रभावी होगा।"
+    }
+   ]
+  ],
+  "+ number reading": [
+   [
+    {
+     "fact": "fee_exam_amount",
+     "ok": true,
+     "text": "Fee Type शुल्क: Exam Fee परीक्षा शुल्क; Amount राशि: ₹1200; Last Date अंतिम तिथि: 15 November 2025"
+    },
+    {
+     "fact": "fee_reeval_date",
+     "ok": true,
+     "text": "Fee Type शुल्क: Re-evaluation Fee पुनर्मूल्यांकन शुल्क; Amount राशि: ₹800; Last Date अंतिम तिथि: 5 December 2025"
+    },
+    {
+     "fact": "fee_contact_hours",
+     "ok": true,
+     "text": "For any queries contact the Examination Section between 10:00 AM and 4:00 PM. किसी भी प्रश्न के लिए परीक्षा विभाग से सुबह 10 बजे से शाम 4 बजे के बीच संपर्क करें।"
+    },
+    {
+     "fact": "tt_dbms",
+     "ok": true,
+     "text": "DATE ताथ | SUBJECT विषय | TIME समय कक्ष ROOM | 21 Nov | Database Management Systems डेटाबेस प्रबंधन प्रणाली | 14:00 | 305"
+    },
+    {
+     "fact": "tt_cn_room",
+     "ok": true,
+     "text": "DATE ताथ | SUBJECT विषय | TIME समय कक्ष ROOM | 24 Nov | Computer Networks कंप्यूटर नेटवर्क | 10:00 | 101"
+    },
+    {
+     "fact": "sch_elig",
+     "ok": true,
+     "text": "मेधा छात्रवृत्ति 2025-26 विश्वविद्यालय द्वारा सत्र 2025226 के लिए मेधा छात्रवृत्ति हेतु आवेदन आमंत्रित किए जाते हैं।\nपात्रताः वे सभी छात्र आवेदन कर सकते हैं जिन्होंने पिछले सेमेस्टर में कम से कम 75% अंक प्राप्त किए हैं तथा जिनकी पारिवारिक वार्षिक आय ₹2.5 लाख से कम हैl"
+    },
+    {
+     "fact": "sch_lastdate",
+     "ok": true,
+     "text": "आवेदन की अंतिम तिथिः 5 दिसंबर 2025"
+    },
+    {
+     "fact": "sch_women",
+     "ok": true,
+     "text": "श्रेणी: महिला छात्राएँ; वार्षिक छात्रवृत्ति राशि: ₹14,000"
+    },
+    {
+     "fact": "hs_curfew",
+     "ok": true,
+     "text": "warden. छात्रावासियों को रात 10ः00 बजे तक वापस आना अनिवार्य है। देर से प्रवेश के लिए वार्डन की लिखित अनुमति आवश्यक है"
+    },
+    {
+     "fact": "hs_dinner",
+     "ok": true,
+     "text": "Meal भोजन: Dinner रात का खाना; Time समय: 8:00 PM 9:30 PM"
+    },
+    {
+     "fact": "hs_caution",
+     "ok": true,
+     "text": "Caution deposit (refundable) जमानत राशि (वापसी योग्य) | ₹5,000"
+    },
+    {
+     "fact": "lib_ug_limit",
+     "ok": false,
+     "text": "Undergraduate स्नातक | 14 days | ₹2"
+    },
+    {
+     "fact": "lib_hours",
+     "ok": true,
+     "text": "Library hoursः Monday to Saturday 9:00 AM to 7:00 PM. The library remains closed on Sundays and public holidays पुस्तकालय समयः सोमवार से शनिवार, प्रातः 9:00 बजे से सायं 7:00 बजे तक। रविवार और सार्वजनिक अवकाश पर पुस्तकालय बंद रहगा।"
+    },
+    {
+     "fact": "lib_fine",
+     "ok": true,
+     "text": "Undergraduate स्नातक | 14 days | ₹2"
+    },
+    {
+     "fact": "cv_date",
+     "ok": true,
+     "text": "सूचनाः 12वाँ वार्षिक दीक्षांत समारोह\nThe 12th Annual Convocation will be held on 20 December 2025 at the Main Auditorium. Graduates must report at 9:00 AM. सूचनाः 12वाँ वार्षिक दीक्षांत समारोह\n12वाँ वार्षिक दीक्षांत समारोह 20 दिसंबर 2025 को मुख्य सभागार में आयोजित किया जाएगा। स्नातकों को प्रातः 9:00"
+    },
+    {
+     "fact": "cv_register",
+     "ok": true,
+     "text": "Graduates must register online and pay the gown fee of ₹500 on or before 30 November 2025. स्नातकों को 30 नवंबर 2025 तक ऑनलाइन पंजीकरण करना और ₹500 गाउन शुल्क जमा करना होगा।"
+    },
+    {
+     "fact": "bus_wakad_fee",
+     "ok": true,
+     "text": "Route / मार्ग Pickup point स्थान | Departure प्रस्थान | Monthly fee मासिक शुल्क | 3 | Wakad वाकड | 7:00 AM | ₹2,000"
+    },
+    {
+     "fact": "bus_hadapsar_time",
+     "ok": true,
+     "text": "Route / मार्ग Pickup point स्थान | Departure प्रस्थान | Monthly fee मासिक शुल्क | 2 | Hadapsar हडपसर | 7:15 AM | ₹1,800"
+    },
+    {
+     "fact": "bus_duplicate",
+     "ok": true,
+     "text": "The bus pass must be renewed on or before the Sth of every month. A duplicate pass costs ₹100. बस पास का नवीनीकरण प्रत्येक माह की 5 तारीख तक कराना अनिवार्य है। डुप्लीकेट पास का शुल्क ₹100 है"
+    },
+    {
+     "fact": "cal_diwali",
+     "ok": true,
+     "text": "Event कार्यक्रम: Diwali break दिवाली अवकाश; Date तिथि: 20 Oct 26 Oct 2025"
+    },
+    {
+     "fact": "cal_sports",
+     "ok": true,
+     "text": "Event कार्यक्रम: Annual sports day / वार्षिक खेल दिवस; Date तिथि: 14 Feb 2026"
+    },
+    {
+     "fact": "cal_sem8",
+     "ok": true,
+     "text": "Event कार्यक्रम: Semester 8 classes begin / आठवें सेमेस्टर की कक्षाएँ; Date तिथि: 5 Jan 2026"
+    },
+    {
+     "fact": "ol_joining",
+     "ok": true,
+     "text": "Your date of joining will be 30 June 2026. You are requested to report to the Human Resources department at 10ः00 AM on the date of joining and to bring the documents listed in Annexure A. If you are unable to join on the stated date you must inform us in writing at least seven days in advance, fail"
+    },
+    {
+     "fact": "ol_ctc",
+     "ok": true,
+     "text": "Your annual cost to company (CTC) will be ₹8,40,000. This comprises a basic salary of ₹3,36,000, house rent allowance of ₹1,68,000, special allowance of ₹2,40,000 and the Companys contribution to the provident fund. The salary will be credited to your bank account on the last working day of every mo"
+    },
+    {
+     "fact": "ol_accept",
+     "ok": true,
+     "text": "Please sign and return the duplicate copy of this letter by 22 June 2026 as a token of your acceptance of the terms of this offer. We look forward to welcoming you to the Nexora team and wish you a long and rewarding career with us."
+    },
+    {
+     "fact": "ac_attend",
+     "ok": true,
+     "text": "With effect from the academic year 2026-27, every student must maintain a minimum attendance of 75 percent in each course to be eligible to appear in the end-semester examination. Attendance wili be calculated separately for theory and practical sessions and the consolidated figure will be displayed"
+    },
+    {
+     "fact": "ac_fee",
+     "ok": true,
+     "text": "A student whose attendance is between 65 and 75 percent may apply for condonation to the Head of the Department provided the shortage is supported by a valid medical certificate or a letter from the sports or cultural coordinator A condonation fee of ₹500 per course will be charged. Students with at"
+    },
+    {
+     "fact": "ac_below",
+     "ok": true,
+     "text": "A student whose attendance is between 65 and 75 percent may apply for condonation to the Head of the Department provided the shortage is supported by a valid medical certificate or a letter from the sports or cultural coordinator A condonation fee of ₹500 per course will be charged. Students with at"
+    },
+    {
+     "fact": "ac_reexam",
+     "ok": true,
+     "text": "A student who remains absent from an examination due to illness must inform the Controller of Examinations within 24 hours and submit a medical certificate within three working days. A reexamination if granted will be conducted within twenty one days at a fee of ₹1,000 per paper"
+    },
+    {
+     "fact": "pk_reg",
+     "ok": true,
+     "text": "महाविद्यालय परिसर में वाहन पार्किंग की सुविधा केवल पंजीकृत विद्यार्थियों और कर्मचारियों के लिए उपलब्ध है सभी वाहन स्वामियों को अपने वाहन का पंजीकरण सुरक्षा कार्यालय में कराना अनिवार्य है और पंजीकरण के लिए ₹150 वार्षिक शुल्क देय होगा।"
+    },
+    {
+     "fact": "pk_sticker",
+     "ok": true,
+     "text": "पंजीकृत वाहनों को एक स्टिकर जारी किया जाएगा जिसे वाहन के आगे के शीशे पर चिपकाना आवश्यक है। बिना स्टिकर वाले वाहनों को परिसर में प्रवेश की अनुमति नहीं दी जाएगी। स्टिकर खो जाने पर नया स्टिकर ₹50 के शुल्क पर प्राप्त किया जा सकता है।"
+    },
+    {
+     "fact": "pk_time",
+     "ok": false,
+     "text": "दोपहिया वाहनों के लिए पार्किंग का समय प्रातः 730 बजे से सायं 6:30 बजे तक निर्धारित है। चार पहिया वाहनों को केवल कर्मचारियों और दिव्यांग विद्यार्थियों के लिए आरक्षित स्थान पर खडा करने की अनुमति है। परिसर में वाहन की अधिकतम गति सीमा 15 किलोमीटर प्रति घंटा है।"
+    },
+    {
+     "fact": "pk_speed",
+     "ok": true,
+     "text": "दोपहिया वाहनों के लिए पार्किंग का समय प्रातः 730 बजे से सायं 6:30 बजे तक निर्धारित है। चार पहिया वाहनों को केवल कर्मचारियों और दिव्यांग विद्यार्थियों के लिए आरक्षित स्थान पर खडा करने की अनुमति है। परिसर में वाहन की अधिकतम गति सीमा 15 किलोमीटर प्रति घंटा है।"
+    },
+    {
+     "fact": "pk_fine",
+     "ok": true,
+     "text": "नियमों का उल्लंघन करने पर पहली बार ₹200 का जुर्माना लगाया जाएगा और दूसरी बार उल्लंघन करने पर वाहन का पंजीकरण एक माह के लिए निलंबित कर दिया जाएगा। यह आदेश 1 अगस्त 2026 से प्रभावी होगा।"
+    }
+   ],
+   [
+    {
+     "fact": "fee_exam_amount",
+     "ok": true,
+     "text": "Fee Type शुल्क: Exam Fee परीक्षा शुल्क; Amount राशि: ₹1200; Last Date अंतिम तिथि: 15 November 2025"
+    },
+    {
+     "fact": "fee_reeval_date",
+     "ok": true,
+     "text": "Fee Type शुल्क: Re-evaluation Fee पुनर्मूल्यांकन शुल्क; Amount राशि: ₹800; Last Date अंतिम तिथि: 5 December 2025"
+    },
+    {
+     "fact": "fee_contact_hours",
+     "ok": true,
+     "text": "For any queries contact the Examination Section between 10:00 AM and 4:00 PM. किसी भी प्रश्न के लिए परीक्षा विभाग से सुबह 10 बजे से शाम 4 बजे के बीच संपर्क करें।"
+    },
+    {
+     "fact": "tt_dbms",
+     "ok": true,
+     "text": "DATE ताथ | SUBJECT विषय | TIME समय कक्ष ROOM | 21 Nov | Database Management Systems डेटाबेस प्रबंधन प्रणाली | 14:00 | 305"
+    },
+    {
+     "fact": "tt_cn_room",
+     "ok": true,
+     "text": "DATE ताथ | SUBJECT विषय | TIME समय कक्ष ROOM | 24 Nov | Computer Networks कंप्यूटर नेटवर्क | 10:00 | 101"
+    },
+    {
+     "fact": "sch_elig",
+     "ok": true,
+     "text": "मेधा छात्रवृत्ति 2025-26 विश्वविद्यालय द्वारा सत्र 2025226 के लिए मेधा छात्रवृत्ति हेतु आवेदन आमंत्रित किए जाते हैं।\nपात्रताः वे सभी छात्र आवेदन कर सकते हैं जिन्होंने पिछले सेमेस्टर में कम से कम 75% अंक प्राप्त किए हैं तथा जिनकी पारिवारिक वार्षिक आय ₹2.5 लाख से कम हैl"
+    },
+    {
+     "fact": "sch_lastdate",
+     "ok": true,
+     "text": "आवेदन की अंतिम तिथिः 5 दिसंबर 2025"
+    },
+    {
+     "fact": "sch_women",
+     "ok": true,
+     "text": "श्रेणी: महिला छात्राएँ; वार्षिक छात्रवृत्ति राशि: ₹14,000"
+    },
+    {
+     "fact": "hs_curfew",
+     "ok": true,
+     "text": "warden. छात्रावासियों को रात 10ः00 बजे तक वापस आना अनिवार्य है। देर से प्रवेश के लिए वार्डन की लिखित अनुमति आवश्यक है"
+    },
+    {
+     "fact": "hs_dinner",
+     "ok": true,
+     "text": "Meal भोजन: Dinner रात का खाना; Time समय: 8:00 PM 9:30 PM"
+    },
+    {
+     "fact": "hs_caution",
+     "ok": true,
+     "text": "Caution deposit (refundable) जमानत राशि (वापसी योग्य) | ₹5,000"
+    },
+    {
+     "fact": "lib_ug_limit",
+     "ok": false,
+     "text": "Undergraduate स्नातक | 14 days | ₹2"
+    },
+    {
+     "fact": "lib_hours",
+     "ok": true,
+     "text": "Library hoursः Monday to Saturday 9:00 AM to 7:00 PM. The library remains closed on Sundays and public holidays पुस्तकालय समयः सोमवार से शनिवार, प्रातः 9:00 बजे से सायं 7:00 बजे तक। रविवार और सार्वजनिक अवकाश पर पुस्तकालय बंद रहगा।"
+    },
+    {
+     "fact": "lib_fine",
+     "ok": true,
+     "text": "Undergraduate स्नातक | 14 days | ₹2"
+    },
+    {
+     "fact": "cv_date",
+     "ok": true,
+     "text": "सूचनाः 12वाँ वार्षिक दीक्षांत समारोह\nThe 12th Annual Convocation will be held on 20 December 2025 at the Main Auditorium. Graduates must report at 9:00 AM. सूचनाः 12वाँ वार्षिक दीक्षांत समारोह\n12वाँ वार्षिक दीक्षांत समारोह 20 दिसंबर 2025 को मुख्य सभागार में आयोजित किया जाएगा। स्नातकों को प्रातः 9:00"
+    },
+    {
+     "fact": "cv_register",
+     "ok": true,
+     "text": "Graduates must register online and pay the gown fee of ₹500 on or before 30 November 2025. स्नातकों को 30 नवंबर 2025 तक ऑनलाइन पंजीकरण करना और ₹500 गाउन शुल्क जमा करना होगा।"
+    },
+    {
+     "fact": "bus_wakad_fee",
+     "ok": true,
+     "text": "Route / मार्ग Pickup point स्थान | Departure प्रस्थान | Monthly fee मासिक शुल्क | 3 | Wakad वाकड | 7:00 AM | ₹2,000"
+    },
+    {
+     "fact": "bus_hadapsar_time",
+     "ok": true,
+     "text": "Route / मार्ग Pickup point स्थान | Departure प्रस्थान | Monthly fee मासिक शुल्क | 2 | Hadapsar हडपसर | 7:15 AM | ₹1,800"
+    },
+    {
+     "fact": "bus_duplicate",
+     "ok": true,
+     "text": "The bus pass must be renewed on or before the Sth of every month. A duplicate pass costs ₹100. बस पास का नवीनीकरण प्रत्येक माह की 5 तारीख तक कराना अनिवार्य है। डुप्लीकेट पास का शुल्क ₹100 है"
+    },
+    {
+     "fact": "cal_diwali",
+     "ok": true,
+     "text": "Event कार्यक्रम: Diwali break दिवाली अवकाश; Date तिथि: 20 Oct 26 Oct 2025"
+    },
+    {
+     "fact": "cal_sports",
+     "ok": true,
+     "text": "Event कार्यक्रम: Annual sports day / वार्षिक खेल दिवस; Date तिथि: 14 Feb 2026"
+    },
+    {
+     "fact": "cal_sem8",
+     "ok": true,
+     "text": "Event कार्यक्रम: Semester 8 classes begin / आठवें सेमेस्टर की कक्षाएँ; Date तिथि: 5 Jan 2026"
+    },
+    {
+     "fact": "ol_joining",
+     "ok": true,
+     "text": "Your date of joining will be 30 June 2026. You are requested to report to the Human Resources department at 10ः00 AM on the date of joining and to bring the documents listed in Annexure A. If you are unable to join on the stated date you must inform us in writing at least seven days in advance, fail"
+    },
+    {
+     "fact": "ol_ctc",
+     "ok": true,
+     "text": "Your annual cost to company (CTC) will be ₹8,40,000. This comprises a basic salary of ₹3,36,000, house rent allowance of ₹1,68,000, special allowance of ₹2,40,000 and the Companys contribution to the provident fund. The salary will be credited to your bank account on the last working day of every mo"
+    },
+    {
+     "fact": "ol_accept",
+     "ok": true,
+     "text": "Please sign and return the duplicate copy of this letter by 22 June 2026 as a token of your acceptance of the terms of this offer. We look forward to welcoming you to the Nexora team and wish you a long and rewarding career with us."
+    },
+    {
+     "fact": "ac_attend",
+     "ok": true,
+     "text": "With effect from the academic year 2026-27, every student must maintain a minimum attendance of 75 percent in each course to be eligible to appear in the end-semester examination. Attendance wili be calculated separately for theory and practical sessions and the consolidated figure will be displayed"
+    },
+    {
+     "fact": "ac_fee",
+     "ok": true,
+     "text": "A student whose attendance is between 65 and 75 percent may apply for condonation to the Head of the Department provided the shortage is supported by a valid medical certificate or a letter from the sports or cultural coordinator A condonation fee of ₹500 per course will be charged. Students with at"
+    },
+    {
+     "fact": "ac_below",
+     "ok": true,
+     "text": "A student whose attendance is between 65 and 75 percent may apply for condonation to the Head of the Department provided the shortage is supported by a valid medical certificate or a letter from the sports or cultural coordinator A condonation fee of ₹500 per course will be charged. Students with at"
+    },
+    {
+     "fact": "ac_reexam",
+     "ok": true,
+     "text": "A student who remains absent from an examination due to illness must inform the Controller of Examinations within 24 hours and submit a medical certificate within three working days. A reexamination if granted will be conducted within twenty one days at a fee of ₹1,000 per paper"
+    },
+    {
+     "fact": "pk_reg",
+     "ok": true,
+     "text": "महाविद्यालय परिसर में वाहन पार्किंग की सुविधा केवल पंजीकृत विद्यार्थियों और कर्मचारियों के लिए उपलब्ध है सभी वाहन स्वामियों को अपने वाहन का पंजीकरण सुरक्षा कार्यालय में कराना अनिवार्य है और पंजीकरण के लिए ₹150 वार्षिक शुल्क देय होगा।"
+    },
+    {
+     "fact": "pk_sticker",
+     "ok": true,
+     "text": "पंजीकृत वाहनों को एक स्टिकर जारी किया जाएगा जिसे वाहन के आगे के शीशे पर चिपकाना आवश्यक है। बिना स्टिकर वाले वाहनों को परिसर में प्रवेश की अनुमति नहीं दी जाएगी। स्टिकर खो जाने पर नया स्टिकर ₹50 के शुल्क पर प्राप्त किया जा सकता है।"
+    },
+    {
+     "fact": "pk_time",
+     "ok": false,
+     "text": "दोपहिया वाहनों के लिए पार्किंग का समय प्रातः 730 बजे से सायं 6:30 बजे तक निर्धारित है। चार पहिया वाहनों को केवल कर्मचारियों और दिव्यांग विद्यार्थियों के लिए आरक्षित स्थान पर खडा करने की अनुमति है। परिसर में वाहन की अधिकतम गति सीमा 15 किलोमीटर प्रति घंटा है।"
+    },
+    {
+     "fact": "pk_speed",
+     "ok": true,
+     "text": "दोपहिया वाहनों के लिए पार्किंग का समय प्रातः 730 बजे से सायं 6:30 बजे तक निर्धारित है। चार पहिया वाहनों को केवल कर्मचारियों और दिव्यांग विद्यार्थियों के लिए आरक्षित स्थान पर खडा करने की अनुमति है। परिसर में वाहन की अधिकतम गति सीमा 15 किलोमीटर प्रति घंटा है।"
+    },
+    {
+     "fact": "pk_fine",
+     "ok": true,
+     "text": "नियमों का उल्लंघन करने पर पहली बार ₹200 का जुर्माना लगाया जाएगा और दूसरी बार उल्लंघन करने पर वाहन का पंजीकरण एक माह के लिए निलंबित कर दिया जाएगा। यह आदेश 1 अगस्त 2026 से प्रभावी होगा।"
+    }
+   ],
+   [
+    {
+     "fact": "fee_exam_amount",
+     "ok": true,
+     "text": "Fee Type शुल्क: Exam Fee परीक्षा शुल्क; Amount राशि: ₹1200; Last Date अंतिम तिथि: 15 November 2025"
+    },
+    {
+     "fact": "fee_reeval_date",
+     "ok": true,
+     "text": "Fee Type शुल्क: Re-evaluation Fee पुनर्मूल्यांकन शुल्क; Amount राशि: ₹800; Last Date अंतिम तिथि: 5 December 2025"
+    },
+    {
+     "fact": "fee_contact_hours",
+     "ok": true,
+     "text": "For any queries contact the Examination Section between 10:00 AM and 4:00 PM. किसी भी प्रश्न के लिए परीक्षा विभाग से सुबह 10 बजे से शाम 4 बजे के बीच संपर्क करें।"
+    },
+    {
+     "fact": "tt_dbms",
+     "ok": true,
+     "text": "DATE ताथ | SUBJECT विषय | TIME समय कक्ष ROOM | 21 Nov | Database Management Systems डेटाबेस प्रबंधन प्रणाली | 14:00 | 305"
+    },
+    {
+     "fact": "tt_cn_room",
+     "ok": true,
+     "text": "DATE ताथ | SUBJECT विषय | TIME समय कक्ष ROOM | 24 Nov | Computer Networks कंप्यूटर नेटवर्क | 10:00 | 101"
+    },
+    {
+     "fact": "sch_elig",
+     "ok": true,
+     "text": "मेधा छात्रवृत्ति 2025-26 विश्वविद्यालय द्वारा सत्र 2025226 के लिए मेधा छात्रवृत्ति हेतु आवेदन आमंत्रित किए जाते हैं।\nपात्रताः वे सभी छात्र आवेदन कर सकते हैं जिन्होंने पिछले सेमेस्टर में कम से कम 75% अंक प्राप्त किए हैं तथा जिनकी पारिवारिक वार्षिक आय ₹2.5 लाख से कम हैl"
+    },
+    {
+     "fact": "sch_lastdate",
+     "ok": true,
+     "text": "आवेदन की अंतिम तिथिः 5 दिसंबर 2025"
+    },
+    {
+     "fact": "sch_women",
+     "ok": true,
+     "text": "श्रेणी: महिला छात्राएँ; वार्षिक छात्रवृत्ति राशि: ₹14,000"
+    },
+    {
+     "fact": "hs_curfew",
+     "ok": true,
+     "text": "warden. छात्रावासियों को रात 10ः00 बजे तक वापस आना अनिवार्य है। देर से प्रवेश के लिए वार्डन की लिखित अनुमति आवश्यक है"
+    },
+    {
+     "fact": "hs_dinner",
+     "ok": true,
+     "text": "Meal भोजन: Dinner रात का खाना; Time समय: 8:00 PM 9:30 PM"
+    },
+    {
+     "fact": "hs_caution",
+     "ok": true,
+     "text": "Caution deposit (refundable) जमानत राशि (वापसी योग्य) | ₹5,000"
+    },
+    {
+     "fact": "lib_ug_limit",
+     "ok": false,
+     "text": "Undergraduate स्नातक | 14 days | ₹2"
+    },
+    {
+     "fact": "lib_hours",
+     "ok": true,
+     "text": "Library hoursः Monday to Saturday 9:00 AM to 7:00 PM. The library remains closed on Sundays and public holidays पुस्तकालय समयः सोमवार से शनिवार, प्रातः 9:00 बजे से सायं 7:00 बजे तक। रविवार और सार्वजनिक अवकाश पर पुस्तकालय बंद रहगा।"
+    },
+    {
+     "fact": "lib_fine",
+     "ok": true,
+     "text": "Undergraduate स्नातक | 14 days | ₹2"
+    },
+    {
+     "fact": "cv_date",
+     "ok": true,
+     "text": "सूचनाः 12वाँ वार्षिक दीक्षांत समारोह\nThe 12th Annual Convocation will be held on 20 December 2025 at the Main Auditorium. Graduates must report at 9:00 AM. सूचनाः 12वाँ वार्षिक दीक्षांत समारोह\n12वाँ वार्षिक दीक्षांत समारोह 20 दिसंबर 2025 को मुख्य सभागार में आयोजित किया जाएगा। स्नातकों को प्रातः 9:00"
+    },
+    {
+     "fact": "cv_register",
+     "ok": true,
+     "text": "Graduates must register online and pay the gown fee of ₹500 on or before 30 November 2025. स्नातकों को 30 नवंबर 2025 तक ऑनलाइन पंजीकरण करना और ₹500 गाउन शुल्क जमा करना होगा।"
+    },
+    {
+     "fact": "bus_wakad_fee",
+     "ok": true,
+     "text": "Route / मार्ग Pickup point स्थान | Departure प्रस्थान | Monthly fee मासिक शुल्क | 3 | Wakad वाकड | 7:00 AM | ₹2,000"
+    },
+    {
+     "fact": "bus_hadapsar_time",
+     "ok": true,
+     "text": "Route / मार्ग Pickup point स्थान | Departure प्रस्थान | Monthly fee मासिक शुल्क | 2 | Hadapsar हडपसर | 7:15 AM | ₹1,800"
+    },
+    {
+     "fact": "bus_duplicate",
+     "ok": true,
+     "text": "The bus pass must be renewed on or before the Sth of every month. A duplicate pass costs ₹100. बस पास का नवीनीकरण प्रत्येक माह की 5 तारीख तक कराना अनिवार्य है। डुप्लीकेट पास का शुल्क ₹100 है"
+    },
+    {
+     "fact": "cal_diwali",
+     "ok": true,
+     "text": "Event कार्यक्रम: Diwali break दिवाली अवकाश; Date तिथि: 20 Oct 26 Oct 2025"
+    },
+    {
+     "fact": "cal_sports",
+     "ok": true,
+     "text": "Event कार्यक्रम: Annual sports day / वार्षिक खेल दिवस; Date तिथि: 14 Feb 2026"
+    },
+    {
+     "fact": "cal_sem8",
+     "ok": true,
+     "text": "Event कार्यक्रम: Semester 8 classes begin / आठवें सेमेस्टर की कक्षाएँ; Date तिथि: 5 Jan 2026"
+    },
+    {
+     "fact": "ol_joining",
+     "ok": true,
+     "text": "Your date of joining will be 30 June 2026. You are requested to report to the Human Resources department at 10ः00 AM on the date of joining and to bring the documents listed in Annexure A. If you are unable to join on the stated date you must inform us in writing at least seven days in advance, fail"
+    },
+    {
+     "fact": "ol_ctc",
+     "ok": true,
+     "text": "Your annual cost to company (CTC) will be ₹8,40,000. This comprises a basic salary of ₹3,36,000, house rent allowance of ₹1,68,000, special allowance of ₹2,40,000 and the Companys contribution to the provident fund. The salary will be credited to your bank account on the last working day of every mo"
+    },
+    {
+     "fact": "ol_accept",
+     "ok": true,
+     "text": "Please sign and return the duplicate copy of this letter by 22 June 2026 as a token of your acceptance of the terms of this offer. We look forward to welcoming you to the Nexora team and wish you a long and rewarding career with us."
+    },
+    {
+     "fact": "ac_attend",
+     "ok": true,
+     "text": "With effect from the academic year 2026-27, every student must maintain a minimum attendance of 75 percent in each course to be eligible to appear in the end-semester examination. Attendance wili be calculated separately for theory and practical sessions and the consolidated figure will be displayed"
+    },
+    {
+     "fact": "ac_fee",
+     "ok": true,
+     "text": "A student whose attendance is between 65 and 75 percent may apply for condonation to the Head of the Department provided the shortage is supported by a valid medical certificate or a letter from the sports or cultural coordinator A condonation fee of ₹500 per course will be charged. Students with at"
+    },
+    {
+     "fact": "ac_below",
+     "ok": true,
+     "text": "A student whose attendance is between 65 and 75 percent may apply for condonation to the Head of the Department provided the shortage is supported by a valid medical certificate or a letter from the sports or cultural coordinator A condonation fee of ₹500 per course will be charged. Students with at"
+    },
+    {
+     "fact": "ac_reexam",
+     "ok": true,
+     "text": "A student who remains absent from an examination due to illness must inform the Controller of Examinations within 24 hours and submit a medical certificate within three working days. A reexamination if granted will be conducted within twenty one days at a fee of ₹1,000 per paper"
+    },
+    {
+     "fact": "pk_reg",
+     "ok": true,
+     "text": "महाविद्यालय परिसर में वाहन पार्किंग की सुविधा केवल पंजीकृत विद्यार्थियों और कर्मचारियों के लिए उपलब्ध है सभी वाहन स्वामियों को अपने वाहन का पंजीकरण सुरक्षा कार्यालय में कराना अनिवार्य है और पंजीकरण के लिए ₹150 वार्षिक शुल्क देय होगा।"
+    },
+    {
+     "fact": "pk_sticker",
+     "ok": true,
+     "text": "पंजीकृत वाहनों को एक स्टिकर जारी किया जाएगा जिसे वाहन के आगे के शीशे पर चिपकाना आवश्यक है। बिना स्टिकर वाले वाहनों को परिसर में प्रवेश की अनुमति नहीं दी जाएगी। स्टिकर खो जाने पर नया स्टिकर ₹50 के शुल्क पर प्राप्त किया जा सकता है।"
+    },
+    {
+     "fact": "pk_time",
+     "ok": false,
+     "text": "दोपहिया वाहनों के लिए पार्किंग का समय प्रातः 730 बजे से सायं 6:30 बजे तक निर्धारित है। चार पहिया वाहनों को केवल कर्मचारियों और दिव्यांग विद्यार्थियों के लिए आरक्षित स्थान पर खडा करने की अनुमति है। परिसर में वाहन की अधिकतम गति सीमा 15 किलोमीटर प्रति घंटा है।"
+    },
+    {
+     "fact": "pk_speed",
+     "ok": true,
+     "text": "दोपहिया वाहनों के लिए पार्किंग का समय प्रातः 730 बजे से सायं 6:30 बजे तक निर्धारित है। चार पहिया वाहनों को केवल कर्मचारियों और दिव्यांग विद्यार्थियों के लिए आरक्षित स्थान पर खडा करने की अनुमति है। परिसर में वाहन की अधिकतम गति सीमा 15 किलोमीटर प्रति घंटा है।"
+    },
+    {
+     "fact": "pk_fine",
+     "ok": true,
+     "text": "नियमों का उल्लंघन करने पर पहली बार ₹200 का जुर्माना लगाया जाएगा और दूसरी बार उल्लंघन करने पर वाहन का पंजीकरण एक माह के लिए निलंबित कर दिया जाएगा। यह आदेश 1 अगस्त 2026 से प्रभावी होगा।"
+    }
+   ]
+  ]
+ }
+}

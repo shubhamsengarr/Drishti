@@ -59,6 +59,9 @@ class Settings(BaseSettings):
     pdf_dpi: int = Field(200, ge=72, le=600)
     max_image_side: int = Field(2200, ge=512)
     ocr_langs: str = "hi,en"
+    # Phase 8: re-read digit-bearing lines with the English-only recognizer and adopt its NUMBERS where the two readings
+    # differ only by a known confusion (rupee sign / comma / script of digits). See backend/app/cv/numeric.py.
+    ocr_number_pass: bool = True
     layout_gap_factor: float = Field(1.0, gt=0)   # upper bound on the paragraph-break gap, x median line-box height
     # A gap this far (x median line-box height) above the page's own within-paragraph line gap starts a new
     # region. Found in Phase 7: dense letters have ~0px between lines and ~25px between paragraphs, which the

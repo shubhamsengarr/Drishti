@@ -50,7 +50,7 @@ _HYPHEN_SPACE = re.compile(r"(?<=[A-Za-z]{2})- (?=[a-z]{2})")
 # EasyOCR reads the rupee sign as र / रें (even रु) glued to or just before the digits.
 # The lookbehind keeps us from touching a र that ends a real word (घर 10 -> unchanged).
 # Heuristic: a *standalone* र/रें/रु directly before a number is treated as ₹.
-_RUPEE_DEVA = re.compile(rf"(?<![{DEVA}])(?:रें|रू\.?|रु\.?|र)\s*(?=[\d०-९])")
+_RUPEE_DEVA = re.compile(rf"(?<![{DEVA}])(?:रें|रै|रू\.?|रु\.?|र)\s*(?=[\d०-९])")
 _RUPEE_LATIN = re.compile(r"(?<![A-Za-z])(?:Rs|INR)\.?\s*(?=\d)", re.I)
 _RUPEE_SPACE = re.compile(r"₹\s+(?=\d)")
 
@@ -101,7 +101,11 @@ def clean_text(text: str, digits: str | None = None) -> str:
     return t.strip()
 
 
+_STRAY_BEFORE_RUPEE = re.compile(rf"(?<![{DEVA}])(?:रें|रै|रू|रु|र)\s*(?=₹)")   # a rupee glyph read twice (र₹100)
+
+
 def _fix_currency(t: str) -> str:
+    t = _STRAY_BEFORE_RUPEE.sub("", t)
     t = _RUPEE_DEVA.sub("₹", t)
     t = _RUPEE_LATIN.sub("₹", t)
     return _RUPEE_SPACE.sub("₹", t)
