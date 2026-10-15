@@ -4,6 +4,7 @@ Routes reported to the client:
   "hybrid+rerank->llm"             answered by the LLM from the retrieved passages
   "refused"                        top score below REFUSAL_THRESHOLD; Groq NOT called
   "hybrid+rerank->llm->refused"    LLM judged the passages do not contain the answer
+  "refused_low_ocr_quality"        the top passage's OCR is unreliable (low confidence or garbled tokens); Groq NOT called
   "hybrid+rerank->llm_error"       Groq failed; see the error (HTTP 502)
 """
 from __future__ import annotations
@@ -16,6 +17,7 @@ from .llm import groq_client
 from .llm.prompts import build_messages, cited_indices, is_not_found_answer, normalize_citations
 from .llm.refusal import not_found_message, should_refuse
 from .rag.index import get_index
+from .rag.quality import passage_is_trustworthy
 from .rag.retrieve import prepare_query, retrieve
 
 logger = logging.getLogger(__name__)
@@ -51,6 +53,13 @@ def answer_question(doc_id: str, question: str) -> dict:
                     doc_id, q["query_language"], route, reason)
         return {**base, "answer": not_found_message(q["query_language"]), "source": None,
                 "refused": True, "route": route}
+
+    if s.ocr_quality_gate:
+        ok, why = passage_is_trustworthy(hits[0]["chunk"], s.ocr_conf_min, s.garble_ratio_max)
+        if not ok:
+            logger.info("ask doc=%s lang=%s -> route=refused_low_ocr_quality llm_called=False (%s)", doc_id, q["query_language"], why)
+            return {**base, "answer": not_found_message(q["query_language"]), "source": None,
+                    "refused": True, "route": "refused_low_ocr_quality"}
 
     # only passages that cleared the threshold go to the LLM, in rank order (= citation order)
     used = [h for h in hits if h["rerank_score"] >= s.refusal_threshold]

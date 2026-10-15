@@ -1,72 +1,85 @@
 {
  "composition": {
   "train": {
-   "pairs": 632,
-   "positives": 124,
-   "negatives": 508,
-   "queries": 180,
-   "documents": 7,
+   "pairs": 1195,
+   "positives": 341,
+   "negatives": 854,
+   "queries": 530,
+   "documents": 16,
    "by_kind": {
-    "positive": 124,
-    "hard_negative": 348,
-    "unanswerable_neg": 160
+    "positive": 341,
+    "hard_negative": 532,
+    "unanswerable_neg": 321,
+    "near_threshold_neg": 1
    },
    "by_query_form": {
-    "en": 158,
-    "hi": 158,
-    "hinglish": 158,
-    "terse": 158
+    "en": 263,
+    "hi": 235,
+    "hinglish": 216,
+    "terse": 263,
+    "kw_en": 127,
+    "short_hinglish": 47,
+    "short_hi": 44
    },
-   "terse_pairs": 158,
-   "hinglish_pairs": 158,
-   "near_threshold_pairs": 33,
-   "noise_doc_pairs": 344,
-   "noise_chunk_pairs": 48,
+   "terse_pairs": 263,
+   "hinglish_pairs": 216,
+   "near_threshold_pairs": 210,
+   "near_threshold_share": 0.176,
+   "near_threshold_positives": 56,
+   "distinct_facts": 73,
+   "noise_doc_pairs": 671,
+   "noise_chunk_pairs": 89,
    "by_family": {
-    "train_notice": 288,
-    "train_letter": 344
+    "train_notice": 524,
+    "train_letter": 671
    },
    "baseline_current_reranker": {
-    "auc_pos_vs_neg": 0.8759,
-    "positives_below_-3.5": 43,
-    "negatives_above_-3.5": 12
+    "auc_pos_vs_neg": 0.8248,
+    "positives_below_-3.5": 109,
+    "negatives_above_-3.5": 85
    },
-   "queries_asked": 192,
-   "queries_skipped": 12
+   "queries_asked": 725,
+   "queries_skipped": 29
   },
   "val": {
-   "pairs": 296,
-   "positives": 56,
-   "negatives": 240,
-   "queries": 80,
-   "documents": 3,
+   "pairs": 356,
+   "positives": 104,
+   "negatives": 252,
+   "queries": 160,
+   "documents": 5,
    "by_kind": {
-    "positive": 56,
-    "hard_negative": 168,
-    "unanswerable_neg": 72
+    "positive": 104,
+    "hard_negative": 165,
+    "unanswerable_neg": 87
    },
    "by_query_form": {
-    "en": 74,
-    "hi": 74,
-    "hinglish": 74,
-    "terse": 74
+    "en": 79,
+    "hi": 73,
+    "hinglish": 73,
+    "terse": 79,
+    "short_hi": 14,
+    "kw_en": 27,
+    "short_hinglish": 11
    },
-   "terse_pairs": 74,
-   "hinglish_pairs": 74,
-   "near_threshold_pairs": 19,
-   "noise_doc_pairs": 208,
-   "noise_chunk_pairs": 68,
+   "terse_pairs": 79,
+   "hinglish_pairs": 73,
+   "near_threshold_pairs": 55,
+   "near_threshold_share": 0.154,
+   "near_threshold_positives": 23,
+   "distinct_facts": 23,
+   "noise_doc_pairs": 187,
+   "noise_chunk_pairs": 27,
    "by_family": {
-    "train_notice": 88,
-    "train_letter": 208
+    "train_notice": 169,
+    "train_letter": 187
    },
    "baseline_current_reranker": {
-    "auc_pos_vs_neg": 0.8635,
-    "positives_below_-3.5": 19,
-    "negatives_above_-3.5": 6
+    "auc_pos_vs_neg": 0.8365,
+    "positives_below_-3.5": 33,
+    "negatives_above_-3.5": 12
    },
-   "queries_asked": 84,
-   "queries_skipped": 4
+   "queries_asked": 226,
+   "queries_skipped": 6
   },
   "test": {
    "pairs": 710,
@@ -88,6 +101,9 @@
    "terse_pairs": 78,
    "hinglish_pairs": 210,
    "near_threshold_pairs": 115,
+   "near_threshold_share": 0.162,
+   "near_threshold_positives": 26,
+   "distinct_facts": 41,
    "noise_doc_pairs": 147,
    "noise_chunk_pairs": 4,
    "by_family": {
@@ -119,6 +135,9 @@
    "terse_pairs": 0,
    "hinglish_pairs": 0,
    "near_threshold_pairs": 20,
+   "near_threshold_share": 0.132,
+   "near_threshold_positives": 6,
+   "distinct_facts": 23,
    "noise_doc_pairs": 35,
    "noise_chunk_pairs": 8,
    "by_family": {
@@ -206,6 +225,108 @@
     "doc": "rent_notice",
     "question": "rent effective date?",
     "why": "no chunk on the gold box contains the answer (OCR)"
+   },
+   {
+    "qid": "t245",
+    "doc": "electricity_bill",
+    "question": "What is the last date to pay the bill?",
+    "why": "no chunk on the gold box contains the answer (OCR)"
+   },
+   {
+    "qid": "t246",
+    "doc": "electricity_bill",
+    "question": "बिल जमा करने की अंतिम तिथि क्या है?",
+    "why": "no chunk on the gold box contains the answer (OCR)"
+   },
+   {
+    "qid": "t247",
+    "doc": "electricity_bill",
+    "question": "bill pay karne ki last date kya hai?",
+    "why": "no chunk on the gold box contains the answer (OCR)"
+   },
+   {
+    "qid": "t248",
+    "doc": "electricity_bill",
+    "question": "due date?",
+    "why": "no chunk on the gold box contains the answer (OCR)"
+   },
+   {
+    "qid": "t249",
+    "doc": "electricity_bill",
+    "question": "What is the late payment charge?",
+    "why": "no chunk on the gold box contains the answer (OCR)"
+   },
+   {
+    "qid": "t250",
+    "doc": "electricity_bill",
+    "question": "विलंब से भुगतान पर कितना शुल्क है?",
+    "why": "no chunk on the gold box contains the answer (OCR)"
+   },
+   {
+    "qid": "t251",
+    "doc": "electricity_bill",
+    "question": "late payment charge kitna hai?",
+    "why": "no chunk on the gold box contains the answer (OCR)"
+   },
+   {
+    "qid": "t252",
+    "doc": "electricity_bill",
+    "question": "late charge?",
+    "why": "no chunk on the gold box contains the answer (OCR)"
+   },
+   {
+    "qid": "t329",
+    "doc": "event_invite",
+    "question": "What is the fee for research scholars?",
+    "why": "no chunk on the gold box contains the answer (OCR)"
+   },
+   {
+    "qid": "t330",
+    "doc": "event_invite",
+    "question": "शोधार्थियों के लिए शुल्क कितना है?",
+    "why": "no chunk on the gold box contains the answer (OCR)"
+   },
+   {
+    "qid": "t331",
+    "doc": "event_invite",
+    "question": "research scholars ki fee kitni hai?",
+    "why": "no chunk on the gold box contains the answer (OCR)"
+   },
+   {
+    "qid": "t332",
+    "doc": "event_invite",
+    "question": "scholar fee?",
+    "why": "no chunk on the gold box contains the answer (OCR)"
+   },
+   {
+    "qid": "t644",
+    "doc": "lab_safety",
+    "question": "lab hours",
+    "why": "no chunk on the gold box contains the answer (OCR)"
+   },
+   {
+    "qid": "t664",
+    "doc": "medical_camp",
+    "question": "health camp",
+    "why": "no chunk on the gold box contains the answer (OCR)"
+   },
+   {
+    "qid": "t756",
+    "doc": "electricity_bill",
+    "question": "last date pay bill",
+    "why": "no chunk on the gold box contains the answer (OCR)"
+   },
+   {
+    "qid": "t757",
+    "doc": "electricity_bill",
+    "question": "बिल जमा करने की अंतिम तिथि",
+    "why": "no chunk on the gold box contains the answer (OCR)"
+   },
+   {
+    "qid": "t797",
+    "doc": "event_invite",
+    "question": "शोधार्थियों के लिए शुल्क",
+    "why": "no chunk on the gold box contains the answer (OCR)"
    }
   ],
   "val": [
@@ -231,6 +352,18 @@
     "qid": "t156",
     "doc": "purchase_order",
     "question": "order total?",
+    "why": "no chunk on the gold box contains the answer (OCR)"
+   },
+   {
+    "qid": "t710",
+    "doc": "purchase_order",
+    "question": "total order value",
+    "why": "no chunk on the gold box contains the answer (OCR)"
+   },
+   {
+    "qid": "t711",
+    "doc": "purchase_order",
+    "question": "कुल ऑर्डर मूल्य",
     "why": "no chunk on the gold box contains the answer (OCR)"
    }
   ],
@@ -362,17 +495,28 @@
  "documents": {
   "train": [
    "admission_letter",
+   "electricity_bill",
+   "event_invite",
    "experience_cert",
+   "hostel_leave_hi",
+   "insurance_letter",
    "internship_drive",
+   "job_advert",
    "lab_safety",
+   "library_fines",
    "medical_camp",
+   "mess_menu",
    "rent_notice",
-   "sports_day"
+   "sports_day",
+   "trip_circular",
+   "warranty_card"
   ],
   "val": [
    "bonafide_hi",
    "canteen_rates",
-   "purchase_order"
+   "course_registration",
+   "purchase_order",
+   "salary_letter"
   ],
   "test": [
    "academic_calendar",

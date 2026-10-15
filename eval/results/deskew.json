@@ -1,0 +1,98 @@
+{
+ "photo_a": {
+  "off": {
+   "word_recall": 0.922,
+   "bigram_recall": 0.429,
+   "lcs_ratio": 0.406,
+   "regions": 36,
+   "deskew_deg": 0.0
+  },
+  "on": {
+   "word_recall": 0.922,
+   "bigram_recall": 0.429,
+   "lcs_ratio": 0.406,
+   "regions": 36,
+   "deskew_deg": 0.0
+  }
+ },
+ "photo_b": {
+  "off": {
+   "word_recall": 1.0,
+   "bigram_recall": 0.995,
+   "lcs_ratio": 1.0,
+   "regions": 12,
+   "deskew_deg": 0.0
+  },
+  "on": {
+   "word_recall": 1.0,
+   "bigram_recall": 0.995,
+   "lcs_ratio": 1.0,
+   "regions": 12,
+   "deskew_deg": 0.0
+  }
+ },
+ "photo_c": {
+  "off": {
+   "word_recall": 0.959,
+   "bigram_recall": 0.861,
+   "lcs_ratio": 0.918,
+   "regions": 8,
+   "deskew_deg": 0.0
+  },
+  "on": {
+   "word_recall": 0.959,
+   "bigram_recall": 0.861,
+   "lcs_ratio": 0.918,
+   "regions": 8,
+   "deskew_deg": 0.0
+  }
+ },
+ "phone_lab": {
+  "off": {
+   "word_recall": 0.99,
+   "bigram_recall": 0.841,
+   "lcs_ratio": 0.827,
+   "regions": 26,
+   "deskew_deg": 0.0
+  },
+  "on": {
+   "word_recall": 0.99,
+   "bigram_recall": 0.841,
+   "lcs_ratio": 0.827,
+   "regions": 26,
+   "deskew_deg": 0.0
+  }
+ },
+ "phone_vakalatnama": {
+  "off": {
+   "word_recall": 0.928,
+   "bigram_recall": 0.598,
+   "lcs_ratio": 0.602,
+   "regions": 16,
+   "deskew_deg": 0.0
+  },
+  "on": {
+   "word_recall": 0.867,
+   "bigram_recall": 0.634,
+   "lcs_ratio": 0.735,
+   "regions": 20,
+   "deskew_deg": -4.7
+  }
+ },
+ "phone_whiteboard": {
+  "off": {
+   "word_recall": 0.333,
+   "bigram_recall": 0.0,
+   "lcs_ratio": 0.037,
+   "regions": 2,
+   "deskew_deg": 0.0
+  },
+  "on": {
+   "word_recall": 0.333,
+   "bigram_recall": 0.0,
+   "lcs_ratio": 0.037,
+   "regions": 2,
+   "deskew_deg": 0.0
+  }
+ }
+}

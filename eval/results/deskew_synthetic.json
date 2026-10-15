@@ -1,0 +1,86 @@
+{
+ "documents": [
+  "fee_notice",
+  "exam_timetable",
+  "scholarship",
+  "hostel_rules",
+  "library",
+  "convocation",
+  "bus_service",
+  "academic_calendar",
+  "attendance_circular",
+  "parking_order"
+ ],
+ "by_tilt": {
+  "0": {
+   "off": {
+    "word_recall": 0.989,
+    "bigram_recall": 0.963,
+    "lcs_ratio": 0.98,
+    "mean_angle_applied": 0.0
+   },
+   "on": {
+    "word_recall": 0.989,
+    "bigram_recall": 0.963,
+    "lcs_ratio": 0.98,
+    "mean_angle_applied": 0.0
+   }
+  },
+  "-6": {
+   "off": {
+    "word_recall": 0.986,
+    "bigram_recall": 0.697,
+    "lcs_ratio": 0.55,
+    "mean_angle_applied": 0.0
+   },
+   "on": {
+    "word_recall": 0.987,
+    "bigram_recall": 0.959,
+    "lcs_ratio": 0.977,
+    "mean_angle_applied": 6.04
+   }
+  },
+  "-3": {
+   "off": {
+    "word_recall": 0.986,
+    "bigram_recall": 0.879,
+    "lcs_ratio": 0.776,
+    "mean_angle_applied": 0.0
+   },
+   "on": {
+    "word_recall": 0.988,
+    "bigram_recall": 0.962,
+    "lcs_ratio": 0.977,
+    "mean_angle_applied": 3.03
+   }
+  },
+  "3": {
+   "off": {
+    "word_recall": 0.988,
+    "bigram_recall": 0.899,
+    "lcs_ratio": 0.81,
+    "mean_angle_applied": 0.0
+   },
+   "on": {
+    "word_recall": 0.987,
+    "bigram_recall": 0.96,
+    "lcs_ratio": 0.977,
+    "mean_angle_applied": -2.97
+   }
+  },
+  "6": {
+   "off": {
+    "word_recall": 0.988,
+    "bigram_recall": 0.745,
+    "lcs_ratio": 0.567,
+    "mean_angle_applied": 0.0
+   },
+   "on": {
+    "word_recall": 0.988,
+    "bigram_recall": 0.959,
+    "lcs_ratio": 0.976,
+    "mean_angle_applied": -5.97
+   }
+  }
+ }
+}

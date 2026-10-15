@@ -21,19 +21,28 @@ Outputs (eval/trainset/): train.jsonl val.jsonl test.jsonl real_test.jsonl and e
 from __future__ import annotations
 
 import json
+import re
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
 from eval import documents as D
 from eval import documents_train as T
+from eval import documents_train2 as T2
 from eval import metrics as M
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "trainset"
 DOCS_DIR = OUT / "docs"
 HARD_NEG = 3
+EASY_CUTOFF = -9.0                           # negatives the current reranker already scores below this are trivially separable and are pruned (train/val)
+MINED_NEG = 3                                # extra negatives taken from the near-threshold band (train/val only)
 NEAR_LOW, NEAR_HIGH = -5.0, -2.0            # "near the refusal threshold" (-3.5 +/- 1.5), by the current reranker
+
+ALL_DOCS = T.TRAIN_DOCS + T2.DOCS2
+ALL_FACTS = T.TRAIN_FACTS + T2.FACTS2
+ALL_UNANS = T.TRAIN_UNANSWERABLE + T2.UNANS2
+VAL_DOCS = T.VAL_DOCS | T2.VAL2
 
 # terse, bare-fact forms for the ORIGINAL evaluation facts (the held-out test has none of its own)
 TEST_TERSE = {
@@ -53,7 +62,7 @@ def doc_noise_rects(blocks: dict) -> list[dict]:
 # ------------------------------------------------------------------ rendering + pipeline
 def render_train_docs(force: bool = False) -> None:
     DOCS_DIR.mkdir(parents=True, exist_ok=True)
-    for doc in T.TRAIN_DOCS:
+    for doc in ALL_DOCS:
         D.layout(doc)
         p = DOCS_DIR / f"{doc.id}.png"
         if p.exists() and not force:
@@ -66,10 +75,39 @@ def train_gold(doc, block_ids):
     return [{"page": b.page, "bbox": D.norm_rect(b.rect), "block": b.id} for bid in block_ids for b in doc.blocks if b.id == bid]
 
 
+_EN_STOP = {"what", "is", "the", "are", "who", "when", "which", "how", "much", "many", "does", "do", "did", "at", "by", "for", "of", "a", "an",
+            "in", "on", "can", "i", "should", "be", "was", "were", "will", "to", "from", "there", "has", "have", "with"}
+_HI_TAIL = re.compile(r"\s*(क्या है|कितना है|कितनी है|कितने हैं|कितनी हैं|कब है|कब होगा|कब लगेगा|कौन है|कौन हैं|क्या हैं|कितने हैं)\s*\?*$")
+_HING_TAIL = {"hai", "hain", "kya", "kitna", "kitni", "kitne", "kab", "kaun", "ka", "ki", "ke", "hota", "hoga", "hogi", "hota"}
+
+
+def shortened(question: str, lang: str) -> list[tuple[str, str]]:
+    """Rule-based, shortened forms of an existing question (keyword-style English; trailing question words dropped in Hindi and
+    Hinglish). They are the phrasings a reranker scores closest to the refusal threshold: the words that carry the meaning are
+    there, the syntax that makes it a question is not."""
+    out = []
+    if lang == "en":
+        toks = [t for t in re.findall(r"[\w'.-]+", question) if t.lower() not in _EN_STOP]
+        if 2 <= len(toks) <= 6:
+            out.append(("kw_en", " ".join(toks)))
+    elif lang == "hi":
+        short = _HI_TAIL.sub("", question).strip(" ?")
+        if short and short != question.strip(" ?") and len(short.split()) >= 2:
+            out.append(("short_hi", short))
+    elif lang == "hinglish":
+        toks = question.strip(" ?").split()
+        while len(toks) > 2 and toks[-1].lower() in _HING_TAIL:
+            toks.pop()
+        short = " ".join(toks)
+        if short != question.strip(" ?") and len(toks) >= 2:
+            out.append(("short_hinglish", short))
+    return out
+
+
 def train_queries() -> list[dict]:
     qs, n = [], 0
-    by_doc = {d.id: d for d in T.TRAIN_DOCS}
-    for f in T.TRAIN_FACTS:
+    by_doc = {d.id: d for d in ALL_DOCS}
+    for f in ALL_FACTS:
         doc = by_doc[f["doc"]]
         golds = train_gold(doc, f["blocks"])
         assert len(golds) == len(f["blocks"]), f
@@ -77,12 +115,20 @@ def train_queries() -> list[dict]:
             n += 1
             qs.append({"id": f"t{n:03d}", "doc": f["doc"], "pipe": f"train_{f['doc']}", "family": doc.family, "lang": lang, "question": q,
                        "answerable": True, "kind": "answerable", "fact": f["fact"], "keys": f["keys"], "gold": golds})
-    for u in T.TRAIN_UNANSWERABLE:
+    for u in ALL_UNANS:
         doc = by_doc[u["doc"]]
         for lang, q in u["q"].items():
             n += 1
             qs.append({"id": f"t{n:03d}", "doc": u["doc"], "pipe": f"train_{u['doc']}", "family": doc.family, "lang": lang, "question": q,
                        "answerable": False, "kind": u["kind"], "fact": u["uid"], "keys": [], "gold": None})
+    seen = {q["question"].strip().lower() for q in qs}
+    for q in list(qs):
+        for form, text in shortened(q["question"], q["lang"]):
+            if text.strip().lower() in seen:
+                continue
+            seen.add(text.strip().lower())
+            n += 1
+            qs.append({**q, "id": f"t{n:03d}", "lang": form, "question": text, "variant_of": q["id"]})
     return qs
 
 
@@ -117,7 +163,7 @@ def real_queries() -> list[dict]:
 
 
 # ------------------------------------------------------------------ pair construction
-def build_pairs(queries: list[dict], split: str, noise_rects: dict, label_by_text: bool = False) -> tuple[list[dict], list[dict]]:
+def build_pairs(queries: list[dict], split: str, noise_rects: dict, label_by_text: bool = False, mine: bool = False) -> tuple[list[dict], list[dict]]:
     from backend.app.config import get_settings
     from backend.app.rag.index import get_index
     from backend.app.rag.rerank import rerank
@@ -140,9 +186,15 @@ def build_pairs(queries: list[dict], split: str, noise_rects: dict, label_by_tex
                     "near_threshold": NEAR_LOW <= h["rerank_score"] <= NEAR_HIGH,
                     "noise_doc": bool(rects), "noise_chunk": any(M.chunk_hits_gold(c, r) for r in rects), "chunk_id": c.get("id")}
 
+        if q.get("variant_of") and not any(NEAR_LOW <= h["rerank_score"] <= NEAR_HIGH for h in scored[:HARD_NEG + 1]):
+            continue                         # a variant is kept only if it lands near the refusal threshold (mining)
         if not q["answerable"]:
-            for h in scored[:HARD_NEG]:
+            first = scored[:HARD_NEG]
+            for h in first:
                 pairs.append(make(h, 0, "unanswerable_neg"))
+            if mine:
+                for h in [h for h in scored[HARD_NEG:] if NEAR_LOW <= h["rerank_score"] <= NEAR_HIGH][:MINED_NEG]:
+                    pairs.append(make(h, 0, "near_threshold_neg"))
             continue
 
         def is_pos(c):
@@ -164,6 +216,22 @@ def build_pairs(queries: list[dict], split: str, noise_rects: dict, label_by_tex
         negs = [h for h in scored if not is_pos(h["chunk"]) and not ambiguous(h["chunk"])]
         for h in negs[:HARD_NEG]:
             pairs.append(make(h, 0, "hard_negative"))
+        if mine:   # hard-example mining: further wrong passages the current reranker scores near the refusal threshold
+            for h in [h for h in negs[HARD_NEG:] if NEAR_LOW <= h["rerank_score"] <= NEAR_HIGH][:MINED_NEG]:
+                pairs.append(make(h, 0, "near_threshold_neg"))
+    if mine:
+        # prune trivially easy negatives (they dominate small documents and teach nothing about the decision boundary), but never
+        # leave a query without a negative: its highest-scoring one is kept
+        kept, by_q = [], defaultdict(list)
+        for pr in pairs:
+            by_q[pr["qid"]].append(pr)
+        for qid, ps in by_q.items():
+            negs = [x for x in ps if x["label"] == 0]
+            hard = [x for x in negs if x["base_score"] >= EASY_CUTOFF]
+            if negs and not hard:
+                hard = [max(negs, key=lambda x: x["base_score"])]
+            kept.extend([x for x in ps if x["label"] == 1] + hard)
+        pairs = kept
     return pairs, skipped
 
 
@@ -187,6 +255,9 @@ def describe(pairs: list[dict]) -> dict:
         "terse_pairs": sum(p["lang"] == "terse" for p in pairs),
         "hinglish_pairs": sum(p["lang"] == "hinglish" for p in pairs),
         "near_threshold_pairs": sum(p["near_threshold"] for p in pairs),
+        "near_threshold_share": round(sum(p["near_threshold"] for p in pairs) / max(1, len(pairs)), 3),
+        "near_threshold_positives": sum(p["near_threshold"] and p["label"] == 1 for p in pos),
+        "distinct_facts": len({p["fact"] for p in pos}),
         "noise_doc_pairs": sum(p["noise_doc"] for p in pairs),
         "noise_chunk_pairs": sum(p["noise_chunk"] for p in pairs),
         "by_family": dict(Counter(p["family"] for p in pairs)),
@@ -205,25 +276,25 @@ def main(argv=None) -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     print("rendering the training documents ...")
     render_train_docs()
-    for doc in T.TRAIN_DOCS:
+    for doc in ALL_DOCS:
         pid = f"train_{doc.id}"
         payload = process_document(DOCS_DIR / f"{doc.id}.png", doc_id=pid)
         idx = get_index(pid)
         print(f"  {doc.id:18} regions={len(payload['regions']):3d} chunks={len(idx.chunks):3d}")
 
     tq = train_queries()
-    docs_blocks = {d.id: {b.id: {"kind": b.kind, "page": b.page, "bbox": D.norm_rect(b.rect)} for b in d.blocks if b.kind != "pagebreak"} for d in T.TRAIN_DOCS}
+    docs_blocks = {d.id: {b.id: {"kind": b.kind, "page": b.page, "bbox": D.norm_rect(b.rect)} for b in d.blocks if b.kind != "pagebreak"} for d in ALL_DOCS}
     train_noise = {k: doc_noise_rects(v) for k, v in docs_blocks.items()}
     test_docs_json = json.loads((ROOT / "testset" / "docs.json").read_text(encoding="utf-8"))
     test_noise = {k: doc_noise_rects(v["blocks"]) for k, v in test_docs_json.items()}
 
-    train_q = [q for q in tq if q["doc"] not in T.VAL_DOCS]
-    val_q = [q for q in tq if q["doc"] in T.VAL_DOCS]
-    sets = {"train": (train_q, train_noise, False), "val": (val_q, train_noise, False),
-            "test": (test_queries(), test_noise, False), "real_test": (real_queries(), {"photo_b": [{"page": 1, "bbox": [0, 0.04, 1, 0.14]}]}, True)}
+    train_q = [q for q in tq if q["doc"] not in VAL_DOCS]
+    val_q = [q for q in tq if q["doc"] in VAL_DOCS]
+    sets = {"train": (train_q, train_noise, False, True), "val": (val_q, train_noise, False, True),
+            "test": (test_queries(), test_noise, False, False), "real_test": (real_queries(), {"photo_b": [{"page": 1, "bbox": [0, 0.04, 1, 0.14]}]}, True, False)}
     report, skipped_all = {}, {}
-    for name, (qs, noise, by_text) in sets.items():
-        pairs, skipped = build_pairs(qs, name, noise, label_by_text=by_text)
+    for name, (qs, noise, by_text, mine) in sets.items():
+        pairs, skipped = build_pairs(qs, name, noise, label_by_text=by_text, mine=mine)
         (OUT / f"{name}.jsonl").write_text("\n".join(json.dumps(p, ensure_ascii=False) for p in pairs) + "\n", encoding="utf-8")
         report[name] = describe(pairs)
         report[name]["queries_asked"] = len(qs)

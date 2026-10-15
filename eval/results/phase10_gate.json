@@ -1,0 +1,52 @@
+{
+ "thresholds": {
+  "ocr_conf_min": 0.3,
+  "garble_ratio_max": 0.2
+ },
+ "synthetic": {
+  "answered_correct": 112,
+  "answered_wrong": 1,
+  "conf_auc_correct_vs_wrong": 0.897,
+  "conf_min_correct": 0.4148,
+  "conf_median_correct": 0.602,
+  "garble_max_correct": 0.021,
+  "gate_would_refuse_correct": 0,
+  "gate_would_refuse_wrong": 0
+ },
+ "train_positives": {
+  "checked": 96,
+  "gate_would_refuse": 0
+ },
+ "real": {
+  "base": {
+   "answerable": 34,
+   "correct": 18,
+   "wrong_or_hallucinated": 6,
+   "unanswerable_refused": 18,
+   "unanswerable": 18,
+   "gate_refusals": 0
+  },
+  "deskew": {
+   "answerable": 34,
+   "correct": 15,
+   "wrong_or_hallucinated": 6,
+   "unanswerable_refused": 17,
+   "unanswerable": 18,
+   "gate_refusals": 0
+  },
+  "final": {
+   "answerable": 34,
+   "correct": 15,
+   "wrong_or_hallucinated": 4,
+   "unanswerable_refused": 17,
+   "unanswerable": 18,
+   "gate_refusals": 2
+  }
+ },
+ "phase8b_bad_answers_in_base": 6,
+ "caught_by_gate": [
+  "phone_lab: What is the name of the student?",
+  "photo_b: What is the registration number of the gaushala?"
+ ],
+ "correct_answers_lost_to_gate": []
+}
