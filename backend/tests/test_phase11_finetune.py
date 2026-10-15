@@ -38,3 +38,22 @@ def test_summary_states_the_decision_with_the_numbers():
     t = cmp_["sets"]["test"]
     assert f"{t['pretrained']['auc']:.3f} -> {t['finetuned']['auc']:.3f}" in text
     assert cmp_["thresholds"]["pretrained"] == -3.5 and cmp_["thresholds"]["finetuned"] > 0
+
+
+def test_phase12_calibration_set_is_separate_and_the_decision_is_recorded():
+    import eval.documents_calib as C
+    import eval.documents_train as T
+    import eval.documents_train2 as T2
+    from eval import documents as D
+    calib = {d.id for d in C.CALIB_DOCS}
+    others = {d.id for d in D.DOCS} | {d.id for d in T.TRAIN_DOCS} | {d.id for d in T2.DOCS2}
+    assert not (calib & others)                                   # never trained on, never part of the reported comparison
+    cal = json.loads((RES / "phase12_calibration.json").read_text(encoding="utf-8"))
+    fin = json.loads((RES / "phase12_final.json").read_text(encoding="utf-8"))
+    assert cal["models"]["finetuned"]["operating_threshold"] >= cal["models"]["finetuned"]["optimum"]
+    shipped = fin["pretrained at -3.5 (shipped)"]
+    primary = fin["fine-tuned at the calibration operating point (primary)"]
+    assert primary["correct"] < shipped["correct"]                # the pre-registered rule loses on the held-out test
+    text = (RES / "SUMMARY.md").read_text(encoding="utf-8")
+    assert "**Decision: the pretrained reranker stays deployed.**" in text
+    assert f"{shipped['correct']}/{shipped['answerable']}" in text and f"{primary['correct']}/{primary['answerable']}" in text

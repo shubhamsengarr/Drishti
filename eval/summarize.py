@@ -569,6 +569,61 @@ def render(results: dict, details: list[dict]) -> str:
         w("What would make it shippable: calibrate the threshold on a separate set of real-like documents that is neither validation nor test; or fine-tune with an objective that keeps the score scale stable "
           "(a pairwise ranking loss, or distillation from the pretrained scores on easy pairs) so the existing threshold logic still applies; and more, and more varied, training documents than 73 facts.\n")
         w("")
+    # ------------------------------------------------------------------ Phase 12
+    calr = _load_optional(RESULTS_DIR / "phase12_calibration.json")
+    fin = _load_optional(RESULTS_DIR / "phase12_final.json")
+    if calr is not None and fin is not None:
+        def real12(c):
+            t = {"ok": 0, "ans": 0, "wrong": 0, "ref": 0, "ur": 0, "un": 0}
+            for kind in ("clean", "phone"):
+                for d in json.loads((RESULTS_DIR / "phase10" / f"{c}_{kind}.json").read_text(encoding="utf-8"))["documents"].values():
+                    for q in d["questions"]:
+                        if q["answerable"]:
+                            t["ans"] += 1; t["ok"] += q["verdict"] == "correct"; t["wrong"] += q["verdict"] == "wrong"; t["ref"] += q["verdict"] == "refused"
+                        else:
+                            t["un"] += 1; t["ur"] += q["refused"]
+            return t
+
+        w("## Phase 12: a separate calibration set for the fine-tuned reranker's threshold\n")
+        w(f"Eight new synthetic documents ({', '.join(calr['documents'])}), distinct from training, validation, the held-out test and the real test, used ONLY to choose a threshold: "
+          f"{calr['questions']} questions (en / hi / hinglish), {calr['unanswerable']} of them unanswerable near-misses. No new real photographs were available, so the set is synthetic only. "
+          f"The operating point follows the Phase 6 rule: refusal-F1 optimum, then a safety margin above the highest-scoring unanswerable question, carried over as the same fraction "
+          f"({calr['margin_fraction_from_phase6'] * 100:.1f}%) of the gap between that score and the median answerable score; never below the optimum.\n")
+        rows = []
+        for name, v in calr["models"].items():
+            rows.append([name, f"{v['optimum']:+.2f} (F1 {v['f1_at_optimum']:.3f})", f"{v['unanswerable_max']:+.2f}", f"{v['answerable_median']:+.2f}", f"{v['operating_threshold']:+.2f}",
+                         f"F1 {v['at_operating']['f1']:.3f}, {v['at_operating']['fp']} answerable refused"])
+        w(table(["Model", "Calibration optimum", "Worst unanswerable", "Median answerable", "Operating point (Phase 6 rule)", "At the operating point (calibration set)"], rows))
+        pc = calr["models"]["pretrained"]
+        w(f"\n**Check of the method on the pretrained model.** The same rule gives the pretrained model {pc['operating_threshold']:+.2f}, not the -3.5 it ships with: one calibration near-miss scores {pc['unanswerable_max']:+.2f} "
+          "(the hardest Phase 6 near-miss scored -4.30). A rule anchored on the single worst unanswerable question moves with whichever near-miss a document set happens to contain, for both models. "
+          f"The plain calibration optimum, by contrast, reproduces the shipped value for the pretrained model ({pc['optimum']:+.2f} against -3.5). Both candidates for the fine-tuned model were therefore fixed "
+          "BEFORE the locked test sets were scored: the Phase 6 rule as asked (primary) and the calibration optimum (secondary, labelled).\n")
+        w("**Held-out test (171 questions; thresholds fixed in advance; same Groq answers as Phase 11):**\n")
+        rows = []
+        for label, v in fin.items():
+            n = v["by_family"]["notice"]
+            rows.append([label, f"{v['threshold']:+.2f}", f"{v['correct']}/{v['answerable']}", str(v["wrong"]), str(v["refused"]), f"{v['unanswerable_answered']}/{v['unanswerable']}",
+                         f"{v['refusal_f1_score_threshold']:.3f}", f"{v['recall@5']:.3f}", f"{n['correct']}/{n['answerable']} correct, {n['refused']} refused"])
+        w(table(["Model", "Threshold", "Correct", "Wrong", "Answerable refused", "Unanswerable answered", "Refusal F1", "Recall@5", "Notice family"], rows))
+        sh, pr, se = real12("shipped"), real12("p12_ft_primary"), real12("p12_ft_secondary")
+        w("\n**Real documents (live server, deskew off, quality gate on):**\n")
+        w(table(["Model", "Correct (of 34)", "Wrong", "Answerable refused", "Unanswerable refused (of 18)"],
+                [["Pretrained at -3.5 (shipped)", str(sh["ok"]), str(sh["wrong"]), str(sh["ref"]), str(sh["ur"])],
+                 [f"Fine-tuned at {calr['models']['finetuned']['operating_threshold']:+.2f} (primary)", str(pr["ok"]), str(pr["wrong"]), str(pr["ref"]), str(pr["ur"])],
+                 [f"Fine-tuned at {calr['models']['finetuned']['optimum']:+.2f} (secondary)", str(se["ok"]), str(se["wrong"]), str(se["ref"]), str(se["ur"])]]))
+        w("\nWhat changed between the shipped model and the secondary threshold on the real documents: \"gaushala ka naam kya hai?\" went from refused to correct; \"retry agent ka output kya hai?\" is counted wrong only because "
+          "the key-match rule cannot see \"Retr y Decision\" as \"retry decision\" (the answer is the same as before); and the near-miss \"How many cows in total?\" was answered \"60\" with a rerank score of +5.86 "
+          "(pretrained +0.51, refused by the LLM in this run). The fine-tuned model is MORE confident about that topically-right but wrong passage, which is exactly the failure a reranker is meant to prevent.\n")
+        w("**Decision: the pretrained reranker stays deployed.** At the threshold the Phase 6 rule produces, the fine-tune loses on both locked sets. At the calibration optimum it clearly wins on the held-out "
+          "test (more correct answers, fewer refusals, the same single wrong answer, no unanswerable question answered, notice family unchanged), but on the real documents it only ties on correct answers and "
+          "adds a confident near-miss answer, so it does not beat the shipped model on both sets.\n")
+        w("**The finding, for the report:** the fine-tune is a real ranking improvement (AUC, recall@1 and MRR rise on both locked sets), but its scores are not stable enough across document sets for a threshold "
+          "chosen on one set to transfer to another. Its scores spread out (median answerable +6, worst unanswerable between -2.8 and +3.0 depending on the set), so near-misses that differ only in which "
+          "fact is missing land anywhere in a wide band. The most likely cause is training data, not the method: 73 distinct facts in 16 documents is enough to learn which passage ranks first, "
+          "not enough to learn a calibrated absolute score; a pairwise or listwise loss would also put less weight on absolute scores than the pointwise loss used. "
+          "The threshold rule itself is part of the problem: anchoring on the single worst unanswerable question is fragile for the pretrained model too.\n")
+        w("")
     w("## What the numbers say\n")
     best_r5 = max(MODES, key=lambda k: R[k]["recall@5"])
     rr = R["hybrid_rerank"]

@@ -378,6 +378,40 @@ The train-sample AUC reaches 0.999 while validation loss turns up after about 3 
 What would make it shippable: calibrate the threshold on a separate set of real-like documents that is neither validation nor test; or fine-tune with an objective that keeps the score scale stable (a pairwise ranking loss, or distillation from the pretrained scores on easy pairs) so the existing threshold logic still applies; and more, and more varied, training documents than 73 facts.
 
 
+## Phase 12: a separate calibration set for the fine-tuned reranker's threshold
+
+Eight new synthetic documents (gym_notice, revaluation, blood_camp_hi, scholarship_award, service_invoice, seminar_circular, appointment_hi, tender_notice), distinct from training, validation, the held-out test and the real test, used ONLY to choose a threshold: 144 questions (en / hi / hinglish), 48 of them unanswerable near-misses. No new real photographs were available, so the set is synthetic only. The operating point follows the Phase 6 rule: refusal-F1 optimum, then a safety margin above the highest-scoring unanswerable question, carried over as the same fraction (14.3%) of the gap between that score and the median answerable score; never below the optimum.
+
+| Model | Calibration optimum | Worst unanswerable | Median answerable | Operating point (Phase 6 rule) | At the operating point (calibration set) |
+|---|---:|---:|---:|---:|---:|
+| pretrained | -3.55 (F1 0.778) | -1.03 | -0.29 | -0.93 | F1 0.711, 39 answerable refused |
+| finetuned | -3.15 (F1 0.925) | +3.03 | +6.02 | +3.46 | F1 0.787, 26 answerable refused |
+
+**Check of the method on the pretrained model.** The same rule gives the pretrained model -0.93, not the -3.5 it ships with: one calibration near-miss scores -1.03 (the hardest Phase 6 near-miss scored -4.30). A rule anchored on the single worst unanswerable question moves with whichever near-miss a document set happens to contain, for both models. The plain calibration optimum, by contrast, reproduces the shipped value for the pretrained model (-3.55 against -3.5). Both candidates for the fine-tuned model were therefore fixed BEFORE the locked test sets were scored: the Phase 6 rule as asked (primary) and the calibration optimum (secondary, labelled).
+
+**Held-out test (171 questions; thresholds fixed in advance; same Groq answers as Phase 11):**
+
+| Model | Threshold | Correct | Wrong | Answerable refused | Unanswerable answered | Refusal F1 | Recall@5 | Notice family |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| pretrained at -3.5 (shipped) | -3.50 | 106/129 | 1 | 22 | 0/42 | 0.792 | 0.984 | 58/72 correct, 14 refused |
+| fine-tuned at the calibration operating point (primary) | +3.46 | 89/129 | 1 | 39 | 0/42 | 0.683 | 0.984 | 41/72 correct, 31 refused |
+| fine-tuned at the calibration optimum (secondary) | -3.15 | 114/129 | 1 | 14 | 0/42 | 0.863 | 0.984 | 59/72 correct, 13 refused |
+
+**Real documents (live server, deskew off, quality gate on):**
+
+| Model | Correct (of 34) | Wrong | Answerable refused | Unanswerable refused (of 18) |
+|---|---:|---:|---:|---:|
+| Pretrained at -3.5 (shipped) | 18 | 4 | 12 | 18 |
+| Fine-tuned at +3.46 (primary) | 13 | 3 | 18 | 17 |
+| Fine-tuned at -3.15 (secondary) | 18 | 5 | 11 | 17 |
+
+What changed between the shipped model and the secondary threshold on the real documents: "gaushala ka naam kya hai?" went from refused to correct; "retry agent ka output kya hai?" is counted wrong only because the key-match rule cannot see "Retr y Decision" as "retry decision" (the answer is the same as before); and the near-miss "How many cows in total?" was answered "60" with a rerank score of +5.86 (pretrained +0.51, refused by the LLM in this run). The fine-tuned model is MORE confident about that topically-right but wrong passage, which is exactly the failure a reranker is meant to prevent.
+
+**Decision: the pretrained reranker stays deployed.** At the threshold the Phase 6 rule produces, the fine-tune loses on both locked sets. At the calibration optimum it clearly wins on the held-out test (more correct answers, fewer refusals, the same single wrong answer, no unanswerable question answered, notice family unchanged), but on the real documents it only ties on correct answers and adds a confident near-miss answer, so it does not beat the shipped model on both sets.
+
+**The finding, for the report:** the fine-tune is a real ranking improvement (AUC, recall@1 and MRR rise on both locked sets), but its scores are not stable enough across document sets for a threshold chosen on one set to transfer to another. Its scores spread out (median answerable +6, worst unanswerable between -2.8 and +3.0 depending on the set), so near-misses that differ only in which fact is missing land anywhere in a wide band. The most likely cause is training data, not the method: 73 distinct facts in 16 documents is enough to learn which passage ranks first, not enough to learn a calibrated absolute score; a pairwise or listwise loss would also put less weight on absolute scores than the pointwise loss used. The threshold rule itself is part of the problem: anchoring on the single worst unanswerable question is fragile for the pretrained model too.
+
+
 ## What the numbers say
 
 1. **Hybrid + rerank has the best retrieval:** recall@5 98.4% versus 72.1% for BM25 (+26.4 points), 96.9% dense-only (+1.6) and 96.1% hybrid (+2.3); the right passage is ranked first 89.9% of the time (dense 81.4%, hybrid 81.4%, BM25 58.1%).
