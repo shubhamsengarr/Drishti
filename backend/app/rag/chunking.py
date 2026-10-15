@@ -141,18 +141,31 @@ def _sentences(text: str) -> list[str]:
     pieces = [p for p in _SENT_SPLIT.split(text) if p]
     out: list[str] = []
     for p in pieces:
-        if out and _ends_with_abbreviation(out[-1]):
+        if out and _ends_with_abbreviation(out[-1], p):
             out[-1] += " " + p
         else:
             out.append(p)
     return out
 
 
-def _ends_with_abbreviation(s: str) -> bool:
+_ABBREVIATIONS = {"dr", "mr", "mrs", "ms", "prof", "no", "st", "vs", "etc", "sr", "jr", "dept", "fig", "approx", "ref"}
+
+
+def _ends_with_abbreviation(s: str, following: str = "") -> bool:
+    """True when the final dot belongs to an abbreviation, not a sentence end: an inner dot ("B.Sc"), a short list
+    number ("5."), a known title/abbreviation, or a single-letter initial that is followed by another initial
+    ("S. K. Deshpande") or preceded by a title ("Dr. S."). Two-letter words like "AM"/"PM", long numbers
+    ("2026.") and a lone capital letter closing a sentence ("see Annexure A.") DO end sentences."""
     if not s.endswith("."):
         return False
-    last = s.split()[-1].rstrip(".")
-    return len(last) <= 2 or "." in last or last.isdigit()
+    toks = s.split()
+    last = toks[-1].rstrip(".")
+    if "." in last or (last.isdigit() and len(last) <= 2) or last.lower() in _ABBREVIATIONS:
+        return True
+    if len(last) == 1 and last.isalpha():
+        prev = toks[-2].rstrip(".").lower() if len(toks) > 1 else ""
+        return prev in _ABBREVIATIONS or len(prev) == 1 or bool(re.match(r"[A-Z]\.", following))
+    return False
 
 
 def _split_long(text: str, max_chars: int) -> list[str]:

@@ -53,7 +53,7 @@ def expected_values(landing: dict) -> dict[str, str]:
     return exp
 
 
-def build_section(landing: dict) -> str:
+def build_section(landing: dict, testset: dict) -> str:
     sec = reference_section()
     exp = expected_values(landing)
     cards = landing["cards"]
@@ -105,19 +105,21 @@ def build_section(landing: dict) -> str:
     # --- honest copy
     sec = sec.replace("Four retrieval strategies, one test set in Hindi, English and Hinglish built by the team. Each stage earns its place.",
                       "Four retrieval strategies, one test set in Hindi, English and Hinglish built by the team. Here is what each stage actually did.", 1)
-    note = (f"Measured on {landing['n_questions']} questions over {landing['documents']} synthetic scanned notices "
-            f"(hi · en · hinglish, 25% unanswerable). Faithfulness = numeric grounding; hallucination = an answer without a "
-            f"supporting passage, refusal thresholds cross-validated by document. Synthetic documents; method and caveats: eval/results/SUMMARY.md")
+    fam = testset["by_family"]
+    note = (f"Measured on {landing['n_questions']} questions over {landing['documents']} synthetic scanned documents "
+            f"({fam['notice']['documents']} notices, {fam['prose']['documents']} dense-prose; hi · en · hinglish, "
+            f"{round(testset['unanswerable_fraction'] * 100)}% unanswerable). Faithfulness = numeric grounding; hallucination = an answer "
+            f"without a supporting passage, refusal thresholds cross-validated by document. Method and caveats: eval/results/SUMMARY.md")
     sec = sec.replace("Example figures for layout. Replace with your own test-set results.", note, 1)
     assert "Example figures" not in sec and "pending" not in sec.lower()
     return sec
 
 
-def apply(landing: dict) -> str:
+def apply(landing: dict, testset: dict) -> str:
     html = INDEX.read_text(encoding="utf-8")
     a = html.index('<section id="evaluation"')
     b = html.index("<!-- SHOWCASE -->")
-    return html[:a] + build_section(landing) + html[b:]
+    return html[:a] + build_section(landing, testset) + html[b:]
 
 
 def main(argv=None) -> int:
@@ -126,8 +128,8 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
-    landing = json.loads(RESULTS.read_text(encoding="utf-8"))["landing"]
-    new = apply(landing)
+    results = json.loads(RESULTS.read_text(encoding="utf-8"))
+    new = apply(results["landing"], results["testset"])
     if a.check:
         in_sync = new == INDEX.read_text(encoding="utf-8")
         print("landing page is in sync with results.json" if in_sync else "landing page is OUT OF SYNC with results.json")

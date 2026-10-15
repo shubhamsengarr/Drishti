@@ -10,8 +10,9 @@ Outputs (eval/testset/):
     questions.jsonl    one labeled question per line:
         {id, doc, lang, question, answerable, kind, fact, expected_answer, answer_keys, gold:[{page,bbox,block}, ...]}
 
-Design: 24 facts x 3 languages (en / hi / hinglish) = 72 answerable questions; 8 unanswerable asks
-x 3 languages = 24 unanswerable (5 near-miss, 3 off-topic) -> 96 questions, 25% unanswerable, 32 per language.
+Design: two document families. "notice" = 8 short structured documents (24 facts + 8 unanswerable asks) and
+"prose" = 3 dense-paragraph documents (an offer letter, a circular, a Hindi office order; 19 facts + 6 unanswerable
+asks). Every ask is written in en / hi / hinglish -> 171 questions, ~25% unanswerable, 57 per language.
 """
 from __future__ import annotations
 
@@ -29,7 +30,8 @@ DOCS_DIR = TESTSET / "docs"
 
 
 def doc_path(doc_id: str) -> Path:
-    return DOCS_DIR / f"{doc_id}.png"
+    """Single-page notices are PNG scans; multi-page documents are image-only PDFs (like a scanned letter)."""
+    return DOCS_DIR / f"{doc_id}.{'pdf' if D.DOC_BY_ID[doc_id].n_pages > 1 else 'png'}"
 
 
 def pipeline_doc_id(doc_id: str) -> str:
@@ -42,34 +44,49 @@ def render_all(force: bool = False) -> None:
         p = doc_path(doc.id)
         if p.exists() and not force:
             continue
-        D.render_doc(doc).save(p)
-        print(f"  rendered {p.name}")
+        imgs = D.render_pages(doc)
+        if len(imgs) == 1:
+            imgs[0].save(p)
+        else:
+            import io
+
+            import fitz
+            out = fitz.open()
+            for im in imgs:
+                buf = io.BytesIO()
+                im.save(buf, format="JPEG", quality=90)
+                pg = out.new_page(width=D.PAGE_W, height=D.PAGE_H)
+                pg.insert_image(pg.rect, stream=buf.getvalue())
+            out.save(p)
+        print(f"  rendered {p.name} ({len(imgs)} page(s))")
 
 
 def build_questions() -> tuple[list[dict], dict]:
-    docs_json = {d.id: {"title": d.title, "image": f"docs/{d.id}.png",
-                        "blocks": {b.id: {"kind": b.kind, "bbox": D.norm_rect(b.rect)} for b in d.blocks}}
+    docs_json = {d.id: {"title": d.title, "family": d.family, "pages": d.n_pages, "image": f"docs/{doc_path(d.id).name}",
+                        "blocks": {b.id: {"kind": b.kind, "page": b.page, "bbox": D.norm_rect(b.rect)}
+                                   for b in d.blocks if b.kind != "pagebreak"}}
                  for d in D.DOCS}
     qs: list[dict] = []
     n = 0
-    for f in D.FACTS:
+    # original notice questions first, so their ids never change when the set grows
+    for f in list(D.FACTS) + list(D.FACTS_PROSE):
         doc = D.DOC_BY_ID[f["doc"]]
-        golds = [{"page": 1, "bbox": D.norm_rect(b.rect), "block": b.id} for bid in f["blocks"]
+        golds = [{"page": b.page, "bbox": D.norm_rect(b.rect), "block": b.id} for bid in f["blocks"]
                  for b in doc.blocks if b.id == bid]
         assert len(golds) == len(f["blocks"]), f
         for lang in D.LANGS:
             n += 1
             qs.append({
-                "id": f"q{n:03d}", "doc": f["doc"], "lang": lang, "question": f["q"][lang],
+                "id": f"q{n:03d}", "doc": f["doc"], "family": doc.family, "lang": lang, "question": f["q"][lang],
                 "answerable": True, "kind": "answerable", "fact": f["fact"],
                 "expected_answer": f["expected"], "answer_keys": f["keys"],
                 "gold": golds,       # every region that states the fact; a hit on any one is correct
             })
-    for u in D.UNANSWERABLE:
+    for u in list(D.UNANSWERABLE) + list(D.UNANSWERABLE_PROSE):
         for lang in D.LANGS:
             n += 1
             qs.append({
-                "id": f"q{n:03d}", "doc": u["doc"], "lang": lang, "question": u["q"][lang],
+                "id": f"q{n:03d}", "doc": u["doc"], "family": D.DOC_BY_ID[u["doc"]].family, "lang": lang, "question": u["q"][lang],
                 "answerable": False, "kind": u["kind"], "fact": u["uid"],
                 "expected_answer": None, "answer_keys": [], "gold": None,
             })
@@ -86,7 +103,7 @@ def validate(qs: list[dict]) -> dict:
         "documents": len({q["doc"] for q in qs}),
     }
     stats["unanswerable_fraction"] = round(stats["unanswerable"] / stats["n_questions"], 3)
-    assert 60 <= stats["n_questions"] <= 100, stats
+    assert 120 <= stats["n_questions"] <= 250, stats
     assert 0.20 <= stats["unanswerable_fraction"] <= 0.30, stats
     counts = list(stats["by_language"].values())
     assert max(counts) - min(counts) <= 2, f"languages not roughly even: {stats['by_language']}"

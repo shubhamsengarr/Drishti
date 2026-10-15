@@ -69,7 +69,9 @@ def ensure_docs(doc_ids: list[str], reuse: bool) -> dict:
             idx = get_index(pid)
             n_regions = len(payload["regions"])
             action = "processed"
+        lens = sorted(len(c["text"]) for c in idx.chunks)
         stats[d] = {"action": action, "regions": n_regions, "chunks": len(idx.chunks),
+                    "chunk_chars": {"min": lens[0], "median": lens[len(lens) // 2], "max": lens[-1]},
                     "seconds": round(time.perf_counter() - t0, 2)}
         print(f"  {d:18} {action:9} chunks={len(idx.chunks):3d} ({stats[d]['seconds']}s)", flush=True)
     return stats
@@ -93,6 +95,7 @@ def retrieve_all(questions: list[dict], modes) -> dict:
                 "hits": hits,
                 "top": hits[0]["score"] if hits else NEG_INF,
                 "rank": M.first_hit_rank(hits, q["gold"]) if q["answerable"] else None,
+                "text_rank": M.first_text_rank(hits, q["answer_keys"]) if q["answerable"] else None,
             }
     return out, prepared
 
@@ -100,8 +103,11 @@ def retrieve_all(questions: list[dict], modes) -> dict:
 def retrieval_metrics(questions, ret, mode) -> dict:
     ans = [q for q in questions if q["answerable"]]
     ranks = [ret[(q["id"], mode)]["rank"] for q in ans]
+    tranks = [ret[(q["id"], mode)]["text_rank"] for q in ans]
     res = {"n": len(ans), "recall@1": M.recall_at(ranks, 1), "recall@3": M.recall_at(ranks, 3),
-           "recall@5": M.recall_at(ranks, 5), "mrr": M.mrr(ranks)}
+           "recall@5": M.recall_at(ranks, 5), "mrr": M.mrr(ranks),
+           # box-independent: is the answer's key text in the retrieved chunk (see metrics.first_text_rank)
+           "text_recall@1": M.recall_at(tranks, 1), "text_recall@5": M.recall_at(tranks, 5), "text_mrr": M.mrr(tranks)}
     by_lang = {}
     for lang in ("en", "hi", "hinglish"):
         r = [ret[(q["id"], mode)]["rank"] for q in ans if q["lang"] == lang]
@@ -239,7 +245,8 @@ def end_to_end(questions, ret, prepared, mode, thr, use_llm, cache, workers) -> 
         used = build_context(ret[(q["id"], mode)], thr)
         row = {"id": q["id"], "mode": mode, "doc": q["doc"], "lang": q["lang"], "answerable": q["answerable"],
                "kind": q["kind"], "top_score": None if ret[(q["id"], mode)]["top"] == NEG_INF else ret[(q["id"], mode)]["top"],
-               "gold_rank": ret[(q["id"], mode)]["rank"], "n_context": len(used)}
+               "gold_rank": ret[(q["id"], mode)]["rank"], "text_rank": ret[(q["id"], mode)]["text_rank"],
+               "n_context": len(used)}
         if not used:
             row["decision"] = "refused_threshold"
         else:
@@ -311,6 +318,32 @@ def end_to_end(questions, ret, prepared, mode, thr, use_llm, cache, workers) -> 
     return res, rows
 
 
+def family_metrics(questions, ret, rows, mode, thr) -> dict:
+    """The same measurements split by document family: "notice" (short structured blocks) vs "prose" (dense paragraphs).
+    Refusal and end-to-end numbers use the mode's calibrated threshold, exactly like the overall numbers."""
+    out = {}
+    for fam in sorted({q["family"] for q in questions}):
+        qs = [q for q in questions if q["family"] == fam]
+        ids = {q["id"] for q in qs}
+        fr = [r for r in rows if r["id"] in ids]
+        answered = [r for r in fr if r["decision"] == "answered"]
+        ans_q = [r for r in fr if r["answerable"]]
+        have_text = any("answer" in r for r in answered)
+        out[fam] = {
+            "questions": len(qs), "answerable": len(ans_q), "documents": len({q["doc"] for q in qs}),
+            "retrieval": retrieval_metrics(qs, ret, mode),
+            "refusal": M.refusal_counts([ret[(q["id"], mode)]["top"] for q in qs], [not q["answerable"] for q in qs], thr),
+            "end_to_end": {
+                "answered": len(answered),
+                "hallucinated_answers": sum(1 for r in answered if not r["supported"]),
+                "hallucination_rate": (sum(1 for r in answered if not r["supported"]) / len(answered)) if answered else 0.0,
+                "answerable_refused": sum(1 for r in ans_q if r["decision"] in ("refused_threshold", "refused_llm")),
+                "answer_accuracy": (sum(1 for r in ans_q if r.get("correct")) / len(ans_q)) if ans_q and have_text else None,
+            },
+        }
+    return out
+
+
 # ------------------------------------------------------------------ orchestration
 def run(doc_ids=None, modes=MODES, use_llm=True, reuse_docs=False, workers=3, out_dir=DEFAULT_OUT, verbose=True) -> dict:
     from backend.app.config import get_settings
@@ -344,7 +377,7 @@ def run(doc_ids=None, modes=MODES, use_llm=True, reuse_docs=False, workers=3, ou
                   f"faith={e2e['faithfulness']} acc={e2e['answer_accuracy']}", flush=True)
         e2e["cv"] = cv_end_to_end(questions, ret, mode, cal["fold_thr"])
         results["modes"][mode] = {"retrieval": ret_m, "refusal": {k: cal[k] for k in ("best", "cv", "separation")},
-                                  "end_to_end": e2e}
+                                  "end_to_end": e2e, "by_family": family_metrics(questions, ret, rows, mode, thr)}
         if mode == "hybrid_rerank" or len(modes) == 1:
             results["refusal_sweep"] = {mode: [{k: round(v, 5) if isinstance(v, float) else v for k, v in r.items()} for r in cal["sweep"]]}
         all_rows += rows
@@ -355,7 +388,7 @@ def run(doc_ids=None, modes=MODES, use_llm=True, reuse_docs=False, workers=3, ou
         unans = [not q["answerable"] for q in questions]
         cfg = s.refusal_threshold
         results["threshold_comparison"] = {
-            "placeholder_at_run_time": cfg, "placeholder_metrics": M.refusal_counts(scores, unans, cfg),
+            "configured_at_run_time": cfg, "configured_metrics": M.refusal_counts(scores, unans, cfg),
             "calibrated": results["modes"]["hybrid_rerank"]["refusal"]["best"]["thr"],
             "calibrated_metrics": results["modes"]["hybrid_rerank"]["refusal"]["best"],
         }
@@ -371,6 +404,9 @@ def run(doc_ids=None, modes=MODES, use_llm=True, reuse_docs=False, workers=3, ou
         "unanswerable_fraction": round(sum(not q["answerable"] for q in questions) / len(questions), 3),
         "by_kind": {k: sum(q["kind"] == k for q in questions) for k in ("answerable", "near_miss", "off_topic")},
         "chunks_per_document": {d: doc_stats[d]["chunks"] for d in docs},
+        "by_family": {fam: {"questions": sum(q["family"] == fam for q in questions),
+                            "documents": len({q["doc"] for q in questions if q["family"] == fam})}
+                      for fam in sorted({q["family"] for q in questions})},
     }
     results["meta"] = {
         "k": K, "modes": list(modes), "llm": use_llm,

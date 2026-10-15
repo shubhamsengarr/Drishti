@@ -1,0 +1,713 @@
+{
+ "deployed_threshold": -3.5,
+ "variants": {
+  "old layout": {
+   "config": {
+    "layout_para_margin": 100.0,
+    "sentence_window": 0
+   },
+   "families": {
+    "notice": {
+     "bm25": {
+      "n": 72,
+      "recall@1": 0.6666666666666666,
+      "recall@3": 0.8472222222222222,
+      "recall@5": 0.8472222222222222,
+      "mrr": 0.75,
+      "text_recall@1": 0.625,
+      "text_recall@5": 0.8333333333333334,
+      "text_mrr": 0.7222222222222222
+     },
+     "dense": {
+      "n": 72,
+      "recall@1": 0.7777777777777778,
+      "recall@3": 0.9027777777777778,
+      "recall@5": 0.9444444444444444,
+      "mrr": 0.8423611111111111,
+      "text_recall@1": 0.7638888888888888,
+      "text_recall@5": 0.9166666666666666,
+      "text_mrr": 0.8261574074074074
+     },
+     "hybrid": {
+      "n": 72,
+      "recall@1": 0.7916666666666666,
+      "recall@3": 0.875,
+      "recall@5": 0.9305555555555556,
+      "mrr": 0.8412037037037038,
+      "text_recall@1": 0.7777777777777778,
+      "text_recall@5": 0.9027777777777778,
+      "text_mrr": 0.825
+     },
+     "hybrid_rerank": {
+      "n": 72,
+      "recall@1": 0.875,
+      "recall@3": 0.9861111111111112,
+      "recall@5": 0.9861111111111112,
+      "mrr": 0.9236111111111112,
+      "text_recall@1": 0.8611111111111112,
+      "text_recall@5": 0.9583333333333334,
+      "text_mrr": 0.9074074074074073
+     },
+     "refusal_at_deployed": {
+      "answerable_refused": 13,
+      "answerable": 72,
+      "unanswerable_answered": 0,
+      "unanswerable": 24,
+      "answerable_top_median": 0.71826171875,
+      "unanswerable_top_max": -4.3046875
+     }
+    },
+    "prose": {
+     "bm25": {
+      "n": 57,
+      "recall@1": 0.5087719298245614,
+      "recall@3": 0.5087719298245614,
+      "recall@5": 0.5087719298245614,
+      "mrr": 0.5087719298245614,
+      "text_recall@1": 0.2982456140350877,
+      "text_recall@5": 0.3684210526315789,
+      "text_mrr": 0.32456140350877194
+     },
+     "dense": {
+      "n": 57,
+      "recall@1": 0.8771929824561403,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 0.9356725146198831,
+      "text_recall@1": 0.5087719298245614,
+      "text_recall@5": 0.6842105263157895,
+      "text_mrr": 0.5675438596491228
+     },
+     "hybrid": {
+      "n": 57,
+      "recall@1": 0.8947368421052632,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 0.9473684210526315,
+      "text_recall@1": 0.5263157894736842,
+      "text_recall@5": 0.6842105263157895,
+      "text_mrr": 0.583625730994152
+     },
+     "hybrid_rerank": {
+      "n": 57,
+      "recall@1": 0.9824561403508771,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 0.9912280701754386,
+      "text_recall@1": 0.6491228070175439,
+      "text_recall@5": 0.6842105263157895,
+      "text_mrr": 0.6637426900584795
+     },
+     "refusal_at_deployed": {
+      "answerable_refused": 10,
+      "answerable": 57,
+      "unanswerable_answered": 2,
+      "unanswerable": 18,
+      "answerable_top_median": 0.7646484375,
+      "unanswerable_top_max": -1.8212890625
+     }
+    }
+   },
+   "chunks": {
+    "academic_calendar": {
+     "regions": 14,
+     "chunks": 14,
+     "median_chars": 71,
+     "max_chars": 99
+    },
+    "attendance_circular": {
+     "regions": 4,
+     "chunks": 5,
+     "median_chars": 227,
+     "max_chars": 694
+    },
+    "bus_service": {
+     "regions": 11,
+     "chunks": 12,
+     "median_chars": 109,
+     "max_chars": 127
+    },
+    "convocation": {
+     "regions": 14,
+     "chunks": 15,
+     "median_chars": 82,
+     "max_chars": 165
+    },
+    "exam_timetable": {
+     "regions": 14,
+     "chunks": 14,
+     "median_chars": 104,
+     "max_chars": 175
+    },
+    "fee_notice": {
+     "regions": 12,
+     "chunks": 12,
+     "median_chars": 102,
+     "max_chars": 212
+    },
+    "hostel_rules": {
+     "regions": 18,
+     "chunks": 17,
+     "median_chars": 56,
+     "max_chars": 165
+    },
+    "library": {
+     "regions": 10,
+     "chunks": 11,
+     "median_chars": 84,
+     "max_chars": 183
+    },
+    "offer_letter": {
+     "regions": 6,
+     "chunks": 8,
+     "median_chars": 511,
+     "max_chars": 680
+    },
+    "parking_order": {
+     "regions": 4,
+     "chunks": 4,
+     "median_chars": 446,
+     "max_chars": 468
+    },
+    "scholarship": {
+     "regions": 11,
+     "chunks": 10,
+     "median_chars": 86,
+     "max_chars": 151
+    }
+   },
+   "seconds": 116.8
+  },
+  "adaptive paragraph breaks": {
+   "config": {
+    "layout_para_margin": 0.35,
+    "sentence_window": 0
+   },
+   "families": {
+    "notice": {
+     "bm25": {
+      "n": 72,
+      "recall@1": 0.6805555555555556,
+      "recall@3": 0.8611111111111112,
+      "recall@5": 0.8611111111111112,
+      "mrr": 0.7638888888888888,
+      "text_recall@1": 0.6388888888888888,
+      "text_recall@5": 0.8472222222222222,
+      "text_mrr": 0.7314814814814814
+     },
+     "dense": {
+      "n": 72,
+      "recall@1": 0.8055555555555556,
+      "recall@3": 0.9444444444444444,
+      "recall@5": 0.9722222222222222,
+      "mrr": 0.8743055555555556,
+      "text_recall@1": 0.7916666666666666,
+      "text_recall@5": 0.9444444444444444,
+      "text_mrr": 0.8581018518518518
+     },
+     "hybrid": {
+      "n": 72,
+      "recall@1": 0.8333333333333334,
+      "recall@3": 0.9166666666666666,
+      "recall@5": 0.9583333333333334,
+      "mrr": 0.8800925925925926,
+      "text_recall@1": 0.8194444444444444,
+      "text_recall@5": 0.9305555555555556,
+      "text_mrr": 0.8638888888888889
+     },
+     "hybrid_rerank": {
+      "n": 72,
+      "recall@1": 0.8888888888888888,
+      "recall@3": 0.9722222222222222,
+      "recall@5": 0.9861111111111112,
+      "mrr": 0.9317129629629629,
+      "text_recall@1": 0.875,
+      "text_recall@5": 0.9583333333333334,
+      "text_mrr": 0.9143518518518517
+     },
+     "refusal_at_deployed": {
+      "answerable_refused": 14,
+      "answerable": 72,
+      "unanswerable_answered": 0,
+      "unanswerable": 24,
+      "answerable_top_median": 0.85107421875,
+      "unanswerable_top_max": -4.3046875
+     }
+    },
+    "prose": {
+     "bm25": {
+      "n": 57,
+      "recall@1": 0.45614035087719296,
+      "recall@3": 0.5087719298245614,
+      "recall@5": 0.543859649122807,
+      "mrr": 0.4894736842105263,
+      "text_recall@1": 0.3157894736842105,
+      "text_recall@5": 0.40350877192982454,
+      "text_mrr": 0.34912280701754383
+     },
+     "dense": {
+      "n": 57,
+      "recall@1": 0.7894736842105263,
+      "recall@3": 0.9473684210526315,
+      "recall@5": 0.9649122807017544,
+      "mrr": 0.8698830409356726,
+      "text_recall@1": 0.49122807017543857,
+      "text_recall@5": 0.6491228070175439,
+      "text_mrr": 0.5628654970760234
+     },
+     "hybrid": {
+      "n": 57,
+      "recall@1": 0.7543859649122807,
+      "recall@3": 0.9649122807017544,
+      "recall@5": 0.9649122807017544,
+      "mrr": 0.8567251461988304,
+      "text_recall@1": 0.45614035087719296,
+      "text_recall@5": 0.6491228070175439,
+      "text_mrr": 0.5497076023391813
+     },
+     "hybrid_rerank": {
+      "n": 57,
+      "recall@1": 0.9122807017543859,
+      "recall@3": 0.9649122807017544,
+      "recall@5": 0.9824561403508771,
+      "mrr": 0.9391812865497076,
+      "text_recall@1": 0.5964912280701754,
+      "text_recall@5": 0.6666666666666666,
+      "text_mrr": 0.623391812865497
+     },
+     "refusal_at_deployed": {
+      "answerable_refused": 8,
+      "answerable": 57,
+      "unanswerable_answered": 0,
+      "unanswerable": 18,
+      "answerable_top_median": 1.9033203125,
+      "unanswerable_top_max": -4.67578125
+     }
+    }
+   },
+   "chunks": {
+    "academic_calendar": {
+     "regions": 14,
+     "chunks": 14,
+     "median_chars": 71,
+     "max_chars": 99
+    },
+    "attendance_circular": {
+     "regions": 13,
+     "chunks": 12,
+     "median_chars": 78,
+     "max_chars": 374
+    },
+    "bus_service": {
+     "regions": 11,
+     "chunks": 12,
+     "median_chars": 109,
+     "max_chars": 127
+    },
+    "convocation": {
+     "regions": 14,
+     "chunks": 15,
+     "median_chars": 82,
+     "max_chars": 165
+    },
+    "exam_timetable": {
+     "regions": 14,
+     "chunks": 14,
+     "median_chars": 104,
+     "max_chars": 175
+    },
+    "fee_notice": {
+     "regions": 12,
+     "chunks": 12,
+     "median_chars": 102,
+     "max_chars": 212
+    },
+    "hostel_rules": {
+     "regions": 19,
+     "chunks": 18,
+     "median_chars": 56,
+     "max_chars": 128
+    },
+    "library": {
+     "regions": 12,
+     "chunks": 12,
+     "median_chars": 84,
+     "max_chars": 122
+    },
+    "offer_letter": {
+     "regions": 21,
+     "chunks": 19,
+     "median_chars": 102,
+     "max_chars": 426
+    },
+    "parking_order": {
+     "regions": 9,
+     "chunks": 8,
+     "median_chars": 183,
+     "max_chars": 257
+    },
+    "scholarship": {
+     "regions": 14,
+     "chunks": 12,
+     "median_chars": 57,
+     "max_chars": 268
+    }
+   },
+   "seconds": 102.2
+  },
+  "+ 2-sentence windows": {
+   "config": {
+    "layout_para_margin": 0.35,
+    "sentence_window": 2
+   },
+   "families": {
+    "notice": {
+     "bm25": {
+      "n": 72,
+      "recall@1": 0.6805555555555556,
+      "recall@3": 0.8611111111111112,
+      "recall@5": 0.8611111111111112,
+      "mrr": 0.7638888888888888,
+      "text_recall@1": 0.6388888888888888,
+      "text_recall@5": 0.8472222222222222,
+      "text_mrr": 0.7314814814814814
+     },
+     "dense": {
+      "n": 72,
+      "recall@1": 0.8055555555555556,
+      "recall@3": 0.9444444444444444,
+      "recall@5": 0.9722222222222222,
+      "mrr": 0.8743055555555556,
+      "text_recall@1": 0.7916666666666666,
+      "text_recall@5": 0.9444444444444444,
+      "text_mrr": 0.8581018518518518
+     },
+     "hybrid": {
+      "n": 72,
+      "recall@1": 0.8333333333333334,
+      "recall@3": 0.9166666666666666,
+      "recall@5": 0.9583333333333334,
+      "mrr": 0.8800925925925926,
+      "text_recall@1": 0.8194444444444444,
+      "text_recall@5": 0.9305555555555556,
+      "text_mrr": 0.8638888888888889
+     },
+     "hybrid_rerank": {
+      "n": 72,
+      "recall@1": 0.8888888888888888,
+      "recall@3": 0.9722222222222222,
+      "recall@5": 0.9861111111111112,
+      "mrr": 0.9317129629629629,
+      "text_recall@1": 0.875,
+      "text_recall@5": 0.9583333333333334,
+      "text_mrr": 0.9143518518518517
+     },
+     "refusal_at_deployed": {
+      "answerable_refused": 14,
+      "answerable": 72,
+      "unanswerable_answered": 0,
+      "unanswerable": 24,
+      "answerable_top_median": 0.85107421875,
+      "unanswerable_top_max": -4.3046875
+     }
+    },
+    "prose": {
+     "bm25": {
+      "n": 57,
+      "recall@1": 0.45614035087719296,
+      "recall@3": 0.5087719298245614,
+      "recall@5": 0.543859649122807,
+      "mrr": 0.4894736842105263,
+      "text_recall@1": 0.3157894736842105,
+      "text_recall@5": 0.40350877192982454,
+      "text_mrr": 0.34912280701754383
+     },
+     "dense": {
+      "n": 57,
+      "recall@1": 0.7894736842105263,
+      "recall@3": 0.9473684210526315,
+      "recall@5": 0.9649122807017544,
+      "mrr": 0.8698830409356726,
+      "text_recall@1": 0.49122807017543857,
+      "text_recall@5": 0.6491228070175439,
+      "text_mrr": 0.5628654970760234
+     },
+     "hybrid": {
+      "n": 57,
+      "recall@1": 0.7543859649122807,
+      "recall@3": 0.9649122807017544,
+      "recall@5": 0.9649122807017544,
+      "mrr": 0.8567251461988304,
+      "text_recall@1": 0.45614035087719296,
+      "text_recall@5": 0.6491228070175439,
+      "text_mrr": 0.5497076023391813
+     },
+     "hybrid_rerank": {
+      "n": 57,
+      "recall@1": 0.9122807017543859,
+      "recall@3": 0.9649122807017544,
+      "recall@5": 0.9824561403508771,
+      "mrr": 0.9391812865497076,
+      "text_recall@1": 0.5964912280701754,
+      "text_recall@5": 0.6666666666666666,
+      "text_mrr": 0.623391812865497
+     },
+     "refusal_at_deployed": {
+      "answerable_refused": 8,
+      "answerable": 57,
+      "unanswerable_answered": 0,
+      "unanswerable": 18,
+      "answerable_top_median": 1.9033203125,
+      "unanswerable_top_max": -4.67578125
+     }
+    }
+   },
+   "chunks": {
+    "academic_calendar": {
+     "regions": 14,
+     "chunks": 14,
+     "median_chars": 71,
+     "max_chars": 99
+    },
+    "attendance_circular": {
+     "regions": 13,
+     "chunks": 13,
+     "median_chars": 78,
+     "max_chars": 374
+    },
+    "bus_service": {
+     "regions": 11,
+     "chunks": 12,
+     "median_chars": 109,
+     "max_chars": 127
+    },
+    "convocation": {
+     "regions": 14,
+     "chunks": 15,
+     "median_chars": 82,
+     "max_chars": 165
+    },
+    "exam_timetable": {
+     "regions": 14,
+     "chunks": 14,
+     "median_chars": 104,
+     "max_chars": 175
+    },
+    "fee_notice": {
+     "regions": 12,
+     "chunks": 12,
+     "median_chars": 102,
+     "max_chars": 212
+    },
+    "hostel_rules": {
+     "regions": 19,
+     "chunks": 18,
+     "median_chars": 56,
+     "max_chars": 128
+    },
+    "library": {
+     "regions": 12,
+     "chunks": 12,
+     "median_chars": 84,
+     "max_chars": 122
+    },
+    "offer_letter": {
+     "regions": 21,
+     "chunks": 19,
+     "median_chars": 102,
+     "max_chars": 426
+    },
+    "parking_order": {
+     "regions": 9,
+     "chunks": 8,
+     "median_chars": 183,
+     "max_chars": 257
+    },
+    "scholarship": {
+     "regions": 14,
+     "chunks": 12,
+     "median_chars": 57,
+     "max_chars": 268
+    }
+   },
+   "seconds": 102.5
+  },
+  "+ 3-sentence windows": {
+   "config": {
+    "layout_para_margin": 0.35,
+    "sentence_window": 3
+   },
+   "families": {
+    "notice": {
+     "bm25": {
+      "n": 72,
+      "recall@1": 0.6805555555555556,
+      "recall@3": 0.8611111111111112,
+      "recall@5": 0.8611111111111112,
+      "mrr": 0.7638888888888888,
+      "text_recall@1": 0.6388888888888888,
+      "text_recall@5": 0.8472222222222222,
+      "text_mrr": 0.7314814814814814
+     },
+     "dense": {
+      "n": 72,
+      "recall@1": 0.8055555555555556,
+      "recall@3": 0.9444444444444444,
+      "recall@5": 0.9722222222222222,
+      "mrr": 0.8743055555555556,
+      "text_recall@1": 0.7916666666666666,
+      "text_recall@5": 0.9444444444444444,
+      "text_mrr": 0.8581018518518518
+     },
+     "hybrid": {
+      "n": 72,
+      "recall@1": 0.8333333333333334,
+      "recall@3": 0.9166666666666666,
+      "recall@5": 0.9583333333333334,
+      "mrr": 0.8800925925925926,
+      "text_recall@1": 0.8194444444444444,
+      "text_recall@5": 0.9305555555555556,
+      "text_mrr": 0.8638888888888889
+     },
+     "hybrid_rerank": {
+      "n": 72,
+      "recall@1": 0.8888888888888888,
+      "recall@3": 0.9722222222222222,
+      "recall@5": 0.9861111111111112,
+      "mrr": 0.9317129629629629,
+      "text_recall@1": 0.875,
+      "text_recall@5": 0.9583333333333334,
+      "text_mrr": 0.9143518518518517
+     },
+     "refusal_at_deployed": {
+      "answerable_refused": 14,
+      "answerable": 72,
+      "unanswerable_answered": 0,
+      "unanswerable": 24,
+      "answerable_top_median": 0.85107421875,
+      "unanswerable_top_max": -4.3046875
+     }
+    },
+    "prose": {
+     "bm25": {
+      "n": 57,
+      "recall@1": 0.45614035087719296,
+      "recall@3": 0.5087719298245614,
+      "recall@5": 0.543859649122807,
+      "mrr": 0.4894736842105263,
+      "text_recall@1": 0.3157894736842105,
+      "text_recall@5": 0.40350877192982454,
+      "text_mrr": 0.34912280701754383
+     },
+     "dense": {
+      "n": 57,
+      "recall@1": 0.7894736842105263,
+      "recall@3": 0.9473684210526315,
+      "recall@5": 0.9649122807017544,
+      "mrr": 0.8698830409356726,
+      "text_recall@1": 0.49122807017543857,
+      "text_recall@5": 0.6491228070175439,
+      "text_mrr": 0.5628654970760234
+     },
+     "hybrid": {
+      "n": 57,
+      "recall@1": 0.7543859649122807,
+      "recall@3": 0.9649122807017544,
+      "recall@5": 0.9649122807017544,
+      "mrr": 0.8567251461988304,
+      "text_recall@1": 0.45614035087719296,
+      "text_recall@5": 0.6491228070175439,
+      "text_mrr": 0.5497076023391813
+     },
+     "hybrid_rerank": {
+      "n": 57,
+      "recall@1": 0.9122807017543859,
+      "recall@3": 0.9649122807017544,
+      "recall@5": 0.9824561403508771,
+      "mrr": 0.9391812865497076,
+      "text_recall@1": 0.5964912280701754,
+      "text_recall@5": 0.6666666666666666,
+      "text_mrr": 0.623391812865497
+     },
+     "refusal_at_deployed": {
+      "answerable_refused": 8,
+      "answerable": 57,
+      "unanswerable_answered": 0,
+      "unanswerable": 18,
+      "answerable_top_median": 1.9033203125,
+      "unanswerable_top_max": -4.67578125
+     }
+    }
+   },
+   "chunks": {
+    "academic_calendar": {
+     "regions": 14,
+     "chunks": 14,
+     "median_chars": 71,
+     "max_chars": 99
+    },
+    "attendance_circular": {
+     "regions": 13,
+     "chunks": 12,
+     "median_chars": 78,
+     "max_chars": 374
+    },
+    "bus_service": {
+     "regions": 11,
+     "chunks": 12,
+     "median_chars": 109,
+     "max_chars": 127
+    },
+    "convocation": {
+     "regions": 14,
+     "chunks": 15,
+     "median_chars": 82,
+     "max_chars": 165
+    },
+    "exam_timetable": {
+     "regions": 14,
+     "chunks": 14,
+     "median_chars": 104,
+     "max_chars": 175
+    },
+    "fee_notice": {
+     "regions": 12,
+     "chunks": 12,
+     "median_chars": 102,
+     "max_chars": 212
+    },
+    "hostel_rules": {
+     "regions": 19,
+     "chunks": 18,
+     "median_chars": 56,
+     "max_chars": 128
+    },
+    "library": {
+     "regions": 12,
+     "chunks": 12,
+     "median_chars": 84,
+     "max_chars": 122
+    },
+    "offer_letter": {
+     "regions": 21,
+     "chunks": 19,
+     "median_chars": 102,
+     "max_chars": 426
+    },
+    "parking_order": {
+     "regions": 9,
+     "chunks": 8,
+     "median_chars": 183,
+     "max_chars": 257
+    },
+    "scholarship": {
+     "regions": 14,
+     "chunks": 12,
+     "median_chars": 57,
+     "max_chars": 268
+    }
+   },
+   "seconds": 108.6
+  }
+ }
+}
