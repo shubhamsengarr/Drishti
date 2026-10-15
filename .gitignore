@@ -11,3 +11,5 @@ eval/testset/docs/
 # Phase 8: the real documents are the user own files; only questions and results are tracked
 eval/real/*.png
 eval/real/*.jpg
+eval/trainset/docs/
+eval/trainset/real_test.jsonl
