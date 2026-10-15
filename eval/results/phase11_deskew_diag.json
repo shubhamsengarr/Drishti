@@ -1,0 +1,34 @@
+{
+ "document": "phone_vakalatnama (3120x4160 phone photo, rendered at 1650x2200); deskew angle -4.70 degrees",
+ "how": "EasyOCR boxes in the right-hand header (y 0.33-0.43 of the page, x > 0.45) for four versions of the page; scratch script, numbers copied verbatim",
+ "boxes": {
+  "not rotated": [
+   {"text": "ADVOCATE", "height_px": 44, "conf": 0.96},
+   {"text": "Enrol No. P/346/2017", "height_px": 37, "conf": 0.58},
+   {"text": "Distt. & Sessions Court, Gurugram", "height_px": 42, "conf": 0.55},
+   {"text": "[e-mail line, redacted]", "height_px": 39, "conf": 0.64}
+  ],
+  "rotated, bicubic (as shipped in Phase 10)": [
+   {"text": "APVOCAZE", "height_px": 74, "conf": 0.35},
+   {"text": "Gurugram", "height_px": 39, "conf": 0.94},
+   {"text": "[e-mail + Gurugram merged, unreadable junk]", "height_px": 64, "conf": 0.21}
+  ],
+  "rotated, nearest-neighbour": [
+   {"text": "ADOVOCAZE", "height_px": 76, "conf": 0.36},
+   {"text": "[e-mail + Gurugram merged, unreadable junk]", "height_px": 61, "conf": 0.28}
+  ],
+  "rotated at full resolution, then downscaled": [
+   {"text": "ADOVOCAZE", "height_px": 75, "conf": 0.28},
+   {"text": "[e-mail + Gurugram merged, unreadable junk]", "height_px": 64, "conf": 0.31}
+  ],
+  "rotated, bicubic, EasyOCR ycenter_ths 0.3 instead of 0.5": [
+   {"text": "ADVOCATE", "conf": 0.99},
+   {"text": "Enrol No. P/346/2O17", "conf": 0.86},
+   {"text": "Court, Gurugram", "conf": 0.99},
+   {"text": "[e-mail line, redacted]", "conf": 0.62}
+  ]
+ },
+ "left_header_after_rotation": "the left half improves: 'Chamber No. 182 , BlockC, Distt. & Sessions Court,' becomes one clean line (before: 'Chamber No. 182,' + 'Seat No. 13,' + 'Hall No. 8,' as fragments)",
+ "cause": "Not interpolation or resolution: all three resampling variants fail identically. Once the page is level, EasyOCR's horizontal box-merging joins two tightly stacked lines of different size (ADVOCATE above Enrol No.; the e-mail under Gurugram) into one box twice as tall, which the recogniser cannot read. On the tilted original the slope kept their centres far enough apart. Lowering ycenter_ths keeps them apart, but it changes line grouping for every document and is not validated.",
+ "decision": "deskew_enabled defaults to False (built and measured, not yet trusted); candidate fix recorded, not applied"
+}

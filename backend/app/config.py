@@ -63,7 +63,10 @@ class Settings(BaseSettings):
     # differ only by a known confusion (rupee sign / comma / script of digits). See backend/app/cv/numeric.py.
     ocr_number_pass: bool = True
     # Phase 10: in-plane deskew of each page image before OCR (rotation only, no perspective correction). See cv/deskew.py.
-    deskew_enabled: bool = True
+    # OFF by default (Phase 11): built and measured, not yet trusted. It restores reading order on pure in-plane tilt, but on the one
+    # tilted real photo the levelled page let EasyOCR merge two stacked header lines into one box (ADVOCATE + Enrol No. -> "APVOCAZE"),
+    # costing 3 correct answers. Candidate fix (EasyOCR ycenter_ths 0.5 -> 0.3) changes OCR for every document and is not yet validated.
+    deskew_enabled: bool = False
     deskew_max_deg: float = Field(15.0, gt=0)
     deskew_min_deg: float = Field(0.75, ge=0)    # smaller tilts are left alone: a flat scan carries +-0.3, and rotating by 0.4 blurred a page enough to lose a number
     deskew_min_gain: float = Field(1.05, gt=0)   # the rotated page must be at least this much sharper than the original

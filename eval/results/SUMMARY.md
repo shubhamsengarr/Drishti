@@ -278,7 +278,7 @@ Totals over the six real documents: correct 18/34 -> 15/34; wrong or hallucinate
 **Honest reading.**
 
 - **The lab sheet's garbled answers are only partly gone.** Its tilt is 0.6 degrees, below the 0.75 degree floor, so deskew leaves it alone: its wrong answers come from handwritten fields, not rotation. The quality gate now refuses the name question cleanly (it was answered with "Snb2nimm S6^/ 702"), but the roll number and the group are still answered with junk ("2 3c9750?", "classAtG mm..."), because the junk sits in a longer chunk and the OCR is as confident about it (0.65) as about real text. It is a handwriting limit, not a rotation one.
-- **Deskew helped the Vakalatnama's body text but cost its header answers.** The boilerplate paragraphs become readable and the order-sensitive LCS rises from 0.60 to 0.74, but the re-OCR of the rotated page dropped the "Enrol No." line and merged the contact lines differently, and 3 of the 4 previously correct answers became refusals (4/6 -> 1/6). On a single photo with perspective this is a net loss; deskew is on by default because it is a clear win for in-plane tilt (scanner and flat PDF scans) and a no-op on flat pages, and it can be turned off with DESKEW_ENABLED=false. More tilted real photographs are needed before trusting it on camera shots.
+- **Deskew helped the Vakalatnama's body text but cost its header answers.** The boilerplate paragraphs become readable and the order-sensitive LCS rises from 0.60 to 0.74, but the re-OCR of the rotated page dropped the "Enrol No." line and merged the contact lines differently, and 3 of the 4 previously correct answers became refusals (4/6 -> 1/6). On a single photo with perspective this is a net loss. (Superseded in Phase 11: the cause was found and deskew now ships OFF.) In Phase 10 deskew stayed on by default because it is a clear win for in-plane tilt (scanner and flat PDF scans) and a no-op on flat pages, and it can be turned off with DESKEW_ENABLED=false. More tilted real photographs are needed before trusting it on camera shots.
 - **One unanswerable question flips between runs for a reason unrelated to this phase.** "How many cows in total?" (photo_b) is refused in the baseline run and answered in the other two, although that page is untouched by deskew (no tilt found, identical regions): its passage scores 0.51, above the threshold, so the outcome rests on the LLM's own judgement, which is not deterministic. It was also answered in the original Phase 8b run. Treat the 18/18 -> 17/18 above as that noise, not as an effect of the changes.\n- **The gate is a narrow safety net, not a fix.** It stops two of the six bad answers and costs nothing measurable; it does not make the system safe on handwriting.
 - **Tested and not adopted: telling the LLM to refuse noisy text.** Adding a rule to the prompt ("if the text that would answer the question is OCR noise, reply not found") turned one hallucinated answer and one wrong lab answer into refusals and broke none of the 14 correct real-document answers, but it also turned one refusal into a wrong answer (net 6 bad outcomes -> 5) on 52 questions. It changes the prompt for every document, so adopting it means re-running the whole evaluation; it is left as a candidate.
 
@@ -296,6 +296,86 @@ Twenty-one new synthetic documents (16 train, 5 validation; split by document, s
 Train pairs by kind: {'positive': 341, 'hard_negative': 532, 'unanswerable_neg': 321, 'near_threshold_neg': 1}; by query form: {'en': 263, 'hi': 235, 'hinglish': 216, 'terse': 263, 'kw_en': 127, 'short_hinglish': 47, 'short_hi': 44}. Near-threshold share before this phase: about 5% of train. The current reranker already fails the new documents more than the old ones (AUC 0.825 on train against 0.935 on the original eleven), so there is headroom.
 
 Caveats: all training documents are synthetic and render with the same fonts and scan degradation as the test documents, so a gain on the held-out test is not evidence of a gain on photographs (the real test set exists for that); a few facts are skipped because the OCR lost their answer text; and the mined shortened queries were selected by the model being trained, so they over-represent its weak spots by design.
+
+
+## Phase 11: the deskew regression, and the reranker fine-tune
+
+### Deskew: cause found, default turned OFF
+
+The OCR boxes of the Vakalatnama's right-hand header, before and after the -4.7 degree rotation (e-mail text masked):
+
+| Page version | Boxes |
+|---|---:|
+| not rotated | ADVOCATE (44 px, conf 0.96); Enrol No. P/346/2017 (37 px, conf 0.58); Distt. & Sessions Court, Gurugram (42 px, conf 0.55); [e-mail line, redacted] (39 px, conf 0.64) |
+| rotated, bicubic (as shipped in Phase 10) | APVOCAZE (74 px, conf 0.35); Gurugram (39 px, conf 0.94); [e-mail + Gurugram merged, unreadable junk] (64 px, conf 0.21) |
+| rotated, nearest-neighbour | ADOVOCAZE (76 px, conf 0.36); [e-mail + Gurugram merged, unreadable junk] (61 px, conf 0.28) |
+| rotated at full resolution, then downscaled | ADOVOCAZE (75 px, conf 0.28); [e-mail + Gurugram merged, unreadable junk] (64 px, conf 0.31) |
+| rotated, bicubic, EasyOCR ycenter_ths 0.3 instead of 0.5 | ADVOCATE (- px, conf 0.99); Enrol No. P/346/2O17 (- px, conf 0.86); Court, Gurugram (- px, conf 0.99); [e-mail line, redacted] (- px, conf 0.62) |
+
+**Cause.** Not interpolation or resolution: all three resampling variants fail identically. Once the page is level, EasyOCR's horizontal box-merging joins two tightly stacked lines of different size (ADVOCATE above Enrol No.; the e-mail under Gurugram) into one box twice as tall, which the recogniser cannot read. On the tilted original the slope kept their centres far enough apart. Lowering ycenter_ths keeps them apart, but it changes line grouping for every document and is not validated. The left half of the header does improve after rotation (the left half improves: 'Chamber No. 182 , BlockC, Distt. & Sessions Court,' becomes one clean line (before: 'Chamber No. 182,' + 'Seat No. 13,' + 'Hall No. 8,' as fragments)).
+
+**Decision.** The fix that works (EasyOCR's ycenter_ths 0.5 -> 0.3) is not a rotation fix: it changes how every document's lines are grouped and would need the whole evaluation re-run. So deskew ships OFF (DESKEW_ENABLED=false), built and measured but not yet trusted as a default, until it is net-positive on at least 3-4 more real tilted photos; the capability, the flag and the candidate fix are kept. The OCR-quality gate stays on.
+
+| Six real documents (34 answerable, 18 unanswerable) | Correct | Wrong or hallucinated | Unanswerable refused |
+|---|---:|---:|---:|
+| Phase 8b behaviour | 18/34 | 6 | 18/18 |
+| Phase 10 (deskew on + gate) | 15/34 | 4 | 17/18 |
+| **Shipped now (deskew off + gate)** | 18/34 | 4 | 18/18 |
+
+### Reranker fine-tune (LoRA on BAAI/bge-reranker-v2-m3)
+
+**Setup.** A full fine-tune of the 568M-parameter model needs about 9 GB (weights, gradients, two Adam moments); the RTX 3050 has 4 GB. So the base was frozen in bf16 and low-rank adapters (rank 16, alpha 32, dropout 0.1) were trained on the attention query/key/value projections, plus the full classification head: 3,409,921 trainable parameters of 571,165,698. Binary cross-entropy on the raw logit; AdamW, learning rate 0.0001, batch 8 x 2 accumulation, max length 384, gradient checkpointing, evaluation twice per epoch, early stopping on validation AUC (patience 3). Inputs are the normalised query (as the reranker sees it at inference) and the chunk text. Only the train split was trained on and only the validation split was looked at until training was finished.
+
+**Cost on the RTX 3050 Laptop GPU (4 GB):** 4.2 minutes of training (1195 pairs, 75 optimizer steps per epoch), peak 1.26 GiB allocated by PyTorch (1.30 GiB reserved; about 1.7 GB in nvidia-smi including the CUDA context).
+
+| Step | Epoch | Validation loss | Validation AUC | Validation: positive ranked first | Train-sample AUC |
+|---|---:|---:|---:|---:|---:|
+| 0 | 0.00 | 0.875 | 0.836 | 0.875 | 0.802 |
+| 37 | 0.49 | 0.341 | 0.877 | 0.885 | 0.845 |
+| 74 | 0.99 | 0.235 | 0.952 | 0.923 | 0.945 |
+| 111 | 1.48 | 0.235 | 0.974 | 0.942 | 0.985 |
+| 148 | 1.97 | 0.232 | 0.972 | 0.942 | 0.994 |
+| 185 | 2.47 | 0.194 | 0.974 | 0.952 | 0.998 |
+| 222 | 2.96 | 0.190 | 0.980 | 0.952 | 0.999 |
+| 259 | 3.45 | 0.206 | 0.975 | 0.952 | 1.000 |
+| 296 | 3.95 | 0.233 | 0.975 | 0.952 | 1.000 |
+| 333 | 4.44 | 0.263 | 0.972 | 0.933 | 1.000 |
+
+The train-sample AUC reaches 0.999 while validation loss turns up after about 3 epochs: memorisation of the 73 training facts. Early stopping kept step 222 (epoch 2.96, validation AUC 0.980 against 0.836 before training).
+
+**Refusal threshold for the new model (fixed before the test sets were opened).** The fine-tune moves the logit scale, so -3.5 cannot be reused. On validation the refusal-F1 optimum is -4.22 for the pretrained model and 1.17 for the fine-tuned one; keeping the same safety margin the pretrained model ships with (+0.72) gives 1.89.
+
+**Pair level** (the locked test sets opened once, after training):
+
+| Set | AUC (pretrained -> fine-tuned) | Positive ranked first | Positives below the threshold | Negatives above the threshold |
+|---|---:|---:|---:|---:|
+| Validation (model selection) | 0.837 -> 0.980 | 0.875 -> 0.952 | 33/104 -> 16/104 | 12/252 -> 2/252 |
+| Held-out test: original 11 documents | 0.935 -> 0.975 | 0.900 -> 0.950 | 31/164 -> 37/164 | 53/546 -> 11/546 |
+| Real test: 6 real documents | 0.782 -> 0.898 | 0.739 -> 0.826 | 14/31 -> 18/31 | 8/120 -> 1/120 |
+
+**End to end on the held-out test** (171 questions, real Groq answers; same protocol as Phase 6-8):
+
+| Held-out test | Pretrained | Fine-tuned |
+|---|---:|---:|
+| Recall@1 / Recall@5 / MRR (box) | 0.899 / 0.984 / 0.934 | 0.922 / 0.984 / 0.950 |
+| Answer accuracy at the in-sample optimum (Phase 6 protocol) | 86.8% at -4.26 | 93.8% at -5.09 |
+| Refusal F1 at the in-sample optimum | 0.857 | 0.905 |
+| Refusal F1, thresholds cross-validated by document | 0.809 | 0.854 |
+| Hallucination, thresholds cross-validated by document | 5.9% | 6.5% |
+| **At the deployable threshold** (pretrained -3.5; fine-tuned chosen on validation) | F1 0.792, accuracy 0.871, 22 answerable refused, 0 unanswerable answered | F1 0.730, accuracy 0.819, 31 answerable refused, 0 unanswerable answered |
+| notice family: recall@1 / MRR / answer accuracy | 0.889 / 0.931 / 84.7% | 0.903 / 0.940 / 91.7% |
+| prose family: recall@1 / MRR / answer accuracy | 0.912 / 0.939 / 89.5% | 0.947 / 0.962 / 96.5% |
+
+**End to end on the real documents** (live server, deskew off, gate on; each model at its deployable threshold):
+
+| Real documents | Correct (of 34) | Wrong or hallucinated | Unanswerable refused (of 18) |
+|---|---:|---:|---:|
+| Pretrained at -3.5 | 18 | 4 | 18 |
+| Fine-tuned at 1.89 | 13 | 5 | 17 |
+
+**Decision: keep the pretrained reranker.** The fine-tune learned something general about ranking: AUC and the share of queries whose right passage comes first rise on the held-out test and, more strongly, on the real documents; recall@1 and MRR improve without hurting the notice family; and with a threshold fitted on the test set itself it would answer far more questions correctly. But a reranker is used through a threshold, and the threshold that can be chosen without touching the test sets does not transfer: the fine-tuned model scores the validation documents' near-miss questions much higher (validation optimum +1.17) than the test documents' (in-sample optimum -5.09), so at the honestly chosen threshold it refuses 31 answerable test questions (pretrained: 22) and gets 13 of 34 real questions right (pretrained: 18). Choosing its threshold on the test set would be fitting to the test. This is reported as a negative result for deployment with a positive signal for ranking.
+
+What would make it shippable: calibrate the threshold on a separate set of real-like documents that is neither validation nor test; or fine-tune with an objective that keeps the score scale stable (a pairwise ranking loss, or distillation from the pretrained scores on easy pairs) so the existing threshold logic still applies; and more, and more varied, training documents than 73 facts.
 
 
 ## What the numbers say

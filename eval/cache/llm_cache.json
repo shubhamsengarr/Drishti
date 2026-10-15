@@ -163,6 +163,10 @@
 "answer": "आपका वार्षिक CTC ₹8,40,000 है।[1]",
 "model": "openai/gpt-oss-120b"
 },
+"108194dc3cca8b7360df060123fda425d1cfa8c5": {
+"answer": "उम्मीदवार Ms. Anjali Kulkarni, Engineering Manager को रिपोर्ट करेगा। [1]",
+"model": "openai/gpt-oss-120b"
+},
 "11f6cbad7fb0584ad85237f1f7b10e6d20dc134d": {
 "answer": "The graduates must complete online registration by 30 November 2025. [2]",
 "model": "openai/gpt-oss-120b"
@@ -177,6 +181,10 @@
 },
 "12db9acd5597e7f68dab10451c1db5247a6364c3": {
 "answer": "वार्षिक CTC ₹8 40;000 है।[1]",
+"model": "openai/gpt-oss-120b"
+},
+"138ef6d333fa45695efbf1bd6db44906ab60c568": {
+"answer": "The minimum attendance required to appear in the examination is 75 percent [1].",
 "model": "openai/gpt-oss-120b"
 },
 "13d1c2f7e856fe3f85b6c62fcb00922e865f374c": {
@@ -275,6 +283,10 @@
 "answer": "Wakad route की मासिक शुल्क ₹2,000 है। [1]",
 "model": "openai/gpt-oss-120b"
 },
+"20cd1ccd286974f29365a988f4fb371d027f720a": {
+"answer": "Rohan Mehta[2]",
+"model": "openai/gpt-oss-120b"
+},
 "20dcea914a18317123b07e9bdbb11993f4f50ca1": {
 "answer": "दोपहिया वाहनों के लिए पार्किंग का समय प्रातः 730 बजे से सायं 6:30 बजे तक निर्धारित है।[1]",
 "model": "openai/gpt-oss-120b"
@@ -299,12 +311,20 @@
 "answer": "नया स्टिकर 250 में मिलेगा।[1]",
 "model": "openai/gpt-oss-120b"
 },
+"2279167b0fb1c975f76f3611476a9426db42d07d": {
+"answer": "The Hadapsar bus leaves at 7:15 AM[1]",
+"model": "openai/gpt-oss-120b"
+},
 "23354cb43d4a6ba1565ea196681a0de4b3efe4ad": {
 "answer": "यह जानकारी अपलोड किए गए दस्तावेज़ में नहीं मिली।",
 "model": "openai/gpt-oss-120b"
 },
 "233625d82e6ce86d80d14f45b378a3ed7dc555eb": {
 "answer": "जमानत राशि ₹5,000 है।[1]",
+"model": "openai/gpt-oss-120b"
+},
+"23638902d9b97f8c1dc5cd7f94dbfc717ae5672e": {
+"answer": "Students with attendance below 65 percent will not be allowed to appear in the examination [1].",
 "model": "openai/gpt-oss-120b"
 },
 "23a106b0efeb27bf7ebfd5c2421e6f45126333c1": {
@@ -331,6 +351,10 @@
 "answer": "65 प्रतिशत से कम उपस्थिति पर परीक्षा नहीं दी जा सकती है। [1]",
 "model": "openai/gpt-oss-120b"
 },
+"268a62517622b108a62f9b932a8bf39a77a47ec1": {
+"answer": "The company name is Nexora Technologies Private Limited. [1]",
+"model": "openai/gpt-oss-120b"
+},
 "274715c4f818646eee6bc0ffbb5c2d08718a25f4": {
 "answer": "परीक्षा शुल्क ₹1200 है। [1]",
 "model": "openai/gpt-oss-120b"
@@ -351,8 +375,16 @@
 "answer": "दीक्षांत समारोह 20 December 2025 को होगा। [1][2]",
 "model": "openai/gpt-oss-120b"
 },
+"29421d7300a6e76e2bc53128ee5adb65c4907823": {
+"answer": "पुष्टि के बाद नोटिस अवधि साठ (60) दिन है। [1]",
+"model": "openai/gpt-oss-120b"
+},
 "29ec911765a9cf48ce210f8aec0c829d9c535b5a": {
 "answer": "वाकड मार्ग का मासिक बस शुल्क ₹2,000 है। [1]",
+"model": "openai/gpt-oss-120b"
+},
+"2af80b04232b2c5cb41cb87f0a2ed39b5c4b39c5": {
+"answer": "यह जानकारी अपलोड किए गए दस्तावेज़ में नहीं मिली।",
 "model": "openai/gpt-oss-120b"
 },
 "2b0f972365fea7eca26a87ed7b60dfeacbfdf112": {
@@ -451,6 +483,10 @@
 "answer": "जमानत राशि ₹5,000 है।[2]",
 "model": "openai/gpt-oss-120b"
 },
+"394e8ef8a673b1ad61419236d84776c41bf8fafe": {
+"answer": "यह जानकारी अपलोड किए गए दस्तावेज़ में नहीं मिली।",
+"model": "openai/gpt-oss-120b"
+},
 "3a2aa3a92e0a82328d08f45755533cbd564ee930": {
 "answer": "The medical certificate must be submitted within five days of resuming classes [1].",
 "model": "openai/gpt-oss-120b"
@@ -543,6 +579,10 @@
 "answer": "यह जानकारी अपलोड किए गए दस्तावेज़ में नहीं मिली।",
 "model": "openai/gpt-oss-120b"
 },
+"445fe351c953eefc3c1db2ffd8983208c4bfbadf": {
+"answer": "डुप्लिकेट कॉपी को 22 June 2026 तक साइन करके वापस भेजना है। [1]",
+"model": "openai/gpt-oss-120b"
+},
 "4466859d7c330047601279822d5249a01d5ad51e": {
 "answer": "छात्रावास में वापस आने का समय 10:00 PM है। [1]",
 "model": "openai/gpt-oss-120b"
@@ -623,6 +663,10 @@
 "answer": "पंजीकरण की अंतिम तिथि 30 नवंबर 2025 है।[3]",
 "model": "openai/gpt-oss-120b"
 },
+"4c650f5e2b2216945732484ca7c25333d9c8c886": {
+"answer": "पुस्तकालय सुबह 9:00 बजे खुलता है। [1][2]",
+"model": "openai/gpt-oss-120b"
+},
 "4c920a990f8b5f70c2c93d370d05da1358bd5680": {
 "answer": "स्नातक छात्र के लिए प्रतिदिन विलंब शुल्क ₹2 है।[1]",
 "model": "openai/gpt-oss-120b"
@@ -667,6 +711,10 @@
 "answer": "वार्षिक खेल दिवस 14 Feb 2026 को है। [1]",
 "model": "openai/gpt-oss-120b"
 },
+"505dd75ef78e342a0186d249084e936ba26cb764": {
+"answer": "नहीं, परीक्षा कक्ष में मोबाइल फ़ोन ले जाना मना है। [1][2]",
+"model": "openai/gpt-oss-120b"
+},
 "50a8334dc1d23f7d41e7787e1acab014ad283462": {
 "answer": "I couldn't find this in the uploaded document.",
 "model": "openai/gpt-oss-120b"
@@ -699,6 +747,10 @@
 "answer": "The annual convocation is on 20 December 2025[1][3]",
 "model": "openai/gpt-oss-120b"
 },
+"530e3084835f1484c25a4c35c6ee22d48e736ba6": {
+"answer": "पुनः परीक्षा का शुल्क प्रति पेपर ₹1,000 है।[1]",
+"model": "openai/gpt-oss-120b"
+},
 "532798024ccf8c511175f91b2708c089bbf63487": {
 "answer": "छात्र 65 प्रतिशत से कम उपस्थिति पर परीक्षा नहीं दे सकते हैं।[2]",
 "model": "openai/gpt-oss-120b"
@@ -709,6 +761,14 @@
 },
 "5344cceddfdb9c62b58e97ff158784ef7470beec": {
 "answer": "A graduate may bring two guests. [1]",
+"model": "openai/gpt-oss-120b"
+},
+"53c6a2e62132ccc7c1b61122dc57f02a10dec779": {
+"answer": "The last date to pay the re‑evaluation fee is 5 December 2025[1].",
+"model": "openai/gpt-oss-120b"
+},
+"53e00d4fa4a11f8abac7c12624c5cc694a53b355": {
+"answer": "After confirmation, either party may terminate the employment by giving sixty days written notice or salary in lieu of the notice period. [1]",
 "model": "openai/gpt-oss-120b"
 },
 "5429e20aaee1e588f8f9a166998dcce883987668": {
@@ -731,12 +791,20 @@
 "answer": "यह जानकारी अपलोड किए गए दस्तावेज़ में नहीं मिली।",
 "model": "openai/gpt-oss-120b"
 },
+"585651ea07048902e30071cd027e54c05d397af2": {
+"answer": "The candidate will report to Ms. Anjali Kulkarni, Engineering Manager[1].",
+"model": "openai/gpt-oss-120b"
+},
 "5886f3fb4186437bd72bf34e05f16bcc6945bd3b": {
 "answer": "यह जानकारी अपलोड किए गए दस्तावेज़ में नहीं मिली।",
 "model": "openai/gpt-oss-120b"
 },
 "58be1ecad95d68a1b6f8df6b01f2ad00c0b3acae": {
 "answer": "यह जानकारी अपलोड किए गए दस्तावेज़ में नहीं मिली।",
+"model": "openai/gpt-oss-120b"
+},
+"5a02c2f489a992d742a5b85283763768cc792855": {
+"answer": "Residents must return to the hostel by 10:00 PM. [2]",
 "model": "openai/gpt-oss-120b"
 },
 "5ab7156267b2ddd5530b0ae35cc08398835149e8": {
@@ -753,6 +821,18 @@
 },
 "5afff4b6cc040df6fcfa84f5632645db4ff9d671": {
 "answer": "परीक्षा शुल्क ₹1200 है। [1]",
+"model": "openai/gpt-oss-120b"
+},
+"5beb1526411d8ea56eb68a67e12329a46583a007": {
+"answer": "The exam fee is ₹1200[1]",
+"model": "openai/gpt-oss-120b"
+},
+"5bfc49e34b6f64c70036f2ee83e8ee8270d2930a": {
+"answer": "परीक्षा में उपस्थित होने के लिए न्यूनतम उपस्थिति 75 प्रतिशत होनी चाहिए।[1]",
+"model": "openai/gpt-oss-120b"
+},
+"5c195cd0ef9699a1d025240e3d99c5a5dd5e742d": {
+"answer": "अवकाश आवेदन कम से कम दो कार्य दिवस पहले जमा करना होगा। [1]",
 "model": "openai/gpt-oss-120b"
 },
 "5cdc608f128ffbf691e49871ff589b97ad575ad7": {
@@ -811,12 +891,24 @@
 "answer": "12 दिसंबर 2025 को वार्षिक दीक्षांत समारोह है। [2]",
 "model": "openai/gpt-oss-120b"
 },
+"63663e1c4c8da3d95df7a54facdf73dbf9b9c762": {
+"answer": "आप परीक्षा विभाग से सुबह 10 बजे से शाम 4 बजे के बीच संपर्क कर सकते हैं।[1][2]",
+"model": "openai/gpt-oss-120b"
+},
 "63d90ff75fb1e730f09b84e478cc38c36180609f": {
 "answer": "The duplicate bus pass costs ₹100 [1] and 2100 [2].",
 "model": "openai/gpt-oss-120b"
 },
 "6439df740802bdc4cccb8d04c4264f8f4ca0871b": {
 "answer": "वार्षिक खेल दिवस 14 Feb 2026 को है। [1]",
+"model": "openai/gpt-oss-120b"
+},
+"64a3acfc48a64a755d1faf188acace3a9f6f889a": {
+"answer": "Exam Fee की राशि ₹1200 है। [1]",
+"model": "openai/gpt-oss-120b"
+},
+"64e6e3565b12b08f8b6a34b2a5d30c4890a804c7": {
+"answer": "महिला छात्राओं को वार्षिक छात्रवृत्ति राशि ₹14,000 मिलती है।[1]",
 "model": "openai/gpt-oss-120b"
 },
 "64f8e73e75e1cf612fcf62ed2a24bc4bfb0f6dac": {
@@ -831,8 +923,16 @@
 "answer": "I couldn't find this in the uploaded document.",
 "model": "openai/gpt-oss-120b"
 },
+"65e1a29e5cc4b561dba59e25a8de2a06b8e89ca2": {
+"answer": "हडपसर की बस 7:15 AM को निकलती है।[2]",
+"model": "openai/gpt-oss-120b"
+},
 "66c4ce85368ef5e45b891053e3fdce6e29a4789e": {
 "answer": "कंप्यूटर नेटवर्क्स का परीक्षा कक्ष 101 में है [1]",
+"model": "openai/gpt-oss-120b"
+},
+"66f112e0cb4c2c27c56bdd84dc95056562780bfe": {
+"answer": "उम्मीदवार का नाम रोहन है।[3]",
 "model": "openai/gpt-oss-120b"
 },
 "672c7b7cf270cf4cb72fa57a06fa6696afea96be": {
@@ -883,6 +983,10 @@
 "answer": "आवेदन की अंतिम तिथि 5 दिसंबर 2025 है।[1]",
 "model": "openai/gpt-oss-120b"
 },
+"6b853e28f6463002d2e6adb3673b071469bd03f8": {
+"answer": "डिनर रात के 8:00 PM से 9:30 PM तक मिलता है। [1]",
+"model": "openai/gpt-oss-120b"
+},
 "6e6175acaa8cc62b1339ca59703d9840ed12e5eb": {
 "answer": "The 12th Annual Convocation will be held on 20 December 2025. [2]",
 "model": "openai/gpt-oss-120b"
@@ -905,6 +1009,10 @@
 },
 "6fa24fe8b853ca310a126c9c378e4fef942fb65b": {
 "answer": "एक छात्र दो मेहमान ला सकता है। [1][2]",
+"model": "openai/gpt-oss-120b"
+},
+"6fe2303d2baf042f3b1d572a12047c5c79aee88f": {
+"answer": "छात्र 65 प्रतिशत से कम उपस्थिति होने पर परीक्षा नहीं दे सकता है।[1]",
 "model": "openai/gpt-oss-120b"
 },
 "6fe65d1d32210bfc99ca8a2c5ce237adc686b4fe": {
@@ -959,6 +1067,10 @@
 "answer": "The condonation fee is ₹500 per course[1].",
 "model": "openai/gpt-oss-120b"
 },
+"7491c76617eaf33b73f21079417a7b8234d528fa": {
+"answer": "कंपनी का नाम Nexora Technologies Private Limited है। [1][2][3]",
+"model": "openai/gpt-oss-120b"
+},
 "7551972db22a4e2b31faef15cbea9e67806f5346": {
 "answer": "I couldn't find this in the uploaded document.",
 "model": "openai/gpt-oss-120b"
@@ -993,6 +1105,10 @@
 },
 "7aea1e8f25f8e30435b98fa8d80a93bf52314b57": {
 "answer": "पुष्टि के बाद नोटिस अवधि साठ (60) दिन है। [1]",
+"model": "openai/gpt-oss-120b"
+},
+"7bad1da35ce4c527e11291e69dde0e8eb4061f90": {
+"answer": "पुनर्मूल्यांकन शुल्क की अंतिम तिथि 5 December 2025 है। [1]",
 "model": "openai/gpt-oss-120b"
 },
 "7bd8532838b9f7a0a33bcde1e92a1bc4ed7e8e29": {
@@ -1107,6 +1223,10 @@
 "answer": "डेटाबेस प्रबंधन प्रणाली की परीक्षा 21 Nov को है।[1]",
 "model": "openai/gpt-oss-120b"
 },
+"8aa6939ef1d8d71325236aec9c913bfeec3bb7d6": {
+"answer": "परीक्षा शुल्क ₹1200 है।[1]",
+"model": "openai/gpt-oss-120b"
+},
 "8aad3111943a7640be5f2c38932bc1c737eda266": {
 "answer": "Students who secured at least 75 % marks in the previous semester and whose family’s annual income is less than ₹22.5 lakh can apply for the merit scholarship[1].",
 "model": "openai/gpt-oss-120b"
@@ -1207,6 +1327,10 @@
 "answer": "स्नातकों को 30 नवंबर 2025 तक ऑनलाइन पंजीकरण करना होगा।[1]",
 "model": "openai/gpt-oss-120b"
 },
+"91e671904f84b2ce9df1d7656d10b4be49839ea5": {
+"answer": "छात्रावासियों को रात 10ः00 बजे तक वापस आना अनिवार्य है।[1][2]",
+"model": "openai/gpt-oss-120b"
+},
 "92625fd1de9ba3e9f5ef121a6b578468bb2c684d": {
 "answer": "दोपहिया वाहनों के लिए पार्किंग का समय प्रातः 730 बजे से सायं 6:30 बजे तक निर्धारित है।[1]",
 "model": "openai/gpt-oss-120b"
@@ -1259,6 +1383,10 @@
 "answer": "The date of joining is 30 June 2026[1].",
 "model": "openai/gpt-oss-120b"
 },
+"96ae3b39cede3f012f49f1558a725f4e89f1aa66": {
+"answer": "ज्वाइनिंग की तारीख 30 June 2026 है। [1]",
+"model": "openai/gpt-oss-120b"
+},
 "96d0bab0cefa50f6e60ffdd557f9b7c8fd73646c": {
 "answer": "You can contact the Examination Section between 10:00 AM and 4:00 PM. [1]",
 "model": "openai/gpt-oss-120b"
@@ -1273,6 +1401,10 @@
 },
 "992f332d868ba760c18a6effb0b400c0256d7ec9": {
 "answer": "आवेदन की अंतिम तिथि 5 दिसंबर 2025 है।[1]",
+"model": "openai/gpt-oss-120b"
+},
+"994e6a30b41e4f592e6ce3f61090d5b209a62b8d": {
+"answer": "पुनर्मूल्यांकन शुल्क की अंतिम तिथि 5 December 2025 है। [1]",
 "model": "openai/gpt-oss-120b"
 },
 "99755ef092c42590b07b3eb2955c58400bcfd50a": {
@@ -1301,6 +1433,14 @@
 },
 "9ccfdd2fedbaa34dad1a7f36cb93c05cc42b9da7": {
 "answer": "65 प्रतिशत से कम उपस्थिति पर परीक्षा नहीं दी जा सकती है। [1]",
+"model": "openai/gpt-oss-120b"
+},
+"9e59209c8de61ef758e5d3b62a347c913bc6737a": {
+"answer": "The registration must be completed by 30 November 2025[1][2].",
+"model": "openai/gpt-oss-120b"
+},
+"9ed696f2310bb7e6b1d4f15d27ddbf68e726bec3": {
+"answer": "हस्ताक्षरित प्रति आपको 22 June 2026 तक लौटानी है। [1]",
 "model": "openai/gpt-oss-120b"
 },
 "9ee4dd826bab7c48c34884c2b0fa4df6a6689769": {
@@ -1421,6 +1561,10 @@
 },
 "ab8ed2b04a0b3c7bd3ccd21009f8d0727a15b2e8": {
 "answer": "छात्रावासियों को रात 10ः00 बजे तक वापस आना अनिवार्य है। [1][2]",
+"model": "openai/gpt-oss-120b"
+},
+"abd2deceb7c92786d30efa4406c67f127732cbe0": {
+"answer": "Your date of joining will be 30 June 2026[1].",
 "model": "openai/gpt-oss-120b"
 },
 "accceb2c2ee4f37d134bc2f07dbf1277b10f5668": {
@@ -1547,6 +1691,10 @@
 "answer": "एक स्नातक दो अतिथियों को ला सकता है। [1][2]",
 "model": "openai/gpt-oss-120b"
 },
+"b698b2c02d52ccd74c005c92404930c0eced7bde": {
+"answer": "पहली बार नियम तोड़ने पर ₹200 का जुर्माना लगाया जाएगा।[1]",
+"model": "openai/gpt-oss-120b"
+},
 "b713a55b4f5752bbcc43671927943dcf64941fd1": {
 "answer": "यह जानकारी अपलोड किए गए दस्तावेज़ में नहीं मिली।",
 "model": "openai/gpt-oss-120b"
@@ -1561,6 +1709,10 @@
 },
 "b898dcea367d5f974e52e4fa1ebfa633b7341cdc": {
 "answer": "सेमेस्टर 8 की कक्षाएँ 5 Jan 2026 को शुरू होंगी। [1]",
+"model": "openai/gpt-oss-120b"
+},
+"b994a6356e75e716a1fc5d47714b36aba3f6fc39": {
+"answer": "जॉइनिंग डेट 30 June 2026 है। [1]",
 "model": "openai/gpt-oss-120b"
 },
 "ba5af4989eb548bef8593cf0ae31db034a5f8402": {
@@ -1695,6 +1847,10 @@
 "answer": "I couldn't find this in the uploaded document.",
 "model": "openai/gpt-oss-120b"
 },
+"c71b889d18e62dc1d88b4551b269047fd17f5f50": {
+"answer": "यह जानकारी अपलोड किए गए दस्तावेज़ में नहीं मिली।",
+"model": "openai/gpt-oss-120b"
+},
 "c72ba51f31e03a7db7079964e512d3f6b4216302": {
 "answer": "The exam fee is ₹1200[1]",
 "model": "openai/gpt-oss-120b"
@@ -1755,6 +1911,10 @@
 "answer": "महिला छात्राओं को वार्षिक छात्रवृत्ति राशि ₹14,000 मिलती है।[1]",
 "model": "openai/gpt-oss-120b"
 },
+"ccfead557c50dfdbe36960f5ffbd64d6ede7c539": {
+"answer": "स्नातकों को ऑनलाइन पंजीकरण करने की अंतिम तिथि 30 नवंबर 2025 है।[1]",
+"model": "openai/gpt-oss-120b"
+},
 "cd9d68e7027f342e2de181463f9b2e926de88909": {
 "answer": "₹500 प्रति कोर्स है। [1]",
 "model": "openai/gpt-oss-120b"
@@ -1785,6 +1945,10 @@
 },
 "d1788745d4ac579ea0ba2aa6ada63d493620496b": {
 "answer": "छात्र की उपस्थिति 65 प्रतिशत से कम होने पर वह परीक्षा नहीं दे सकता है। [2]",
+"model": "openai/gpt-oss-120b"
+},
+"d1d8d5d7d8f78216ac92fd44039d0b7c35688282": {
+"answer": "साइकल पार्किंग का वार्षिक शुल्क ₹150 है।[1]",
 "model": "openai/gpt-oss-120b"
 },
 "d1f54eb677e0af68a8cc7f3d324c78249665f940": {
@@ -2019,6 +2183,10 @@
 "answer": "आवेदन की अंतिम तिथि 5 दिसंबर 2025 है।[1]",
 "model": "openai/gpt-oss-120b"
 },
+"e621525a2c93892e26594ecf944da3c44e63daae": {
+"answer": "You can contact the Examination Section between 10:00 AM and 4:00 PM. [1]",
+"model": "openai/gpt-oss-120b"
+},
 "e635d84ab29dda646a3157d434b2efccbbff4bc1": {
 "answer": "I couldn't find this in the uploaded document.",
 "model": "openai/gpt-oss-120b"
@@ -2039,6 +2207,10 @@
 "answer": "आवेदन की अंतिम तिथि 5 दिसंबर 2025 है। [2]",
 "model": "openai/gpt-oss-120b"
 },
+"e7a410bce2a8e9aa7525e0ab8680c22648b62e02": {
+"answer": "The monthly bus fee for the Wakad route is ₹2,000[1].",
+"model": "openai/gpt-oss-120b"
+},
 "e88c121a5ee00605e01a87c8d4d06fbf6a5a2c3f": {
 "answer": "The last date to apply for the scholarship is 5 December 2025[1]",
 "model": "openai/gpt-oss-120b"
@@ -2057,6 +2229,10 @@
 },
 "e938b989fd7c8fd7a498dc4cd80b08e1e3dbf89b": {
 "answer": "I couldn't find this in the uploaded document.",
+"model": "openai/gpt-oss-120b"
+},
+"e941c5d326c138fdd6a8451ce1e45b9a6191aec7": {
+"answer": "कंपनी का नाम Nexora Technologies Private Limited है। [1][2][3]",
 "model": "openai/gpt-oss-120b"
 },
 "e945cdf66fc1d45fa3a842c0333b77c84fa9d0e7": {
@@ -2097,6 +2273,10 @@
 },
 "ef42045bd25adbe14af12d0691e73f82dd36b16e": {
 "answer": "यह जानकारी अपलोड किए गए दस्तावेज़ में नहीं मिली।",
+"model": "openai/gpt-oss-120b"
+},
+"ef7b85ecb1fb92b82537625cad475659360394d2": {
+"answer": "स्नातकों को पंजीकरण करने की अंतिम तिथि 30 नवंबर 2025 है।[1]",
 "model": "openai/gpt-oss-120b"
 },
 "f0a7b6316de0971e5b08124f05850772c5d17916": {
@@ -2187,6 +2367,10 @@
 "answer": "डुप्लीकेट बस पास का शुल्क ₹100 है।[1]",
 "model": "openai/gpt-oss-120b"
 },
+"f7e2911e9a2aa9edee96212e12b40ebeaed7e10b": {
+"answer": "The annual convocation is on 20 December 2025[1][2]",
+"model": "openai/gpt-oss-120b"
+},
 "f9006e387474bc0fbbe3839e7daeb5daf250b7c0": {
 "answer": "यह जानकारी अपलोड किए गए दस्तावेज़ में नहीं मिली।",
 "model": "openai/gpt-oss-120b"
@@ -2217,6 +2401,10 @@
 },
 "fb03e4f986445e1c668f9dbfe534860890ad1d77": {
 "answer": "20 December 2025 [1]",
+"model": "openai/gpt-oss-120b"
+},
+"fbf6c6a4c5a2eca74c6fb9803a018bc73feb93d6": {
+"answer": "पुष्टि के बाद नोटिस अवधि साठ दिन है। [1]",
 "model": "openai/gpt-oss-120b"
 },
 "fc9486a18bbb8f914ef22707aff9f4525057940a": {

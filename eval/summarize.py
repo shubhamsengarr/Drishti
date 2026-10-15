@@ -444,7 +444,7 @@ def render(results: dict, details: list[dict]) -> str:
           "because the junk sits in a longer chunk and the OCR is as confident about it (0.65) as about real text. It is a handwriting limit, not a rotation one.\n"
           "- **Deskew helped the Vakalatnama's body text but cost its header answers.** The boilerplate paragraphs become readable and the order-sensitive LCS rises from 0.60 to 0.74, "
           "but the re-OCR of the rotated page dropped the \"Enrol No.\" line and merged the contact lines differently, and 3 of the 4 previously correct answers became refusals (4/6 -> 1/6). "
-          "On a single photo with perspective this is a net loss; deskew is on by default because it is a clear win for in-plane tilt (scanner and flat PDF scans) and a no-op on flat pages, "
+          "On a single photo with perspective this is a net loss. (Superseded in Phase 11: the cause was found and deskew now ships OFF.) In Phase 10 deskew stayed on by default because it is a clear win for in-plane tilt (scanner and flat PDF scans) and a no-op on flat pages, "
           "and it can be turned off with DESKEW_ENABLED=false. More tilted real photographs are needed before trusting it on camera shots.\n"
           "- **One unanswerable question flips between runs for a reason unrelated to this phase.** \"How many cows in total?\" (photo_b) is refused in the baseline run and answered in the other two, "
           "although that page is untouched by deskew (no tilt found, identical regions): its passage scores 0.51, above the threshold, so the outcome rests on the LLM's own judgement, which is not deterministic. "
@@ -477,6 +477,97 @@ def render(results: dict, details: list[dict]) -> str:
               f"(AUC {tr['baseline_current_reranker']['auc_pos_vs_neg']:.3f} on train against {comp['test']['baseline_current_reranker']['auc_pos_vs_neg']:.3f} on the original eleven), so there is headroom.\n")
             w("Caveats: all training documents are synthetic and render with the same fonts and scan degradation as the test documents, so a gain on the held-out test is not evidence of a gain on photographs "
               "(the real test set exists for that); a few facts are skipped because the OCR lost their answer text; and the mined shortened queries were selected by the model being trained, so they over-represent its weak spots by design.\n")
+        w("")
+    # ------------------------------------------------------------------ Phase 11
+    diag = _load_optional(RESULTS_DIR / "phase11_deskew_diag.json")
+    ft = _load_optional(RESULTS_DIR / "phase11_finetune.json")
+    cmp_ = _load_optional(RESULTS_DIR / "phase11_compare.json")
+    e_pre = _load_optional(RESULTS_DIR / "phase11" / "pretrained" / "results.json")
+    e_ft = _load_optional(RESULTS_DIR / "phase11" / "finetuned" / "results.json")
+    if diag is not None:
+        def real_totals(c):
+            t = {"ok": 0, "ans": 0, "bad": 0, "ur": 0, "un": 0}
+            for kind in ("clean", "phone"):
+                for d in json.loads((RESULTS_DIR / "phase10" / f"{c}_{kind}.json").read_text(encoding="utf-8"))["documents"].values():
+                    for q in d["questions"]:
+                        if q["answerable"]:
+                            t["ans"] += 1; t["ok"] += q["verdict"] == "correct"
+                        else:
+                            t["un"] += 1; t["ur"] += q["refused"]
+                        t["bad"] += q["verdict"] in ("wrong", "ANSWERED (hallucination)")
+            return t
+
+        w("## Phase 11: the deskew regression, and the reranker fine-tune\n")
+        w("### Deskew: cause found, default turned OFF\n")
+        bx = diag["boxes"]
+        w("The OCR boxes of the Vakalatnama's right-hand header, before and after the -4.7 degree rotation (e-mail text masked):\n")
+        rows = [[k, "; ".join(f"{b['text']} ({b.get('height_px', '-')} px, conf {b['conf']:.2f})" for b in v)] for k, v in bx.items()]
+        w(table(["Page version", "Boxes"], rows))
+        w(f"\n**Cause.** {diag['cause']} The left half of the header does improve after rotation ({diag['left_header_after_rotation']}).\n")
+        w("**Decision.** The fix that works (EasyOCR's ycenter_ths 0.5 -> 0.3) is not a rotation fix: it changes how every document's lines are grouped and would need the whole evaluation re-run. "
+          "So deskew ships OFF (DESKEW_ENABLED=false), built and measured but not yet trusted as a default, until it is net-positive on at least 3-4 more real tilted photos; "
+          "the capability, the flag and the candidate fix are kept. The OCR-quality gate stays on.\n")
+        b0, sh, dk = real_totals("base"), real_totals("shipped"), real_totals("final")
+        w(table(["Six real documents (34 answerable, 18 unanswerable)", "Correct", "Wrong or hallucinated", "Unanswerable refused"],
+                [["Phase 8b behaviour", f"{b0['ok']}/{b0['ans']}", str(b0["bad"]), f"{b0['ur']}/{b0['un']}"],
+                 ["Phase 10 (deskew on + gate)", f"{dk['ok']}/{dk['ans']}", str(dk["bad"]), f"{dk['ur']}/{dk['un']}"],
+                 ["**Shipped now (deskew off + gate)**", f"{sh['ok']}/{sh['ans']}", str(sh["bad"]), f"{sh['ur']}/{sh['un']}"]]))
+        w("")
+    if ft is not None and cmp_ is not None and e_pre is not None and e_ft is not None:
+        hp = ft["hyperparameters"]
+        w("### Reranker fine-tune (LoRA on BAAI/bge-reranker-v2-m3)\n")
+        w(f"**Setup.** A full fine-tune of the 568M-parameter model needs about 9 GB (weights, gradients, two Adam moments); the RTX 3050 has 4 GB. "
+          f"So the base was frozen in bf16 and low-rank adapters (rank {hp['rank']}, alpha {2 * hp['rank']}, dropout 0.1) were trained on the attention query/key/value projections, "
+          f"plus the full classification head: {ft['trainable_params']:,} trainable parameters of {ft['total_params']:,}. "
+          f"Binary cross-entropy on the raw logit; AdamW, learning rate {hp['lr']}, batch {hp['batch']} x {hp['accum']} accumulation, max length {hp['max_len']}, gradient checkpointing, "
+          f"evaluation twice per epoch, early stopping on validation AUC (patience {hp['patience']}). Inputs are the normalised query (as the reranker sees it at inference) and the chunk text. "
+          "Only the train split was trained on and only the validation split was looked at until training was finished.\n")
+        w(f"**Cost on the RTX 3050 Laptop GPU (4 GB):** {ft['train_seconds'] / 60:.1f} minutes of training ({ft['train_pairs']} pairs, {ft['steps_per_epoch']} optimizer steps per epoch), "
+          f"peak {ft['gpu_peak_allocated_gib']:.2f} GiB allocated by PyTorch ({ft['gpu_peak_reserved_gib']:.2f} GiB reserved; about 1.7 GB in nvidia-smi including the CUDA context).\n")
+        rows = [[str(c["step"]), f"{c['epoch']:.2f}", f"{c['val_loss']:.3f}", f"{c['val_auc']:.3f}", f"{c['val_top1']:.3f}", f"{c['train_probe_auc']:.3f}"] for c in ft["curve"]]
+        w(table(["Step", "Epoch", "Validation loss", "Validation AUC", "Validation: positive ranked first", "Train-sample AUC"], rows))
+        w(f"\nThe train-sample AUC reaches 0.999 while validation loss turns up after about 3 epochs: memorisation of the 73 training facts. Early stopping kept step {ft['best']['step']} "
+          f"(epoch {ft['best']['epoch']:.2f}, validation AUC {ft['best']['val_auc']:.3f} against 0.836 before training).\n")
+        th = cmp_["thresholds"]; cal = cmp_["calibration"]
+        w(f"**Refusal threshold for the new model (fixed before the test sets were opened).** The fine-tune moves the logit scale, so -3.5 cannot be reused. On validation the refusal-F1 optimum is "
+          f"{cal['pretrained']['val_optimum']:.2f} for the pretrained model and {cal['finetuned']['val_optimum']:.2f} for the fine-tuned one; keeping the same safety margin the pretrained model ships with "
+          f"({cmp_['margin_kept']:+.2f}) gives {th['finetuned']:.2f}.\n")
+        w("**Pair level** (the locked test sets opened once, after training):\n")
+        rows = []
+        for split, lab in (("val", "Validation (model selection)"), ("test", "Held-out test: original 11 documents"), ("real_test", "Real test: 6 real documents")):
+            pr, fn = cmp_["sets"][split]["pretrained"], cmp_["sets"][split]["finetuned"]
+            rows.append([lab, f"{pr['auc']:.3f} -> {fn['auc']:.3f}", f"{pr['top1']:.3f} -> {fn['top1']:.3f}",
+                         f"{pr['positives_refused']}/{pr['positives']} -> {fn['positives_refused']}/{fn['positives']}", f"{pr['negatives_passing']}/{pr['negatives']} -> {fn['negatives_passing']}/{fn['negatives']}"])
+        w(table(["Set", "AUC (pretrained -> fine-tuned)", "Positive ranked first", "Positives below the threshold", "Negatives above the threshold"], rows))
+        mp, mf = e_pre["modes"]["hybrid_rerank"], e_ft["modes"]["hybrid_rerank"]
+        rp, rf_ = mp["retrieval"], mf["retrieval"]
+        ep, ef = mp["end_to_end"], mf["end_to_end"]
+        cp, cf = e_pre["threshold_comparison"]["configured_metrics"], e_ft["threshold_comparison"]["configured_metrics"]
+        w("\n**End to end on the held-out test** (171 questions, real Groq answers; same protocol as Phase 6-8):\n")
+        rows = [["Recall@1 / Recall@5 / MRR (box)", f"{rp['recall@1']:.3f} / {rp['recall@5']:.3f} / {rp['mrr']:.3f}", f"{rf_['recall@1']:.3f} / {rf_['recall@5']:.3f} / {rf_['mrr']:.3f}"],
+                ["Answer accuracy at the in-sample optimum (Phase 6 protocol)", f"{pct(ep['answer_accuracy'])} at {ep['threshold']:.2f}", f"{pct(ef['answer_accuracy'])} at {ef['threshold']:.2f}"],
+                ["Refusal F1 at the in-sample optimum", f"{mp['refusal']['best']['f1']:.3f}", f"{mf['refusal']['best']['f1']:.3f}"],
+                ["Refusal F1, thresholds cross-validated by document", f"{mp['refusal']['cv']['f1']:.3f}", f"{mf['refusal']['cv']['f1']:.3f}"],
+                ["Hallucination, thresholds cross-validated by document", pct(ep["cv"]["hallucination_rate"]), pct(ef["cv"]["hallucination_rate"])],
+                ["**At the deployable threshold** (pretrained -3.5; fine-tuned chosen on validation)", f"F1 {cp['f1']:.3f}, accuracy {cp['accuracy']:.3f}, {cp['fp']} answerable refused, {cp['fn']} unanswerable answered",
+                 f"F1 {cf['f1']:.3f}, accuracy {cf['accuracy']:.3f}, {cf['fp']} answerable refused, {cf['fn']} unanswerable answered"]]
+        for fam in ("notice", "prose"):
+            a, b = mp["by_family"][fam], mf["by_family"][fam]
+            rows.append([f"{fam} family: recall@1 / MRR / answer accuracy", f"{a['retrieval']['recall@1']:.3f} / {a['retrieval']['mrr']:.3f} / {pct(a['end_to_end']['answer_accuracy'])}",
+                         f"{b['retrieval']['recall@1']:.3f} / {b['retrieval']['mrr']:.3f} / {pct(b['end_to_end']['answer_accuracy'])}"])
+        w(table(["Held-out test", "Pretrained", "Fine-tuned"], rows))
+        sh, rt = real_totals("shipped"), real_totals("p11_finetuned")
+        w("\n**End to end on the real documents** (live server, deskew off, gate on; each model at its deployable threshold):\n")
+        w(table(["Real documents", "Correct (of 34)", "Wrong or hallucinated", "Unanswerable refused (of 18)"],
+                [["Pretrained at -3.5", str(sh["ok"]), str(sh["bad"]), str(sh["ur"])], [f"Fine-tuned at {th['finetuned']:.2f}", str(rt["ok"]), str(rt["bad"]), str(rt["ur"])]]))
+        w("\n**Decision: keep the pretrained reranker.** The fine-tune learned something general about ranking: AUC and the share of queries whose right passage comes first rise on the held-out test "
+          "and, more strongly, on the real documents; recall@1 and MRR improve without hurting the notice family; and with a threshold fitted on the test set itself it would answer far more questions correctly. "
+          "But a reranker is used through a threshold, and the threshold that can be chosen without touching the test sets does not transfer: the fine-tuned model scores the validation documents' "
+          f"near-miss questions much higher (validation optimum {cal['finetuned']['val_optimum']:+.2f}) than the test documents' (in-sample optimum {ef['threshold']:+.2f}), so at the honestly chosen threshold "
+          f"it refuses {cf['fp']} answerable test questions (pretrained: {cp['fp']}) and gets {rt['ok']} of 34 real questions right (pretrained: {sh['ok']}). Choosing its threshold on the test set "
+          "would be fitting to the test. This is reported as a negative result for deployment with a positive signal for ranking.\n")
+        w("What would make it shippable: calibrate the threshold on a separate set of real-like documents that is neither validation nor test; or fine-tune with an objective that keeps the score scale stable "
+          "(a pairwise ranking loss, or distillation from the pretrained scores on easy pairs) so the existing threshold logic still applies; and more, and more varied, training documents than 73 facts.\n")
         w("")
     w("## What the numbers say\n")
     best_r5 = max(MODES, key=lambda k: R[k]["recall@5"])
