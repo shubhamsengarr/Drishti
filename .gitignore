@@ -7,3 +7,7 @@ backend/data/*
 !backend/data/.gitkeep
 eval/testset/docs/
 .EasyOCR/
+
+# Phase 8: the real documents are the user own files; only questions and results are tracked
+eval/real/*.png
+eval/real/*.jpg

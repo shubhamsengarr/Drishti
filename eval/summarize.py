@@ -256,6 +256,85 @@ def render(results: dict, details: list[dict]) -> str:
               "header lines (Date / Ref / To / Subject / Dear) into one chunk: it did not change the target question's score (\"candidate name?\" stays near -7), so it was not kept.\n")
 
     # ------------------------------------------------------------------ computed findings
+    # ------------------------------------------------------------------ Phase 8
+    b8 = _load_optional(RESULTS_DIR / "before_phase8" / "results.json")
+    ocrn = _load_optional(RESULTS_DIR / "ocr_numbers.json")
+    if b8 is not None and ocrn is not None:
+        b8_det = [json.loads(l) for l in (RESULTS_DIR / "before_phase8" / "details.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+        qs8 = {q["id"]: q for q in (json.loads(l) for l in (ROOT / "eval" / "testset" / "questions.jsonl").read_text(encoding="utf-8").splitlines() if l.strip())}
+
+        def numeric_answers(det, family=None, money=None):
+            rows = [r for r in det if r["mode"] == "hybrid_rerank" and qs8[r["id"]]["answerable"]
+                    and any(all(a.isdigit() for a in g.split("|")) for g in qs8[r["id"]]["answer_keys"])
+                    and (family is None or qs8[r["id"]]["family"] == family) and (money is None or ("₹" in qs8[r["id"]]["expected_answer"]) == money)]
+            ans = [r for r in rows if "answer" in r and r.get("decision") == "answered"]
+            ok = [r for r in ans if M.answer_has_keys(r["answer"], qs8[r["id"]]["answer_keys"])]
+            return {"n": len(rows), "answered": len(ans), "correct": len(ok), "wrong_number": len(ans) - len(ok), "acc": len(ok) / len(rows) if rows else 0.0}
+
+        w("## Phase 8: number misreads\n")
+        w("**The failure.** Answers quoted wrong numbers (\"₹150\" as 2150, \"₹500\" as ₹3500, \"₹8,40,000\" as \"8 40;000\"). The numeric-grounding metric cannot catch it, because the wrong number really is in the retrieved text.\n")
+        w("**Root cause (read off the raw EasyOCR output, character by character).** The hi+en recognizer's output alphabet has 187 characters and the rupee sign is not one of them, so it substitutes "
+          "the nearest glyph: the Devanagari letter र (usually, which the cleaner already repaired), or the digits २ / ३, or \"=\" (which it did not and read as part of the number). "
+          "Three further confusions turned up in the same lines: Latin digits inside Devanagari context come back as Devanagari digits (harmless once normalised); lakh and thousands commas come back as a space, "
+          "a semicolon or nothing (\"8,40,000\" -> \"8 ४०;०००\"); and a capital O stands in for zero (\"35O0\"). Confidence does not flag it: the wrong lines scored 0.31-0.71 and so did the right ones. "
+          "Re-reading a 2x or 3x zoomed crop with the same model does not help (\"=150\", \"=1.50\"): the glyph is not in the model, so that option was tried and dropped. "
+          "The English-only recognizer reads the same line with Latin digits and commas and usually renders the rupee sign as \"<\" (sometimes as 7 or 8), but its words are garbage on Devanagari text.\n")
+        w("**The fix (CV/OCR layer only).** Digit-bearing lines are re-read once by the English-only recognizer, and its numbers (never its words) replace the primary reading's numbers only where the two readings "
+          "differ by one of the known confusions above (backend/app/cv/numeric.py). Anything else is left exactly as read. Retrieval, reranking and the refusal threshold are unchanged.\n")
+        w("OCR-level numeric accuracy (the exact number is present in the chunk(s) on the answer's gold box; real pipeline, 3 repeats per variant, no LLM involved):\n")
+        osum = ocrn["summary"]
+        w(table(["Numbers", "Facts", "Primary reading only", "+ number reading"],
+                [[lab, str(osum["primary only"][k]["n_facts"]), pct(osum["primary only"][k]["accuracy_mean"]), pct(osum["+ number reading"][k]["accuracy_mean"])]
+                 for lab, k in (("All numeric facts", "all"), ("Money amounts", "money"), ("Other numbers (dates, counts, times)", "other_numbers"),
+                                ("Notice family", "notice"), ("Prose family", "prose"))]))
+        w("\nEnd to end (hybrid + rerank, real Groq answers, same 171 questions; questions whose answer is a number):\n")
+        rows8 = []
+        for lab, fam, mon in (("All numeric answers", None, None), ("Money amounts", None, True), ("Notice family", "notice", None), ("Prose family", "prose", None)):
+            bb, aa = numeric_answers(b8_det, fam, mon), numeric_answers(details, fam, mon)
+            rows8.append([lab, str(bb["n"]), pct(bb["acc"]), str(bb["wrong_number"]), pct(aa["acc"]), str(aa["wrong_number"])])
+        w(table(["Questions", "n", "Correct before", "Wrong number quoted before", "Correct after", "Wrong number quoted after"], rows8))
+        w("\n_\"Wrong number quoted\" = answered, but the numeric key is absent from the answer._\n")
+        w("Not fixed, and why: a time whose colon one reader lost and the other read as a digit (\"7:30\" -> 730 / 7330) is not explained by any known confusion, so it is left as read; "
+          "a lone-digit table cell the detector never boxes stays missing (the library fact \"4 books\"); and when both readers turn the rupee sign into a digit the pair cannot be told from a real number. "
+          "The fixes were derived from these synthetic documents, so the accuracy above is optimistic for other fonts and scans.\n")
+        w("Side effect to be aware of: the F1-optimal threshold moved from -4.61 to -4.26 (the worst unanswerable score is still -4.30) because the prose answerables now score differently; the notice questions q024, q027 and q035 changed outcome only because the optimum moved (their scores are identical). The deployed -3.5 was not touched.\n")
+
+        real = _load_optional(RESULTS_DIR / "real_photos.json")
+        if real is not None:
+            w("### Held-out real documents, through the running server\n")
+            w("Three real images provided after the synthetic work was finished. Nothing (threshold, chunking, retrieval) was tuned on them. **None of the three is a true phone-camera photo with skew, shadow or glare:** "
+              "one is an AI-generated infographic, one a clean scan of a printed Hindi letter, one a screenshot of a rendered English document sent over WhatsApp. They are real and unseen, but they do not answer the camera-photo question.\n")
+            rr = []
+            tot = {"ans": 0, "ok": 0, "un": 0, "refused": 0}
+            for name, d in real["documents"].items():
+                qa = [q for q in d["questions"] if q["answerable"]]
+                qu = [q for q in d["questions"] if not q["answerable"]]
+                ok = sum(q["verdict"] == "correct" for q in qa)
+                ref = sum(q["verdict"] == "refused" for q in qa)
+                wr = sum(q["verdict"] == "wrong" for q in qa)
+                lk = sum(not q["refused"] for q in qu)
+                tot["ans"] += len(qa); tot["ok"] += ok; tot["un"] += len(qu); tot["refused"] += len(qu) - lk
+                o = d["ocr"]
+                ocr_txt = f"word recall {pct(o['word_recall'])}" if "word_recall" in o else ""
+                if "char_accuracy_best_window" in o and o["char_accuracy_best_window"] is not None and name != "photo_a":
+                    ocr_txt += f", char accuracy {pct(o['char_accuracy_best_window'])}"
+                rr.append([name, d["kind"], ocr_txt, f"{d['regions']} ({', '.join(f'{v} {k}' for k, v in d['region_types'].items())})",
+                           f"{ok}/{len(qa)} correct, {ref} refused, {wr} wrong", f"{len(qu) - lk}/{len(qu)} refused"])
+            w(table(["Doc", "What it is", "OCR vs hand transcript", "Regions", "Answerable", "Unanswerable"], rr))
+            w(f"\nOverall: {tot['ok']}/{tot['ans']} answerable questions correct ({pct(tot['ok'] / tot['ans'])}); {tot['refused']}/{tot['un']} unanswerable refused. "
+              f"Synthetic hybrid + rerank for comparison: answer accuracy {pct(results['modes']['hybrid_rerank']['end_to_end']['answer_accuracy'])}, in-sample hallucination "
+              f"{pct(results['modes']['hybrid_rerank']['end_to_end']['hallucination_rate'])}. With 27 questions, one document of each kind and the threshold sitting inside the noise, the gap is a limitation to document, not a number to tune to.\n")
+            w("What went wrong, from the stored OCR text and the answers:\n")
+            w("- **A stylised letterhead and a curved rubber stamp are not read.** The big decorated gaushala name came out as \"बाबा कना@्या गौशाल्या\" and the circular stamp as \"Reg8xo\"; "
+              "\"What is the registration number?\" retrieved the stamp and the model quoted the garbage (\"Reg8xo\") although \"Reg. No 7589\" was read correctly elsewhere on the page. "
+              "\"gaushala ka naam kya hai?\" scored -3.86, just under the -3.5 threshold, and was refused although the name is read correctly in the body text.\n"
+              "- **One unanswerable question was answered.** \"गौशाला में कुल कितनी गायें हैं?\" (how many cows in total) scored 0.51 against the paragraph about 60 cows with reflective strips and the model answered \"60 गायें हैं\". "
+              "That is a plausible near-miss; a threshold cannot catch it (the passage is on topic), only a check that the answer matches the question's meaning could. "
+              "The date question (\"दिनांक ......\" is blank) was refused correctly, but with a score of -3.44, 0.06 from the threshold.\n"
+              "- **The diagram is read as 30 wide table rows**, so the answer boxes are full-width bands (coarse citations), and one filename (\"healing_history.json\") loses its underscore and dot in OCR, "
+              "so the model answered \"a JSON file\". Its char-accuracy figure is not reported: the reading order interleaves columns, which makes a character comparison meaningless (word recall is).\n"
+              "- **Dense English prose held up** (6/6 and 3/3 refusals), which is the document type Phase 7 fixed.\n")
+        w("")
     w("## What the numbers say\n")
     best_r5 = max(MODES, key=lambda k: R[k]["recall@5"])
     rr = R["hybrid_rerank"]
@@ -325,8 +404,8 @@ def render(results: dict, details: list[dict]) -> str:
       "Both were label bugs, fixed for every mode alike, and they changed the numbers noticeably (reranker recall@5 was 0.931 before the correction and 0.986 after). "
       "It is still a form of tuning on the test set, so treat the absolute numbers as optimistic.")
     w("- **A pipeline bug found by this evaluation was fixed before the final run:** the first row of a table was always treated as a header, so when the real header was swallowed by the paragraph above, the first data row lost its chunk. Header rows are now required to contain no digits.")
-    w("- **OCR errors in numbers are not fixed here and reach the answers.** EasyOCR reads the rupee sign as a digit in places (\"₹200\" came out as \"2200\", \"₹8,40,000\" as \"8 40;000\") and the generator quotes what it was given. "
-      "The numeric-grounding metric cannot see this (the wrong number *is* in the retrieved text).")
+    w("- **Number misreads were fixed in Phase 8 for the rupee sign, lakh commas and O-for-zero (see that section), not in general.** Clock times whose colon is lost and a few other cases remain, "
+      "and the numeric-grounding metric still cannot see a wrong number that is in the retrieved text.")
     w("- **Very terse, abstract questions about header fields remain a weakness** (\"candidate name?\" against a bare addressee line scores low with the reranker and is refused). "
       "It is a boundary of the reranker, not of the chunking; lowering the threshold to catch it would reopen the hallucination risk.")
     w("- **Faithfulness is numeric only.** An LLM judge was not used: it would be the same model family as the generator, cost several hundred more rate-limited calls, and drift between runs.")

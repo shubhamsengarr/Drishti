@@ -220,20 +220,20 @@ class TestResultsFile:
         assert tc["calibrated_metrics"]["f1"] >= tc["placeholder_metrics"]["f1"] if "placeholder_metrics" in tc else True
 
     def test_shipped_threshold_is_the_chosen_operating_point(self, results, details):
-        """-3.5 is deliberately NOT the measured optimum (-4.61 on the 171-question set). Config, .env.example and the documented numbers must agree.
+        """-3.5 is deliberately NOT the measured optimum (-4.26 on the 171-question set after the Phase 8 number fix). Config, .env.example and the documented numbers must agree.
 
         The optimum is documented in results.json / SUMMARY.md as the thing that was measured and not shipped, for
-        demo safety: the optimum sits BELOW the worst unanswerable score (one leaks); -3.5 refuses all with 0.80 margin."""
+        demo safety: only 0.04 above the worst unanswerable score; cross-validated by document it refuses 90.5% of unanswerable questions."""
         SHIPPED = -3.5
         assert get_settings().refusal_threshold == SHIPPED
         env_example = (ROOT / ".env.example").read_text(encoding="utf-8")
         assert re.search(r"^REFUSAL_THRESHOLD=-3\.5$", env_example, re.M)
         # the measured optimum is recorded, is different, and is the sweep's best
         tc = results["threshold_comparison"]
-        assert tc["calibrated"] == pytest.approx(-4.61, abs=0.01) and SHIPPED != tc["calibrated"]
+        assert tc["calibrated"] == pytest.approx(-4.26, abs=0.01) and SHIPPED != tc["calibrated"]
         # -3.5 sits well above the worst unanswerable score (the point of choosing it) and below the answerable median
         sep = results["modes"]["hybrid_rerank"]["refusal"]["separation"]
-        assert SHIPPED - sep["unanswerable_max"] >= 0.5 and tc["calibrated"] < sep["unanswerable_max"]
+        assert SHIPPED - sep["unanswerable_max"] >= 0.5 and 0 < tc["calibrated"] - sep["unanswerable_max"] < 0.1
         assert SHIPPED < sep["answerable_median"]
         # at the shipped value every unanswerable question in the labeled set is refused (exact, from stored scores)
         rows = [r for r in details if r["mode"] == "hybrid_rerank"]
@@ -245,9 +245,9 @@ class TestResultsFile:
 
     def test_summary_states_the_decision_and_the_numbers(self, results, details):
         text = (RESULTS_DIR / "SUMMARY.md").read_text(encoding="utf-8")
-        assert "The calibrated optimum is -4.61, but -3.5 is what ships." in text
-        assert "0.31 ABOVE -4.61" in text and "At -3.5 the margin above that worst score is 0.80" in text
-        assert "refuses 95.2% of unanswerable questions" in text
+        assert "The calibrated optimum is -4.26, but -3.5 is what ships." in text
+        assert "only 0.04 below -4.26" in text and "At -3.5 the margin is 0.80" in text
+        assert "refuses 90.5% of unanswerable questions" in text
         rows = [r for r in details if r["mode"] == "hybrid_rerank"]
         scores = [M.NEG_INF if r["top_score"] is None else r["top_score"] for r in rows]
         c = M.refusal_counts(scores, [not r["answerable"] for r in rows], -3.5)

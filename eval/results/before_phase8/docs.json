@@ -1,0 +1,1610 @@
+{
+ "fee_notice": {
+  "title": "Fee notice",
+  "family": "notice",
+  "pages": 1,
+  "image": "docs/fee_notice.png",
+  "blocks": {
+   "title": {
+    "kind": "h1",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.057,
+     0.916,
+     0.0879
+    ]
+   },
+   "title_hi": {
+    "kind": "h1hi",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.0986,
+     0.916,
+     0.1295
+    ]
+   },
+   "notice": {
+    "kind": "h2",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.1461,
+     0.916,
+     0.1746
+    ]
+   },
+   "p_en": {
+    "kind": "p",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.1853,
+     0.916,
+     0.2476
+    ]
+   },
+   "p_hi": {
+    "kind": "p",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.2583,
+     0.916,
+     0.3207
+    ]
+   },
+   "fee_hdr": {
+    "kind": "hdr",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.3314,
+     0.916,
+     0.3575
+    ]
+   },
+   "fee_exam": {
+    "kind": "row",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.3599,
+     0.916,
+     0.386
+    ]
+   },
+   "fee_late": {
+    "kind": "row",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.3884,
+     0.916,
+     0.4145
+    ]
+   },
+   "fee_marksheet": {
+    "kind": "row",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.4169,
+     0.916,
+     0.443
+    ]
+   },
+   "fee_reeval": {
+    "kind": "row",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.4454,
+     0.916,
+     0.4715
+    ]
+   },
+   "fee_migration": {
+    "kind": "row",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.4739,
+     0.916,
+     0.5
+    ]
+   },
+   "fee_provisional": {
+    "kind": "row",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.5024,
+     0.916,
+     0.5285
+    ]
+   },
+   "contact": {
+    "kind": "p",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.5392,
+     0.916,
+     0.6015
+    ]
+   }
+  }
+ },
+ "exam_timetable": {
+  "title": "Exam timetable",
+  "family": "notice",
+  "pages": 1,
+  "image": "docs/exam_timetable.png",
+  "blocks": {
+   "title": {
+    "kind": "h1",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.057,
+     0.916,
+     0.0879
+    ]
+   },
+   "title_hi": {
+    "kind": "h1hi",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.0986,
+     0.916,
+     0.1295
+    ]
+   },
+   "sub": {
+    "kind": "h2",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.1461,
+     0.916,
+     0.1746
+    ]
+   },
+   "rules_en": {
+    "kind": "p",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.1853,
+     0.916,
+     0.2476
+    ]
+   },
+   "rules_hi": {
+    "kind": "p",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.2583,
+     0.916,
+     0.3207
+    ]
+   },
+   "tt_hdr": {
+    "kind": "hdr",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.3314,
+     0.916,
+     0.3575
+    ]
+   },
+   "ex_math": {
+    "kind": "row",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.3599,
+     0.916,
+     0.386
+    ]
+   },
+   "ex_os": {
+    "kind": "row",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.3884,
+     0.916,
+     0.4145
+    ]
+   },
+   "ex_dbms": {
+    "kind": "row",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.4169,
+     0.916,
+     0.443
+    ]
+   },
+   "ex_cn": {
+    "kind": "row",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.4454,
+     0.916,
+     0.4715
+    ]
+   },
+   "ex_se": {
+    "kind": "row",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.4739,
+     0.916,
+     0.5
+    ]
+   },
+   "ex_ds": {
+    "kind": "row",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.5024,
+     0.916,
+     0.5285
+    ]
+   },
+   "ex_evs": {
+    "kind": "row",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.5309,
+     0.916,
+     0.557
+    ]
+   },
+   "ex_tw": {
+    "kind": "row",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.5594,
+     0.916,
+     0.5855
+    ]
+   },
+   "tt_note": {
+    "kind": "p",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.5962,
+     0.916,
+     0.6586
+    ]
+   }
+  }
+ },
+ "scholarship": {
+  "title": "Scholarship circular (Hindi only)",
+  "family": "notice",
+  "pages": 1,
+  "image": "docs/scholarship.png",
+  "blocks": {
+   "title": {
+    "kind": "h1hi",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.057,
+     0.916,
+     0.0879
+    ]
+   },
+   "title2": {
+    "kind": "h1hi",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.0986,
+     0.916,
+     0.1295
+    ]
+   },
+   "intro": {
+    "kind": "p",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.1401,
+     0.916,
+     0.1841
+    ]
+   },
+   "elig": {
+    "kind": "p",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.1948,
+     0.916,
+     0.2571
+    ]
+   },
+   "docs": {
+    "kind": "p",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.2678,
+     0.916,
+     0.3118
+    ]
+   },
+   "submit": {
+    "kind": "p",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.3224,
+     0.916,
+     0.348
+    ]
+   },
+   "lastdate": {
+    "kind": "p",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.3587,
+     0.916,
+     0.3842
+    ]
+   },
+   "sc_hdr": {
+    "kind": "hdr",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.3949,
+     0.916,
+     0.421
+    ]
+   },
+   "sc_general": {
+    "kind": "row",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.4234,
+     0.916,
+     0.4495
+    ]
+   },
+   "sc_obc": {
+    "kind": "row",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.4519,
+     0.916,
+     0.478
+    ]
+   },
+   "sc_women": {
+    "kind": "row",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.4804,
+     0.916,
+     0.5065
+    ]
+   },
+   "sc_scst": {
+    "kind": "row",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.5089,
+     0.916,
+     0.535
+    ]
+   },
+   "sc_pwd": {
+    "kind": "row",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.5374,
+     0.916,
+     0.5635
+    ]
+   },
+   "sc_note": {
+    "kind": "p",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.5742,
+     0.916,
+     0.6182
+    ]
+   }
+  }
+ },
+ "hostel_rules": {
+  "title": "Hostel rules",
+  "family": "notice",
+  "pages": 1,
+  "image": "docs/hostel_rules.png",
+  "blocks": {
+   "title": {
+    "kind": "h1",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.057,
+     0.916,
+     0.0879
+    ]
+   },
+   "title_hi": {
+    "kind": "h1hi",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.0986,
+     0.916,
+     0.1295
+    ]
+   },
+   "curfew_en": {
+    "kind": "p",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.1401,
+     0.916,
+     0.1841
+    ]
+   },
+   "curfew_hi": {
+    "kind": "p",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.1948,
+     0.916,
+     0.2387
+    ]
+   },
+   "visit_en": {
+    "kind": "p",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.2494,
+     0.916,
+     0.2933
+    ]
+   },
+   "visit_hi": {
+    "kind": "p",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.304,
+     0.916,
+     0.348
+    ]
+   },
+   "mess_h": {
+    "kind": "h2",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.3646,
+     0.916,
+     0.3931
+    ]
+   },
+   "mess_hdr": {
+    "kind": "hdr",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.4038,
+     0.916,
+     0.4299
+    ]
+   },
+   "mess_bf": {
+    "kind": "row",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.4323,
+     0.916,
+     0.4584
+    ]
+   },
+   "mess_lunch": {
+    "kind": "row",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.4608,
+     0.916,
+     0.4869
+    ]
+   },
+   "mess_snack": {
+    "kind": "row",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.4893,
+     0.916,
+     0.5154
+    ]
+   },
+   "mess_dinner": {
+    "kind": "row",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.5178,
+     0.916,
+     0.5439
+    ]
+   },
+   "fee_h": {
+    "kind": "h2",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.5606,
+     0.916,
+     0.5891
+    ]
+   },
+   "hf_annual": {
+    "kind": "row",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.5998,
+     0.916,
+     0.6259
+    ]
+   },
+   "hf_caution": {
+    "kind": "row",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.6283,
+     0.916,
+     0.6544
+    ]
+   },
+   "hf_mess": {
+    "kind": "row",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.6568,
+     0.916,
+     0.6829
+    ]
+   },
+   "prohib": {
+    "kind": "p",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.6936,
+     0.916,
+     0.7375
+    ]
+   }
+  }
+ },
+ "library": {
+  "title": "Library rules",
+  "family": "notice",
+  "pages": 1,
+  "image": "docs/library.png",
+  "blocks": {
+   "title": {
+    "kind": "h1",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.057,
+     0.916,
+     0.0879
+    ]
+   },
+   "title_hi": {
+    "kind": "h1hi",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.0986,
+     0.916,
+     0.1295
+    ]
+   },
+   "lib_hdr": {
+    "kind": "hdr",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.1401,
+     0.916,
+     0.1663
+    ]
+   },
+   "lib_ug": {
+    "kind": "row",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.1686,
+     0.916,
+     0.1948
+    ]
+   },
+   "lib_pg": {
+    "kind": "row",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.1971,
+     0.916,
+     0.2233
+    ]
+   },
+   "lib_research": {
+    "kind": "row",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.2257,
+     0.916,
+     0.2518
+    ]
+   },
+   "lib_faculty": {
+    "kind": "row",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.2542,
+     0.916,
+     0.2803
+    ]
+   },
+   "hours_en": {
+    "kind": "p",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.291,
+     0.916,
+     0.3349
+    ]
+   },
+   "hours_hi": {
+    "kind": "p",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.3456,
+     0.916,
+     0.3895
+    ]
+   },
+   "renew_en": {
+    "kind": "p",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.4002,
+     0.916,
+     0.4258
+    ]
+   },
+   "renew_hi": {
+    "kind": "p",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.4365,
+     0.916,
+     0.4804
+    ]
+   },
+   "lost": {
+    "kind": "p",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.4911,
+     0.916,
+     0.5534
+    ]
+   }
+  }
+ },
+ "convocation": {
+  "title": "Convocation notice",
+  "family": "notice",
+  "pages": 1,
+  "image": "docs/convocation.png",
+  "blocks": {
+   "title": {
+    "kind": "h1",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.057,
+     0.916,
+     0.0879
+    ]
+   },
+   "title_hi": {
+    "kind": "h1hi",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.0986,
+     0.916,
+     0.1295
+    ]
+   },
+   "date_en": {
+    "kind": "p",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.1401,
+     0.916,
+     0.1841
+    ]
+   },
+   "date_hi": {
+    "kind": "p",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.1948,
+     0.916,
+     0.2387
+    ]
+   },
+   "reg_en": {
+    "kind": "p",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.2494,
+     0.916,
+     0.2933
+    ]
+   },
+   "reg_hi": {
+    "kind": "p",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.304,
+     0.916,
+     0.348
+    ]
+   },
+   "guest_en": {
+    "kind": "p",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.3587,
+     0.916,
+     0.4026
+    ]
+   },
+   "guest_hi": {
+    "kind": "p",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.4133,
+     0.916,
+     0.4572
+    ]
+   },
+   "rehearsal": {
+    "kind": "p",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.4679,
+     0.916,
+     0.5119
+    ]
+   },
+   "dress": {
+    "kind": "p",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.5226,
+     0.916,
+     0.5665
+    ]
+   },
+   "cv_hdr": {
+    "kind": "hdr",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.5772,
+     0.916,
+     0.6033
+    ]
+   },
+   "cv_report": {
+    "kind": "row",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.6057,
+     0.916,
+     0.6318
+    ]
+   },
+   "cv_proc": {
+    "kind": "row",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.6342,
+     0.916,
+     0.6603
+    ]
+   },
+   "cv_degree": {
+    "kind": "row",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.6627,
+     0.916,
+     0.6888
+    ]
+   },
+   "cv_lunch": {
+    "kind": "row",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.6912,
+     0.916,
+     0.7173
+    ]
+   }
+  }
+ },
+ "bus_service": {
+  "title": "College bus service",
+  "family": "notice",
+  "pages": 1,
+  "image": "docs/bus_service.png",
+  "blocks": {
+   "title": {
+    "kind": "h1",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.057,
+     0.916,
+     0.0879
+    ]
+   },
+   "title_hi": {
+    "kind": "h1hi",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.0986,
+     0.916,
+     0.1295
+    ]
+   },
+   "bus_hdr": {
+    "kind": "hdr",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.1401,
+     0.916,
+     0.1663
+    ]
+   },
+   "bus_kothrud": {
+    "kind": "row",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.1686,
+     0.916,
+     0.1948
+    ]
+   },
+   "bus_hadapsar": {
+    "kind": "row",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.1971,
+     0.916,
+     0.2233
+    ]
+   },
+   "bus_wakad": {
+    "kind": "row",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.2257,
+     0.916,
+     0.2518
+    ]
+   },
+   "bus_katraj": {
+    "kind": "row",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.2542,
+     0.916,
+     0.2803
+    ]
+   },
+   "bus_pimpri": {
+    "kind": "row",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.2827,
+     0.916,
+     0.3088
+    ]
+   },
+   "bus_viman": {
+    "kind": "row",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.3112,
+     0.916,
+     0.3373
+    ]
+   },
+   "pass_en": {
+    "kind": "p",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.348,
+     0.916,
+     0.3919
+    ]
+   },
+   "pass_hi": {
+    "kind": "p",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.4026,
+     0.916,
+     0.4466
+    ]
+   },
+   "return": {
+    "kind": "p",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.4572,
+     0.916,
+     0.5012
+    ]
+   }
+  }
+ },
+ "academic_calendar": {
+  "title": "Academic calendar",
+  "family": "notice",
+  "pages": 1,
+  "image": "docs/academic_calendar.png",
+  "blocks": {
+   "title": {
+    "kind": "h1",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.057,
+     0.916,
+     0.0879
+    ]
+   },
+   "title_hi": {
+    "kind": "h1hi",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.0986,
+     0.916,
+     0.1295
+    ]
+   },
+   "cal_hdr": {
+    "kind": "hdr",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.1401,
+     0.916,
+     0.1663
+    ]
+   },
+   "cal_diwali": {
+    "kind": "row",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.1686,
+     0.916,
+     0.1948
+    ]
+   },
+   "cal_sem7": {
+    "kind": "row",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.1971,
+     0.916,
+     0.2233
+    ]
+   },
+   "cal_winter": {
+    "kind": "row",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.2257,
+     0.916,
+     0.2518
+    ]
+   },
+   "cal_sem8": {
+    "kind": "row",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.2542,
+     0.916,
+     0.2803
+    ]
+   },
+   "cal_republic": {
+    "kind": "row",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.2827,
+     0.916,
+     0.3088
+    ]
+   },
+   "cal_midterm": {
+    "kind": "row",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.3112,
+     0.916,
+     0.3373
+    ]
+   },
+   "cal_sports": {
+    "kind": "row",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.3397,
+     0.916,
+     0.3658
+    ]
+   },
+   "cal_holi": {
+    "kind": "row",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.3682,
+     0.916,
+     0.3943
+    ]
+   },
+   "cal_fest": {
+    "kind": "row",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.3967,
+     0.916,
+     0.4228
+    ]
+   },
+   "cal_note": {
+    "kind": "p",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.4335,
+     0.916,
+     0.4774
+    ]
+   }
+  }
+ },
+ "offer_letter": {
+  "title": "Offer letter (2 pages)",
+  "family": "prose",
+  "pages": 2,
+  "image": "docs/offer_letter.pdf",
+  "blocks": {
+   "lh": {
+    "kind": "letterhead",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.057,
+     0.916,
+     0.1188
+    ]
+   },
+   "addr": {
+    "kind": "p",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.1295,
+     0.916,
+     0.1734
+    ]
+   },
+   "date": {
+    "kind": "p",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.1841,
+     0.916,
+     0.2096
+    ]
+   },
+   "ref": {
+    "kind": "p",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.2203,
+     0.916,
+     0.2458
+    ]
+   },
+   "to": {
+    "kind": "p",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.2565,
+     0.916,
+     0.2821
+    ]
+   },
+   "subject": {
+    "kind": "p",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.2928,
+     0.916,
+     0.3183
+    ]
+   },
+   "dear": {
+    "kind": "p",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.329,
+     0.916,
+     0.3545
+    ]
+   },
+   "para_offer": {
+    "kind": "prose",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.3652,
+     0.916,
+     0.4593
+    ]
+   },
+   "para_join": {
+    "kind": "prose",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.4688,
+     0.916,
+     0.5453
+    ]
+   },
+   "para_ctc": {
+    "kind": "prose",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.5548,
+     0.916,
+     0.6313
+    ]
+   },
+   "para_probation": {
+    "kind": "prose",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.6408,
+     0.916,
+     0.7173
+    ]
+   },
+   "para_hours": {
+    "kind": "prose",
+    "page": 2,
+    "bbox": [
+     0.084,
+     0.057,
+     0.916,
+     0.1159
+    ]
+   },
+   "para_notice": {
+    "kind": "prose",
+    "page": 2,
+    "bbox": [
+     0.084,
+     0.1254,
+     0.916,
+     0.1842
+    ]
+   },
+   "para_conf": {
+    "kind": "prose",
+    "page": 2,
+    "bbox": [
+     0.084,
+     0.1937,
+     0.916,
+     0.2702
+    ]
+   },
+   "para_accept": {
+    "kind": "prose",
+    "page": 2,
+    "bbox": [
+     0.084,
+     0.2797,
+     0.916,
+     0.3385
+    ]
+   },
+   "sign1": {
+    "kind": "p",
+    "page": 2,
+    "bbox": [
+     0.084,
+     0.3492,
+     0.916,
+     0.3748
+    ]
+   },
+   "sign2": {
+    "kind": "p",
+    "page": 2,
+    "bbox": [
+     0.084,
+     0.3855,
+     0.916,
+     0.411
+    ]
+   },
+   "sign3": {
+    "kind": "p",
+    "page": 2,
+    "bbox": [
+     0.084,
+     0.4217,
+     0.916,
+     0.4472
+    ]
+   },
+   "annex_h": {
+    "kind": "h2",
+    "page": 2,
+    "bbox": [
+     0.084,
+     0.4638,
+     0.916,
+     0.4923
+    ]
+   },
+   "annex": {
+    "kind": "prose",
+    "page": 2,
+    "bbox": [
+     0.084,
+     0.503,
+     0.916,
+     0.5619
+    ]
+   }
+  }
+ },
+ "attendance_circular": {
+  "title": "Attendance and leave circular",
+  "family": "prose",
+  "pages": 1,
+  "image": "docs/attendance_circular.png",
+  "blocks": {
+   "title": {
+    "kind": "h1",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.057,
+     0.916,
+     0.0879
+    ]
+   },
+   "subtitle": {
+    "kind": "h2",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.1045,
+     0.916,
+     0.133
+    ]
+   },
+   "date": {
+    "kind": "p",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.1437,
+     0.916,
+     0.1692
+    ]
+   },
+   "h_min": {
+    "kind": "h3",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.1835,
+     0.916,
+     0.2072
+    ]
+   },
+   "ac_min": {
+    "kind": "prose",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.2179,
+     0.916,
+     0.2944
+    ]
+   },
+   "h_cond": {
+    "kind": "h3",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.3087,
+     0.916,
+     0.3324
+    ]
+   },
+   "ac_cond": {
+    "kind": "prose",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.3431,
+     0.916,
+     0.4196
+    ]
+   },
+   "h_leave": {
+    "kind": "h3",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.4338,
+     0.916,
+     0.4576
+    ]
+   },
+   "ac_leave": {
+    "kind": "prose",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.4683,
+     0.916,
+     0.5448
+    ]
+   },
+   "h_exam": {
+    "kind": "h3",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.559,
+     0.916,
+     0.5828
+    ]
+   },
+   "ac_exam": {
+    "kind": "prose",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.5935,
+     0.916,
+     0.6523
+    ]
+   },
+   "ac_close": {
+    "kind": "prose",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.6618,
+     0.916,
+     0.6854
+    ]
+   },
+   "ac_sign": {
+    "kind": "p",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.6961,
+     0.916,
+     0.7216
+    ]
+   }
+  }
+ },
+ "parking_order": {
+  "title": "Vehicle parking order (Hindi)",
+  "family": "prose",
+  "pages": 1,
+  "image": "docs/parking_order.png",
+  "blocks": {
+   "title": {
+    "kind": "h1hi",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.057,
+     0.916,
+     0.0879
+    ]
+   },
+   "title2": {
+    "kind": "h1hi",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.0986,
+     0.916,
+     0.1295
+    ]
+   },
+   "date": {
+    "kind": "p",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.1401,
+     0.916,
+     0.1657
+    ]
+   },
+   "pk1": {
+    "kind": "prose",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.1764,
+     0.916,
+     0.2352
+    ]
+   },
+   "pk2": {
+    "kind": "prose",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.2447,
+     0.916,
+     0.3036
+    ]
+   },
+   "pk3": {
+    "kind": "prose",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.3131,
+     0.916,
+     0.3719
+    ]
+   },
+   "pk4": {
+    "kind": "prose",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.3814,
+     0.916,
+     0.4226
+    ]
+   },
+   "pk_sign": {
+    "kind": "p",
+    "page": 1,
+    "bbox": [
+     0.084,
+     0.4333,
+     0.916,
+     0.4588
+    ]
+   }
+  }
+ }
+}
