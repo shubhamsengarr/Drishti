@@ -201,6 +201,27 @@ What went wrong, from the stored OCR text and the answers:
 - **The diagram is read as 30 wide table rows**, so the answer boxes are full-width bands (coarse citations), and one filename ("healing_history.json") loses its underscore and dot in OCR, so the model answered "a JSON file". Its char-accuracy figure is not reported: the reading order interleaves columns, which makes a character comparison meaningless (word recall is).
 - **Dense English prose held up** (6/6 and 3/3 refusals), which is the document type Phase 7 fixed.
 
+### Phase 8b: real phone-camera photos
+
+Three genuine phone photos (3000-4000 px, perspective skew, shadows, other objects in frame), run through the live server with nothing tuned. Personal details (e-mail, phone, roll number) are masked in the stored results and the OCR text is not kept.
+
+| Doc | What it is | OCR vs hand transcript | Regions | Answerable | Unanswerable |
+|---|---:|---:|---:|---:|---:|
+| phone_lab | Phone photo (3024x4032, skewed, on a wooden desk) | word recall 96.5%, char accuracy 66.3% | 26 (19 paragraph, 3 heading, 4 table_row) | 0/6 correct, 3 refused, 3 wrong | 3/3 refused |
+| phone_vakalatnama | Phone photo (3120x4160, perspective skew, other papers in frame) | word recall 92.8%, char accuracy 33.5% | 16 (6 heading, 10 paragraph) | 4/6 correct, 1 refused, 1 wrong | 3/3 refused |
+| phone_whiteboard | Phone photo (3024x4032) of a whiteboard | word recall 33.3%, char accuracy 33.1% | 2 (2 paragraph) | 0/4 correct, 4 refused, 0 wrong | 3/3 refused |
+
+Overall: 4/16 answerable correct (25.0%), 4 answered with garbled text, 8 refused; 9/9 unanswerable refused. Character accuracy is a best-window comparison and is depressed by scrambled reading order; word recall is the fairer figure.
+
+What happened, from the stored regions and answers (diagnosis only; nothing was fixed or retuned):
+
+- **Printed text survives a phone photo; its reading order does not.** Word recall is 96.5% (lab sheet) and 92.8% (Vakalatnama), but where lines are tightly spaced and sloped the words interleave: the lab sheet's first experiment came out as "To measure the water level in Differential Transformer a tank using a Linear Variable", and the Vakalatnama's body text is a jumble of fragments from adjacent lines. The pipeline has no deskew or baseline-slope handling, and handwritten boxes taller than the printed ones (54-60 px against 26-39 px) straddle table rows. Text from neighbouring sheets at the photo's edge also became regions.
+- **Handwriting is not read, and garbled OCR is sometimes quoted as an answer.** The lab sheet's name, roll number, group and dates came out as junk; the three questions on them were *answered* with that junk (scores -1.51, -1.29, -0.60, all above the -3.5 threshold) and cited the right region, so they are wrong answers with correct citations. Dated questions ("experiment on 23/1/26", "LVDT date") were refused.
+- **Printed fields on the Vakalatnama mostly work:** enrolment number, chamber number, phone and court were answered correctly. The e-mail address was misread (a 2 read as z, 00 as oo, the dot as a space), and "Who is the advocate?" was refused (-5.66) because the name sits in one fused region with the address.
+- **The whiteboard (pure cursive handwriting, a person in frame) fails gracefully.** OCR produced two regions of garbage (word recall 33%); all four answerable and all three unanswerable questions were refused, none answered from it. Handwriting is outside what this system does.
+- **Refusal held, narrowly in one case:** 9/9 unanswerable questions were refused, but "What fee has been agreed with the lawyer?" scored -3.15, above the threshold, and was refused only by the LLM itself.
+- **Gap against the synthetic numbers:** 25% answerable accuracy here against 86.8% on the synthetic set and 77.8% on the earlier clean real documents. Three documents is far too few to tune on; the reading-order and handwriting findings are the actionable part, and they are limitations of this version.
+
 
 ## What the numbers say
 

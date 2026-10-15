@@ -111,3 +111,14 @@ class TestRecordedResults:
         ok = sum(q["verdict"] == "correct" for q in qs if q["answerable"])
         assert f"{ok}/{sum(q['answerable'] for q in qs)} answerable questions correct" in text
         assert "None of the three is a true phone-camera photo" in text
+
+
+def test_phone_photo_results_are_summarised_and_contain_no_personal_data():
+    raw = (RES / "real_photos_phone.json").read_text(encoding="utf-8")
+    d = json.loads(raw)
+    qs = [q for doc in d["documents"].values() for q in doc["questions"]]
+    assert len(qs) == 25 and d["health"]["refusal_threshold"] == -3.5
+    assert "@" not in raw and "92121" not in raw and "23csu" not in raw.lower()
+    text = (RES / "SUMMARY.md").read_text(encoding="utf-8")
+    ok = sum(q["verdict"] == "correct" for q in qs if q["answerable"])
+    assert f"Overall: {ok}/{sum(q['answerable'] for q in qs)} answerable correct" in text and "### Phase 8b" in text

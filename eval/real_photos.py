@@ -57,13 +57,22 @@ def ocr_accuracy(spec: dict, ocr_text: str) -> dict:
     return out
 
 
+_PII = re.compile(r"\S*@\S*(?: ?[cC][oO0][mM])?|[\w.+-]+@[\w-]+(?:\.[\w-]+)+|\+?\d[\d -]{7,}\d|23[A-Za-z]{2,3}\d{3,4}", re.I)
+
+
+def redact(text: str) -> str:
+    return _PII.sub("[redacted]", text)
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--base", default="http://localhost:8000")
+    ap.add_argument("--spec", default=str(REAL / "questions.json"))
+    ap.add_argument("--redact", action="store_true", help="drop the OCR text and mask e-mail addresses / phone / roll numbers in stored answers (documents with personal data)")
     ap.add_argument("--out", default=str(ROOT / "results" / "real_photos.json"))
     a = ap.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8")
-    specs = json.loads((REAL / "questions.json").read_text(encoding="utf-8"))
+    specs = json.loads(Path(a.spec).read_text(encoding="utf-8"))
     c = httpx.Client(base_url=a.base, timeout=180)
     health = c.get("/health").json()
     results = {"health": {k: health.get(k) for k in ("refusal_threshold", "reranker_model")}, "documents": {}}
@@ -93,6 +102,12 @@ def main(argv=None) -> int:
                                      "score": r["rerank_score"], "answer": ans, "source": r.get("source"), "route": r["route"],
                                      "lang": r.get("query_language")})
             print(f"  [{verdict:24}] {r['rerank_score']:6.2f} {q['q']}\n      -> {ans[:110]!r}  src={r.get('source')}")
+        if a.redact:
+            doc["ocr_text"] = "[omitted: document contains personal data]"
+            if "terms_missed" in doc["ocr"]:
+                doc["ocr"]["terms_missed"] = [redact(t) for t in doc["ocr"]["terms_missed"]]
+            for q in doc["questions"]:
+                q["answer"] = redact(q["answer"])
         results["documents"][name] = doc
     Path(a.out).write_text(json.dumps(results, ensure_ascii=False, indent=1), encoding="utf-8")
     print("\nwrote", a.out)
