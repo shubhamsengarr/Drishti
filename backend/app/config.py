@@ -36,10 +36,11 @@ class Settings(BaseSettings):
     # RAG (used from Phase 3/4)
     # Raw bge-reranker-v2-m3 logit, valid only for that model. DELIBERATELY NOT the measured optimum: the Phase 6
     # calibration found -4.26 (F1-optimal), but that sits only 0.04 above the highest-scoring unanswerable question
-    # and cross-validates worse (83% of unanswerable refused). -3.5 is the shipped operating point: same 100% of
-    # unanswerable refused in-sample, 0.80 of margin. Rationale and numbers: eval/results/SUMMARY.md. Re-calibrate
-    # (python -m eval.run_eval) when the reranker, the corpus or the OCR changes.
-    refusal_threshold: float = -3.5
+    # (-4.30) and cross-validates worse. Phase 16 moved the operating point from -3.5 to -3.75: it recovers 2 more correct
+    # answers (116/129) and still refuses all 42 unanswerable questions with a 0.55 margin (-3.5 had 0.80). Phase 15 showed
+    # the Hinglish and table fixes leave the near-misses at -3.60 to -3.79. Rationale and numbers: eval/results/SUMMARY.md.
+    # Re-calibrate (python -m eval.run_eval) when the reranker, the corpus or the OCR changes.
+    refusal_threshold: float = -3.75
     embed_model: str = "intfloat/multilingual-e5-small"
     rerank_model: str = "BAAI/bge-reranker-v2-m3"
     rrf_k: int = Field(60, ge=1)             # RRF constant: score = 1 / (rrf_k + rank)

@@ -2722,17 +2722,17 @@
   ]
  },
  "threshold_comparison": {
-  "configured_at_run_time": -3.5,
+  "configured_at_run_time": -3.75,
   "configured_metrics": {
-   "thr": -3.5,
+   "thr": -3.75,
    "tp": 42,
-   "fp": 14,
+   "fp": 11,
    "fn": 0,
-   "tn": 115,
-   "precision": 0.75,
+   "tn": 118,
+   "precision": 0.7924528301886793,
    "recall": 1.0,
-   "f1": 0.8571428571428571,
-   "accuracy": 0.9181286549707602
+   "f1": 0.8842105263157896,
+   "accuracy": 0.935672514619883
   },
   "calibrated": -4.259765625,
   "calibrated_metrics": {
@@ -2829,7 +2829,7 @@
   "fusion_alpha": 0.5,
   "rrf_k": 60,
   "rerank_top_n": 10,
-  "seconds": 84.5,
+  "seconds": 71.8,
   "documents_processed": {
    "academic_calendar": {
     "action": "reused",
@@ -2862,7 +2862,7 @@
      "median": 109,
      "max": 127
     },
-    "seconds": 0.01
+    "seconds": 0.0
    },
    "convocation": {
     "action": "reused",
@@ -2917,7 +2917,7 @@
      "median": 84,
      "max": 122
     },
-    "seconds": 0.01
+    "seconds": 0.0
    },
    "offer_letter": {
     "action": "reused",

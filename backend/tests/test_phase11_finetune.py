@@ -12,7 +12,7 @@ def test_shipped_defaults():
     assert s.deskew_enabled is False                     # built and measured, not yet trusted as a default
     assert s.ocr_quality_gate is True and s.ocr_conf_min == 0.30
     assert s.rerank_model == "BAAI/bge-reranker-v2-m3"  # the fine-tune is a negative result for deployment
-    assert s.refusal_threshold == -3.5
+    assert s.refusal_threshold == -3.75               # Phase 16: moved from -3.5 (+2 correct answers, margin 0.55)
 
 
 def test_deskew_diagnosis_is_recorded_without_personal_data():
@@ -67,13 +67,13 @@ def test_nothing_live_points_at_the_fine_tuned_reranker():
 
     root = Path(__file__).resolve().parents[2]
     s = get_settings()                                    # what the server actually runs with (.env included)
-    assert s.rerank_model == "BAAI/bge-reranker-v2-m3" and s.refusal_threshold == -3.5
+    assert s.rerank_model == "BAAI/bge-reranker-v2-m3" and s.refusal_threshold == -3.75
     for f in (".env", ".env.example"):
         p = root / f
         if p.exists():
             text = p.read_text(encoding="utf-8")
             assert re.search(r"^RERANK_MODEL=BAAI/bge-reranker-v2-m3$", text, re.M), f
-            assert re.search(r"^REFUSAL_THRESHOLD=-3\.5$", text, re.M), f
+            assert re.search(r"^REFUSAL_THRESHOLD=-3\.75$", text, re.M), f
     for py in (root / "backend" / "app").rglob("*.py"):
         assert "bge-reranker-v2-m3-drishti" not in py.read_text(encoding="utf-8"), py
 
