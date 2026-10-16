@@ -1,0 +1,16 @@
+{
+ "pretrained": {
+  "validation": -4.223,
+  "calibration_set": -3.554,
+  "held_out_test_in_sample": -4.26,
+  "real_test_pair_level": -2.973,
+  "spread": 1.287
+ },
+ "finetuned": {
+  "validation": 1.171,
+  "calibration_set": -3.146,
+  "held_out_test_in_sample": -5.088,
+  "real_test_pair_level": -3.01,
+  "spread": 6.259
+ }
+}

@@ -624,6 +624,73 @@ def render(results: dict, details: list[dict]) -> str:
           "not enough to learn a calibrated absolute score; a pairwise or listwise loss would also put less weight on absolute scores than the pointwise loss used. "
           "The threshold rule itself is part of the problem: anchoring on the single worst unanswerable question is fragile for the pretrained model too.\n")
         w("")
+    # ------------------------------------------------------------------ Phases 9-12 in one place
+    tr = _load_optional(RESULTS_DIR / "phase12_transfer.json")
+    ftl = _load_optional(RESULTS_DIR / "phase11_finetune.json")
+    cmpx = _load_optional(RESULTS_DIR / "phase11_compare.json")
+    finx = _load_optional(RESULTS_DIR / "phase12_final.json")
+    e_p = _load_optional(RESULTS_DIR / "phase11" / "pretrained" / "results.json")
+    e_f = _load_optional(RESULTS_DIR / "phase11" / "finetuned" / "results.json")
+    if None not in (tr, ftl, cmpx, finx, e_p, e_f):
+        def rt(c):
+            t = {"ok": 0, "wrong": 0, "ref": 0, "ur": 0}
+            for kind in ("clean", "phone"):
+                for d in json.loads((RESULTS_DIR / "phase10" / f"{c}_{kind}.json").read_text(encoding="utf-8"))["documents"].values():
+                    for q in d["questions"]:
+                        if q["answerable"]:
+                            t["ok"] += q["verdict"] == "correct"; t["wrong"] += q["verdict"] == "wrong"; t["ref"] += q["verdict"] == "refused"
+                        else:
+                            t["ur"] += q["refused"]
+            return t
+
+        w("## Reranker fine-tuning (Phases 9-12): the finding\n")
+        w("**Deployed: the pretrained BAAI/bge-reranker-v2-m3 at REFUSAL_THRESHOLD = -3.5.** The fine-tuned model is kept on disk for reproducibility "
+          "(backend/data/models/bge-reranker-v2-m3-drishti, git-ignored) and nothing live uses it: the settings default, .env and .env.example all name the "
+          "pretrained model, no code path loads the fine-tuned one by default, and a test pins this.\n")
+        hp = ftl["hyperparameters"]
+        w(f"**What was trained.** LoRA adapters (rank {hp['rank']}) on the attention query/key/value projections plus the classification head, "
+          f"{ftl['trainable_params']:,} of {ftl['total_params']:,} parameters; the base model frozen in bf16, gradient checkpointing, pointwise binary cross-entropy on the logit, "
+          f"early stopping on validation AUC. Training data: {ftl['train_pairs']} pairs from 16 synthetic documents (73 distinct facts); validation: {ftl['val_pairs']} pairs from 5 other documents. "
+          f"**Cost on the RTX 3050 Laptop GPU (4 GB): {ftl['train_seconds'] / 60:.1f} minutes, {ftl['gpu_peak_allocated_gib']:.2f} GiB peak allocated.** "
+          f"The best checkpoint is at epoch {ftl['best']['epoch']:.1f}; after that the training-sample AUC passes 0.999 while validation loss rises (memorisation).\n")
+        ct, cr = cmpx["sets"]["test"], cmpx["sets"]["real_test"]
+        rp, rf = e_p["modes"]["hybrid_rerank"]["retrieval"], e_f["modes"]["hybrid_rerank"]["retrieval"]
+        w("**Ranking improved on both locked test sets** (opened only after training):\n")
+        w(table(["Metric", "Pretrained", "Fine-tuned"],
+                [["Held-out test: pair AUC (positive vs negative passages)", f"{ct['pretrained']['auc']:.3f}", f"{ct['finetuned']['auc']:.3f}"],
+                 ["Held-out test: recall@1 / recall@5 / MRR", f"{rp['recall@1']:.3f} / {rp['recall@5']:.3f} / {rp['mrr']:.3f}", f"{rf['recall@1']:.3f} / {rf['recall@5']:.3f} / {rf['mrr']:.3f}"],
+                 ["Real test: pair AUC", f"{cr['pretrained']['auc']:.3f}", f"{cr['finetuned']['auc']:.3f}"],
+                 ["Real test: right passage ranked first (no gold boxes on real photos, so no recall@k)", f"{cr['pretrained']['top1']:.3f}", f"{cr['finetuned']['top1']:.3f}"]]))
+        w("\n**But its threshold does not transfer.** A reranker is deployed through a refusal threshold. Where each document set's refusal-F1 optimum lands:\n")
+        rows = []
+        for key, lab in (("validation", "Validation split (training-style, mined queries)"), ("calibration_set", "Calibration set (Phase 12, threshold-only)"),
+                         ("held_out_test_in_sample", "Held-out test (in-sample)"), ("real_test_pair_level", "Real test (pair level)"), ("spread", "**Spread across the four sets**")):
+            rows.append([lab, f"{tr['pretrained'][key]:+.2f}", f"{tr['finetuned'][key]:+.2f}"])
+        w(table(["Set", "Pretrained", "Fine-tuned"], rows))
+        sans_val = [tr["finetuned"][k] for k in ("calibration_set", "held_out_test_in_sample", "real_test_pair_level")]
+        w(f"\nThe validation split exaggerates the fine-tuned spread (its queries were mined and pruned for training, so they are not deployment-like), "
+          f"but even without it the fine-tuned optima span {max(sans_val) - min(sans_val):.2f} against {tr['pretrained']['spread']:.2f} for the pretrained model across all four sets.\n")
+        prim = finx["fine-tuned at the calibration operating point (primary)"]
+        sec = finx["fine-tuned at the calibration optimum (secondary)"]
+        ship = finx["pretrained at -3.5 (shipped)"]
+        sh, pr, se = rt("shipped"), rt("p12_ft_primary"), rt("p12_ft_secondary")
+        w("Deployment numbers at thresholds fixed before the locked sets were scored (primary: the Phase 6 margin rule on the calibration set; secondary: the calibration optimum):\n")
+        w(table(["", "Held-out: correct / wrong / refused / unanswerable answered", "Real: correct / wrong / refused / unanswerable refused"],
+                [[f"Pretrained at -3.5 (shipped)", f"{ship['correct']}/{ship['answerable']} / {ship['wrong']} / {ship['refused']} / {ship['unanswerable_answered']}", f"{sh['ok']}/34 / {sh['wrong']} / {sh['ref']} / {sh['ur']}/18"],
+                 [f"Fine-tuned at {prim['threshold']:+.2f} (primary)", f"{prim['correct']}/{prim['answerable']} / {prim['wrong']} / {prim['refused']} / {prim['unanswerable_answered']}", f"{pr['ok']}/34 / {pr['wrong']} / {pr['ref']} / {pr['ur']}/18"],
+                 [f"Fine-tuned at {sec['threshold']:+.2f} (secondary)", f"{sec['correct']}/{sec['answerable']} / {sec['wrong']} / {sec['refused']} / {sec['unanswerable_answered']}", f"{se['ok']}/34 / {se['wrong']} / {se['ref']} / {se['ur']}/18"]]))
+        w("\n**A new, confident hallucination.** On the real Hindi letter, \"गौशाला में कुल कितनी गायें हैं?\" (how many cows in total?) is not answerable: the letter only says reflective strips were put on 60 cows. "
+          "The fine-tuned reranker scores that passage +5.86 (the pretrained one +0.51), and the system answered \"60 गायें हैं\". "
+          "Learning that the passage is on topic is exactly what made it more confident about the wrong fact.\n")
+        w("**Why, as far as the evidence goes.** The fine-tune used a pointwise loss (binary cross-entropy on each passage), which in principle targets calibrated scores; "
+          "but the scale it calibrated to is that of 73 facts in 16 synthetic documents and their mined near-misses. Which passage comes first (relative order) carried over to new documents; "
+          "how high the scores sit relative to a fixed cut-off (absolute level) did not. More, and more varied, training facts are the most likely remedy; a pairwise or listwise ranking loss "
+          "would not help with the threshold (it does not try to calibrate at all) unless it is combined with a separate calibration step on deployment-like documents. "
+          "This is a limit of the data and of how a threshold is chosen, not evidence that fine-tuning the reranker cannot work. "
+          "The threshold rule is part of the story too: anchoring on the single worst unanswerable question moved the pretrained model's operating point from -3.5 to -0.93 on the calibration set.\n")
+        w("**Decision.** The fine-tune does not beat the shipped model on both locked sets at any threshold chosen without the test sets (at the secondary threshold it wins on the held-out test and only "
+          "ties on the real documents, with one more confident wrong answer), so the pretrained reranker at -3.5 stays deployed. The reranker and the threshold are not expected to change further in this project.\n")
+        w("")
     w("## What the numbers say\n")
     best_r5 = max(MODES, key=lambda k: R[k]["recall@5"])
     rr = R["hybrid_rerank"]
