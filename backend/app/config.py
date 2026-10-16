@@ -52,6 +52,14 @@ class Settings(BaseSettings):
     # the reranker is multilingual. With the English-only MS-MARCO model (which scores every
     # Devanagari passage high regardless of query - measured in Phase 3) set this to "en".
     rerank_query_langs: str = "en,hi,hinglish"
+    # Phase 14: how romanized Hindi is detected and transliterated. "library" = IndicLID-FTR + IndicXlit + wordfreq with the curated
+    # list as a backstop (nlp/romanized_hindi.py; models in models_dir, falls back to "lexicon" with a warning if they are missing);
+    # "lexicon" = the curated ~55-word list alone (Phases 2-13). Library mode: +8 correct Hinglish answers, no change for en/hi.
+    query_lid: str = Field("library", pattern="^(lexicon|library)$")
+    # Phase 14: give the reranker the document's first line together with every passage (rag/rerank.py). Built and measured, OFF:
+    # it did not fix the topic-less lead case and lifted two unanswerable near-misses above -3.5 (eval/results/SUMMARY.md, Phase 14).
+    rerank_doc_context: bool = False
+    models_dir: str = "backend/data/models"
     # "normalized" = Devanagari-normalized query only; "both" = also the original Roman query
     query_variants: str = "normalized"
 

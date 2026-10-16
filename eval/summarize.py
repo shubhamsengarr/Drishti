@@ -691,6 +691,86 @@ def render(results: dict, details: list[dict]) -> str:
         w("**Decision.** The fine-tune does not beat the shipped model on both locked sets at any threshold chosen without the test sets (at the secondary threshold it wins on the held-out test and only "
           "ties on the real documents, with one more confident wrong answer), so the pretrained reranker at -3.5 stays deployed. The reranker and the threshold are not expected to change further in this project.\n")
         w("")
+    # ------------------------------------------------------------------ Phase 14
+    p14 = RESULTS_DIR / "phase14"
+    if (p14 / "eval_base" / "results.json").exists() and (p14 / "diag_library_ctxfalse.json").exists():
+        qs14 = {q["id"]: q for q in (json.loads(l) for l in (ROOT / "eval" / "testset" / "questions.jsonl").read_text(encoding="utf-8").splitlines() if l.strip())}
+
+        def at_thr(cfg, thr=-3.5, lang=None):
+            o = {"correct": 0, "wrong": 0, "refused": 0, "unans_pass": 0, "unans_answered": 0}
+            tops, un = [], []
+            for line in (p14 / f"eval_{cfg}" / "details.jsonl").read_text(encoding="utf-8").splitlines():
+                r = json.loads(line)
+                q = qs14[r["id"]]
+                if lang and q["lang"] != lang:
+                    continue
+                top = M.NEG_INF if r["top_score"] is None else r["top_score"]
+                answered = top >= thr and r.get("decision") == "answered"
+                if q["answerable"]:
+                    o["refused" if not answered else ("correct" if r.get("correct") else "wrong")] += 1
+                else:
+                    o["unans_pass"] += top >= thr
+                    o["unans_answered"] += answered
+                tops.append(top); un.append(not q["answerable"])
+            o["f1"] = M.refusal_counts(tops, un, thr)["f1"]
+            return o
+
+        def diag(name):
+            return json.loads((p14 / f"diag_{name}.json").read_text(encoding="utf-8"))["results"]
+
+        w("## Phase 14: romanized-Hindi detection from published models, and document-aware reranking\n")
+        w("### A. Detecting and transliterating romanized Hindi (replaces the fixed word list)\n")
+        w("The old step was a hand-picked list of about 55 words: a query was Hinglish if two of its words were in it, and only those words were "
+          "transliterated. \"mujhe kbse jana h\" has one, so it was treated as English. Instead of adding the missing words, three published resources now do the work "
+          "(backend/app/nlp/romanized_hindi.py; the list stays as an exact backstop for the commonest function words):\n")
+        w("- **IndicLID-FTR** (AI4Bharat, ACL 2023; fastText, 357 MB) for whether a sentence is English or romanized Indic. Measured here: every English question "
+          "scores P(English) >= 0.99, but it cannot tell WHICH Indic language (Hindi came out as Maithili, Kashmiri, Bodo; its published romanized F1 is 0.63) and it "
+          "calls some code-mixed Hinglish English (\"hostel mein wapas aane ka time kya hai?\": 0.99). So it is used only as P(English) for the whole sentence.\n"
+          "- **IndicXlit** (AI4Bharat, trained on Aksharantar; the MIT CTranslate2 port, 45 MB, CPU) for romanized-to-Devanagari transliteration of words that are not "
+          "English. Its first guess spells short words out as letters (kbse -> \"केबीएसई\", din -> \"आईडीआईएन\"), so its 8 best guesses are re-ranked by Hindi word "
+          "frequency, which is what the original IndicXlit does with its dictionary (kab, kitne, kaun, din, wapas, naam, chalegi all come out right).\n"
+          "- **wordfreq** (multi-corpus word frequencies) keeps English loanwords in Latin script (fee, date, exam, hostel, internship: English zipf >= 3.4) and supplies "
+          "the Hindi frequencies for the re-ranking. Acronyms (UG, CTC) also stay Latin: \"UG\" first came out as \"युग\" (\"era\").\n")
+        w("A question is romanized Hindi if IndicLID says P(English) < 0.5 and at least one word reads as Hindi (IndicLID alone called the English keyword queries "
+          "\"Ask me about the marksheet fee\" and \"hostel curfew timing\" Indic, at 0.007 and 0.062), or the old list's rule fires, or at least two of its non-English words transliterate to "
+          "common Hindi words while IndicLID is not confident it is English. On all 99 English questions of the evaluation and real-document sets one was misread "
+          "(\"What does 'Tomar' mean?\", a Spanish word that is also an Indian surname); all 57 Hinglish evaluation questions stay Hinglish; about 40 ms per question.\n")
+        rows = []
+        for a, b in zip(diag("lexicon_ctxfalse"), diag("library_ctxfalse")):
+            if a["set"].startswith("internship") or a.get("id") in ("q096",):
+                rows.append([a["question"], a["raw"]["query_language"], f"{b['raw']['query_language']}: {b['raw']['normalized']}", f"{a['raw']['rerank_top_score']:+.2f} -> {b['raw']['rerank_top_score']:+.2f}", b["raw"]["final"]])
+        w(table(["Question", "Old list", "Now (normalised query)", "Top rerank score", "Outcome now"], rows))
+        w("\nWhat is still not handled: vowel-dropped SMS contractions are abbreviations, not transliterations (\"kbse\" = kab se, \"h\" = hai, \"kon\" -> \"कोण\" "
+          "instead of \"कौन\"); no hypothesis of the model is right for them, so they are left in Latin script rather than turned into garbage.\n")
+        w("### B. Document-aware reranking (built, measured, left OFF)\n")
+        w("Each passage was given to the reranker as \"<first line of the document>\\n<passage>\", the first line taken generically from the document's first chunk "
+          "(for the internship notice: \"SUMMER INTERNSHIP PROGRAMME 2026 Congratulations! ...\"). It does not fix the lead case: the problem is not missing context but "
+          "an inference the cross-encoder does not make. The dates passage scored against increasingly explicit questions, without -> with the document line: "
+          "\"मुझे कब से जाना है?\" -8.25 -> -7.47; \"Since when do I have to go?\" -7.99 -> -8.52; \"When does the internship start?\" -0.59 -> -0.38. "
+          "Only a question that names the topic clears the threshold.\n")
+        w("### Full evaluation (171 questions, real Groq answers, threshold -3.5)\n")
+        rows = []
+        for cfg, lab in (("base", "Before (word list, no context)"), ("A", "A: library detection"), ("B", "B: document context"), ("AB", "A + B")):
+            r = json.loads((p14 / f"eval_{cfg}" / "results.json").read_text(encoding="utf-8"))["modes"]["hybrid_rerank"]
+            o = at_thr(cfg); h = at_thr(cfg, lang="hinglish")
+            rows.append([lab, f"{o['correct']}/129", str(o["wrong"]), str(o["refused"]), f"{o['unans_pass']}/42 ({o['unans_answered']} answered)", f"{o['f1']:.3f}",
+                         f"{r['refusal']['cv']['f1']:.3f} / {pct(r['end_to_end']['cv']['hallucination_rate'])}", f"{r['retrieval']['recall@5']:.3f}",
+                         f"{r['refusal']['separation']['unanswerable_max']:+.2f}", f"{h['correct']}/43"])
+        w(table(["Configuration", "Correct", "Wrong", "Answerable refused", "Unanswerable above -3.5", "Refusal F1", "Cross-validated F1 / hallucination",
+                 "Recall@5", "Highest unanswerable score", "Hinglish correct"], rows))
+        w("\n**A** adds 8 correct answers, all Hinglish questions that used to be refused (\"Diwali ki chhutti kab hai?\" -5.02 -> +1.40, \"hostel mein wapas aane ka time "
+          "kya hai?\" -4.92 -> +1.87, \"candidate kisko report karega?\" -9.27 -> -3.01); English and Hindi results are unchanged, nothing that was right became wrong, "
+          "and the highest-scoring unanswerable question is where it was (-4.30), so **-3.5 stays valid**. It beats both LLM rewrites of Phase 13 on the same "
+          "questions without an extra LLM call. On the real documents it adds one correct answer (\"gaushala ka naam kya hai?\" -3.86 -> -3.43).\n")
+        w("**B** changes every score: the highest-scoring unanswerable question rises from -4.30 to -1.95, ABOVE -3.5, and two English near-misses (\"What is the syllabus "
+          "for Operating Systems?\" -4.30 -> -1.95, \"Will the convocation be live streamed online?\" -6.08 -> -2.49) pass the threshold and are stopped only by the LLM; "
+          "the cross-validated hallucination rate rises and recall@5 drops. **With document context -3.5 would no longer be a safe threshold** (its in-sample optimum "
+          "moves from -4.26 to -4.78 and the margin above the worst unanswerable question becomes negative); since B is not adopted, the threshold is not touched. "
+          "A + B is no better than A alone and lets the same two near-misses through.\n")
+        w("**Shipped:** QUERY_LID=library (falls back to the word list, with a warning, if the model files are missing), RERANK_DOC_CONTEXT=false, threshold -3.5. "
+          "The lead case \"mujhe kbse jana h\" remains a known limit: it never names what it is about, and neither transliteration, document context nor an LLM rewrite "
+          "made the reranker connect \"when do I have to go\" with an internship's dates.\n")
+        w("")
     w("## What the numbers say\n")
     best_r5 = max(MODES, key=lambda k: R[k]["recall@5"])
     rr = R["hybrid_rerank"]

@@ -1,0 +1,3536 @@
+{
+ "config": {
+  "query_lid": "library",
+  "rerank_doc_context": true
+ },
+ "instruction": "Rewrite this question in clear, literal terms, resolving any slang or indirect phrasing, in the same language mix as asked. Output only the rewritten question.",
+ "results": [
+  {
+   "set": "internship (colloquial)",
+   "doc": "diag_internship_notice",
+   "question": "mujhe kbse jana h",
+   "note": "lead case: zero lexical overlap, 'jana' = when do I start",
+   "id": null,
+   "raw": {
+    "query": "mujhe kbse jana h",
+    "normalized": "मुझे kbse jana h",
+    "query_language": "hinglish",
+    "lid": {
+     "is_romanized_hindi": true,
+     "p_english": 0.0,
+     "lexicon_hits": 1,
+     "hindi_evidence": 1,
+     "reason": "IndicLID: romanized Indic"
+    },
+    "query_tokens": [
+     "h",
+     "jana",
+     "kbse",
+     "मुझे"
+    ],
+    "bm25_matches": 0,
+    "bm25_top5": [],
+    "bm25_gold_rank": null,
+    "gold_token_overlap": [],
+    "dense_top5": [
+     {
+      "score": 0.7885,
+      "gold": false,
+      "text": "4 monthly stipend of ₹15,000 will be paid at the end of each month. Yo"
+     },
+     {
+      "score": 0.7782,
+      "gold": false,
+      "text": "SUMMER INTERNSHIP PROGRAMME 2026 Congratulations! You have been select"
+     },
+     {
+      "score": 0.7665,
+      "gold": true,
+      "text": "internship will be from Ist july to 2lst august Interns must report at"
+     }
+    ],
+    "dense_gold_rank": 3,
+    "fused_top5": [
+     {
+      "score": 0.0082,
+      "gold": false,
+      "text": "4 monthly stipend of ₹15,000 will be paid at the end of each month. Yo"
+     },
+     {
+      "score": 0.0081,
+      "gold": false,
+      "text": "SUMMER INTERNSHIP PROGRAMME 2026 Congratulations! You have been select"
+     },
+     {
+      "score": 0.0079,
+      "gold": true,
+      "text": "internship will be from Ist july to 2lst august Interns must report at"
+     }
+    ],
+    "fused_gold_rank": 3,
+    "rerank_gold_rank": 3,
+    "rerank_gold_score": -10.836,
+    "rerank_top_score": -10.367,
+    "threshold": -3.5,
+    "clears_threshold": false,
+    "top_is_gold": false,
+    "final": "refused (threshold)",
+    "answer": null
+   }
+  },
+  {
+   "set": "internship (colloquial)",
+   "doc": "diag_internship_notice",
+   "question": "kab tak chalegi internship",
+   "note": "end date",
+   "id": null,
+   "raw": {
+    "query": "kab tak chalegi internship",
+    "normalized": "कब तक चलेगी internship",
+    "query_language": "hinglish",
+    "lid": {
+     "is_romanized_hindi": true,
+     "p_english": 0.0,
+     "lexicon_hits": 2,
+     "hindi_evidence": 3,
+     "reason": "IndicLID: romanized Indic"
+    },
+    "query_tokens": [
+     "internship",
+     "चलेगी"
+    ],
+    "bm25_matches": 2,
+    "bm25_top5": [
+     {
+      "score": 0.1678,
+      "gold": false,
+      "text": "SUMMER INTERNSHIP PROGRAMME 2026 Congratulations! You have been select",
+      "overlap": [
+       "internship"
+      ]
+     },
+     {
+      "score": 0.1052,
+      "gold": true,
+      "text": "internship will be from Ist july to 2lst august Interns must report at",
+      "overlap": [
+       "internship"
+      ]
+     }
+    ],
+    "bm25_gold_rank": 2,
+    "gold_token_overlap": [
+     "internship"
+    ],
+    "dense_top5": [
+     {
+      "score": 0.8692,
+      "gold": true,
+      "text": "internship will be from Ist july to 2lst august Interns must report at"
+     },
+     {
+      "score": 0.8603,
+      "gold": false,
+      "text": "SUMMER INTERNSHIP PROGRAMME 2026 Congratulations! You have been select"
+     },
+     {
+      "score": 0.8327,
+      "gold": true,
+      "text": "4 monthly stipend of ₹15,000 will be paid at the end of each month. Yo"
+     }
+    ],
+    "dense_gold_rank": 1,
+    "fused_top5": [
+     {
+      "score": 0.0163,
+      "gold": true,
+      "text": "internship will be from Ist july to 2lst august Interns must report at"
+     },
+     {
+      "score": 0.0163,
+      "gold": false,
+      "text": "SUMMER INTERNSHIP PROGRAMME 2026 Congratulations! You have been select"
+     },
+     {
+      "score": 0.0079,
+      "gold": true,
+      "text": "4 monthly stipend of ₹15,000 will be paid at the end of each month. Yo"
+     }
+    ],
+    "fused_gold_rank": 1,
+    "rerank_gold_rank": 1,
+    "rerank_gold_score": -0.121,
+    "rerank_top_score": -0.116,
+    "threshold": -3.5,
+    "clears_threshold": true,
+    "top_is_gold": true,
+    "final": "correct",
+    "answer": "इंटर्नशिप 1 जुलाई से 21 अगस्त तक चलेगी [1]"
+   }
+  },
+  {
+   "set": "internship (colloquial)",
+   "doc": "diag_internship_notice",
+   "question": "paise kitne milenge",
+   "note": "stipend, colloquial",
+   "id": null,
+   "raw": {
+    "query": "paise kitne milenge",
+    "normalized": "पैसे कितने मिलेंगे",
+    "query_language": "hinglish",
+    "lid": {
+     "is_romanized_hindi": true,
+     "p_english": 0.0,
+     "lexicon_hits": 1,
+     "hindi_evidence": 3,
+     "reason": "IndicLID: romanized Indic"
+    },
+    "query_tokens": [
+     "पैसे",
+     "मिलेंगे"
+    ],
+    "bm25_matches": 0,
+    "bm25_top5": [],
+    "bm25_gold_rank": null,
+    "gold_token_overlap": [],
+    "dense_top5": [
+     {
+      "score": 0.828,
+      "gold": true,
+      "text": "4 monthly stipend of ₹15,000 will be paid at the end of each month. Yo"
+     },
+     {
+      "score": 0.7804,
+      "gold": false,
+      "text": "SUMMER INTERNSHIP PROGRAMME 2026 Congratulations! You have been select"
+     },
+     {
+      "score": 0.7616,
+      "gold": false,
+      "text": "internship will be from Ist july to 2lst august Interns must report at"
+     }
+    ],
+    "dense_gold_rank": 1,
+    "fused_top5": [
+     {
+      "score": 0.0082,
+      "gold": true,
+      "text": "4 monthly stipend of ₹15,000 will be paid at the end of each month. Yo"
+     },
+     {
+      "score": 0.0081,
+      "gold": false,
+      "text": "SUMMER INTERNSHIP PROGRAMME 2026 Congratulations! You have been select"
+     },
+     {
+      "score": 0.0079,
+      "gold": false,
+      "text": "internship will be from Ist july to 2lst august Interns must report at"
+     }
+    ],
+    "fused_gold_rank": 1,
+    "rerank_gold_rank": 1,
+    "rerank_gold_score": -5.637,
+    "rerank_top_score": -5.633,
+    "threshold": -3.5,
+    "clears_threshold": false,
+    "top_is_gold": true,
+    "final": "refused (threshold)",
+    "answer": null
+   }
+  },
+  {
+   "set": "internship (colloquial)",
+   "doc": "diag_internship_notice",
+   "question": "pehle din kitne baje pahuchna h",
+   "note": "reporting time",
+   "id": null,
+   "raw": {
+    "query": "pehle din kitne baje pahuchna h",
+    "normalized": "पहले din कितने बजे पहुंचना h",
+    "query_language": "hinglish",
+    "lid": {
+     "is_romanized_hindi": true,
+     "p_english": 0.0,
+     "lexicon_hits": 1,
+     "hindi_evidence": 4,
+     "reason": "IndicLID: romanized Indic"
+    },
+    "query_tokens": [
+     "din",
+     "h",
+     "पहले",
+     "पहुंचना",
+     "बजे"
+    ],
+    "bm25_matches": 0,
+    "bm25_top5": [],
+    "bm25_gold_rank": null,
+    "gold_token_overlap": [],
+    "dense_top5": [
+     {
+      "score": 0.8155,
+      "gold": true,
+      "text": "internship will be from Ist july to 2lst august Interns must report at"
+     },
+     {
+      "score": 0.7992,
+      "gold": false,
+      "text": "4 monthly stipend of ₹15,000 will be paid at the end of each month. Yo"
+     },
+     {
+      "score": 0.7645,
+      "gold": false,
+      "text": "SUMMER INTERNSHIP PROGRAMME 2026 Congratulations! You have been select"
+     }
+    ],
+    "dense_gold_rank": 1,
+    "fused_top5": [
+     {
+      "score": 0.0082,
+      "gold": true,
+      "text": "internship will be from Ist july to 2lst august Interns must report at"
+     },
+     {
+      "score": 0.0081,
+      "gold": false,
+      "text": "4 monthly stipend of ₹15,000 will be paid at the end of each month. Yo"
+     },
+     {
+      "score": 0.0079,
+      "gold": false,
+      "text": "SUMMER INTERNSHIP PROGRAMME 2026 Congratulations! You have been select"
+     }
+    ],
+    "fused_gold_rank": 1,
+    "rerank_gold_rank": 1,
+    "rerank_gold_score": -7.645,
+    "rerank_top_score": -7.641,
+    "threshold": -3.5,
+    "clears_threshold": false,
+    "top_is_gold": true,
+    "final": "refused (threshold)",
+    "answer": null
+   }
+  },
+  {
+   "set": "internship (colloquial)",
+   "doc": "diag_internship_notice",
+   "question": "mera mentor kon h",
+   "note": "mentor",
+   "id": null,
+   "raw": {
+    "query": "mera mentor kon h",
+    "normalized": "मेरा mentor कोण h",
+    "query_language": "hinglish",
+    "lid": {
+     "is_romanized_hindi": true,
+     "p_english": 0.608,
+     "lexicon_hits": 1,
+     "hindi_evidence": 2,
+     "reason": "word evidence (IndicXlit + wordfreq)"
+    },
+    "query_tokens": [
+     "h",
+     "mentor",
+     "कोण",
+     "मेरा"
+    ],
+    "bm25_matches": 1,
+    "bm25_top5": [
+     {
+      "score": 0.4397,
+      "gold": true,
+      "text": "4 monthly stipend of ₹15,000 will be paid at the end of each month. Yo",
+      "overlap": [
+       "mentor"
+      ]
+     }
+    ],
+    "bm25_gold_rank": 1,
+    "gold_token_overlap": [
+     "mentor"
+    ],
+    "dense_top5": [
+     {
+      "score": 0.8061,
+      "gold": true,
+      "text": "4 monthly stipend of ₹15,000 will be paid at the end of each month. Yo"
+     },
+     {
+      "score": 0.7668,
+      "gold": false,
+      "text": "SUMMER INTERNSHIP PROGRAMME 2026 Congratulations! You have been select"
+     },
+     {
+      "score": 0.7572,
+      "gold": false,
+      "text": "internship will be from Ist july to 2lst august Interns must report at"
+     }
+    ],
+    "dense_gold_rank": 1,
+    "fused_top5": [
+     {
+      "score": 0.0164,
+      "gold": true,
+      "text": "4 monthly stipend of ₹15,000 will be paid at the end of each month. Yo"
+     },
+     {
+      "score": 0.0081,
+      "gold": false,
+      "text": "SUMMER INTERNSHIP PROGRAMME 2026 Congratulations! You have been select"
+     },
+     {
+      "score": 0.0079,
+      "gold": false,
+      "text": "internship will be from Ist july to 2lst august Interns must report at"
+     }
+    ],
+    "fused_gold_rank": 1,
+    "rerank_gold_rank": 1,
+    "rerank_gold_score": -4.906,
+    "rerank_top_score": -4.902,
+    "threshold": -3.5,
+    "clears_threshold": false,
+    "top_is_gold": true,
+    "final": "refused (threshold)",
+    "answer": null
+   }
+  },
+  {
+   "set": "internship (colloquial)",
+   "doc": "diag_internship_notice",
+   "question": "certificate kab milega",
+   "note": "certificate date",
+   "id": null,
+   "raw": {
+    "query": "certificate kab milega",
+    "normalized": "certificate कब मिलेगा",
+    "query_language": "hinglish",
+    "lid": {
+     "is_romanized_hindi": true,
+     "p_english": 0.0,
+     "lexicon_hits": 2,
+     "hindi_evidence": 2,
+     "reason": "IndicLID: romanized Indic"
+    },
+    "query_tokens": [
+     "certificate",
+     "मिलेगा"
+    ],
+    "bm25_matches": 1,
+    "bm25_top5": [
+     {
+      "score": 0.4397,
+      "gold": true,
+      "text": "4 monthly stipend of ₹15,000 will be paid at the end of each month. Yo",
+      "overlap": [
+       "certificate"
+      ]
+     }
+    ],
+    "bm25_gold_rank": 1,
+    "gold_token_overlap": [
+     "certificate"
+    ],
+    "dense_top5": [
+     {
+      "score": 0.8311,
+      "gold": false,
+      "text": "internship will be from Ist july to 2lst august Interns must report at"
+     },
+     {
+      "score": 0.8235,
+      "gold": true,
+      "text": "4 monthly stipend of ₹15,000 will be paid at the end of each month. Yo"
+     },
+     {
+      "score": 0.8033,
+      "gold": false,
+      "text": "SUMMER INTERNSHIP PROGRAMME 2026 Congratulations! You have been select"
+     }
+    ],
+    "dense_gold_rank": 2,
+    "fused_top5": [
+     {
+      "score": 0.0163,
+      "gold": true,
+      "text": "4 monthly stipend of ₹15,000 will be paid at the end of each month. Yo"
+     },
+     {
+      "score": 0.0082,
+      "gold": false,
+      "text": "internship will be from Ist july to 2lst august Interns must report at"
+     },
+     {
+      "score": 0.0079,
+      "gold": false,
+      "text": "SUMMER INTERNSHIP PROGRAMME 2026 Congratulations! You have been select"
+     }
+    ],
+    "fused_gold_rank": 1,
+    "rerank_gold_rank": 1,
+    "rerank_gold_score": -2.186,
+    "rerank_top_score": -2.188,
+    "threshold": -3.5,
+    "clears_threshold": true,
+    "top_is_gold": true,
+    "final": "correct",
+    "answer": "सर्टिफ़िकेट अंतिम प्रस्तुति के बाद 20 अगस्त को मिलेगा। [1]"
+   }
+  },
+  {
+   "set": "eval: unanswerable",
+   "doc": "eval_fee_notice",
+   "question": "hostel curfew kab hai?",
+   "note": "off_topic",
+   "id": "q132",
+   "raw": {
+    "query": "hostel curfew kab hai?",
+    "normalized": "hostel curfew कब है?",
+    "query_language": "hinglish",
+    "lid": {
+     "is_romanized_hindi": true,
+     "p_english": 0.234,
+     "lexicon_hits": 2,
+     "hindi_evidence": 2,
+     "reason": "IndicLID: romanized Indic"
+    },
+    "query_tokens": [
+     "curfew",
+     "hostel"
+    ],
+    "bm25_matches": 0,
+    "bm25_top5": [],
+    "bm25_gold_rank": null,
+    "gold_token_overlap": [],
+    "dense_top5": [
+     {
+      "score": 0.787,
+      "gold": false,
+      "text": "Fee Type शुल्क: Migration Certificate प्रवासन प्रमाणपत्र; Amount राशि:"
+     },
+     {
+      "score": 0.7826,
+      "gold": false,
+      "text": "Fee Type शुल्क: Late Fee विलंब शुल्क; Amount राशि: ₹500; Last Date अंत"
+     },
+     {
+      "score": 0.7771,
+      "gold": false,
+      "text": "Fee Type शुल्क: Provisional Certificate अनंतिम प्रमाणपत्र; Amount राशि"
+     },
+     {
+      "score": 0.7749,
+      "gold": false,
+      "text": "बी.एससी. तृतीय सेमेस्टर के सभी विद्यार्थियों को सूचित किया जाता है कि "
+     },
+     {
+      "score": 0.7711,
+      "gold": false,
+      "text": "Fee Type शुल्क: Exam Fee परीक्षा शुल्क; Amount राशि: ₹1200; Last Date "
+     }
+    ],
+    "dense_gold_rank": null,
+    "fused_top5": [
+     {
+      "score": 0.0082,
+      "gold": false,
+      "text": "Fee Type शुल्क: Migration Certificate प्रवासन प्रमाणपत्र; Amount राशि:"
+     },
+     {
+      "score": 0.0081,
+      "gold": false,
+      "text": "Fee Type शुल्क: Late Fee विलंब शुल्क; Amount राशि: ₹500; Last Date अंत"
+     },
+     {
+      "score": 0.0079,
+      "gold": false,
+      "text": "Fee Type शुल्क: Provisional Certificate अनंतिम प्रमाणपत्र; Amount राशि"
+     },
+     {
+      "score": 0.0078,
+      "gold": false,
+      "text": "बी.एससी. तृतीय सेमेस्टर के सभी विद्यार्थियों को सूचित किया जाता है कि "
+     },
+     {
+      "score": 0.0077,
+      "gold": false,
+      "text": "Fee Type शुल्क: Exam Fee परीक्षा शुल्क; Amount राशि: ₹1200; Last Date "
+     }
+    ],
+    "fused_gold_rank": null,
+    "rerank_gold_rank": null,
+    "rerank_gold_score": null,
+    "rerank_top_score": -10.523,
+    "threshold": -3.5,
+    "clears_threshold": false,
+    "top_is_gold": false,
+    "final": "refused (threshold)",
+    "answer": null
+   }
+  },
+  {
+   "set": "eval: unanswerable",
+   "doc": "eval_exam_timetable",
+   "question": "Operating Systems ka syllabus kya hai?",
+   "note": "near_miss",
+   "id": "q135",
+   "raw": {
+    "query": "Operating Systems ka syllabus kya hai?",
+    "normalized": "Operating Systems का syllabus क्या है?",
+    "query_language": "hinglish",
+    "lid": {
+     "is_romanized_hindi": true,
+     "p_english": 0.837,
+     "lexicon_hits": 3,
+     "hindi_evidence": 3,
+     "reason": "curated list"
+    },
+    "query_tokens": [
+     "operating",
+     "syllabu",
+     "system"
+    ],
+    "bm25_matches": 2,
+    "bm25_top5": [
+     {
+      "score": 3.8281,
+      "gold": false,
+      "text": "DATE ताथ | SUBJECT विषय | TIME समय कक्ष ROOM | 19 Nov | Operating Syst",
+      "overlap": [
+       "operating",
+       "system"
+      ]
+     },
+     {
+      "score": 1.5377,
+      "gold": false,
+      "text": "DATE ताथ | SUBJECT विषय | TIME समय कक्ष ROOM | 21 Nov | Database Manag",
+      "overlap": [
+       "system"
+      ]
+     }
+    ],
+    "bm25_gold_rank": null,
+    "gold_token_overlap": [],
+    "dense_top5": [
+     {
+      "score": 0.8185,
+      "gold": false,
+      "text": "DATE ताथ | SUBJECT विषय | TIME समय कक्ष ROOM | 19 Nov | Operating Syst"
+     },
+     {
+      "score": 0.7959,
+      "gold": false,
+      "text": "END SEMESTER EYAMINATIONS NOVEMBER 2025 सत्रांत परीक्षा समय सारणी\nबी.ए"
+     },
+     {
+      "score": 0.7938,
+      "gold": false,
+      "text": "DATE ताथ | SUBJECT विषय | TIME समय कक्ष ROOM | 21 Nov | Database Manag"
+     },
+     {
+      "score": 0.7931,
+      "gold": false,
+      "text": "DATE ताथ | SUBJECT विषय | TIME समय कक्ष ROOM | 26 Nov | Software Engin"
+     },
+     {
+      "score": 0.7881,
+      "gold": false,
+      "text": "DATE ताथ | SUBJECT विषय | TIME समय कक्ष ROOM | 24 Nov | Computer Netwo"
+     }
+    ],
+    "dense_gold_rank": null,
+    "fused_top5": [
+     {
+      "score": 0.0164,
+      "gold": false,
+      "text": "DATE ताथ | SUBJECT विषय | TIME समय कक्ष ROOM | 19 Nov | Operating Syst"
+     },
+     {
+      "score": 0.016,
+      "gold": false,
+      "text": "DATE ताथ | SUBJECT विषय | TIME समय कक्ष ROOM | 21 Nov | Database Manag"
+     },
+     {
+      "score": 0.0081,
+      "gold": false,
+      "text": "END SEMESTER EYAMINATIONS NOVEMBER 2025 सत्रांत परीक्षा समय सारणी\nबी.ए"
+     },
+     {
+      "score": 0.0078,
+      "gold": false,
+      "text": "DATE ताथ | SUBJECT विषय | TIME समय कक्ष ROOM | 26 Nov | Software Engin"
+     },
+     {
+      "score": 0.0077,
+      "gold": false,
+      "text": "DATE ताथ | SUBJECT विषय | TIME समय कक्ष ROOM | 24 Nov | Computer Netwo"
+     }
+    ],
+    "fused_gold_rank": null,
+    "rerank_gold_rank": null,
+    "rerank_gold_score": null,
+    "rerank_top_score": -3.814,
+    "threshold": -3.5,
+    "clears_threshold": false,
+    "top_is_gold": false,
+    "final": "refused (threshold)",
+    "answer": null
+   }
+  },
+  {
+   "set": "eval: unanswerable",
+   "doc": "eval_scholarship",
+   "question": "kya scholarship waale students ko hostel milta hai?",
+   "note": "near_miss",
+   "id": "q138",
+   "raw": {
+    "query": "kya scholarship waale students ko hostel milta hai?",
+    "normalized": "क्या scholarship वाले students को hostel मिलता है?",
+    "query_language": "hinglish",
+    "lid": {
+     "is_romanized_hindi": true,
+     "p_english": 0.492,
+     "lexicon_hits": 3,
+     "hindi_evidence": 5,
+     "reason": "IndicLID: romanized Indic"
+    },
+    "query_tokens": [
+     "hostel",
+     "scholarship",
+     "student",
+     "मिलता",
+     "वाले"
+    ],
+    "bm25_matches": 0,
+    "bm25_top5": [],
+    "bm25_gold_rank": null,
+    "gold_token_overlap": [],
+    "dense_top5": [
+     {
+      "score": 0.8112,
+      "gold": false,
+      "text": "छात्र कल्याण विभाग - परिपत्र"
+     },
+     {
+      "score": 0.8029,
+      "gold": false,
+      "text": "मेधा छात्रवृत्ति 2025-26 विश्वविद्यालय द्वारा सत्र 2025226 के लिए मेधा"
+     },
+     {
+      "score": 0.795,
+      "gold": false,
+      "text": "अपूर्ण आवेदन स्वीकार नहीं किए जाएँगे। चयनित छात्रों की सूची नोटिस बोर्"
+     },
+     {
+      "score": 0.7905,
+      "gold": false,
+      "text": "श्रेणी: अनुसूचित जाति जनजाति; वार्षिक छात्रवृत्ति राशि: ₹15,000"
+     },
+     {
+      "score": 0.7897,
+      "gold": false,
+      "text": "श्रेणी: अन्य पिछड़ा वर्ग; वार्षिक छात्रवृत्ति राशि: ₹13,000"
+     }
+    ],
+    "dense_gold_rank": null,
+    "fused_top5": [
+     {
+      "score": 0.0082,
+      "gold": false,
+      "text": "छात्र कल्याण विभाग - परिपत्र"
+     },
+     {
+      "score": 0.0081,
+      "gold": false,
+      "text": "मेधा छात्रवृत्ति 2025-26 विश्वविद्यालय द्वारा सत्र 2025226 के लिए मेधा"
+     },
+     {
+      "score": 0.0079,
+      "gold": false,
+      "text": "अपूर्ण आवेदन स्वीकार नहीं किए जाएँगे। चयनित छात्रों की सूची नोटिस बोर्"
+     },
+     {
+      "score": 0.0078,
+      "gold": false,
+      "text": "श्रेणी: अनुसूचित जाति जनजाति; वार्षिक छात्रवृत्ति राशि: ₹15,000"
+     },
+     {
+      "score": 0.0077,
+      "gold": false,
+      "text": "श्रेणी: अन्य पिछड़ा वर्ग; वार्षिक छात्रवृत्ति राशि: ₹13,000"
+     }
+    ],
+    "fused_gold_rank": null,
+    "rerank_gold_rank": null,
+    "rerank_gold_score": null,
+    "rerank_top_score": -8.906,
+    "threshold": -3.5,
+    "clears_threshold": false,
+    "top_is_gold": false,
+    "final": "refused (threshold)",
+    "answer": null
+   }
+  },
+  {
+   "set": "eval: unanswerable",
+   "doc": "eval_hostel_rules",
+   "question": "hostel ki property damage karne par kitna fine hai?",
+   "note": "near_miss",
+   "id": "q141",
+   "raw": {
+    "query": "hostel ki property damage karne par kitna fine hai?",
+    "normalized": "hostel की property damage करने par कितना fine है?",
+    "query_language": "hinglish",
+    "lid": {
+     "is_romanized_hindi": true,
+     "p_english": 0.001,
+     "lexicon_hits": 3,
+     "hindi_evidence": 4,
+     "reason": "IndicLID: romanized Indic"
+    },
+    "query_tokens": [
+     "damage",
+     "fine",
+     "hostel",
+     "par",
+     "property",
+     "करने"
+    ],
+    "bm25_matches": 3,
+    "bm25_top5": [
+     {
+      "score": 1.8777,
+      "gold": false,
+      "text": "HOSTEL RULES AND REGULATIONS 2025-26",
+      "overlap": [
+       "hostel"
+      ]
+     },
+     {
+      "score": 1.5864,
+      "gold": false,
+      "text": "Annual hostel fee वार्षिक छात्रावास शुल्क | ₹45,000",
+      "overlap": [
+       "hostel"
+      ]
+     },
+     {
+      "score": 1.0457,
+      "gold": false,
+      "text": "छात्रावास नियम एवं विनियम\nResidents must return to the hostel by 10ः00",
+      "overlap": [
+       "hostel"
+      ]
+     }
+    ],
+    "bm25_gold_rank": null,
+    "gold_token_overlap": [],
+    "dense_top5": [
+     {
+      "score": 0.8292,
+      "gold": false,
+      "text": "छात्रावास नियम एवं विनियम\nResidents must return to the hostel by 10ः00"
+     },
+     {
+      "score": 0.8203,
+      "gold": false,
+      "text": "Annual hostel fee वार्षिक छात्रावास शुल्क | ₹45,000"
+     },
+     {
+      "score": 0.8108,
+      "gold": false,
+      "text": "HOSTEL RULES AND REGULATIONS 2025-26"
+     },
+     {
+      "score": 0.8033,
+      "gold": false,
+      "text": "है"
+     },
+     {
+      "score": 0.7917,
+      "gold": false,
+      "text": "Caution deposit (refundable) जमानत राशि (वापसी योग्य) | ₹5,000"
+     }
+    ],
+    "dense_gold_rank": null,
+    "fused_top5": [
+     {
+      "score": 0.0161,
+      "gold": false,
+      "text": "छात्रावास नियम एवं विनियम\nResidents must return to the hostel by 10ः00"
+     },
+     {
+      "score": 0.0161,
+      "gold": false,
+      "text": "HOSTEL RULES AND REGULATIONS 2025-26"
+     },
+     {
+      "score": 0.0161,
+      "gold": false,
+      "text": "Annual hostel fee वार्षिक छात्रावास शुल्क | ₹45,000"
+     },
+     {
+      "score": 0.0078,
+      "gold": false,
+      "text": "है"
+     },
+     {
+      "score": 0.0077,
+      "gold": false,
+      "text": "Caution deposit (refundable) जमानत राशि (वापसी योग्य) | ₹5,000"
+     }
+    ],
+    "fused_gold_rank": null,
+    "rerank_gold_rank": null,
+    "rerank_gold_score": null,
+    "rerank_top_score": -5.695,
+    "threshold": -3.5,
+    "clears_threshold": false,
+    "top_is_gold": false,
+    "final": "refused (threshold)",
+    "answer": null
+   }
+  },
+  {
+   "set": "eval: unanswerable",
+   "doc": "eval_library",
+   "question": "kya library se journals ya e-books mil sakti hain?",
+   "note": "near_miss",
+   "id": "q144",
+   "raw": {
+    "query": "kya library se journals ya e-books mil sakti hain?",
+    "normalized": "क्या library से journals या e-books mil शक्ति हैं?",
+    "query_language": "hinglish",
+    "lid": {
+     "is_romanized_hindi": true,
+     "p_english": 0.262,
+     "lexicon_hits": 4,
+     "hindi_evidence": 5,
+     "reason": "IndicLID: romanized Indic"
+    },
+    "query_tokens": [
+     "book",
+     "e",
+     "journal",
+     "library",
+     "mil",
+     "शक्ति"
+    ],
+    "bm25_matches": 5,
+    "bm25_top5": [
+     {
+      "score": 1.9172,
+      "gold": false,
+      "text": "CENTRAL LIBRARY MEMBERSHIP AND BORROWING RULES",
+      "overlap": [
+       "library"
+      ]
+     },
+     {
+      "score": 1.7663,
+      "gold": false,
+      "text": "Library hoursः Monday to Saturday 9:00 AM to 7:00 PM. The library rema",
+      "overlap": [
+       "library"
+      ]
+     },
+     {
+      "score": 0.9728,
+      "gold": false,
+      "text": "A lost book must be replaced or its current price paid along with a pr",
+      "overlap": [
+       "book"
+      ]
+     },
+     {
+      "score": 0.9728,
+      "gold": false,
+      "text": "Books may be renewed twice online if no other member has reserved them",
+      "overlap": [
+       "book"
+      ]
+     },
+     {
+      "score": 0.7655,
+      "gold": false,
+      "text": "केंद्रीय पुस्तकालय सदस्यता एवं पुस्तक निर्गमन नियम\nMember सदस्य Books ",
+      "overlap": [
+       "book"
+      ]
+     }
+    ],
+    "bm25_gold_rank": null,
+    "gold_token_overlap": [],
+    "dense_top5": [
+     {
+      "score": 0.8187,
+      "gold": false,
+      "text": "CENTRAL LIBRARY MEMBERSHIP AND BORROWING RULES"
+     },
+     {
+      "score": 0.8079,
+      "gold": false,
+      "text": "केंद्रीय पुस्तकालय सदस्यता एवं पुस्तक निर्गमन नियम\nMember सदस्य Books "
+     },
+     {
+      "score": 0.8023,
+      "gold": false,
+      "text": "पुस्तक खो जाने पर उसे बदलना या वर्तमान मूल्य के साथ ₹100 प्रसंस्करण शु"
+     },
+     {
+      "score": 0.788,
+      "gold": false,
+      "text": "पुस्तकालय समयः सोमवार से शनिवार, प्रातः 9:00 बजे से सायं 7:00 बजे तक। "
+     },
+     {
+      "score": 0.785,
+      "gold": false,
+      "text": "A lost book must be replaced or its current price paid along with a pr"
+     }
+    ],
+    "dense_gold_rank": null,
+    "fused_top5": [
+     {
+      "score": 0.0164,
+      "gold": false,
+      "text": "CENTRAL LIBRARY MEMBERSHIP AND BORROWING RULES"
+     },
+     {
+      "score": 0.0158,
+      "gold": false,
+      "text": "केंद्रीय पुस्तकालय सदस्यता एवं पुस्तक निर्गमन नियम\nMember सदस्य Books "
+     },
+     {
+      "score": 0.0156,
+      "gold": false,
+      "text": "A lost book must be replaced or its current price paid along with a pr"
+     },
+     {
+      "score": 0.0152,
+      "gold": false,
+      "text": "Library hoursः Monday to Saturday 9:00 AM to 7:00 PM. The library rema"
+     },
+     {
+      "score": 0.0152,
+      "gold": false,
+      "text": "Books may be renewed twice online if no other member has reserved them"
+     }
+    ],
+    "fused_gold_rank": null,
+    "rerank_gold_rank": null,
+    "rerank_gold_score": null,
+    "rerank_top_score": -9.297,
+    "threshold": -3.5,
+    "clears_threshold": false,
+    "top_is_gold": false,
+    "final": "refused (threshold)",
+    "answer": null
+   }
+  },
+  {
+   "set": "eval: unanswerable",
+   "doc": "eval_convocation",
+   "question": "kya convocation ka live stream hoga?",
+   "note": "near_miss",
+   "id": "q147",
+   "raw": {
+    "query": "kya convocation ka live stream hoga?",
+    "normalized": "क्या convocation का live stream होगा?",
+    "query_language": "hinglish",
+    "lid": {
+     "is_romanized_hindi": true,
+     "p_english": 0.8,
+     "lexicon_hits": 3,
+     "hindi_evidence": 3,
+     "reason": "curated list"
+    },
+    "query_tokens": [
+     "convocation",
+     "live",
+     "stream"
+    ],
+    "bm25_matches": 2,
+    "bm25_top5": [
+     {
+      "score": 2.2834,
+      "gold": false,
+      "text": "NOTICE: 12th ANNUAL CONVOCATION",
+      "overlap": [
+       "convocation"
+      ]
+     },
+     {
+      "score": 1.1899,
+      "gold": false,
+      "text": "सूचनाः 12वाँ वार्षिक दीक्षांत समारोह\nThe 12th Annual Convocation will ",
+      "overlap": [
+       "convocation"
+      ]
+     }
+    ],
+    "bm25_gold_rank": null,
+    "gold_token_overlap": [],
+    "dense_top5": [
+     {
+      "score": 0.8379,
+      "gold": false,
+      "text": "सूचनाः 12वाँ वार्षिक दीक्षांत समारोह\nThe 12th Annual Convocation will "
+     },
+     {
+      "score": 0.8236,
+      "gold": false,
+      "text": "NOTICE: 12th ANNUAL CONVOCATION"
+     },
+     {
+      "score": 0.8108,
+      "gold": false,
+      "text": "सूचनाः 12वाँ वार्षिक दीक्षांत समारोह\n12वाँ वार्षिक दीक्षांत समारोह 20 "
+     },
+     {
+      "score": 0.8014,
+      "gold": false,
+      "text": "Rehearsal: 18 December 2025, 3:00 PM."
+     },
+     {
+      "score": 0.795,
+      "gold": false,
+      "text": "पूर्वाभ्यासः 18 दिसंबर 2025, अपराह्न 3ः00 बजे 2"
+     }
+    ],
+    "dense_gold_rank": null,
+    "fused_top5": [
+     {
+      "score": 0.0163,
+      "gold": false,
+      "text": "सूचनाः 12वाँ वार्षिक दीक्षांत समारोह\nThe 12th Annual Convocation will "
+     },
+     {
+      "score": 0.0163,
+      "gold": false,
+      "text": "NOTICE: 12th ANNUAL CONVOCATION"
+     },
+     {
+      "score": 0.0079,
+      "gold": false,
+      "text": "सूचनाः 12वाँ वार्षिक दीक्षांत समारोह\n12वाँ वार्षिक दीक्षांत समारोह 20 "
+     },
+     {
+      "score": 0.0078,
+      "gold": false,
+      "text": "Rehearsal: 18 December 2025, 3:00 PM."
+     },
+     {
+      "score": 0.0077,
+      "gold": false,
+      "text": "पूर्वाभ्यासः 18 दिसंबर 2025, अपराह्न 3ः00 बजे 2"
+     }
+    ],
+    "fused_gold_rank": null,
+    "rerank_gold_rank": null,
+    "rerank_gold_score": null,
+    "rerank_top_score": -7.223,
+    "threshold": -3.5,
+    "clears_threshold": false,
+    "top_is_gold": false,
+    "final": "refused (threshold)",
+    "answer": null
+   }
+  },
+  {
+   "set": "eval: unanswerable",
+   "doc": "eval_bus_service",
+   "question": "aaj canteen ka menu kya hai?",
+   "note": "off_topic",
+   "id": "q150",
+   "raw": {
+    "query": "aaj canteen ka menu kya hai?",
+    "normalized": "राज canteen का menu क्या है?",
+    "query_language": "hinglish",
+    "lid": {
+     "is_romanized_hindi": true,
+     "p_english": 0.054,
+     "lexicon_hits": 3,
+     "hindi_evidence": 4,
+     "reason": "IndicLID: romanized Indic"
+    },
+    "query_tokens": [
+     "canteen",
+     "menu",
+     "राज"
+    ],
+    "bm25_matches": 0,
+    "bm25_top5": [],
+    "bm25_gold_rank": null,
+    "gold_token_overlap": [],
+    "dense_top5": [
+     {
+      "score": 0.7461,
+      "gold": false,
+      "text": "Route / मार्ग Pickup point स्थान: Katraj कात्रज; Departure प्रस्थान: 7"
+     },
+     {
+      "score": 0.7451,
+      "gold": false,
+      "text": "Route / मार्ग Pickup point स्थान | Departure प्रस्थान | Monthly fee मा"
+     },
+     {
+      "score": 0.7406,
+      "gold": false,
+      "text": "Route / मार्ग Pickup point स्थान | Departure प्रस्थान | Monthly fee मा"
+     },
+     {
+      "score": 0.737,
+      "gold": false,
+      "text": "Route / मार्ग Pickup point स्थान: Kothrud कोथरूड; Departure प्रस्थान: "
+     },
+     {
+      "score": 0.736,
+      "gold": false,
+      "text": "बस पास का नवीनीकरण प्रत्येक माह की 5 तारीख तक कराना अनिवार्य है। डुप्ल"
+     }
+    ],
+    "dense_gold_rank": null,
+    "fused_top5": [
+     {
+      "score": 0.0082,
+      "gold": false,
+      "text": "Route / मार्ग Pickup point स्थान: Katraj कात्रज; Departure प्रस्थान: 7"
+     },
+     {
+      "score": 0.0081,
+      "gold": false,
+      "text": "Route / मार्ग Pickup point स्थान | Departure प्रस्थान | Monthly fee मा"
+     },
+     {
+      "score": 0.0079,
+      "gold": false,
+      "text": "Route / मार्ग Pickup point स्थान | Departure प्रस्थान | Monthly fee मा"
+     },
+     {
+      "score": 0.0078,
+      "gold": false,
+      "text": "Route / मार्ग Pickup point स्थान: Kothrud कोथरूड; Departure प्रस्थान: "
+     },
+     {
+      "score": 0.0077,
+      "gold": false,
+      "text": "बस पास का नवीनीकरण प्रत्येक माह की 5 तारीख तक कराना अनिवार्य है। डुप्ल"
+     }
+    ],
+    "fused_gold_rank": null,
+    "rerank_gold_rank": null,
+    "rerank_gold_score": null,
+    "rerank_top_score": -11.039,
+    "threshold": -3.5,
+    "clears_threshold": false,
+    "top_is_gold": false,
+    "final": "refused (threshold)",
+    "answer": null
+   }
+  },
+  {
+   "set": "eval: unanswerable",
+   "doc": "eval_academic_calendar",
+   "question": "India ke prime minister kaun hain?",
+   "note": "off_topic",
+   "id": "q153",
+   "raw": {
+    "query": "India ke prime minister kaun hain?",
+    "normalized": "India के prime minister कौन हैं?",
+    "query_language": "hinglish",
+    "lid": {
+     "is_romanized_hindi": true,
+     "p_english": 0.0,
+     "lexicon_hits": 3,
+     "hindi_evidence": 3,
+     "reason": "IndicLID: romanized Indic"
+    },
+    "query_tokens": [
+     "india",
+     "minister",
+     "prime"
+    ],
+    "bm25_matches": 0,
+    "bm25_top5": [],
+    "bm25_gold_rank": null,
+    "gold_token_overlap": [],
+    "dense_top5": [
+     {
+      "score": 0.7492,
+      "gold": false,
+      "text": "Event कार्यक्रम: Republic Day गणतंत्र दिवस; Date तिथि: 26 Jan 2026"
+     },
+     {
+      "score": 0.7333,
+      "gold": false,
+      "text": "Event कार्यक्रम: Diwali break दिवाली अवकाश; Date तिथि: 20 Oct 26 Oct 2"
+     },
+     {
+      "score": 0.7332,
+      "gold": false,
+      "text": "Event कार्यक्रम: Holi होली; Date तिथि: 3 Mar 2026"
+     },
+     {
+      "score": 0.7195,
+      "gold": false,
+      "text": "Event कार्यक्रम: Mid-term tests मध्यावधि परीक्षा; Date तिथि: 9 Feb 202"
+     },
+     {
+      "score": 0.719,
+      "gold": false,
+      "text": "शैक्षणिक कैलेंडर एवं अवकाश सूची 2025-26"
+     }
+    ],
+    "dense_gold_rank": null,
+    "fused_top5": [
+     {
+      "score": 0.0082,
+      "gold": false,
+      "text": "Event कार्यक्रम: Republic Day गणतंत्र दिवस; Date तिथि: 26 Jan 2026"
+     },
+     {
+      "score": 0.0081,
+      "gold": false,
+      "text": "Event कार्यक्रम: Diwali break दिवाली अवकाश; Date तिथि: 20 Oct 26 Oct 2"
+     },
+     {
+      "score": 0.0079,
+      "gold": false,
+      "text": "Event कार्यक्रम: Holi होली; Date तिथि: 3 Mar 2026"
+     },
+     {
+      "score": 0.0078,
+      "gold": false,
+      "text": "Event कार्यक्रम: Mid-term tests मध्यावधि परीक्षा; Date तिथि: 9 Feb 202"
+     },
+     {
+      "score": 0.0077,
+      "gold": false,
+      "text": "शैक्षणिक कैलेंडर एवं अवकाश सूची 2025-26"
+     }
+    ],
+    "fused_gold_rank": null,
+    "rerank_gold_rank": null,
+    "rerank_gold_score": null,
+    "rerank_top_score": -9.133,
+    "threshold": -3.5,
+    "clears_threshold": false,
+    "top_is_gold": false,
+    "final": "refused (threshold)",
+    "answer": null
+   }
+  },
+  {
+   "set": "eval: unanswerable",
+   "doc": "eval_offer_letter",
+   "question": "kya joining bonus milega?",
+   "note": "near_miss",
+   "id": "q156",
+   "raw": {
+    "query": "kya joining bonus milega?",
+    "normalized": "क्या joining bonus मिलेगा?",
+    "query_language": "hinglish",
+    "lid": {
+     "is_romanized_hindi": true,
+     "p_english": 0.745,
+     "lexicon_hits": 2,
+     "hindi_evidence": 2,
+     "reason": "curated list"
+    },
+    "query_tokens": [
+     "bonu",
+     "joining",
+     "मिलेगा"
+    ],
+    "bm25_matches": 4,
+    "bm25_top5": [
+     {
+      "score": 1.3378,
+      "gold": false,
+      "text": "Your date of joining will be 30 June 2026. You are requested to report",
+      "overlap": [
+       "joining"
+      ]
+     },
+     {
+      "score": 1.0146,
+      "gold": false,
+      "text": "You will be on probation for a period of six months from the date of j",
+      "overlap": [
+       "joining"
+      ]
+     },
+     {
+      "score": 0.981,
+      "gold": false,
+      "text": "Annexure A Documents to be submitted on joining\nOriginal and self-atte",
+      "overlap": [
+       "joining"
+      ]
+     },
+     {
+      "score": 0.9495,
+      "gold": false,
+      "text": "You will be required to sign the Companys confidentiality and intellec",
+      "overlap": [
+       "joining"
+      ]
+     }
+    ],
+    "bm25_gold_rank": null,
+    "gold_token_overlap": [],
+    "dense_top5": [
+     {
+      "score": 0.8341,
+      "gold": false,
+      "text": "Your date of joining will be 30 June 2026. You are requested to report"
+     },
+     {
+      "score": 0.8217,
+      "gold": false,
+      "text": "Subject: Offer of Employment for the position of Software Engineer"
+     },
+     {
+      "score": 0.8188,
+      "gold": false,
+      "text": "Please sign and return the duplicate copy of this letter by 22 June 20"
+     },
+     {
+      "score": 0.8183,
+      "gold": false,
+      "text": "You will be required to sign the Companys confidentiality and intellec"
+     },
+     {
+      "score": 0.8183,
+      "gold": false,
+      "text": "You will be on probation for a period of six months from the date of j"
+     }
+    ],
+    "dense_gold_rank": null,
+    "fused_top5": [
+     {
+      "score": 0.0164,
+      "gold": false,
+      "text": "Your date of joining will be 30 June 2026. You are requested to report"
+     },
+     {
+      "score": 0.0158,
+      "gold": false,
+      "text": "You will be on probation for a period of six months from the date of j"
+     },
+     {
+      "score": 0.0156,
+      "gold": false,
+      "text": "You will be required to sign the Companys confidentiality and intellec"
+     },
+     {
+      "score": 0.0153,
+      "gold": false,
+      "text": "Annexure A Documents to be submitted on joining\nOriginal and self-atte"
+     },
+     {
+      "score": 0.0081,
+      "gold": false,
+      "text": "Subject: Offer of Employment for the position of Software Engineer"
+     }
+    ],
+    "fused_gold_rank": null,
+    "rerank_gold_rank": null,
+    "rerank_gold_score": null,
+    "rerank_top_score": -6.691,
+    "threshold": -3.5,
+    "clears_threshold": false,
+    "top_is_gold": false,
+    "final": "refused (threshold)",
+    "answer": null
+   }
+  },
+  {
+   "set": "eval: unanswerable",
+   "doc": "eval_offer_letter",
+   "question": "kya main work from home kar sakta hoon?",
+   "note": "near_miss",
+   "id": "q159",
+   "raw": {
+    "query": "kya main work from home kar sakta hoon?",
+    "normalized": "क्या main work from home kar सकता हूँ?",
+    "query_language": "hinglish",
+    "lid": {
+     "is_romanized_hindi": true,
+     "p_english": 0.0,
+     "lexicon_hits": 2,
+     "hindi_evidence": 3,
+     "reason": "IndicLID: romanized Indic"
+    },
+    "query_tokens": [
+     "home",
+     "kar",
+     "main",
+     "work",
+     "सकता",
+     "हूं"
+    ],
+    "bm25_matches": 3,
+    "bm25_top5": [
+     {
+      "score": 1.1904,
+      "gold": false,
+      "text": "You will be required to sign the Companys confidentiality and intellec",
+      "overlap": [
+       "work"
+      ]
+     },
+     {
+      "score": 1.1186,
+      "gold": false,
+      "text": "Your normal working hours will be from 9:30 AM to 6:30 PM Monday to Fr",
+      "overlap": [
+       "work"
+      ]
+     },
+     {
+      "score": 0.9982,
+      "gold": false,
+      "text": "We are pleased to offer you the position of Software Engineer at Nexor",
+      "overlap": [
+       "work"
+      ]
+     }
+    ],
+    "bm25_gold_rank": null,
+    "gold_token_overlap": [],
+    "dense_top5": [
+     {
+      "score": 0.8146,
+      "gold": false,
+      "text": "Priya Nair Head Human Resources"
+     },
+     {
+      "score": 0.8015,
+      "gold": false,
+      "text": "Annexure A Documents to be submitted on joining\nOriginal and self-atte"
+     },
+     {
+      "score": 0.8015,
+      "gold": false,
+      "text": "Subject: Offer of Employment for the position of Software Engineer"
+     },
+     {
+      "score": 0.8006,
+      "gold": false,
+      "text": "Your annual cost to company (CTC) will be ₹8,40,000. This comprises a "
+     },
+     {
+      "score": 0.7918,
+      "gold": false,
+      "text": "We are pleased to offer you the position of Software Engineer at Nexor"
+     }
+    ],
+    "dense_gold_rank": null,
+    "fused_top5": [
+     {
+      "score": 0.0156,
+      "gold": false,
+      "text": "We are pleased to offer you the position of Software Engineer at Nexor"
+     },
+     {
+      "score": 0.0154,
+      "gold": false,
+      "text": "Your normal working hours will be from 9:30 AM to 6:30 PM Monday to Fr"
+     },
+     {
+      "score": 0.015,
+      "gold": false,
+      "text": "You will be required to sign the Companys confidentiality and intellec"
+     },
+     {
+      "score": 0.0082,
+      "gold": false,
+      "text": "Priya Nair Head Human Resources"
+     },
+     {
+      "score": 0.0081,
+      "gold": false,
+      "text": "Annexure A Documents to be submitted on joining\nOriginal and self-atte"
+     }
+    ],
+    "fused_gold_rank": null,
+    "rerank_gold_rank": null,
+    "rerank_gold_score": null,
+    "rerank_top_score": -10.305,
+    "threshold": -3.5,
+    "clears_threshold": false,
+    "top_is_gold": false,
+    "final": "refused (threshold)",
+    "answer": null
+   }
+  },
+  {
+   "set": "eval: unanswerable",
+   "doc": "eval_attendance_circular",
+   "question": "students ka dress code kya hai?",
+   "note": "off_topic",
+   "id": "q162",
+   "raw": {
+    "query": "students ka dress code kya hai?",
+    "normalized": "students का dress code क्या है?",
+    "query_language": "hinglish",
+    "lid": {
+     "is_romanized_hindi": true,
+     "p_english": 0.996,
+     "lexicon_hits": 3,
+     "hindi_evidence": 3,
+     "reason": "curated list"
+    },
+    "query_tokens": [
+     "code",
+     "dress",
+     "student"
+    ],
+    "bm25_matches": 3,
+    "bm25_top5": [
+     {
+      "score": 0.9891,
+      "gold": false,
+      "text": "A student whose attendance is between 65 and 75 percent may apply for ",
+      "overlap": [
+       "student"
+      ]
+     },
+     {
+      "score": 0.6738,
+      "gold": false,
+      "text": "A student who remains absent from an examination due to illness must i",
+      "overlap": [
+       "student"
+      ]
+     },
+     {
+      "score": 0.6274,
+      "gold": false,
+      "text": "With effect from the academic year 2026-27, every student must maintai",
+      "overlap": [
+       "student"
+      ]
+     }
+    ],
+    "bm25_gold_rank": null,
+    "gold_token_overlap": [],
+    "dense_top5": [
+     {
+      "score": 0.7921,
+      "gold": false,
+      "text": "A student whose attendance is between 65 and 75 percent may apply for "
+     },
+     {
+      "score": 0.7721,
+      "gold": false,
+      "text": "GOVERNMENT COLLEGE OF SCIENCE, PUNE"
+     },
+     {
+      "score": 0.7573,
+      "gold": false,
+      "text": "A student who remains absent from an examination due to illness must i"
+     },
+     {
+      "score": 0.7572,
+      "gold": false,
+      "text": "With effect from the academic year 2026-27, every student must maintai"
+     },
+     {
+      "score": 0.7556,
+      "gold": false,
+      "text": "Dr 5 K. Deshpande, Principal"
+     }
+    ],
+    "dense_gold_rank": null,
+    "fused_top5": [
+     {
+      "score": 0.0164,
+      "gold": false,
+      "text": "A student whose attendance is between 65 and 75 percent may apply for "
+     },
+     {
+      "score": 0.016,
+      "gold": false,
+      "text": "A student who remains absent from an examination due to illness must i"
+     },
+     {
+      "score": 0.0157,
+      "gold": false,
+      "text": "With effect from the academic year 2026-27, every student must maintai"
+     },
+     {
+      "score": 0.0081,
+      "gold": false,
+      "text": "GOVERNMENT COLLEGE OF SCIENCE, PUNE"
+     },
+     {
+      "score": 0.0077,
+      "gold": false,
+      "text": "Dr 5 K. Deshpande, Principal"
+     }
+    ],
+    "fused_gold_rank": null,
+    "rerank_gold_rank": null,
+    "rerank_gold_score": null,
+    "rerank_top_score": -8.086,
+    "threshold": -3.5,
+    "clears_threshold": false,
+    "top_is_gold": false,
+    "final": "refused (threshold)",
+    "answer": null
+   }
+  },
+  {
+   "set": "eval: unanswerable",
+   "doc": "eval_attendance_circular",
+   "question": "exam mein unfair means use karne par kya penalty hai?",
+   "note": "near_miss",
+   "id": "q165",
+   "raw": {
+    "query": "exam mein unfair means use karne par kya penalty hai?",
+    "normalized": "exam में unfair means use करने par क्या penalty है?",
+    "query_language": "hinglish",
+    "lid": {
+     "is_romanized_hindi": true,
+     "p_english": 0.014,
+     "lexicon_hits": 3,
+     "hindi_evidence": 4,
+     "reason": "IndicLID: romanized Indic"
+    },
+    "query_tokens": [
+     "exam",
+     "mean",
+     "par",
+     "penalty",
+     "unfair",
+     "use",
+     "करने"
+    ],
+    "bm25_matches": 0,
+    "bm25_top5": [],
+    "bm25_gold_rank": null,
+    "gold_token_overlap": [],
+    "dense_top5": [
+     {
+      "score": 0.7988,
+      "gold": false,
+      "text": "A student who remains absent from an examination due to illness must i"
+     },
+     {
+      "score": 0.7919,
+      "gold": false,
+      "text": "4. Absence from examinations"
+     },
+     {
+      "score": 0.7802,
+      "gold": false,
+      "text": "With effect from the academic year 2026-27, every student must maintai"
+     },
+     {
+      "score": 0.7796,
+      "gold": false,
+      "text": "A student whose attendance is between 65 and 75 percent may apply for "
+     },
+     {
+      "score": 0.7673,
+      "gold": false,
+      "text": "GOVERNMENT COLLEGE OF SCIENCE, PUNE"
+     }
+    ],
+    "dense_gold_rank": null,
+    "fused_top5": [
+     {
+      "score": 0.0082,
+      "gold": false,
+      "text": "A student who remains absent from an examination due to illness must i"
+     },
+     {
+      "score": 0.0081,
+      "gold": false,
+      "text": "4. Absence from examinations"
+     },
+     {
+      "score": 0.0079,
+      "gold": false,
+      "text": "With effect from the academic year 2026-27, every student must maintai"
+     },
+     {
+      "score": 0.0078,
+      "gold": false,
+      "text": "A student whose attendance is between 65 and 75 percent may apply for "
+     },
+     {
+      "score": 0.0077,
+      "gold": false,
+      "text": "GOVERNMENT COLLEGE OF SCIENCE, PUNE"
+     }
+    ],
+    "fused_gold_rank": null,
+    "rerank_gold_rank": null,
+    "rerank_gold_score": null,
+    "rerank_top_score": -8.25,
+    "threshold": -3.5,
+    "clears_threshold": false,
+    "top_is_gold": false,
+    "final": "refused (threshold)",
+    "answer": null
+   }
+  },
+  {
+   "set": "eval: unanswerable",
+   "doc": "eval_parking_order",
+   "question": "cycle parking ka fee kitna hai?",
+   "note": "near_miss",
+   "id": "q168",
+   "raw": {
+    "query": "cycle parking ka fee kitna hai?",
+    "normalized": "cycle parking का fee कितना है?",
+    "query_language": "hinglish",
+    "lid": {
+     "is_romanized_hindi": true,
+     "p_english": 0.012,
+     "lexicon_hits": 3,
+     "hindi_evidence": 3,
+     "reason": "IndicLID: romanized Indic"
+    },
+    "query_tokens": [
+     "cycle",
+     "fee",
+     "parking"
+    ],
+    "bm25_matches": 0,
+    "bm25_top5": [],
+    "bm25_gold_rank": null,
+    "gold_token_overlap": [],
+    "dense_top5": [
+     {
+      "score": 0.838,
+      "gold": false,
+      "text": "महाविद्यालय परिसर में वाहन पार्किंग की सुविधा केवल पंजीकृत विद्यार्थिय"
+     },
+     {
+      "score": 0.8374,
+      "gold": false,
+      "text": "दोपहिया वाहनों के लिए पार्किंग का समय प्रातः 730 बजे से सायं 6:30 बजे "
+     },
+     {
+      "score": 0.8205,
+      "gold": false,
+      "text": "पंजीकृत वाहनों को एक स्टिकर जारी किया जाएगा जिसे वाहन के आगे के शीशे प"
+     },
+     {
+      "score": 0.8088,
+      "gold": false,
+      "text": "नियमों का उल्लंघन करने पर पहली बार ₹200 का जुर्माना लगाया जाएगा और दूस"
+     },
+     {
+      "score": 0.7826,
+      "gold": false,
+      "text": "परिसर में वाहन पार्किंग एवं सुरक्षा नियम\nदिनांकः 12-07-2026"
+     }
+    ],
+    "dense_gold_rank": null,
+    "fused_top5": [
+     {
+      "score": 0.0082,
+      "gold": false,
+      "text": "महाविद्यालय परिसर में वाहन पार्किंग की सुविधा केवल पंजीकृत विद्यार्थिय"
+     },
+     {
+      "score": 0.0081,
+      "gold": false,
+      "text": "दोपहिया वाहनों के लिए पार्किंग का समय प्रातः 730 बजे से सायं 6:30 बजे "
+     },
+     {
+      "score": 0.0079,
+      "gold": false,
+      "text": "पंजीकृत वाहनों को एक स्टिकर जारी किया जाएगा जिसे वाहन के आगे के शीशे प"
+     },
+     {
+      "score": 0.0078,
+      "gold": false,
+      "text": "नियमों का उल्लंघन करने पर पहली बार ₹200 का जुर्माना लगाया जाएगा और दूस"
+     },
+     {
+      "score": 0.0077,
+      "gold": false,
+      "text": "परिसर में वाहन पार्किंग एवं सुरक्षा नियम\nदिनांकः 12-07-2026"
+     }
+    ],
+    "fused_gold_rank": null,
+    "rerank_gold_rank": null,
+    "rerank_gold_score": null,
+    "rerank_top_score": -5.598,
+    "threshold": -3.5,
+    "clears_threshold": false,
+    "top_is_gold": false,
+    "final": "refused (threshold)",
+    "answer": null
+   }
+  },
+  {
+   "set": "eval: unanswerable",
+   "doc": "eval_parking_order",
+   "question": "canteen ka time kya hai?",
+   "note": "off_topic",
+   "id": "q171",
+   "raw": {
+    "query": "canteen ka time kya hai?",
+    "normalized": "canteen का time क्या है?",
+    "query_language": "hinglish",
+    "lid": {
+     "is_romanized_hindi": true,
+     "p_english": 0.0,
+     "lexicon_hits": 3,
+     "hindi_evidence": 3,
+     "reason": "IndicLID: romanized Indic"
+    },
+    "query_tokens": [
+     "canteen",
+     "time"
+    ],
+    "bm25_matches": 0,
+    "bm25_top5": [],
+    "bm25_gold_rank": null,
+    "gold_token_overlap": [],
+    "dense_top5": [
+     {
+      "score": 0.7934,
+      "gold": false,
+      "text": "दोपहिया वाहनों के लिए पार्किंग का समय प्रातः 730 बजे से सायं 6:30 बजे "
+     },
+     {
+      "score": 0.7529,
+      "gold": false,
+      "text": "किया जा सकता है।"
+     },
+     {
+      "score": 0.7511,
+      "gold": false,
+      "text": "नियमों का उल्लंघन करने पर पहली बार ₹200 का जुर्माना लगाया जाएगा और दूस"
+     },
+     {
+      "score": 0.7462,
+      "gold": false,
+      "text": "परिसर में वाहन पार्किंग एवं सुरक्षा नियम\nदिनांकः 12-07-2026"
+     },
+     {
+      "score": 0.7437,
+      "gold": false,
+      "text": "कार्यालय आदेश"
+     }
+    ],
+    "dense_gold_rank": null,
+    "fused_top5": [
+     {
+      "score": 0.0082,
+      "gold": false,
+      "text": "दोपहिया वाहनों के लिए पार्किंग का समय प्रातः 730 बजे से सायं 6:30 बजे "
+     },
+     {
+      "score": 0.0081,
+      "gold": false,
+      "text": "किया जा सकता है।"
+     },
+     {
+      "score": 0.0079,
+      "gold": false,
+      "text": "नियमों का उल्लंघन करने पर पहली बार ₹200 का जुर्माना लगाया जाएगा और दूस"
+     },
+     {
+      "score": 0.0078,
+      "gold": false,
+      "text": "परिसर में वाहन पार्किंग एवं सुरक्षा नियम\nदिनांकः 12-07-2026"
+     },
+     {
+      "score": 0.0077,
+      "gold": false,
+      "text": "कार्यालय आदेश"
+     }
+    ],
+    "fused_gold_rank": null,
+    "rerank_gold_rank": null,
+    "rerank_gold_score": null,
+    "rerank_top_score": -8.484,
+    "threshold": -3.5,
+    "clears_threshold": false,
+    "top_is_gold": false,
+    "final": "refused (threshold)",
+    "answer": null
+   }
+  },
+  {
+   "set": "eval: currently refused",
+   "doc": "eval_scholarship",
+   "question": "scholarship ke liye apply karne ki antim tithi kya hai?",
+   "note": "The last date to apply is 5 December 2025.",
+   "id": "q024",
+   "raw": {
+    "query": "scholarship ke liye apply karne ki antim tithi kya hai?",
+    "normalized": "scholarship के लिए apply करने की अंतिम तिथि क्या है?",
+    "query_language": "hinglish",
+    "lid": {
+     "is_romanized_hindi": true,
+     "p_english": 0.0,
+     "lexicon_hits": 7,
+     "hindi_evidence": 8,
+     "reason": "IndicLID: romanized Indic"
+    },
+    "query_tokens": [
+     "apply",
+     "scholarship",
+     "अंतिम",
+     "करने",
+     "तिथि"
+    ],
+    "bm25_matches": 1,
+    "bm25_top5": [
+     {
+      "score": 2.5486,
+      "gold": true,
+      "text": "आवेदन की अंतिम तिथिः 5 दिसंबर 2025",
+      "overlap": [
+       "अंतिम"
+      ]
+     }
+    ],
+    "bm25_gold_rank": 1,
+    "gold_token_overlap": [
+     "अंतिम"
+    ],
+    "dense_top5": [
+     {
+      "score": 0.8339,
+      "gold": true,
+      "text": "आवेदन की अंतिम तिथिः 5 दिसंबर 2025"
+     },
+     {
+      "score": 0.8332,
+      "gold": false,
+      "text": "मेधा छात्रवृत्ति 2025-26 विश्वविद्यालय द्वारा सत्र 2025226 के लिए मेधा"
+     },
+     {
+      "score": 0.8161,
+      "gold": false,
+      "text": "अपूर्ण आवेदन स्वीकार नहीं किए जाएँगे। चयनित छात्रों की सूची नोटिस बोर्"
+     },
+     {
+      "score": 0.7978,
+      "gold": false,
+      "text": "छात्र कल्याण विभाग - परिपत्र"
+     },
+     {
+      "score": 0.7841,
+      "gold": false,
+      "text": "श्रेणी: अनुसूचित जाति जनजाति; वार्षिक छात्रवृत्ति राशि: ₹15,000"
+     }
+    ],
+    "dense_gold_rank": 1,
+    "fused_top5": [
+     {
+      "score": 0.0164,
+      "gold": true,
+      "text": "आवेदन की अंतिम तिथिः 5 दिसंबर 2025"
+     },
+     {
+      "score": 0.0081,
+      "gold": false,
+      "text": "मेधा छात्रवृत्ति 2025-26 विश्वविद्यालय द्वारा सत्र 2025226 के लिए मेधा"
+     },
+     {
+      "score": 0.0079,
+      "gold": false,
+      "text": "अपूर्ण आवेदन स्वीकार नहीं किए जाएँगे। चयनित छात्रों की सूची नोटिस बोर्"
+     },
+     {
+      "score": 0.0078,
+      "gold": false,
+      "text": "छात्र कल्याण विभाग - परिपत्र"
+     },
+     {
+      "score": 0.0077,
+      "gold": false,
+      "text": "श्रेणी: अनुसूचित जाति जनजाति; वार्षिक छात्रवृत्ति राशि: ₹15,000"
+     }
+    ],
+    "fused_gold_rank": 1,
+    "rerank_gold_rank": 1,
+    "rerank_gold_score": -2.377,
+    "rerank_top_score": -2.379,
+    "threshold": -3.5,
+    "clears_threshold": true,
+    "top_is_gold": true,
+    "final": "correct",
+    "answer": "आवेदन की अंतिम तिथि 5 दिसंबर 2025 है। [1]"
+   }
+  },
+  {
+   "set": "eval: currently refused",
+   "doc": "eval_scholarship",
+   "question": "mahila students ko kitni scholarship milti hai?",
+   "note": "Women students get ₹14,000 per year.",
+   "id": "q027",
+   "raw": {
+    "query": "mahila students ko kitni scholarship milti hai?",
+    "normalized": "महिला students को कितनी scholarship मिलती है?",
+    "query_language": "hinglish",
+    "lid": {
+     "is_romanized_hindi": true,
+     "p_english": 0.0,
+     "lexicon_hits": 3,
+     "hindi_evidence": 5,
+     "reason": "IndicLID: romanized Indic"
+    },
+    "query_tokens": [
+     "scholarship",
+     "student",
+     "महिला",
+     "मिलती"
+    ],
+    "bm25_matches": 1,
+    "bm25_top5": [
+     {
+      "score": 2.3086,
+      "gold": true,
+      "text": "श्रेणी: महिला छात्राएँ; वार्षिक छात्रवृत्ति राशि: ₹14,000",
+      "overlap": [
+       "महिला"
+      ]
+     }
+    ],
+    "bm25_gold_rank": 1,
+    "gold_token_overlap": [
+     "महिला"
+    ],
+    "dense_top5": [
+     {
+      "score": 0.8461,
+      "gold": true,
+      "text": "श्रेणी: महिला छात्राएँ; वार्षिक छात्रवृत्ति राशि: ₹14,000"
+     },
+     {
+      "score": 0.8114,
+      "gold": false,
+      "text": "मेधा छात्रवृत्ति 2025-26 विश्वविद्यालय द्वारा सत्र 2025226 के लिए मेधा"
+     },
+     {
+      "score": 0.8113,
+      "gold": false,
+      "text": "श्रेणी: अनुसूचित जाति जनजाति; वार्षिक छात्रवृत्ति राशि: ₹15,000"
+     },
+     {
+      "score": 0.8094,
+      "gold": false,
+      "text": "श्रेणी: दिव्यांग छात्र; वार्षिक छात्रवृत्ति राशि: ₹18,000"
+     },
+     {
+      "score": 0.8092,
+      "gold": false,
+      "text": "श्रेणी: अन्य पिछड़ा वर्ग; वार्षिक छात्रवृत्ति राशि: ₹13,000"
+     }
+    ],
+    "dense_gold_rank": 1,
+    "fused_top5": [
+     {
+      "score": 0.0164,
+      "gold": true,
+      "text": "श्रेणी: महिला छात्राएँ; वार्षिक छात्रवृत्ति राशि: ₹14,000"
+     },
+     {
+      "score": 0.0081,
+      "gold": false,
+      "text": "मेधा छात्रवृत्ति 2025-26 विश्वविद्यालय द्वारा सत्र 2025226 के लिए मेधा"
+     },
+     {
+      "score": 0.0079,
+      "gold": false,
+      "text": "श्रेणी: अनुसूचित जाति जनजाति; वार्षिक छात्रवृत्ति राशि: ₹15,000"
+     },
+     {
+      "score": 0.0078,
+      "gold": false,
+      "text": "श्रेणी: दिव्यांग छात्र; वार्षिक छात्रवृत्ति राशि: ₹18,000"
+     },
+     {
+      "score": 0.0077,
+      "gold": false,
+      "text": "श्रेणी: अन्य पिछड़ा वर्ग; वार्षिक छात्रवृत्ति राशि: ₹13,000"
+     }
+    ],
+    "fused_gold_rank": 1,
+    "rerank_gold_rank": 1,
+    "rerank_gold_score": 1.269,
+    "rerank_top_score": 1.265,
+    "threshold": -3.5,
+    "clears_threshold": true,
+    "top_is_gold": true,
+    "final": "correct",
+    "answer": "महिला छात्रों को वार्षिक छात्रवृत्ति राशि ₹14,000 मिलती है। [1]"
+   }
+  },
+  {
+   "set": "eval: currently refused",
+   "doc": "eval_hostel_rules",
+   "question": "hostel mein wapas aane ka time kya hai?",
+   "note": "Residents must return by 10:00 PM.",
+   "id": "q030",
+   "raw": {
+    "query": "hostel mein wapas aane ka time kya hai?",
+    "normalized": "hostel में वापस आने का time क्या है?",
+    "query_language": "hinglish",
+    "lid": {
+     "is_romanized_hindi": true,
+     "p_english": 0.986,
+     "lexicon_hits": 4,
+     "hindi_evidence": 6,
+     "reason": "curated list"
+    },
+    "query_tokens": [
+     "hostel",
+     "time",
+     "आने",
+     "वापस"
+    ],
+    "bm25_matches": 8,
+    "bm25_top5": [
+     {
+      "score": 1.923,
+      "gold": true,
+      "text": "छात्रावासियों को रात 10ः00 बजे तक वापस आना अनिवार्य है। देर से प्रवेश ",
+      "overlap": [
+       "वापस"
+      ]
+     },
+     {
+      "score": 1.8777,
+      "gold": false,
+      "text": "HOSTEL RULES AND REGULATIONS 2025-26",
+      "overlap": [
+       "hostel"
+      ]
+     },
+     {
+      "score": 1.5864,
+      "gold": false,
+      "text": "Annual hostel fee वार्षिक छात्रावास शुल्क | ₹45,000",
+      "overlap": [
+       "hostel"
+      ]
+     },
+     {
+      "score": 1.0799,
+      "gold": false,
+      "text": "Meal भोजन: Breakfast नाश्ता; Time समय: 730 AM - 9:00 AM",
+      "overlap": [
+       "time"
+      ]
+     },
+     {
+      "score": 1.0457,
+      "gold": false,
+      "text": "छात्रावास नियम एवं विनियम\nResidents must return to the hostel by 10ः00",
+      "overlap": [
+       "hostel"
+      ]
+     }
+    ],
+    "bm25_gold_rank": 1,
+    "gold_token_overlap": [
+     "वापस"
+    ],
+    "dense_top5": [
+     {
+      "score": 0.8795,
+      "gold": false,
+      "text": "छात्रावास नियम एवं विनियम\nResidents must return to the hostel by 10ः00"
+     },
+     {
+      "score": 0.8391,
+      "gold": true,
+      "text": "छात्रावासियों को रात 10ः00 बजे तक वापस आना अनिवार्य है। देर से प्रवेश "
+     },
+     {
+      "score": 0.8162,
+      "gold": false,
+      "text": "आगंतुकों को केवल शाम 4,00 से 6:00 बजे के बीच अतिथि कक्ष में मिलने की अ"
+     },
+     {
+      "score": 0.8076,
+      "gold": false,
+      "text": "Annual hostel fee वार्षिक छात्रावास शुल्क | ₹45,000"
+     },
+     {
+      "score": 0.8074,
+      "gold": false,
+      "text": "HOSTEL RULES AND REGULATIONS 2025-26"
+     }
+    ],
+    "dense_gold_rank": 2,
+    "fused_top5": [
+     {
+      "score": 0.0163,
+      "gold": true,
+      "text": "छात्रावासियों को रात 10ः00 बजे तक वापस आना अनिवार्य है। देर से प्रवेश "
+     },
+     {
+      "score": 0.0159,
+      "gold": false,
+      "text": "छात्रावास नियम एवं विनियम\nResidents must return to the hostel by 10ः00"
+     },
+     {
+      "score": 0.0158,
+      "gold": false,
+      "text": "HOSTEL RULES AND REGULATIONS 2025-26"
+     },
+     {
+      "score": 0.0157,
+      "gold": false,
+      "text": "Annual hostel fee वार्षिक छात्रावास शुल्क | ₹45,000"
+     },
+     {
+      "score": 0.0153,
+      "gold": false,
+      "text": "Meal भोजन: Breakfast नाश्ता; Time समय: 730 AM - 9:00 AM"
+     }
+    ],
+    "fused_gold_rank": 1,
+    "rerank_gold_rank": 1,
+    "rerank_gold_score": 1.849,
+    "rerank_top_score": 1.848,
+    "threshold": -3.5,
+    "clears_threshold": true,
+    "top_is_gold": true,
+    "final": "correct",
+    "answer": "छात्रावासियों को रात 10ः00 बजे तक वापस आना अनिवार्य है। [1][2]"
+   }
+  },
+  {
+   "set": "eval: currently refused",
+   "doc": "eval_hostel_rules",
+   "question": "mess mein dinner kab milta hai?",
+   "note": "Dinner is served from 8:00 PM to 9:30 PM.",
+   "id": "q033",
+   "raw": {
+    "query": "mess mein dinner kab milta hai?",
+    "normalized": "mess में dinner कब मिलता है?",
+    "query_language": "hinglish",
+    "lid": {
+     "is_romanized_hindi": true,
+     "p_english": 0.0,
+     "lexicon_hits": 3,
+     "hindi_evidence": 4,
+     "reason": "IndicLID: romanized Indic"
+    },
+    "query_tokens": [
+     "dinner",
+     "mess",
+     "मिलता"
+    ],
+    "bm25_matches": 3,
+    "bm25_top5": [
+     {
+      "score": 2.5363,
+      "gold": false,
+      "text": "Mess Timings मेस समय",
+      "overlap": [
+       "mess"
+      ]
+     },
+     {
+      "score": 2.081,
+      "gold": true,
+      "text": "Meal भोजन: Dinner रात का खाना; Time समय: 8:00 PM 9:30 PM",
+      "overlap": [
+       "dinner"
+      ]
+     },
+     {
+      "score": 1.8232,
+      "gold": false,
+      "text": "Mess charges per month मेस शुल्क प्रति माह | ₹3,200",
+      "overlap": [
+       "mess"
+      ]
+     }
+    ],
+    "bm25_gold_rank": 2,
+    "gold_token_overlap": [
+     "dinner"
+    ],
+    "dense_top5": [
+     {
+      "score": 0.8407,
+      "gold": false,
+      "text": "Mess Timings मेस समय"
+     },
+     {
+      "score": 0.8344,
+      "gold": true,
+      "text": "Meal भोजन: Dinner रात का खाना; Time समय: 8:00 PM 9:30 PM"
+     },
+     {
+      "score": 0.8251,
+      "gold": false,
+      "text": "Meal भोजन: Lunch दोपहर का भोजन; Time समय: 12:30 PM 2:00 PM"
+     },
+     {
+      "score": 0.8215,
+      "gold": false,
+      "text": "Meal भोजन: Snacks अल्पाहार; Time समय: 5:00 PM 5:30 PM"
+     },
+     {
+      "score": 0.8195,
+      "gold": false,
+      "text": "Meal भोजन: Breakfast नाश्ता; Time समय: 730 AM - 9:00 AM"
+     }
+    ],
+    "dense_gold_rank": 2,
+    "fused_top5": [
+     {
+      "score": 0.0164,
+      "gold": false,
+      "text": "Mess Timings मेस समय"
+     },
+     {
+      "score": 0.0161,
+      "gold": true,
+      "text": "Meal भोजन: Dinner रात का खाना; Time समय: 8:00 PM 9:30 PM"
+     },
+     {
+      "score": 0.0153,
+      "gold": false,
+      "text": "Mess charges per month मेस शुल्क प्रति माह | ₹3,200"
+     },
+     {
+      "score": 0.0079,
+      "gold": false,
+      "text": "Meal भोजन: Lunch दोपहर का भोजन; Time समय: 12:30 PM 2:00 PM"
+     },
+     {
+      "score": 0.0078,
+      "gold": false,
+      "text": "Meal भोजन: Snacks अल्पाहार; Time समय: 5:00 PM 5:30 PM"
+     }
+    ],
+    "fused_gold_rank": 2,
+    "rerank_gold_rank": 1,
+    "rerank_gold_score": -6.633,
+    "rerank_top_score": -6.637,
+    "threshold": -3.5,
+    "clears_threshold": false,
+    "top_is_gold": true,
+    "final": "refused (threshold)",
+    "answer": null
+   }
+  },
+  {
+   "set": "eval: currently refused",
+   "doc": "eval_library",
+   "question": "UG students kitni books issue kara sakte hain?",
+   "note": "Undergraduates can borrow 4 books.",
+   "id": "q039",
+   "raw": {
+    "query": "UG students kitni books issue kara sakte hain?",
+    "normalized": "UG students कितनी books issue kara सकते हैं?",
+    "query_language": "hinglish",
+    "lid": {
+     "is_romanized_hindi": true,
+     "p_english": 0.0,
+     "lexicon_hits": 2,
+     "hindi_evidence": 4,
+     "reason": "IndicLID: romanized Indic"
+    },
+    "query_tokens": [
+     "book",
+     "issue",
+     "kara",
+     "student",
+     "ug",
+     "सकते"
+    ],
+    "bm25_matches": 3,
+    "bm25_top5": [
+     {
+      "score": 0.9728,
+      "gold": false,
+      "text": "A lost book must be replaced or its current price paid along with a pr",
+      "overlap": [
+       "book"
+      ]
+     },
+     {
+      "score": 0.9728,
+      "gold": false,
+      "text": "Books may be renewed twice online if no other member has reserved them",
+      "overlap": [
+       "book"
+      ]
+     },
+     {
+      "score": 0.7655,
+      "gold": false,
+      "text": "केंद्रीय पुस्तकालय सदस्यता एवं पुस्तक निर्गमन नियम\nMember सदस्य Books ",
+      "overlap": [
+       "book"
+      ]
+     }
+    ],
+    "bm25_gold_rank": null,
+    "gold_token_overlap": [],
+    "dense_top5": [
+     {
+      "score": 0.8014,
+      "gold": true,
+      "text": "Undergraduate स्नातक | 14 days | ₹2"
+     },
+     {
+      "score": 0.7955,
+      "gold": false,
+      "text": "Faculty / शिक्षक | 10 | 60 days | No fine"
+     },
+     {
+      "score": 0.7866,
+      "gold": false,
+      "text": "पुस्तकालय समयः सोमवार से शनिवार, प्रातः 9:00 बजे से सायं 7:00 बजे तक। "
+     },
+     {
+      "score": 0.7841,
+      "gold": false,
+      "text": "केंद्रीय पुस्तकालय सदस्यता एवं पुस्तक निर्गमन नियम\nMember सदस्य Books "
+     },
+     {
+      "score": 0.7827,
+      "gold": false,
+      "text": "Postgraduate स्नातकोत्तर | 6 | 21 days | ₹2"
+     }
+    ],
+    "dense_gold_rank": 1,
+    "fused_top5": [
+     {
+      "score": 0.0157,
+      "gold": false,
+      "text": "केंद्रीय पुस्तकालय सदस्यता एवं पुस्तक निर्गमन नियम\nMember सदस्य Books "
+     },
+     {
+      "score": 0.0154,
+      "gold": false,
+      "text": "A lost book must be replaced or its current price paid along with a pr"
+     },
+     {
+      "score": 0.0151,
+      "gold": false,
+      "text": "Books may be renewed twice online if no other member has reserved them"
+     },
+     {
+      "score": 0.0082,
+      "gold": true,
+      "text": "Undergraduate स्नातक | 14 days | ₹2"
+     },
+     {
+      "score": 0.0081,
+      "gold": false,
+      "text": "Faculty / शिक्षक | 10 | 60 days | No fine"
+     }
+    ],
+    "fused_gold_rank": 4,
+    "rerank_gold_rank": 2,
+    "rerank_gold_score": -9.859,
+    "rerank_top_score": -9.781,
+    "threshold": -3.5,
+    "clears_threshold": false,
+    "top_is_gold": false,
+    "final": "refused (threshold)",
+    "answer": null
+   }
+  },
+  {
+   "set": "eval: currently refused",
+   "doc": "eval_library",
+   "question": "UG ke liye late return par roz ka fine kitna hai?",
+   "note": "The fine is ₹2 per day for undergraduates.",
+   "id": "q045",
+   "raw": {
+    "query": "UG ke liye late return par roz ka fine kitna hai?",
+    "normalized": "UG के लिए late return par रोज का fine कितना है?",
+    "query_language": "hinglish",
+    "lid": {
+     "is_romanized_hindi": true,
+     "p_english": 0.037,
+     "lexicon_hits": 5,
+     "hindi_evidence": 7,
+     "reason": "IndicLID: romanized Indic"
+    },
+    "query_tokens": [
+     "fine",
+     "late",
+     "par",
+     "return",
+     "ug",
+     "रोज"
+    ],
+    "bm25_matches": 2,
+    "bm25_top5": [
+     {
+      "score": 1.7333,
+      "gold": false,
+      "text": "Faculty / शिक्षक | 10 | 60 days | No fine",
+      "overlap": [
+       "fine"
+      ]
+     },
+     {
+      "score": 1.1002,
+      "gold": false,
+      "text": "केंद्रीय पुस्तकालय सदस्यता एवं पुस्तक निर्गमन नियम\nMember सदस्य Books ",
+      "overlap": [
+       "fine"
+      ]
+     }
+    ],
+    "bm25_gold_rank": null,
+    "gold_token_overlap": [],
+    "dense_top5": [
+     {
+      "score": 0.8206,
+      "gold": false,
+      "text": "Faculty / शिक्षक | 10 | 60 days | No fine"
+     },
+     {
+      "score": 0.8174,
+      "gold": true,
+      "text": "Undergraduate स्नातक | 14 days | ₹2"
+     },
+     {
+      "score": 0.8155,
+      "gold": false,
+      "text": "Postgraduate स्नातकोत्तर | 6 | 21 days | ₹2"
+     },
+     {
+      "score": 0.8109,
+      "gold": false,
+      "text": "Research scholar शोधार्थी | 8 | 30 days | ₹2"
+     },
+     {
+      "score": 0.8035,
+      "gold": false,
+      "text": "केंद्रीय पुस्तकालय सदस्यता एवं पुस्तक निर्गमन नियम\nMember सदस्य Books "
+     }
+    ],
+    "dense_gold_rank": 2,
+    "fused_top5": [
+     {
+      "score": 0.0164,
+      "gold": false,
+      "text": "Faculty / शिक्षक | 10 | 60 days | No fine"
+     },
+     {
+      "score": 0.0158,
+      "gold": false,
+      "text": "केंद्रीय पुस्तकालय सदस्यता एवं पुस्तक निर्गमन नियम\nMember सदस्य Books "
+     },
+     {
+      "score": 0.0081,
+      "gold": true,
+      "text": "Undergraduate स्नातक | 14 days | ₹2"
+     },
+     {
+      "score": 0.0079,
+      "gold": false,
+      "text": "Postgraduate स्नातकोत्तर | 6 | 21 days | ₹2"
+     },
+     {
+      "score": 0.0078,
+      "gold": false,
+      "text": "Research scholar शोधार्थी | 8 | 30 days | ₹2"
+     }
+    ],
+    "fused_gold_rank": 3,
+    "rerank_gold_rank": 3,
+    "rerank_gold_score": -8.789,
+    "rerank_top_score": -6.227,
+    "threshold": -3.5,
+    "clears_threshold": false,
+    "top_is_gold": false,
+    "final": "refused (threshold)",
+    "answer": null
+   }
+  },
+  {
+   "set": "eval: currently refused",
+   "doc": "eval_academic_calendar",
+   "question": "Diwali ki chhutti kab hai?",
+   "note": "The Diwali break is 20 to 26 October 2025.",
+   "id": "q066",
+   "raw": {
+    "query": "Diwali ki chhutti kab hai?",
+    "normalized": "दिवाली की छुट्टी कब है?",
+    "query_language": "hinglish",
+    "lid": {
+     "is_romanized_hindi": true,
+     "p_english": 0.186,
+     "lexicon_hits": 3,
+     "hindi_evidence": 5,
+     "reason": "IndicLID: romanized Indic"
+    },
+    "query_tokens": [
+     "छुट्टी",
+     "दिवाली"
+    ],
+    "bm25_matches": 1,
+    "bm25_top5": [
+     {
+      "score": 1.943,
+      "gold": true,
+      "text": "Event कार्यक्रम: Diwali break दिवाली अवकाश; Date तिथि: 20 Oct 26 Oct 2",
+      "overlap": [
+       "दिवाली"
+      ]
+     }
+    ],
+    "bm25_gold_rank": 1,
+    "gold_token_overlap": [
+     "दिवाली"
+    ],
+    "dense_top5": [
+     {
+      "score": 0.8184,
+      "gold": true,
+      "text": "Event कार्यक्रम: Diwali break दिवाली अवकाश; Date तिथि: 20 Oct 26 Oct 2"
+     },
+     {
+      "score": 0.7621,
+      "gold": false,
+      "text": "Event कार्यक्रम: Winter break शीतकालीन अवकाश; Date तिथि: 25 Dec 2025 1"
+     },
+     {
+      "score": 0.7526,
+      "gold": false,
+      "text": "Event कार्यक्रम: Holi होली; Date तिथि: 3 Mar 2026"
+     },
+     {
+      "score": 0.7508,
+      "gold": false,
+      "text": "शैक्षणिक कैलेंडर एवं अवकाश सूची 2025-26"
+     },
+     {
+      "score": 0.7447,
+      "gold": false,
+      "text": "Event कार्यक्रम: Republic Day गणतंत्र दिवस; Date तिथि: 26 Jan 2026"
+     }
+    ],
+    "dense_gold_rank": 1,
+    "fused_top5": [
+     {
+      "score": 0.0164,
+      "gold": true,
+      "text": "Event कार्यक्रम: Diwali break दिवाली अवकाश; Date तिथि: 20 Oct 26 Oct 2"
+     },
+     {
+      "score": 0.0081,
+      "gold": false,
+      "text": "Event कार्यक्रम: Winter break शीतकालीन अवकाश; Date तिथि: 25 Dec 2025 1"
+     },
+     {
+      "score": 0.0079,
+      "gold": false,
+      "text": "Event कार्यक्रम: Holi होली; Date तिथि: 3 Mar 2026"
+     },
+     {
+      "score": 0.0078,
+      "gold": false,
+      "text": "शैक्षणिक कैलेंडर एवं अवकाश सूची 2025-26"
+     },
+     {
+      "score": 0.0077,
+      "gold": false,
+      "text": "Event कार्यक्रम: Republic Day गणतंत्र दिवस; Date तिथि: 26 Jan 2026"
+     }
+    ],
+    "fused_gold_rank": 1,
+    "rerank_gold_rank": 1,
+    "rerank_gold_score": 0.435,
+    "rerank_top_score": 0.438,
+    "threshold": -3.5,
+    "clears_threshold": true,
+    "top_is_gold": true,
+    "final": "correct",
+    "answer": "Diwali की छुट्टी 20 Oct से 26 Oct 2025 तक है। [1]"
+   }
+  },
+  {
+   "set": "eval: currently refused",
+   "doc": "eval_offer_letter",
+   "question": "candidate name kya hai?",
+   "note": "The candidate is Rohan Mehta.",
+   "id": "q081",
+   "raw": {
+    "query": "candidate name kya hai?",
+    "normalized": "candidate name क्या है?",
+    "query_language": "hinglish",
+    "lid": {
+     "is_romanized_hindi": true,
+     "p_english": 0.488,
+     "lexicon_hits": 2,
+     "hindi_evidence": 2,
+     "reason": "IndicLID: romanized Indic"
+    },
+    "query_tokens": [
+     "candidate",
+     "name"
+    ],
+    "bm25_matches": 0,
+    "bm25_top5": [],
+    "bm25_gold_rank": null,
+    "gold_token_overlap": [],
+    "dense_top5": [
+     {
+      "score": 0.7839,
+      "gold": false,
+      "text": "Subject: Offer of Employment for the position of Software Engineer"
+     },
+     {
+      "score": 0.7727,
+      "gold": false,
+      "text": "We are pleased to offer you the position of Software Engineer at Nexor"
+     },
+     {
+      "score": 0.767,
+      "gold": false,
+      "text": "Priya Nair Head Human Resources"
+     },
+     {
+      "score": 0.7644,
+      "gold": false,
+      "text": "Date: 15-06-2026"
+     },
+     {
+      "score": 0.7606,
+      "gold": false,
+      "text": "Please sign and return the duplicate copy of this letter by 22 June 20"
+     }
+    ],
+    "dense_gold_rank": 13,
+    "fused_top5": [
+     {
+      "score": 0.0082,
+      "gold": false,
+      "text": "Subject: Offer of Employment for the position of Software Engineer"
+     },
+     {
+      "score": 0.0081,
+      "gold": false,
+      "text": "We are pleased to offer you the position of Software Engineer at Nexor"
+     },
+     {
+      "score": 0.0079,
+      "gold": false,
+      "text": "Priya Nair Head Human Resources"
+     },
+     {
+      "score": 0.0078,
+      "gold": false,
+      "text": "Date: 15-06-2026"
+     },
+     {
+      "score": 0.0077,
+      "gold": false,
+      "text": "Please sign and return the duplicate copy of this letter by 22 June 20"
+     }
+    ],
+    "fused_gold_rank": null,
+    "rerank_gold_rank": null,
+    "rerank_gold_score": -10.914,
+    "rerank_top_score": -7.945,
+    "threshold": -3.5,
+    "clears_threshold": false,
+    "top_is_gold": false,
+    "final": "refused (threshold)",
+    "answer": null
+   }
+  },
+  {
+   "set": "eval: currently refused",
+   "doc": "eval_offer_letter",
+   "question": "signed copy kab tak wapas bhejni hai?",
+   "note": "The signed copy is due by 22 June 2026.",
+   "id": "q093",
+   "raw": {
+    "query": "signed copy kab tak wapas bhejni hai?",
+    "normalized": "signed copy कब तक वापस bhejni है?",
+    "query_language": "hinglish",
+    "lid": {
+     "is_romanized_hindi": true,
+     "p_english": 0.241,
+     "lexicon_hits": 3,
+     "hindi_evidence": 4,
+     "reason": "IndicLID: romanized Indic"
+    },
+    "query_tokens": [
+     "bhejni",
+     "copy",
+     "signed",
+     "वापस"
+    ],
+    "bm25_matches": 1,
+    "bm25_top5": [
+     {
+      "score": 2.1342,
+      "gold": true,
+      "text": "Please sign and return the duplicate copy of this letter by 22 June 20",
+      "overlap": [
+       "copy"
+      ]
+     }
+    ],
+    "bm25_gold_rank": 1,
+    "gold_token_overlap": [
+     "copy"
+    ],
+    "dense_top5": [
+     {
+      "score": 0.8155,
+      "gold": true,
+      "text": "Please sign and return the duplicate copy of this letter by 22 June 20"
+     },
+     {
+      "score": 0.7858,
+      "gold": false,
+      "text": "You will be on probation for a period of six months from the date of j"
+     },
+     {
+      "score": 0.7814,
+      "gold": false,
+      "text": "Subject: Offer of Employment for the position of Software Engineer"
+     },
+     {
+      "score": 0.7809,
+      "gold": false,
+      "text": "Date: 15-06-2026"
+     },
+     {
+      "score": 0.7806,
+      "gold": false,
+      "text": "For Nexora Technologies Private Limited"
+     }
+    ],
+    "dense_gold_rank": 1,
+    "fused_top5": [
+     {
+      "score": 0.0164,
+      "gold": true,
+      "text": "Please sign and return the duplicate copy of this letter by 22 June 20"
+     },
+     {
+      "score": 0.0081,
+      "gold": false,
+      "text": "You will be on probation for a period of six months from the date of j"
+     },
+     {
+      "score": 0.0079,
+      "gold": false,
+      "text": "Subject: Offer of Employment for the position of Software Engineer"
+     },
+     {
+      "score": 0.0078,
+      "gold": false,
+      "text": "Date: 15-06-2026"
+     },
+     {
+      "score": 0.0077,
+      "gold": false,
+      "text": "For Nexora Technologies Private Limited"
+     }
+    ],
+    "fused_gold_rank": 1,
+    "rerank_gold_rank": 1,
+    "rerank_gold_score": -4.16,
+    "rerank_top_score": -4.156,
+    "threshold": -3.5,
+    "clears_threshold": false,
+    "top_is_gold": true,
+    "final": "refused (threshold)",
+    "answer": null
+   }
+  },
+  {
+   "set": "eval: currently refused",
+   "doc": "eval_offer_letter",
+   "question": "candidate kisko report karega?",
+   "note": "The candidate reports to Ms. Anjali Kulkarni.",
+   "id": "q096",
+   "raw": {
+    "query": "candidate kisko report karega?",
+    "normalized": "candidate किसको report करेगा?",
+    "query_language": "hinglish",
+    "lid": {
+     "is_romanized_hindi": true,
+     "p_english": 0.0,
+     "lexicon_hits": 0,
+     "hindi_evidence": 2,
+     "reason": "IndicLID: romanized Indic"
+    },
+    "query_tokens": [
+     "candidate",
+     "report",
+     "करेगा",
+     "किसको"
+    ],
+    "bm25_matches": 2,
+    "bm25_top5": [
+     {
+      "score": 1.343,
+      "gold": false,
+      "text": "Your date of joining will be 30 June 2026. You are requested to report",
+      "overlap": [
+       "report"
+      ]
+     },
+     {
+      "score": 1.2527,
+      "gold": true,
+      "text": "We are pleased to offer you the position of Software Engineer at Nexor",
+      "overlap": [
+       "report"
+      ]
+     }
+    ],
+    "bm25_gold_rank": 2,
+    "gold_token_overlap": [
+     "report"
+    ],
+    "dense_top5": [
+     {
+      "score": 0.8204,
+      "gold": false,
+      "text": "Subject: Offer of Employment for the position of Software Engineer"
+     },
+     {
+      "score": 0.8142,
+      "gold": false,
+      "text": "Your date of joining will be 30 June 2026. You are requested to report"
+     },
+     {
+      "score": 0.8106,
+      "gold": true,
+      "text": "We are pleased to offer you the position of Software Engineer at Nexor"
+     },
+     {
+      "score": 0.804,
+      "gold": false,
+      "text": "Priya Nair Head Human Resources"
+     },
+     {
+      "score": 0.7995,
+      "gold": false,
+      "text": "Please sign and return the duplicate copy of this letter by 22 June 20"
+     }
+    ],
+    "dense_gold_rank": 3,
+    "fused_top5": [
+     {
+      "score": 0.0163,
+      "gold": false,
+      "text": "Your date of joining will be 30 June 2026. You are requested to report"
+     },
+     {
+      "score": 0.016,
+      "gold": true,
+      "text": "We are pleased to offer you the position of Software Engineer at Nexor"
+     },
+     {
+      "score": 0.0082,
+      "gold": false,
+      "text": "Subject: Offer of Employment for the position of Software Engineer"
+     },
+     {
+      "score": 0.0078,
+      "gold": false,
+      "text": "Priya Nair Head Human Resources"
+     },
+     {
+      "score": 0.0077,
+      "gold": false,
+      "text": "Please sign and return the duplicate copy of this letter by 22 June 20"
+     }
+    ],
+    "fused_gold_rank": 2,
+    "rerank_gold_rank": 1,
+    "rerank_gold_score": -3.566,
+    "rerank_top_score": -3.562,
+    "threshold": -3.5,
+    "clears_threshold": false,
+    "top_is_gold": true,
+    "final": "refused (threshold)",
+    "answer": null
+   }
+  },
+  {
+   "set": "eval: control (already correct)",
+   "doc": "eval_fee_notice",
+   "question": "exam fee kitni hai?",
+   "note": "The exam fee is ₹1200.",
+   "id": "q003",
+   "raw": {
+    "query": "exam fee kitni hai?",
+    "normalized": "exam fee कितनी है?",
+    "query_language": "hinglish",
+    "lid": {
+     "is_romanized_hindi": true,
+     "p_english": 0.0,
+     "lexicon_hits": 2,
+     "hindi_evidence": 2,
+     "reason": "IndicLID: romanized Indic"
+    },
+    "query_tokens": [
+     "exam",
+     "fee"
+    ],
+    "bm25_matches": 1,
+    "bm25_top5": [
+     {
+      "score": 1.9666,
+      "gold": true,
+      "text": "Fee Type शुल्क: Exam Fee परीक्षा शुल्क; Amount राशि: ₹1200; Last Date ",
+      "overlap": [
+       "exam",
+       "fee"
+      ]
+     }
+    ],
+    "bm25_gold_rank": 1,
+    "gold_token_overlap": [
+     "exam",
+     "fee"
+    ],
+    "dense_top5": [
+     {
+      "score": 0.8953,
+      "gold": true,
+      "text": "Fee Type शुल्क: Exam Fee परीक्षा शुल्क; Amount राशि: ₹1200; Last Date "
+     },
+     {
+      "score": 0.8567,
+      "gold": false,
+      "text": "Fee Type शुल्क: Marksheet Fee अंकपत्र शुल्क; Amount राशि: ₹300; Last D"
+     },
+     {
+      "score": 0.8565,
+      "gold": false,
+      "text": "Fee Type शुल्क: Re-evaluation Fee पुनर्मूल्यांकन शुल्क; Amount राशि: ₹"
+     },
+     {
+      "score": 0.8486,
+      "gold": false,
+      "text": "Fee Type शुल्क: Provisional Certificate अनंतिम प्रमाणपत्र; Amount राशि"
+     },
+     {
+      "score": 0.8403,
+      "gold": false,
+      "text": "Fee Type शुल्क: Migration Certificate प्रवासन प्रमाणपत्र; Amount राशि:"
+     }
+    ],
+    "dense_gold_rank": 1,
+    "fused_top5": [
+     {
+      "score": 0.0164,
+      "gold": true,
+      "text": "Fee Type शुल्क: Exam Fee परीक्षा शुल्क; Amount राशि: ₹1200; Last Date "
+     },
+     {
+      "score": 0.0081,
+      "gold": false,
+      "text": "Fee Type शुल्क: Marksheet Fee अंकपत्र शुल्क; Amount राशि: ₹300; Last D"
+     },
+     {
+      "score": 0.0079,
+      "gold": false,
+      "text": "Fee Type शुल्क: Re-evaluation Fee पुनर्मूल्यांकन शुल्क; Amount राशि: ₹"
+     },
+     {
+      "score": 0.0078,
+      "gold": false,
+      "text": "Fee Type शुल्क: Provisional Certificate अनंतिम प्रमाणपत्र; Amount राशि"
+     },
+     {
+      "score": 0.0077,
+      "gold": false,
+      "text": "Fee Type शुल्क: Migration Certificate प्रवासन प्रमाणपत्र; Amount राशि:"
+     }
+    ],
+    "fused_gold_rank": 1,
+    "rerank_gold_rank": 1,
+    "rerank_gold_score": -0.369,
+    "rerank_top_score": -0.364,
+    "threshold": -3.5,
+    "clears_threshold": true,
+    "top_is_gold": true,
+    "final": "correct",
+    "answer": "परीक्षा शुल्क ₹1200 है। [1]"
+   }
+  },
+  {
+   "set": "eval: control (already correct)",
+   "doc": "eval_bus_service",
+   "question": "Hadapsar ki bus kitne baje jaati hai?",
+   "note": "The Hadapsar bus leaves at 7:15 AM.",
+   "id": "q060",
+   "raw": {
+    "query": "Hadapsar ki bus kitne baje jaati hai?",
+    "normalized": "Hadapsar की bus कितने बजे जाती है?",
+    "query_language": "hinglish",
+    "lid": {
+     "is_romanized_hindi": true,
+     "p_english": 0.0,
+     "lexicon_hits": 3,
+     "hindi_evidence": 5,
+     "reason": "IndicLID: romanized Indic"
+    },
+    "query_tokens": [
+     "bus",
+     "hadapsar",
+     "जाती",
+     "बजे"
+    ],
+    "bm25_matches": 4,
+    "bm25_top5": [
+     {
+      "score": 2.4269,
+      "gold": false,
+      "text": "वापसी की बसें परिसर से शाम 430 और 6:00 बजे छूटती हैं।",
+      "overlap": [
+       "बजे"
+      ]
+     },
+     {
+      "score": 2.0192,
+      "gold": false,
+      "text": "COLLEGE BUS SERVICE 2025-26",
+      "overlap": [
+       "bus"
+      ]
+     },
+     {
+      "score": 1.7549,
+      "gold": true,
+      "text": "Route / मार्ग Pickup point स्थान | Departure प्रस्थान | Monthly fee मा",
+      "overlap": [
+       "hadapsar"
+      ]
+     },
+     {
+      "score": 1.5337,
+      "gold": false,
+      "text": "The bus pass must be renewed on or before the Sth of every month. A du",
+      "overlap": [
+       "bus"
+      ]
+     }
+    ],
+    "bm25_gold_rank": 3,
+    "gold_token_overlap": [
+     "hadapsar"
+    ],
+    "dense_top5": [
+     {
+      "score": 0.8534,
+      "gold": true,
+      "text": "Route / मार्ग Pickup point स्थान | Departure प्रस्थान | Monthly fee मा"
+     },
+     {
+      "score": 0.8189,
+      "gold": false,
+      "text": "वापसी की बसें परिसर से शाम 430 और 6:00 बजे छूटती हैं।"
+     },
+     {
+      "score": 0.8107,
+      "gold": false,
+      "text": "बस पास का नवीनीकरण प्रत्येक माह की 5 तारीख तक कराना अनिवार्य है। डुप्ल"
+     },
+     {
+      "score": 0.7998,
+      "gold": false,
+      "text": "Route / मार्ग Pickup point स्थान | Departure प्रस्थान | Monthly fee मा"
+     },
+     {
+      "score": 0.7976,
+      "gold": false,
+      "text": "The bus pass must be renewed on or before the Sth of every month. A du"
+     }
+    ],
+    "dense_gold_rank": 1,
+    "fused_top5": [
+     {
+      "score": 0.0163,
+      "gold": false,
+      "text": "वापसी की बसें परिसर से शाम 430 और 6:00 बजे छूटती हैं।"
+     },
+     {
+      "score": 0.0161,
+      "gold": true,
+      "text": "Route / मार्ग Pickup point स्थान | Departure प्रस्थान | Monthly fee मा"
+     },
+     {
+      "score": 0.0155,
+      "gold": false,
+      "text": "The bus pass must be renewed on or before the Sth of every month. A du"
+     },
+     {
+      "score": 0.015,
+      "gold": false,
+      "text": "COLLEGE BUS SERVICE 2025-26"
+     },
+     {
+      "score": 0.0079,
+      "gold": false,
+      "text": "बस पास का नवीनीकरण प्रत्येक माह की 5 तारीख तक कराना अनिवार्य है। डुप्ल"
+     }
+    ],
+    "fused_gold_rank": 2,
+    "rerank_gold_rank": 1,
+    "rerank_gold_score": 0.548,
+    "rerank_top_score": 0.551,
+    "threshold": -3.5,
+    "clears_threshold": true,
+    "top_is_gold": true,
+    "final": "correct",
+    "answer": "हडपसर की बस 7:15 AM को प्रस्थान करती है। [1]"
+   }
+  },
+  {
+   "set": "eval: control (already correct)",
+   "doc": "eval_offer_letter",
+   "question": "joining date kab hai?",
+   "note": "The date of joining is 30 June 2026.",
+   "id": "q075",
+   "raw": {
+    "query": "joining date kab hai?",
+    "normalized": "joining date कब है?",
+    "query_language": "hinglish",
+    "lid": {
+     "is_romanized_hindi": true,
+     "p_english": 0.213,
+     "lexicon_hits": 2,
+     "hindi_evidence": 2,
+     "reason": "IndicLID: romanized Indic"
+    },
+    "query_tokens": [
+     "date",
+     "joining"
+    ],
+    "bm25_matches": 5,
+    "bm25_top5": [
+     {
+      "score": 2.9877,
+      "gold": true,
+      "text": "Your date of joining will be 30 June 2026. You are requested to report",
+      "overlap": [
+       "date",
+       "joining"
+      ]
+     },
+     {
+      "score": 2.0292,
+      "gold": false,
+      "text": "You will be on probation for a period of six months from the date of j",
+      "overlap": [
+       "date",
+       "joining"
+      ]
+     },
+     {
+      "score": 1.9519,
+      "gold": false,
+      "text": "Date: 15-06-2026",
+      "overlap": [
+       "date"
+      ]
+     },
+     {
+      "score": 1.899,
+      "gold": false,
+      "text": "You will be required to sign the Companys confidentiality and intellec",
+      "overlap": [
+       "date",
+       "joining"
+      ]
+     },
+     {
+      "score": 0.981,
+      "gold": false,
+      "text": "Annexure A Documents to be submitted on joining\nOriginal and self-atte",
+      "overlap": [
+       "joining"
+      ]
+     }
+    ],
+    "bm25_gold_rank": 1,
+    "gold_token_overlap": [
+     "date",
+     "joining"
+    ],
+    "dense_top5": [
+     {
+      "score": 0.8847,
+      "gold": true,
+      "text": "Your date of joining will be 30 June 2026. You are requested to report"
+     },
+     {
+      "score": 0.8449,
+      "gold": false,
+      "text": "You will be on probation for a period of six months from the date of j"
+     },
+     {
+      "score": 0.8445,
+      "gold": false,
+      "text": "You will be required to sign the Companys confidentiality and intellec"
+     },
+     {
+      "score": 0.8133,
+      "gold": false,
+      "text": "Please sign and return the duplicate copy of this letter by 22 June 20"
+     },
+     {
+      "score": 0.8112,
+      "gold": false,
+      "text": "Date: 15-06-2026"
+     }
+    ],
+    "dense_gold_rank": 1,
+    "fused_top5": [
+     {
+      "score": 0.0164,
+      "gold": true,
+      "text": "Your date of joining will be 30 June 2026. You are requested to report"
+     },
+     {
+      "score": 0.0161,
+      "gold": false,
+      "text": "You will be on probation for a period of six months from the date of j"
+     },
+     {
+      "score": 0.0157,
+      "gold": false,
+      "text": "You will be required to sign the Companys confidentiality and intellec"
+     },
+     {
+      "score": 0.0156,
+      "gold": false,
+      "text": "Date: 15-06-2026"
+     },
+     {
+      "score": 0.0153,
+      "gold": false,
+      "text": "Annexure A Documents to be submitted on joining\nOriginal and self-atte"
+     }
+    ],
+    "fused_gold_rank": 1,
+    "rerank_gold_rank": 1,
+    "rerank_gold_score": 2.193,
+    "rerank_top_score": 2.193,
+    "threshold": -3.5,
+    "clears_threshold": true,
+    "top_is_gold": true,
+    "final": "correct",
+    "answer": "जॉइनिंग डेट 30 June 2026 है। [1]"
+   }
+  },
+  {
+   "set": "eval: control (already correct)",
+   "doc": "eval_parking_order",
+   "question": "two-wheeler parking ka time kya hai?",
+   "note": "Two-wheeler parking hours are 7:30 AM to 6:30 PM.",
+   "id": "q123",
+   "raw": {
+    "query": "two-wheeler parking ka time kya hai?",
+    "normalized": "two-wheeler parking का time क्या है?",
+    "query_language": "hinglish",
+    "lid": {
+     "is_romanized_hindi": true,
+     "p_english": 0.937,
+     "lexicon_hits": 3,
+     "hindi_evidence": 3,
+     "reason": "curated list"
+    },
+    "query_tokens": [
+     "parking",
+     "time",
+     "two",
+     "wheeler"
+    ],
+    "bm25_matches": 0,
+    "bm25_top5": [],
+    "bm25_gold_rank": null,
+    "gold_token_overlap": [],
+    "dense_top5": [
+     {
+      "score": 0.8941,
+      "gold": true,
+      "text": "दोपहिया वाहनों के लिए पार्किंग का समय प्रातः 730 बजे से सायं 6:30 बजे "
+     },
+     {
+      "score": 0.8225,
+      "gold": false,
+      "text": "परिसर में वाहन पार्किंग एवं सुरक्षा नियम\nदिनांकः 12-07-2026"
+     },
+     {
+      "score": 0.8201,
+      "gold": false,
+      "text": "नियमों का उल्लंघन करने पर पहली बार ₹200 का जुर्माना लगाया जाएगा और दूस"
+     },
+     {
+      "score": 0.8042,
+      "gold": false,
+      "text": "महाविद्यालय परिसर में वाहन पार्किंग की सुविधा केवल पंजीकृत विद्यार्थिय"
+     },
+     {
+      "score": 0.7918,
+      "gold": false,
+      "text": "पंजीकृत वाहनों को एक स्टिकर जारी किया जाएगा जिसे वाहन के आगे के शीशे प"
+     }
+    ],
+    "dense_gold_rank": 1,
+    "fused_top5": [
+     {
+      "score": 0.0082,
+      "gold": true,
+      "text": "दोपहिया वाहनों के लिए पार्किंग का समय प्रातः 730 बजे से सायं 6:30 बजे "
+     },
+     {
+      "score": 0.0081,
+      "gold": false,
+      "text": "परिसर में वाहन पार्किंग एवं सुरक्षा नियम\nदिनांकः 12-07-2026"
+     },
+     {
+      "score": 0.0079,
+      "gold": false,
+      "text": "नियमों का उल्लंघन करने पर पहली बार ₹200 का जुर्माना लगाया जाएगा और दूस"
+     },
+     {
+      "score": 0.0078,
+      "gold": false,
+      "text": "महाविद्यालय परिसर में वाहन पार्किंग की सुविधा केवल पंजीकृत विद्यार्थिय"
+     },
+     {
+      "score": 0.0077,
+      "gold": false,
+      "text": "पंजीकृत वाहनों को एक स्टिकर जारी किया जाएगा जिसे वाहन के आगे के शीशे प"
+     }
+    ],
+    "fused_gold_rank": 1,
+    "rerank_gold_rank": 1,
+    "rerank_gold_score": 4.164,
+    "rerank_top_score": 4.164,
+    "threshold": -3.5,
+    "clears_threshold": true,
+    "top_is_gold": true,
+    "final": "correct",
+    "answer": "दो पहिया वाहनों के लिए पार्किंग का समय प्रातः 7:30 बजे से सायं 6:30 बजे तक निर्धारित है।【1】"
+   }
+  }
+ ]
+}

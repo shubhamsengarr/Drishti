@@ -46,6 +46,18 @@ def get_reranker(name: str | None = None):
     return _models[name]
 
 
+def passage_text(chunk: dict) -> str:
+    """What the cross-encoder reads for one passage. With RERANK_DOC_CONTEXT the document's first line comes first, so a question
+    that never names its topic ("mujhe kbse jana h" about an internship notice) can still be matched (Phase 14)."""
+    if get_settings().rerank_doc_context and chunk.get("doc_id"):
+        from .index import document_context
+
+        ctx = document_context(chunk["doc_id"])
+        if ctx and not chunk["text"].startswith(ctx):
+            return ctx + chr(10) + chunk["text"]
+    return chunk["text"]
+
+
 def rerank(query: str, hits: list[dict], top_k: int | None = None,
            model: str | None = None) -> list[dict]:
     """Score (query, chunk text) pairs and return hits reordered best-first, top_k of them.
@@ -57,7 +69,7 @@ def rerank(query: str, hits: list[dict], top_k: int | None = None,
     if not hits:
         return []
     name = model or get_settings().rerank_model
-    scores = get_reranker(name).predict([(query, h["chunk"]["text"]) for h in hits],
+    scores = get_reranker(name).predict([(query, passage_text(h["chunk"])) for h in hits],
                                         batch_size=16, show_progress_bar=False)
     out = []
     for h, s in zip(hits, scores):

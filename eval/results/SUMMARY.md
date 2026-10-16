@@ -13,32 +13,32 @@ _Rendered by `python -m eval.summarize` from `eval/results/results.json`; do not
 
 | Mode | Recall@1 | Recall@3 | Recall@5 | MRR |
 |---|---:|---:|---:|---:|
-| BM25 only | 58.1% | 70.5% | 72.1% | 0.643 |
-| Dense only (e5) | 81.4% | 94.6% | 96.9% | 0.880 |
-| Hybrid (RRF) | 81.4% | 93.8% | 96.1% | 0.878 |
-| Hybrid + rerank | 89.9% | 97.7% | 98.4% | 0.934 |
+| BM25 only | 62.0% | 73.6% | 75.2% | 0.676 |
+| Dense only (e5) | 82.9% | 96.1% | 97.7% | 0.894 |
+| Hybrid (RRF) | 82.9% | 96.1% | 97.7% | 0.894 |
+| Hybrid + rerank | 91.5% | 97.7% | 98.4% | 0.946 |
 
 Recall@5 by question language:
 
 | Mode | English | Hindi | Hinglish |
 |---|---:|---:|---:|
-| BM25 only | 76.7% | 67.4% | 72.1% |
-| Dense only (e5) | 95.3% | 100.0% | 95.3% |
-| Hybrid (RRF) | 95.3% | 100.0% | 93.0% |
+| BM25 only | 76.7% | 67.4% | 81.4% |
+| Dense only (e5) | 95.3% | 100.0% | 97.7% |
+| Hybrid (RRF) | 95.3% | 100.0% | 97.7% |
 | Hybrid + rerank | 97.7% | 100.0% | 97.7% |
 
 ## By document family (each mode at its own calibrated refusal threshold)
 
 | Family | Mode | Recall@1 | Recall@5 | MRR | Answer accuracy | Answerable refused | Unanswerable answered | Hallucination (in-sample) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| notice | BM25 only | 68.1% | 86.1% | 0.764 | 68.1% | 13/72 | 7/24 | 0.0% |
-| notice | Dense only (e5) | 80.6% | 97.2% | 0.874 | 81.9% | 7/72 | 5/24 | 3.4% |
-| notice | Hybrid (RRF) | 83.3% | 95.8% | 0.880 | 75.0% | 12/72 | 10/24 | 0.0% |
-| notice | Hybrid + rerank | 88.9% | 98.6% | 0.931 | 84.7% | 9/72 | 0/24 | 1.6% |
-| prose | BM25 only | 45.6% | 54.4% | 0.489 | 45.6% | 29/57 | 0/18 | 0.0% |
-| prose | Dense only (e5) | 82.5% | 96.5% | 0.887 | 68.4% | 16/57 | 5/18 | 0.0% |
-| prose | Hybrid (RRF) | 78.9% | 96.5% | 0.874 | 47.4% | 29/57 | 8/18 | 0.0% |
-| prose | Hybrid + rerank | 91.2% | 98.2% | 0.939 | 89.5% | 5/57 | 0/18 | 0.0% |
+| notice | BM25 only | 72.2% | 88.9% | 0.796 | 73.6% | 10/72 | 7/24 | 1.9% |
+| notice | Dense only (e5) | 83.3% | 98.6% | 0.897 | 83.3% | 6/72 | 6/24 | 1.7% |
+| notice | Hybrid (RRF) | 86.1% | 98.6% | 0.909 | 77.8% | 9/72 | 9/24 | 0.0% |
+| notice | Hybrid + rerank | 90.3% | 98.6% | 0.941 | 90.3% | 5/72 | 0/24 | 1.5% |
+| prose | BM25 only | 49.1% | 57.9% | 0.525 | 47.4% | 28/57 | 0/18 | 0.0% |
+| prose | Dense only (e5) | 82.5% | 96.5% | 0.889 | 71.9% | 13/57 | 5/18 | 0.0% |
+| prose | Hybrid (RRF) | 78.9% | 96.5% | 0.874 | 50.9% | 26/57 | 8/18 | 3.2% |
+| prose | Hybrid + rerank | 93.0% | 98.2% | 0.953 | 93.0% | 3/57 | 0/18 | 0.0% |
 
 _Recall here is box-based. For the prose family it is a much stricter test than it used to be: see "Phase 7" below._
 
@@ -47,39 +47,39 @@ _Recall here is box-based. For the prose family it is a much stricter test than 
 
 | Mode | Threshold | Precision | Recall | F1 | Accuracy | F1 (leave-one-doc-out) | Acc. (leave-one-doc-out) |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| BM25 only | 1.93 | 0.45 | 0.83 | 0.588 | 0.713 | 0.569 | 0.708 |
-| Dense only (e5) | 0.8193 | 0.58 | 0.76 | 0.660 | 0.807 | 0.632 | 0.795 |
-| Hybrid (RRF) | 0.0162 | 0.37 | 0.57 | 0.449 | 0.655 | 0.396 | 0.626 |
-| Hybrid + rerank | -4.26 | 0.75 | 1.00 | 0.857 | 0.918 | 0.809 | 0.895 |
+| BM25 only | 1.92 | 0.48 | 0.83 | 0.609 | 0.737 | 0.579 | 0.719 |
+| Dense only (e5) | 0.8193 | 0.62 | 0.74 | 0.674 | 0.825 | 0.652 | 0.819 |
+| Hybrid (RRF) | 0.0162 | 0.42 | 0.60 | 0.490 | 0.696 | 0.490 | 0.696 |
+| Hybrid + rerank | -4.26 | 0.84 | 1.00 | 0.913 | 0.953 | 0.901 | 0.947 |
 
 _Positive class = should refuse (unanswerable). Precision = of the refusals, how many were right; recall = of the unanswerable questions, how many were refused._
 
 **The calibrated optimum is -4.26, but -3.5 is what ships.** -4.26 maximizes refusal F1 on this set, and it was deliberately not deployed:
 
 - **The margin is razor-thin.** The highest-scoring unanswerable question scores -4.30, only 0.04 below -4.26. At -3.5 the margin is 0.80. A new near-miss question scoring a little higher would be answered at -4.26 and refused at -3.5.
-- **Out of sample the optimum is weaker than it looks.** Calibrating on the other documents and testing on the held-out one, the reranker refuses 90.5% of unanswerable questions (accuracy 0.895, F1 0.809) against 100.0% in-sample; the leave-one-document-out thresholds range from -5.03 to -4.26.
-- **The price is coverage, not safety.** -3.5 still refuses 42 of 42 unanswerable questions, but refuses 8 more answerable ones than -4.26 does (22 vs 14 of 129); refusal F1 is 0.792 vs 0.857.
+- **Out of sample the optimum is weaker than it looks.** Calibrating on the other documents and testing on the held-out one, the reranker refuses 97.6% of unanswerable questions (accuracy 0.947, F1 0.901) against 100.0% in-sample; the leave-one-document-out thresholds range from -4.35 to -4.26.
+- **The price is coverage, not safety.** -3.5 still refuses 42 of 42 unanswerable questions, but refuses 6 more answerable ones than -4.26 does (14 vs 8 of 129); refusal F1 is 0.857 vs 0.913.
 - **No figure here is cross-validated at the deployed value.** -3.5 is a fixed operating point chosen for a safety margin, not a fitted one; its protection is the margin above, not a cross-validation score.
 
 | Reranker threshold | Unanswerable refused (of 42) | Answerable refused (of 129) | Unanswerable answered | Precision | Recall | F1 | Accuracy |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| -3.00 (old placeholder) | 42 | 25 | 0 | 0.63 | 1.00 | 0.771 | 0.854 |
-| -3.5 (deployed) | 42 | 22 | 0 | 0.66 | 1.00 | 0.792 | 0.871 |
-| -4.26 (measured optimum, not deployed) | 42 | 14 | 0 | 0.75 | 1.00 | 0.857 | 0.918 |
+| -3.00 (old placeholder) | 42 | 19 | 0 | 0.69 | 1.00 | 0.816 | 0.889 |
+| -3.5 (deployed) | 42 | 14 | 0 | 0.75 | 1.00 | 0.857 | 0.918 |
+| -4.26 (measured optimum, not deployed) | 42 | 8 | 0 | 0.84 | 1.00 | 0.913 | 0.953 |
 
 _The end-to-end and landing-page figures below use each mode's own calibrated threshold (hallucination: cross-validated by document), not the deployed one; the deployed threshold was not re-run through the LLM._
 
-Leave-one-document-out thresholds for the reranker range from -5.03 to -4.26.
+Leave-one-document-out thresholds for the reranker range from -4.35 to -4.26.
 
 
 ## End to end (real Groq answers)
 
 | Mode | Answered | Answer accuracy | Faithfulness | Hallucination (out-of-sample) | Hallucination (in-sample) | Answerable refused (in-sample) |
 |---|---:|---:|---:|---:|---:|---:|
-| BM25 only | 76/171 | 58.1% | 0.984 | 19.6% | 0.0% | 41.1% |
-| Dense only (e5) | 100/171 | 76.0% | 0.973 | 16.9% | 2.0% | 22.5% |
-| Hybrid (RRF) | 82/171 | 62.8% | 0.985 | 23.4% | 0.0% | 36.4% |
-| Hybrid + rerank | 113/171 | 86.8% | 0.982 | 5.9% | 0.9% | 12.4% |
+| BM25 only | 82/171 | 62.0% | 0.978 | 18.2% | 1.2% | 36.4% |
+| Dense only (e5) | 103/171 | 78.3% | 0.973 | 16.1% | 1.0% | 20.2% |
+| Hybrid (RRF) | 87/171 | 65.9% | 0.986 | 21.6% | 1.1% | 32.6% |
+| Hybrid + rerank | 119/171 | 91.5% | 0.983 | 3.3% | 0.8% | 7.8% |
 
 - **Answer accuracy:** answerable questions whose answer contains the gold key facts (all answerable questions in the denominator, so a refusal counts against it).
 - **Faithfulness:** numeric grounding, the fraction of numbers in the generated answer that also appear in the passages the LLM was given (mean over answers containing numbers). Deterministic and language-independent; it cannot catch a wrong claim that contains no number.
@@ -89,11 +89,11 @@ Leave-one-document-out thresholds for the reranker range from -5.03 to -4.26.
 
 | Dense weight alpha | Recall@1 | Recall@5 | MRR |
 |---|---:|---:|---:|
-| 0.0 | 76.7% | 96.1% | 0.848 |
-| 0.25 | 80.6% | 96.1% | 0.871 |
-| 0.5 | 81.4% | 96.1% | 0.878 |
-| 0.75 | 81.4% | 96.1% | 0.878 |
-| 1.0 | 81.4% | 96.9% | 0.880 |
+| 0.0 | 79.1% | 97.7% | 0.867 |
+| 0.25 | 82.2% | 97.7% | 0.887 |
+| 0.5 | 82.9% | 97.7% | 0.894 |
+| 0.75 | 83.7% | 97.7% | 0.898 |
+| 1.0 | 82.9% | 97.7% | 0.894 |
 
 _alpha = 0 weights only BM25 ranks, but dense-only candidates still fill the list, so it is not pure BM25; alpha = 1 reproduces the dense order._
 
@@ -107,31 +107,31 @@ What layout and chunking produced (before → after):
 
 | Document | Regions | Chunks | Median chunk chars | Longest chunk chars |
 |---|---:|---:|---:|---:|
-| attendance_circular | 4 → 13 | 5 → 12 | 227 → 78 | 694 → 374 |
-| offer_letter | 6 → 21 | 8 → 19 | 511 → 102 | 680 → 426 |
-| parking_order | 4 → 9 | 4 → 8 | 446 → 183 | 468 → 257 |
+| attendance_circular | 4 → None | 5 → 12 | 227 → 78 | 694 → 374 |
+| offer_letter | 6 → None | 8 → 19 | 511 → 102 | 680 → 426 |
+| parking_order | 4 → None | 4 → 8 | 446 → 183 | 468 → 257 |
 
 
 Same 171 questions, same gold labels, same protocol, run on the old behaviour and the new (each at its own calibrated thresholds). Hybrid + rerank:
 
 | Family | Metric | Before | After |
 |---|---:|---:|---:|
-| notice | Answer accuracy | 84.7% | 84.7% |
-| notice | Answerable questions refused | 7 | 9 |
+| notice | Answer accuracy | 84.7% | 90.3% |
+| notice | Answerable questions refused | 7 | 5 |
 | notice | Unanswerable answered | 1 | 0 |
-| notice | Hallucination (in-sample) | 1.6% | 1.6% |
-| notice | Refusal F1 | 0.852 | 0.842 |
-| notice | Recall@1 (box) | 87.5% | 88.9% |
-| notice | MRR (box) | 0.924 | 0.931 |
-| prose | Answer accuracy | 63.2% | 89.5% |
-| prose | Answerable questions refused | 5 | 5 |
+| notice | Hallucination (in-sample) | 1.6% | 1.5% |
+| notice | Refusal F1 | 0.852 | 0.906 |
+| notice | Recall@1 (box) | 87.5% | 90.3% |
+| notice | MRR (box) | 0.924 | 0.941 |
+| prose | Answer accuracy | 63.2% | 93.0% |
+| prose | Answerable questions refused | 5 | 3 |
 | prose | Unanswerable answered | 3 | 0 |
 | prose | Hallucination (in-sample) | 0.0% | 0.0% |
-| prose | Refusal F1 | 0.789 | 0.878 |
-| prose | Recall@1 (box) | 100.0% | 91.2% |
-| prose | MRR (box) | 1.000 | 0.939 |
+| prose | Refusal F1 | 0.789 | 0.923 |
+| prose | Recall@1 (box) | 100.0% | 93.0% |
+| prose | MRR (box) | 1.000 | 0.953 |
 
-**The original notice family held steady:** hybrid + rerank answer accuracy 84.7% → 84.7%, recall@5 98.6% → 98.6%, MRR 0.924 → 0.931.
+**The original notice family held steady:** hybrid + rerank answer accuracy 84.7% → 90.3%, recall@5 98.6% → 98.6%, MRR 0.924 → 0.941.
 
 _Box-based recall is NOT comparable before and after for the prose family. Before, the page body was one giant box that overlapped every gold paragraph, so recall was trivially 100% (and with 4-8 chunks per document, top-5 covered nearly everything). Tight boxes make the same metric honest and much stricter. Answer accuracy, refusals and hallucination are the like-for-like comparison._
 
@@ -171,10 +171,10 @@ End to end (hybrid + rerank, real Groq answers, same 171 questions; questions wh
 
 | Questions | n | Correct before | Wrong number quoted before | Correct after | Wrong number quoted after |
 |---|---:|---:|---:|---:|---:|
-| All numeric answers | 102 | 73.5% | 17 | 87.3% | 1 |
-| Money amounts | 39 | 53.8% | 16 | 92.3% | 0 |
-| Notice family | 66 | 84.8% | 1 | 83.3% | 0 |
-| Prose family | 36 | 52.8% | 16 | 94.4% | 1 |
+| All numeric answers | 102 | 73.5% | 17 | 92.2% | 1 |
+| Money amounts | 39 | 53.8% | 16 | 94.9% | 0 |
+| Notice family | 66 | 84.8% | 1 | 89.4% | 0 |
+| Prose family | 36 | 52.8% | 16 | 97.2% | 1 |
 
 _"Wrong number quoted" = answered, but the numeric key is absent from the answer._
 
@@ -192,7 +192,7 @@ Three real images provided after the synthetic work was finished. Nothing (thres
 | photo_b | Hindi certificate letter on printed letterhead (logo, stamp, handwritten signature) | word recall 100.0%, char accuracy 79.8% | 12 (8 heading, 4 paragraph) | 3/6 correct, 2 refused, 1 wrong | 2/3 refused |
 | photo_c | English assessment brief, dense justified prose, WhatsApp-compressed screenshot with a grey status bar | word recall 95.9%, char accuracy 92.0% | 8 (1 heading, 7 paragraph) | 6/6 correct, 0 refused, 0 wrong | 3/3 refused |
 
-Overall: 14/18 answerable questions correct (77.8%); 8/9 unanswerable refused. Synthetic hybrid + rerank for comparison: answer accuracy 86.8%, in-sample hallucination 0.9%. With 27 questions, one document of each kind and the threshold sitting inside the noise, the gap is a limitation to document, not a number to tune to.
+Overall: 14/18 answerable questions correct (77.8%); 8/9 unanswerable refused. Synthetic hybrid + rerank for comparison: answer accuracy 91.5%, in-sample hallucination 0.8%. With 27 questions, one document of each kind and the threshold sitting inside the noise, the gap is a limitation to document, not a number to tune to.
 
 What went wrong, from the stored OCR text and the answers:
 
@@ -454,15 +454,59 @@ Deployment numbers at thresholds fixed before the locked sets were scored (prima
 **Decision.** The fine-tune does not beat the shipped model on both locked sets at any threshold chosen without the test sets (at the secondary threshold it wins on the held-out test and only ties on the real documents, with one more confident wrong answer), so the pretrained reranker at -3.5 stays deployed. The reranker and the threshold are not expected to change further in this project.
 
 
+## Phase 14: romanized-Hindi detection from published models, and document-aware reranking
+
+### A. Detecting and transliterating romanized Hindi (replaces the fixed word list)
+
+The old step was a hand-picked list of about 55 words: a query was Hinglish if two of its words were in it, and only those words were transliterated. "mujhe kbse jana h" has one, so it was treated as English. Instead of adding the missing words, three published resources now do the work (backend/app/nlp/romanized_hindi.py; the list stays as an exact backstop for the commonest function words):
+
+- **IndicLID-FTR** (AI4Bharat, ACL 2023; fastText, 357 MB) for whether a sentence is English or romanized Indic. Measured here: every English question scores P(English) >= 0.99, but it cannot tell WHICH Indic language (Hindi came out as Maithili, Kashmiri, Bodo; its published romanized F1 is 0.63) and it calls some code-mixed Hinglish English ("hostel mein wapas aane ka time kya hai?": 0.99). So it is used only as P(English) for the whole sentence.
+- **IndicXlit** (AI4Bharat, trained on Aksharantar; the MIT CTranslate2 port, 45 MB, CPU) for romanized-to-Devanagari transliteration of words that are not English. Its first guess spells short words out as letters (kbse -> "केबीएसई", din -> "आईडीआईएन"), so its 8 best guesses are re-ranked by Hindi word frequency, which is what the original IndicXlit does with its dictionary (kab, kitne, kaun, din, wapas, naam, chalegi all come out right).
+- **wordfreq** (multi-corpus word frequencies) keeps English loanwords in Latin script (fee, date, exam, hostel, internship: English zipf >= 3.4) and supplies the Hindi frequencies for the re-ranking. Acronyms (UG, CTC) also stay Latin: "UG" first came out as "युग" ("era").
+
+A question is romanized Hindi if IndicLID says P(English) < 0.5 and at least one word reads as Hindi (IndicLID alone called the English keyword queries "Ask me about the marksheet fee" and "hostel curfew timing" Indic, at 0.007 and 0.062), or the old list's rule fires, or at least two of its non-English words transliterate to common Hindi words while IndicLID is not confident it is English. On all 99 English questions of the evaluation and real-document sets one was misread ("What does 'Tomar' mean?", a Spanish word that is also an Indian surname); all 57 Hinglish evaluation questions stay Hinglish; about 40 ms per question.
+
+| Question | Old list | Now (normalised query) | Top rerank score | Outcome now |
+|---|---:|---:|---:|---:|
+| mujhe kbse jana h | en | hinglish: मुझे kbse jana h | -10.12 -> -10.30 | refused (threshold) |
+| kab tak chalegi internship | hinglish | hinglish: कब तक चलेगी internship | -3.63 -> +0.19 | correct |
+| paise kitne milenge | en | hinglish: पैसे कितने मिलेंगे | -9.88 -> -4.11 | refused (threshold) |
+| pehle din kitne baje pahuchna h | en | hinglish: पहले din कितने बजे पहुंचना h | -11.02 -> -6.68 | refused (threshold) |
+| mera mentor kon h | en | hinglish: मेरा mentor कोण h | -6.43 -> -3.41 | correct |
+| certificate kab milega | hinglish | hinglish: certificate कब मिलेगा | -0.52 -> -0.52 | correct |
+| candidate kisko report karega? | en | hinglish: candidate किसको report करेगा? | -9.27 -> -3.01 | correct |
+
+What is still not handled: vowel-dropped SMS contractions are abbreviations, not transliterations ("kbse" = kab se, "h" = hai, "kon" -> "कोण" instead of "कौन"); no hypothesis of the model is right for them, so they are left in Latin script rather than turned into garbage.
+
+### B. Document-aware reranking (built, measured, left OFF)
+
+Each passage was given to the reranker as "<first line of the document>\n<passage>", the first line taken generically from the document's first chunk (for the internship notice: "SUMMER INTERNSHIP PROGRAMME 2026 Congratulations! ..."). It does not fix the lead case: the problem is not missing context but an inference the cross-encoder does not make. The dates passage scored against increasingly explicit questions, without -> with the document line: "मुझे कब से जाना है?" -8.25 -> -7.47; "Since when do I have to go?" -7.99 -> -8.52; "When does the internship start?" -0.59 -> -0.38. Only a question that names the topic clears the threshold.
+
+### Full evaluation (171 questions, real Groq answers, threshold -3.5)
+
+| Configuration | Correct | Wrong | Answerable refused | Unanswerable above -3.5 | Refusal F1 | Cross-validated F1 / hallucination | Recall@5 | Highest unanswerable score | Hinglish correct |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Before (word list, no context) | 106/129 | 1 | 22 | 0/42 (0 answered) | 0.792 | 0.809 / 5.9% | 0.984 | -4.30 | 30/43 |
+| A: library detection | 114/129 | 1 | 14 | 0/42 (0 answered) | 0.857 | 0.901 / 3.3% | 0.984 | -4.30 | 38/43 |
+| B: document context | 107/129 | 1 | 21 | 2/42 (0 answered) | 0.784 | 0.787 / 7.3% | 0.969 | -1.95 | 30/43 |
+| A + B | 114/129 | 1 | 14 | 2/42 (0 answered) | 0.842 | 0.817 / 4.2% | 0.969 | -1.95 | 37/43 |
+
+**A** adds 8 correct answers, all Hinglish questions that used to be refused ("Diwali ki chhutti kab hai?" -5.02 -> +1.40, "hostel mein wapas aane ka time kya hai?" -4.92 -> +1.87, "candidate kisko report karega?" -9.27 -> -3.01); English and Hindi results are unchanged, nothing that was right became wrong, and the highest-scoring unanswerable question is where it was (-4.30), so **-3.5 stays valid**. It beats both LLM rewrites of Phase 13 on the same questions without an extra LLM call. On the real documents it adds one correct answer ("gaushala ka naam kya hai?" -3.86 -> -3.43).
+
+**B** changes every score: the highest-scoring unanswerable question rises from -4.30 to -1.95, ABOVE -3.5, and two English near-misses ("What is the syllabus for Operating Systems?" -4.30 -> -1.95, "Will the convocation be live streamed online?" -6.08 -> -2.49) pass the threshold and are stopped only by the LLM; the cross-validated hallucination rate rises and recall@5 drops. **With document context -3.5 would no longer be a safe threshold** (its in-sample optimum moves from -4.26 to -4.78 and the margin above the worst unanswerable question becomes negative); since B is not adopted, the threshold is not touched. A + B is no better than A alone and lets the same two near-misses through.
+
+**Shipped:** QUERY_LID=library (falls back to the word list, with a warning, if the model files are missing), RERANK_DOC_CONTEXT=false, threshold -3.5. The lead case "mujhe kbse jana h" remains a known limit: it never names what it is about, and neither transliteration, document context nor an LLM rewrite made the reranker connect "when do I have to go" with an internship's dates.
+
+
 ## What the numbers say
 
-1. **Hybrid + rerank has the best retrieval:** recall@5 98.4% versus 72.1% for BM25 (+26.4 points), 96.9% dense-only (+1.6) and 96.1% hybrid (+2.3); the right passage is ranked first 89.9% of the time (dense 81.4%, hybrid 81.4%, BM25 58.1%).
-2. **Unexpected: hybrid fusion did not beat dense-only.** Recall@5 96.1% vs 96.9%, MRR 0.878 vs 0.880. Adding BM25 to a multilingual embedding model bought nothing measurable on this set; see the alpha sweep.
-3. **BM25 is weak exactly where the query script differs from the document:** Hinglish recall@5 72.1% vs Hindi 67.4%. The Roman-script words in a Hinglish question rarely match Devanagari text, so the Devanagari-normalized query only helps for the words in the Hinglish lexicon.
-4. **Only the reranker's score is a usable refusal signal.** For Dense only (e5) and Hybrid (RRF), the median top score of answerable questions (0.848, 0.016) is not above the highest top score of an unanswerable one (0.856, 0.016): cosine similarity and RRF scores cannot tell "relevant" from "on topic but not answered". The reranker's logits separate them (answerable median 1.34 vs unanswerable max -4.30); BM25 finds no match at all for 20 of 42 unanswerable questions but its near-miss scores overlap the answerable range.
-5. **Threshold:** the measured optimum -4.26 raises refusal F1 from 0.771 (old placeholder -3.0) to 0.857, but it is on a knife edge (only 0.04 above the worst unanswerable question; cross-validated by document the reranker refuses 90.5% of unanswerable questions, not 100.0%). The deployed -3.5 gives F1 0.792 / accuracy 0.871 with 0.80 of margin, at the cost of 8 more falsely refused answerable questions.
+1. **Hybrid + rerank has the best retrieval:** recall@5 98.4% versus 75.2% for BM25 (+23.3 points), 97.7% dense-only (+0.8) and 97.7% hybrid (+0.8); the right passage is ranked first 91.5% of the time (dense 82.9%, hybrid 82.9%, BM25 62.0%).
+2. **Unexpected: hybrid fusion did not beat dense-only.** Recall@5 97.7% vs 97.7%, MRR 0.894 vs 0.894. Adding BM25 to a multilingual embedding model bought nothing measurable on this set; see the alpha sweep.
+3. **BM25 is weak exactly where the query script differs from the document:** Hinglish recall@5 81.4% vs Hindi 67.4%. The Roman-script words in a Hinglish question rarely match Devanagari text, so the Devanagari-normalized query only helps for the words in the Hinglish lexicon.
+4. **Only the reranker's score is a usable refusal signal.** For Dense only (e5) and Hybrid (RRF), the median top score of answerable questions (0.854, 0.016) is not above the highest top score of an unanswerable one (0.856, 0.016): cosine similarity and RRF scores cannot tell "relevant" from "on topic but not answered". The reranker's logits separate them (answerable median 1.90 vs unanswerable max -4.30); BM25 finds no match at all for 20 of 42 unanswerable questions but its near-miss scores overlap the answerable range.
+5. **Threshold:** the measured optimum -4.26 raises refusal F1 from 0.816 (old placeholder -3.0) to 0.913, but it is on a knife edge (only 0.04 above the worst unanswerable question; cross-validated by document the reranker refuses 97.6% of unanswerable questions, not 100.0%). The deployed -3.5 gives F1 0.857 / accuracy 0.918 with 0.80 of margin, at the cost of 6 more falsely refused answerable questions.
 6. **Faithfulness is high everywhere (0.97–0.99) so it does not separate the modes:** given a passage, the generator copies its numbers. The errors are upstream, in what was retrieved and in OCR.
-7. **Where the shipped pipeline still fails:** 16 answerable questions refused (by document: offer_letter 5, library 4, hostel_rules 3, scholarship 2, convocation 1, academic_calendar 1; by language: hinglish 11, hi 3, en 2), 1 answered with a missing or wrong key fact, 3 answers containing a number that is not in the retrieved text, and 1 flagged as answered without a supporting passage. 11 of the 16 refusals are Hinglish questions, and the refused answerable questions score low with the reranker (terse or abstract questions such as "candidate name?" against an address line). Numbers misread by OCR (the rupee sign read as a digit, "₹2.5 lakh" as "22 5", "₹200" as "2200") reach the answers: the generator quotes what the OCR gave it.
+7. **Where the shipped pipeline still fails:** 10 answerable questions refused (by document: library 4, offer_letter 3, hostel_rules 2, convocation 1; by language: hinglish 5, hi 3, en 2), 1 answered with a missing or wrong key fact, 3 answers containing a number that is not in the retrieved text, and 1 flagged as answered without a supporting passage. 5 of the 10 refusals are Hinglish questions, and the refused answerable questions score low with the reranker (terse or abstract questions such as "candidate name?" against an address line). Numbers misread by OCR (the rupee sign read as a digit, "₹2.5 lakh" as "22 5", "₹200" as "2200") reach the answers: the generator quotes what the OCR gave it.
 
 ## Caveats (read before quoting any number)
 

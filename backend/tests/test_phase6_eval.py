@@ -247,7 +247,7 @@ class TestResultsFile:
         text = (RESULTS_DIR / "SUMMARY.md").read_text(encoding="utf-8")
         assert "The calibrated optimum is -4.26, but -3.5 is what ships." in text
         assert "only 0.04 below -4.26" in text and "At -3.5 the margin is 0.80" in text
-        assert "refuses 90.5% of unanswerable questions" in text
+        assert "refuses 97.6% of unanswerable questions" in text
         rows = [r for r in details if r["mode"] == "hybrid_rerank"]
         scores = [M.NEG_INF if r["top_score"] is None else r["top_score"] for r in rows]
         c = M.refusal_counts(scores, [not r["answerable"] for r in rows], -3.5)

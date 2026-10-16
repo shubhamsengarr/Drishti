@@ -105,6 +105,22 @@ def get_index(doc_id: str) -> DocIndex:
     return _CACHE.get(doc_id) or load_index(doc_id)
 
 
+_CONTEXT: dict[str, str] = {}
+CONTEXT_CHARS = 100
+
+
+def document_context(doc_id: str) -> str:
+    """One line that says what the document is about, derived from the document itself: the first line of its first chunk (a
+    title, letterhead or heading in reading order), at most CONTEXT_CHARS characters. Used by the reranker (Phase 14)."""
+    if doc_id not in _CONTEXT:
+        chunks = get_index(doc_id).chunks
+        first = chunks[0]["text"].split(chr(10))[0].strip() if chunks else ""
+        if len(first) > CONTEXT_CHARS:
+            first = first[:CONTEXT_CHARS].rsplit(" ", 1)[0]
+        _CONTEXT[doc_id] = first
+    return _CONTEXT[doc_id]
+
+
 def dense_scores_all(idx: DocIndex, query_vecs: np.ndarray) -> np.ndarray:
     """Cosine score of every chunk for each query vector -> (n_queries, n_chunks), chunk order."""
     n = idx.faiss_index.ntotal
