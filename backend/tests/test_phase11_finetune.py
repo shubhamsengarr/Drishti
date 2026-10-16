@@ -57,3 +57,31 @@ def test_phase12_calibration_set_is_separate_and_the_decision_is_recorded():
     text = (RES / "SUMMARY.md").read_text(encoding="utf-8")
     assert "**Decision: the pretrained reranker stays deployed.**" in text
     assert f"{shipped['correct']}/{shipped['answerable']}" in text and f"{primary['correct']}/{primary['answerable']}" in text
+
+
+def test_nothing_live_points_at_the_fine_tuned_reranker():
+    """The deployed system is the pretrained reranker at -3.5, from every source the server reads its settings from."""
+    import re
+
+    from backend.app.config import get_settings
+
+    root = Path(__file__).resolve().parents[2]
+    s = get_settings()                                    # what the server actually runs with (.env included)
+    assert s.rerank_model == "BAAI/bge-reranker-v2-m3" and s.refusal_threshold == -3.5
+    for f in (".env", ".env.example"):
+        p = root / f
+        if p.exists():
+            text = p.read_text(encoding="utf-8")
+            assert re.search(r"^RERANK_MODEL=BAAI/bge-reranker-v2-m3$", text, re.M), f
+            assert re.search(r"^REFUSAL_THRESHOLD=-3\.5$", text, re.M), f
+    for py in (root / "backend" / "app").rglob("*.py"):
+        assert "bge-reranker-v2-m3-drishti" not in py.read_text(encoding="utf-8"), py
+
+
+def test_summary_records_the_threshold_transfer_finding():
+    tr = json.loads((RES / "phase12_transfer.json").read_text(encoding="utf-8"))
+    text = (RES / "SUMMARY.md").read_text(encoding="utf-8")
+    assert "## Reranker fine-tuning (Phases 9-12): the finding" in text
+    assert tr["finetuned"]["spread"] > 3 * tr["pretrained"]["spread"]
+    assert "**Deployed: the pretrained BAAI/bge-reranker-v2-m3 at REFUSAL_THRESHOLD = -3.5.**" in text
+    assert "+5.86" in text

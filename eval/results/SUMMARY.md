@@ -412,6 +412,48 @@ What changed between the shipped model and the secondary threshold on the real d
 **The finding, for the report:** the fine-tune is a real ranking improvement (AUC, recall@1 and MRR rise on both locked sets), but its scores are not stable enough across document sets for a threshold chosen on one set to transfer to another. Its scores spread out (median answerable +6, worst unanswerable between -2.8 and +3.0 depending on the set), so near-misses that differ only in which fact is missing land anywhere in a wide band. The most likely cause is training data, not the method: 73 distinct facts in 16 documents is enough to learn which passage ranks first, not enough to learn a calibrated absolute score; a pairwise or listwise loss would also put less weight on absolute scores than the pointwise loss used. The threshold rule itself is part of the problem: anchoring on the single worst unanswerable question is fragile for the pretrained model too.
 
 
+## Reranker fine-tuning (Phases 9-12): the finding
+
+**Deployed: the pretrained BAAI/bge-reranker-v2-m3 at REFUSAL_THRESHOLD = -3.5.** The fine-tuned model is kept on disk for reproducibility (backend/data/models/bge-reranker-v2-m3-drishti, git-ignored) and nothing live uses it: the settings default, .env and .env.example all name the pretrained model, no code path loads the fine-tuned one by default, and a test pins this.
+
+**What was trained.** LoRA adapters (rank 16) on the attention query/key/value projections plus the classification head, 3,409,921 of 571,165,698 parameters; the base model frozen in bf16, gradient checkpointing, pointwise binary cross-entropy on the logit, early stopping on validation AUC. Training data: 1195 pairs from 16 synthetic documents (73 distinct facts); validation: 356 pairs from 5 other documents. **Cost on the RTX 3050 Laptop GPU (4 GB): 4.2 minutes, 1.26 GiB peak allocated.** The best checkpoint is at epoch 3.0; after that the training-sample AUC passes 0.999 while validation loss rises (memorisation).
+
+**Ranking improved on both locked test sets** (opened only after training):
+
+| Metric | Pretrained | Fine-tuned |
+|---|---:|---:|
+| Held-out test: pair AUC (positive vs negative passages) | 0.935 | 0.975 |
+| Held-out test: recall@1 / recall@5 / MRR | 0.899 / 0.984 / 0.934 | 0.922 / 0.984 / 0.950 |
+| Real test: pair AUC | 0.782 | 0.898 |
+| Real test: right passage ranked first (no gold boxes on real photos, so no recall@k) | 0.739 | 0.826 |
+
+**But its threshold does not transfer.** A reranker is deployed through a refusal threshold. Where each document set's refusal-F1 optimum lands:
+
+| Set | Pretrained | Fine-tuned |
+|---|---:|---:|
+| Validation split (training-style, mined queries) | -4.22 | +1.17 |
+| Calibration set (Phase 12, threshold-only) | -3.55 | -3.15 |
+| Held-out test (in-sample) | -4.26 | -5.09 |
+| Real test (pair level) | -2.97 | -3.01 |
+| **Spread across the four sets** | +1.29 | +6.26 |
+
+The validation split exaggerates the fine-tuned spread (its queries were mined and pruned for training, so they are not deployment-like), but even without it the fine-tuned optima span 2.08 against 1.29 for the pretrained model across all four sets.
+
+Deployment numbers at thresholds fixed before the locked sets were scored (primary: the Phase 6 margin rule on the calibration set; secondary: the calibration optimum):
+
+|  | Held-out: correct / wrong / refused / unanswerable answered | Real: correct / wrong / refused / unanswerable refused |
+|---|---:|---:|
+| Pretrained at -3.5 (shipped) | 106/129 / 1 / 22 / 0 | 18/34 / 4 / 12 / 18/18 |
+| Fine-tuned at +3.46 (primary) | 89/129 / 1 / 39 / 0 | 13/34 / 3 / 18 / 17/18 |
+| Fine-tuned at -3.15 (secondary) | 114/129 / 1 / 14 / 0 | 18/34 / 5 / 11 / 17/18 |
+
+**A new, confident hallucination.** On the real Hindi letter, "गौशाला में कुल कितनी गायें हैं?" (how many cows in total?) is not answerable: the letter only says reflective strips were put on 60 cows. The fine-tuned reranker scores that passage +5.86 (the pretrained one +0.51), and the system answered "60 गायें हैं". Learning that the passage is on topic is exactly what made it more confident about the wrong fact.
+
+**Why, as far as the evidence goes.** The fine-tune used a pointwise loss (binary cross-entropy on each passage), which in principle targets calibrated scores; but the scale it calibrated to is that of 73 facts in 16 synthetic documents and their mined near-misses. Which passage comes first (relative order) carried over to new documents; how high the scores sit relative to a fixed cut-off (absolute level) did not. More, and more varied, training facts are the most likely remedy; a pairwise or listwise ranking loss would not help with the threshold (it does not try to calibrate at all) unless it is combined with a separate calibration step on deployment-like documents. This is a limit of the data and of how a threshold is chosen, not evidence that fine-tuning the reranker cannot work. The threshold rule is part of the story too: anchoring on the single worst unanswerable question moved the pretrained model's operating point from -3.5 to -0.93 on the calibration set.
+
+**Decision.** The fine-tune does not beat the shipped model on both locked sets at any threshold chosen without the test sets (at the secondary threshold it wins on the held-out test and only ties on the real documents, with one more confident wrong answer), so the pretrained reranker at -3.5 stays deployed. The reranker and the threshold are not expected to change further in this project.
+
+
 ## What the numbers say
 
 1. **Hybrid + rerank has the best retrieval:** recall@5 98.4% versus 72.1% for BM25 (+26.4 points), 96.9% dense-only (+1.6) and 96.1% hybrid (+2.3); the right passage is ranked first 89.9% of the time (dense 81.4%, hybrid 81.4%, BM25 58.1%).
