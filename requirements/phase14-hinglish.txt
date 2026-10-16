@@ -1,0 +1,6 @@
+# Phase 14: romanized-Hindi detection and transliteration (backend/app/nlp/romanized_hindi.py)
+# models: python -m backend.app.nlp.romanized_hindi  (IndicLID-FTR 357 MB unzipped, IndicXlit CT2 45 MB)
+fasttext-wheel==0.9.2
+ctranslate2==4.8.3
+wordfreq==3.1.1
+huggingface_hub

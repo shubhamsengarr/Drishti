@@ -97,7 +97,7 @@ def diagnose(idx, question: str, golds, keys, answer_question: str) -> dict:
     from backend.app.config import get_settings
     from backend.app.llm import groq_client
     from backend.app.llm.prompts import build_messages, is_not_found_answer
-    from backend.app.rag.rerank import get_reranker, rerank
+    from backend.app.rag.rerank import get_reranker, passage_text, rerank
     from backend.app.rag.retrieve import bm25_search, dense_search, hybrid_search, prepare_query
     from backend.app.rag.tokenize import tokenize
 
@@ -110,7 +110,7 @@ def diagnose(idx, question: str, golds, keys, answer_question: str) -> dict:
     rr = rerank(pq["normalized"], hy, top_k=len(hy))
     gold_chunks = [c for c in idx.chunks if is_gold(c, golds)]
     model = get_reranker()
-    gold_scores = [float(x) for x in model.predict([(pq["normalized"], c["text"]) for c in gold_chunks], show_progress_bar=False)] if gold_chunks else []
+    gold_scores = [float(x) for x in model.predict([(pq["normalized"], passage_text(c)) for c in gold_chunks], show_progress_bar=False)] if gold_chunks else []
     top = rr[0]["rerank_score"] if rr else M.NEG_INF
     used = [h for h in rr[: s.final_top_k] if h["rerank_score"] >= s.refusal_threshold]
     if top < s.refusal_threshold:
@@ -135,7 +135,7 @@ def diagnose(idx, question: str, golds, keys, answer_question: str) -> dict:
             out.append(row)
         return out
 
-    return {"query": question, "normalized": pq["normalized"], "query_language": pq["query_language"], "query_tokens": sorted(qtok),
+    return {"query": question, "normalized": pq["normalized"], "query_language": pq["query_language"], "lid": pq.get("lid"), "query_tokens": sorted(qtok),
             "bm25_matches": len(bm), "bm25_top5": brief(bm, "bm25"), "bm25_gold_rank": first_rank(bm, golds),
             "gold_token_overlap": sorted(qtok & {t for c in gold_chunks for t in tokenize(c["text"])}),
             "dense_top5": brief(de, "dense"), "dense_gold_rank": first_rank(de, golds),
@@ -148,6 +148,7 @@ def diagnose(idx, question: str, golds, keys, answer_question: str) -> dict:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--no-rewrite", action="store_true")
+    ap.add_argument("--out", default=str(OUT))
     a = ap.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8")
     from backend.app.pipeline import process_document
@@ -204,7 +205,9 @@ def main(argv=None) -> int:
             print(f"  rewrite+context ({row['rewrite_ctx']['latency_s']:.2f}s): {row['rewrite_ctx']['text']!r}")
             print(f"  ctx:  dense gold rank {w2['dense_gold_rank']}; fused gold rank {w2['fused_gold_rank']}; reranker: gold score {w2['rerank_gold_score']}, "
                   f"gold rank {w2['rerank_gold_rank']}, top {w2['rerank_top_score']} -> {w2['final']}")
-    OUT.write_text(json.dumps({"instruction": REWRITE_INSTRUCTION, "results": results}, ensure_ascii=False, indent=1), encoding="utf-8")
+    from backend.app.config import get_settings
+    cfg = {"query_lid": get_settings().query_lid, "rerank_doc_context": get_settings().rerank_doc_context}
+    Path(a.out).write_text(json.dumps({"config": cfg, "instruction": REWRITE_INSTRUCTION, "results": results}, ensure_ascii=False, indent=1), encoding="utf-8")
     return 0
 
 

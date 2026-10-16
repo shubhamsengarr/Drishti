@@ -12,6 +12,8 @@ py -3.12 -m venv .venv
 pip install torch torchvision --index-url https://download.pytorch.org/whl/cu126
 pip install -r requirements/phase4-api.txt
 copy .env.example .env        # then set GROQ_API_KEY (and check GROQ_MODEL is available to your key)
+pip install -r requirements/phase14-hinglish.txt
+python -m backend.app.nlp.romanized_hindi   # one-time: romanized-Hindi models (IndicLID-FTR + IndicXlit, ~270 MB download)
 ```
 
 ## Run
