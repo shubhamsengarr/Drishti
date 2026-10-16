@@ -135,7 +135,9 @@ def diagnose(idx, question: str, golds, keys, answer_question: str) -> dict:
             out.append(row)
         return out
 
-    return {"query": question, "normalized": pq["normalized"], "query_language": pq["query_language"], "lid": pq.get("lid"), "query_tokens": sorted(qtok),
+    gold_has_keys = None if keys is None else any(M.answer_has_keys(c["text"], keys) for c in gold_chunks)
+    return {"gold_chunks": [c["text"][:160] for c in gold_chunks], "gold_has_keys": gold_has_keys,
+            "top_chunk": rr[0]["chunk"]["text"][:160] if rr else None, "query": question, "normalized": pq["normalized"], "query_language": pq["query_language"], "lid": pq.get("lid"), "query_tokens": sorted(qtok),
             "bm25_matches": len(bm), "bm25_top5": brief(bm, "bm25"), "bm25_gold_rank": first_rank(bm, golds),
             "gold_token_overlap": sorted(qtok & {t for c in gold_chunks for t in tokenize(c["text"])}),
             "dense_top5": brief(de, "dense"), "dense_gold_rank": first_rank(de, golds),
@@ -149,6 +151,9 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--no-rewrite", action="store_true")
     ap.add_argument("--out", default=str(OUT))
+    ap.add_argument("--eval-failures", action="store_true",
+                    help="Phase 15: trace every answerable question the current evaluation run (eval/results/details.jsonl, hybrid_rerank) "
+                         "gets wrong or refuses at the deployed threshold, instead of the Phase 13 question set")
     a = ap.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8")
     from backend.app.pipeline import process_document
@@ -161,6 +166,8 @@ def main(argv=None) -> int:
         D.render_pages(INTERNSHIP)[0].save(p)
     process_document(p, doc_id="diag_internship_notice")
 
+    if a.eval_failures:
+        return eval_failures(a)
     cases = [{"set": "internship (colloquial)", "doc": "diag_internship_notice", "question": q, "gold": {"text": g}, "keys": k, "note": n}
              for q, g, k, n in INTERNSHIP_QS]
     evq = {q["id"]: q for q in map(json.loads, (ROOT / "eval" / "testset" / "questions.jsonl").read_text(encoding="utf-8").splitlines())}
@@ -208,6 +215,42 @@ def main(argv=None) -> int:
     from backend.app.config import get_settings
     cfg = {"query_lid": get_settings().query_lid, "rerank_doc_context": get_settings().rerank_doc_context}
     Path(a.out).write_text(json.dumps({"config": cfg, "instruction": REWRITE_INSTRUCTION, "results": results}, ensure_ascii=False, indent=1), encoding="utf-8")
+    return 0
+
+
+def eval_failures(a) -> int:
+    """Phase 15: the failing answerable questions of the current evaluation run, at the deployed threshold, each traced through the
+    pipeline with the shipped settings; plus the recorded LLM answer for the ones that were answered."""
+    from backend.app.config import get_settings
+    from backend.app.rag.index import get_index
+
+    thr = get_settings().refusal_threshold
+    evq = {q["id"]: q for q in map(json.loads, (ROOT / "eval" / "testset" / "questions.jsonl").read_text(encoding="utf-8").splitlines())}
+    rows = [json.loads(l) for l in (ROOT / "eval" / "results" / "details.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+    out = []
+    for r in rows:
+        q = evq[r["id"]]
+        if r["mode"] != "hybrid_rerank" or not q["answerable"]:
+            continue
+        top = M.NEG_INF if r["top_score"] is None else r["top_score"]
+        answered = top >= thr and r.get("decision") == "answered"
+        if answered and r.get("correct"):
+            continue
+        outcome = "wrong answer" if answered else ("refused by threshold" if top < thr else "refused by the LLM")
+        trace = diagnose(get_index(f"eval_{q['doc']}"), q["question"], q["gold"], q["answer_keys"], q["question"])
+        out.append({"id": q["id"], "doc": q["doc"], "family": q["family"], "lang": q["lang"], "question": q["question"],
+                    "expected": q["expected_answer"], "keys": q["answer_keys"], "eval_outcome": outcome, "eval_top_score": top,
+                    "eval_answer": r.get("answer"), "trace": trace})
+        t = trace
+        print(f"\n{q['id']} [{q['lang']}] {q['question']!r} ({q['doc']}) -> {outcome} (eval top {top:.2f})")
+        print(f"  expected: {q['expected_answer']}  | gold passage contains the answer: {t['gold_has_keys']}")
+        print(f"  BM25 gold rank {t['bm25_gold_rank']}; dense gold rank {t['dense_gold_rank']}; fused gold rank {t['fused_gold_rank']}; "
+              f"reranker gold score {t['rerank_gold_score']} (rank {t['rerank_gold_rank']}), top {t['rerank_top_score']} vs {thr}")
+        print(f"  gold passage: {t['gold_chunks'][:1]}")
+        print(f"  top passage:  {t['top_chunk']!r}")
+        if r.get("answer"):
+            print(f"  LLM answer:   {r['answer'][:150]!r}")
+    Path(a.out).write_text(json.dumps({"threshold": thr, "failures": out}, ensure_ascii=False, indent=1), encoding="utf-8")
     return 0
 
 

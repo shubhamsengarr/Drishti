@@ -1,0 +1,1882 @@
+{
+ "threshold": -3.5,
+ "failures": [
+  {
+   "id": "q031",
+   "doc": "hostel_rules",
+   "family": "notice",
+   "lang": "en",
+   "question": "What time is dinner served in the mess?",
+   "expected": "Dinner is served from 8:00 PM to 9:30 PM.",
+   "keys": [
+    "8"
+   ],
+   "eval_outcome": "refused by threshold",
+   "eval_top_score": -4.21484375,
+   "eval_answer": "Dinner is served from 8:00 PM to 9:30 PM [1]",
+   "trace": {
+    "gold_chunks": [
+     "Meal भोजन: Dinner रात का खाना; Time समय: 8:00 PM 9:30 PM"
+    ],
+    "gold_has_keys": true,
+    "top_chunk": "Meal भोजन: Dinner रात का खाना; Time समय: 8:00 PM 9:30 PM",
+    "query": "What time is dinner served in the mess?",
+    "normalized": "What time is dinner served in the mess?",
+    "query_language": "en",
+    "lid": {
+     "is_romanized_hindi": false,
+     "p_english": 1.0,
+     "lexicon_hits": 0,
+     "hindi_evidence": 0,
+     "reason": null
+    },
+    "query_tokens": [
+     "dinner",
+     "mess",
+     "served",
+     "time"
+    ],
+    "bm25_matches": 6,
+    "bm25_top5": [
+     {
+      "score": 3.0722,
+      "gold": true,
+      "text": "Meal भोजन: Dinner रात का खाना; Time समय: 8:00 PM 9:30 PM",
+      "overlap": [
+       "dinner",
+       "time"
+      ]
+     },
+     {
+      "score": 2.5363,
+      "gold": false,
+      "text": "Mess Timings मेस समय",
+      "overlap": [
+       "mess"
+      ]
+     },
+     {
+      "score": 1.8232,
+      "gold": false,
+      "text": "Mess charges per month मेस शुल्क प्रति माह | ₹3,200",
+      "overlap": [
+       "mess"
+      ]
+     },
+     {
+      "score": 1.0799,
+      "gold": false,
+      "text": "Meal भोजन: Breakfast नाश्ता; Time समय: 730 AM - 9:00 AM",
+      "overlap": [
+       "time"
+      ]
+     },
+     {
+      "score": 1.0336,
+      "gold": false,
+      "text": "Meal भोजन: Snacks अल्पाहार; Time समय: 5:00 PM 5:30 PM",
+      "overlap": [
+       "time"
+      ]
+     }
+    ],
+    "bm25_gold_rank": 1,
+    "gold_token_overlap": [
+     "dinner",
+     "time"
+    ],
+    "dense_top5": [
+     {
+      "score": 0.8342,
+      "gold": false,
+      "text": "Mess Timings मेस समय"
+     },
+     {
+      "score": 0.8317,
+      "gold": true,
+      "text": "Meal भोजन: Dinner रात का खाना; Time समय: 8:00 PM 9:30 PM"
+     },
+     {
+      "score": 0.8189,
+      "gold": false,
+      "text": "Meal भोजन: Lunch दोपहर का भोजन; Time समय: 12:30 PM 2:00 PM"
+     },
+     {
+      "score": 0.8149,
+      "gold": false,
+      "text": "Meal भोजन: Snacks अल्पाहार; Time समय: 5:00 PM 5:30 PM"
+     },
+     {
+      "score": 0.8148,
+      "gold": false,
+      "text": "Meal भोजन: Breakfast नाश्ता; Time समय: 730 AM - 9:00 AM"
+     }
+    ],
+    "dense_gold_rank": 2,
+    "fused_top5": [
+     {
+      "score": 0.0163,
+      "gold": false,
+      "text": "Mess Timings मेस समय"
+     },
+     {
+      "score": 0.0163,
+      "gold": true,
+      "text": "Meal भोजन: Dinner रात का खाना; Time समय: 8:00 PM 9:30 PM"
+     },
+     {
+      "score": 0.0155,
+      "gold": false,
+      "text": "Meal भोजन: Lunch दोपहर का भोजन; Time समय: 12:30 PM 2:00 PM"
+     },
+     {
+      "score": 0.0155,
+      "gold": false,
+      "text": "Meal भोजन: Snacks अल्पाहार; Time समय: 5:00 PM 5:30 PM"
+     },
+     {
+      "score": 0.0155,
+      "gold": false,
+      "text": "Meal भोजन: Breakfast नाश्ता; Time समय: 730 AM - 9:00 AM"
+     }
+    ],
+    "fused_gold_rank": 2,
+    "rerank_gold_rank": 1,
+    "rerank_gold_score": -4.219,
+    "rerank_top_score": -4.215,
+    "threshold": -3.5,
+    "clears_threshold": false,
+    "top_is_gold": true,
+    "final": "refused (threshold)",
+    "answer": null
+   }
+  },
+  {
+   "id": "q033",
+   "doc": "hostel_rules",
+   "family": "notice",
+   "lang": "hinglish",
+   "question": "mess mein dinner kab milta hai?",
+   "expected": "Dinner is served from 8:00 PM to 9:30 PM.",
+   "keys": [
+    "8"
+   ],
+   "eval_outcome": "refused by threshold",
+   "eval_top_score": -4.94921875,
+   "eval_answer": null,
+   "trace": {
+    "gold_chunks": [
+     "Meal भोजन: Dinner रात का खाना; Time समय: 8:00 PM 9:30 PM"
+    ],
+    "gold_has_keys": true,
+    "top_chunk": "आगंतुकों को केवल शाम 4,00 से 6:00 बजे के बीच अतिथि कक्ष में मिलने की अनुमति है।",
+    "query": "mess mein dinner kab milta hai?",
+    "normalized": "mess में dinner कब मिलता है?",
+    "query_language": "hinglish",
+    "lid": {
+     "is_romanized_hindi": true,
+     "p_english": 0.0,
+     "lexicon_hits": 3,
+     "hindi_evidence": 4,
+     "reason": "IndicLID: romanized Indic"
+    },
+    "query_tokens": [
+     "dinner",
+     "mess",
+     "मिलता"
+    ],
+    "bm25_matches": 3,
+    "bm25_top5": [
+     {
+      "score": 2.5363,
+      "gold": false,
+      "text": "Mess Timings मेस समय",
+      "overlap": [
+       "mess"
+      ]
+     },
+     {
+      "score": 2.081,
+      "gold": true,
+      "text": "Meal भोजन: Dinner रात का खाना; Time समय: 8:00 PM 9:30 PM",
+      "overlap": [
+       "dinner"
+      ]
+     },
+     {
+      "score": 1.8232,
+      "gold": false,
+      "text": "Mess charges per month मेस शुल्क प्रति माह | ₹3,200",
+      "overlap": [
+       "mess"
+      ]
+     }
+    ],
+    "bm25_gold_rank": 2,
+    "gold_token_overlap": [
+     "dinner"
+    ],
+    "dense_top5": [
+     {
+      "score": 0.8407,
+      "gold": false,
+      "text": "Mess Timings मेस समय"
+     },
+     {
+      "score": 0.8344,
+      "gold": true,
+      "text": "Meal भोजन: Dinner रात का खाना; Time समय: 8:00 PM 9:30 PM"
+     },
+     {
+      "score": 0.8251,
+      "gold": false,
+      "text": "Meal भोजन: Lunch दोपहर का भोजन; Time समय: 12:30 PM 2:00 PM"
+     },
+     {
+      "score": 0.8215,
+      "gold": false,
+      "text": "Meal भोजन: Snacks अल्पाहार; Time समय: 5:00 PM 5:30 PM"
+     },
+     {
+      "score": 0.8195,
+      "gold": false,
+      "text": "Meal भोजन: Breakfast नाश्ता; Time समय: 730 AM - 9:00 AM"
+     }
+    ],
+    "dense_gold_rank": 2,
+    "fused_top5": [
+     {
+      "score": 0.0164,
+      "gold": false,
+      "text": "Mess Timings मेस समय"
+     },
+     {
+      "score": 0.0161,
+      "gold": true,
+      "text": "Meal भोजन: Dinner रात का खाना; Time समय: 8:00 PM 9:30 PM"
+     },
+     {
+      "score": 0.0153,
+      "gold": false,
+      "text": "Mess charges per month मेस शुल्क प्रति माह | ₹3,200"
+     },
+     {
+      "score": 0.0079,
+      "gold": false,
+      "text": "Meal भोजन: Lunch दोपहर का भोजन; Time समय: 12:30 PM 2:00 PM"
+     },
+     {
+      "score": 0.0078,
+      "gold": false,
+      "text": "Meal भोजन: Snacks अल्पाहार; Time समय: 5:00 PM 5:30 PM"
+     }
+    ],
+    "fused_gold_rank": 2,
+    "rerank_gold_rank": 2,
+    "rerank_gold_score": -5.684,
+    "rerank_top_score": -4.949,
+    "threshold": -3.5,
+    "clears_threshold": false,
+    "top_is_gold": false,
+    "final": "refused (threshold)",
+    "answer": null
+   }
+  },
+  {
+   "id": "q035",
+   "doc": "hostel_rules",
+   "family": "notice",
+   "lang": "hi",
+   "question": "छात्रावास की जमानत राशि कितनी है?",
+   "expected": "The refundable caution deposit is ₹5,000.",
+   "keys": [
+    "5000"
+   ],
+   "eval_outcome": "refused by threshold",
+   "eval_top_score": -3.57421875,
+   "eval_answer": "यह जानकारी अपलोड किए गए दस्तावेज़ में नहीं मिली।",
+   "trace": {
+    "gold_chunks": [
+     "Caution deposit (refundable) जमानत राशि (वापसी योग्य) | ₹5,000"
+    ],
+    "gold_has_keys": true,
+    "top_chunk": "Annual hostel fee वार्षिक छात्रावास शुल्क | ₹45,000",
+    "query": "छात्रावास की जमानत राशि कितनी है?",
+    "normalized": "छात्रावास की जमानत राशि कितनी है?",
+    "query_language": "hi",
+    "lid": null,
+    "query_tokens": [
+     "छात्रावास",
+     "जमानत",
+     "राशि"
+    ],
+    "bm25_matches": 3,
+    "bm25_top5": [
+     {
+      "score": 4.9806,
+      "gold": true,
+      "text": "Caution deposit (refundable) जमानत राशि (वापसी योग्य) | ₹5,000",
+      "overlap": [
+       "जमानत",
+       "राशि"
+      ]
+     },
+     {
+      "score": 2.0117,
+      "gold": false,
+      "text": "Annual hostel fee वार्षिक छात्रावास शुल्क | ₹45,000",
+      "overlap": [
+       "छात्रावास"
+      ]
+     },
+     {
+      "score": 1.3261,
+      "gold": false,
+      "text": "छात्रावास नियम एवं विनियम\nResidents must return to the hostel by 10ः00",
+      "overlap": [
+       "छात्रावास"
+      ]
+     }
+    ],
+    "bm25_gold_rank": 1,
+    "gold_token_overlap": [
+     "जमानत",
+     "राशि"
+    ],
+    "dense_top5": [
+     {
+      "score": 0.8207,
+      "gold": false,
+      "text": "Annual hostel fee वार्षिक छात्रावास शुल्क | ₹45,000"
+     },
+     {
+      "score": 0.8168,
+      "gold": true,
+      "text": "Caution deposit (refundable) जमानत राशि (वापसी योग्य) | ₹5,000"
+     },
+     {
+      "score": 0.8159,
+      "gold": false,
+      "text": "छात्रावासियों को रात 10ः00 बजे तक वापस आना अनिवार्य है। देर से प्रवेश "
+     },
+     {
+      "score": 0.8106,
+      "gold": false,
+      "text": "छात्रावास नियम एवं विनियम\nResidents must return to the hostel by 10ः00"
+     },
+     {
+      "score": 0.7829,
+      "gold": false,
+      "text": "है"
+     }
+    ],
+    "dense_gold_rank": 2,
+    "fused_top5": [
+     {
+      "score": 0.0163,
+      "gold": false,
+      "text": "Annual hostel fee वार्षिक छात्रावास शुल्क | ₹45,000"
+     },
+     {
+      "score": 0.0163,
+      "gold": true,
+      "text": "Caution deposit (refundable) जमानत राशि (वापसी योग्य) | ₹5,000"
+     },
+     {
+      "score": 0.0157,
+      "gold": false,
+      "text": "छात्रावास नियम एवं विनियम\nResidents must return to the hostel by 10ः00"
+     },
+     {
+      "score": 0.0079,
+      "gold": false,
+      "text": "छात्रावासियों को रात 10ः00 बजे तक वापस आना अनिवार्य है। देर से प्रवेश "
+     },
+     {
+      "score": 0.0077,
+      "gold": false,
+      "text": "है"
+     }
+    ],
+    "fused_gold_rank": 2,
+    "rerank_gold_rank": 2,
+    "rerank_gold_score": -4.613,
+    "rerank_top_score": -3.574,
+    "threshold": -3.5,
+    "clears_threshold": false,
+    "top_is_gold": false,
+    "final": "refused (threshold)",
+    "answer": null
+   }
+  },
+  {
+   "id": "q037",
+   "doc": "library",
+   "family": "notice",
+   "lang": "en",
+   "question": "How many books can an undergraduate student borrow?",
+   "expected": "Undergraduates can borrow 4 books.",
+   "keys": [
+    "4"
+   ],
+   "eval_outcome": "refused by threshold",
+   "eval_top_score": -6.91796875,
+   "eval_answer": null,
+   "trace": {
+    "gold_chunks": [
+     "Undergraduate स्नातक | 14 days | ₹2"
+    ],
+    "gold_has_keys": false,
+    "top_chunk": "Undergraduate स्नातक | 14 days | ₹2",
+    "query": "How many books can an undergraduate student borrow?",
+    "normalized": "How many books can an undergraduate student borrow?",
+    "query_language": "en",
+    "lid": {
+     "is_romanized_hindi": false,
+     "p_english": 0.814,
+     "lexicon_hits": 0,
+     "hindi_evidence": 0,
+     "reason": null
+    },
+    "query_tokens": [
+     "book",
+     "borrow",
+     "can",
+     "many",
+     "student",
+     "undergraduate"
+    ],
+    "bm25_matches": 4,
+    "bm25_top5": [
+     {
+      "score": 2.7212,
+      "gold": true,
+      "text": "Undergraduate स्नातक | 14 days | ₹2",
+      "overlap": [
+       "undergraduate"
+      ]
+     },
+     {
+      "score": 0.9728,
+      "gold": false,
+      "text": "Books may be renewed twice online if no other member has reserved them",
+      "overlap": [
+       "book"
+      ]
+     },
+     {
+      "score": 0.9728,
+      "gold": false,
+      "text": "A lost book must be replaced or its current price paid along with a pr",
+      "overlap": [
+       "book"
+      ]
+     },
+     {
+      "score": 0.7655,
+      "gold": false,
+      "text": "केंद्रीय पुस्तकालय सदस्यता एवं पुस्तक निर्गमन नियम\nMember सदस्य Books ",
+      "overlap": [
+       "book"
+      ]
+     }
+    ],
+    "bm25_gold_rank": 1,
+    "gold_token_overlap": [
+     "undergraduate"
+    ],
+    "dense_top5": [
+     {
+      "score": 0.8196,
+      "gold": false,
+      "text": "CENTRAL LIBRARY MEMBERSHIP AND BORROWING RULES"
+     },
+     {
+      "score": 0.7939,
+      "gold": false,
+      "text": "केंद्रीय पुस्तकालय सदस्यता एवं पुस्तक निर्गमन नियम\nMember सदस्य Books "
+     },
+     {
+      "score": 0.7848,
+      "gold": true,
+      "text": "Undergraduate स्नातक | 14 days | ₹2"
+     },
+     {
+      "score": 0.7754,
+      "gold": false,
+      "text": "A lost book must be replaced or its current price paid along with a pr"
+     },
+     {
+      "score": 0.7742,
+      "gold": false,
+      "text": "Library hoursः Monday to Saturday 9:00 AM to 7:00 PM. The library rema"
+     }
+    ],
+    "dense_gold_rank": 3,
+    "fused_top5": [
+     {
+      "score": 0.0161,
+      "gold": true,
+      "text": "Undergraduate स्नातक | 14 days | ₹2"
+     },
+     {
+      "score": 0.0159,
+      "gold": false,
+      "text": "केंद्रीय पुस्तकालय सदस्यता एवं पुस्तक निर्गमन नियम\nMember सदस्य Books "
+     },
+     {
+      "score": 0.0157,
+      "gold": false,
+      "text": "A lost book must be replaced or its current price paid along with a pr"
+     },
+     {
+      "score": 0.0154,
+      "gold": false,
+      "text": "Books may be renewed twice online if no other member has reserved them"
+     },
+     {
+      "score": 0.0082,
+      "gold": false,
+      "text": "CENTRAL LIBRARY MEMBERSHIP AND BORROWING RULES"
+     }
+    ],
+    "fused_gold_rank": 1,
+    "rerank_gold_rank": 1,
+    "rerank_gold_score": -6.91,
+    "rerank_top_score": -6.918,
+    "threshold": -3.5,
+    "clears_threshold": false,
+    "top_is_gold": true,
+    "final": "refused (threshold)",
+    "answer": null
+   }
+  },
+  {
+   "id": "q038",
+   "doc": "library",
+   "family": "notice",
+   "lang": "hi",
+   "question": "स्नातक छात्र कितनी पुस्तकें ले सकते हैं?",
+   "expected": "Undergraduates can borrow 4 books.",
+   "keys": [
+    "4"
+   ],
+   "eval_outcome": "refused by threshold",
+   "eval_top_score": -7.921875,
+   "eval_answer": null,
+   "trace": {
+    "gold_chunks": [
+     "Undergraduate स्नातक | 14 days | ₹2"
+    ],
+    "gold_has_keys": false,
+    "top_chunk": "Undergraduate स्नातक | 14 days | ₹2",
+    "query": "स्नातक छात्र कितनी पुस्तकें ले सकते हैं?",
+    "normalized": "स्नातक छात्र कितनी पुस्तकें ले सकते हैं?",
+    "query_language": "hi",
+    "lid": null,
+    "query_tokens": [
+     "छात्र",
+     "पुस्तकें",
+     "ले",
+     "सकते",
+     "स्नातक"
+    ],
+    "bm25_matches": 2,
+    "bm25_top5": [
+     {
+      "score": 2.7212,
+      "gold": true,
+      "text": "Undergraduate स्नातक | 14 days | ₹2",
+      "overlap": [
+       "स्नातक"
+      ]
+     },
+     {
+      "score": 1.5615,
+      "gold": false,
+      "text": "केंद्रीय पुस्तकालय सदस्यता एवं पुस्तक निर्गमन नियम\nMember सदस्य Books ",
+      "overlap": [
+       "पुस्तकें"
+      ]
+     }
+    ],
+    "bm25_gold_rank": 1,
+    "gold_token_overlap": [
+     "स्नातक"
+    ],
+    "dense_top5": [
+     {
+      "score": 0.8163,
+      "gold": false,
+      "text": "Postgraduate स्नातकोत्तर | 6 | 21 days | ₹2"
+     },
+     {
+      "score": 0.8161,
+      "gold": true,
+      "text": "Undergraduate स्नातक | 14 days | ₹2"
+     },
+     {
+      "score": 0.7958,
+      "gold": false,
+      "text": "केंद्रीय पुस्तकालय सदस्यता एवं पुस्तक निर्गमन नियम\nMember सदस्य Books "
+     },
+     {
+      "score": 0.7934,
+      "gold": false,
+      "text": "Faculty / शिक्षक | 10 | 60 days | No fine"
+     },
+     {
+      "score": 0.7928,
+      "gold": false,
+      "text": "Research scholar शोधार्थी | 8 | 30 days | ₹2"
+     }
+    ],
+    "dense_gold_rank": 2,
+    "fused_top5": [
+     {
+      "score": 0.0163,
+      "gold": true,
+      "text": "Undergraduate स्नातक | 14 days | ₹2"
+     },
+     {
+      "score": 0.016,
+      "gold": false,
+      "text": "केंद्रीय पुस्तकालय सदस्यता एवं पुस्तक निर्गमन नियम\nMember सदस्य Books "
+     },
+     {
+      "score": 0.0082,
+      "gold": false,
+      "text": "Postgraduate स्नातकोत्तर | 6 | 21 days | ₹2"
+     },
+     {
+      "score": 0.0078,
+      "gold": false,
+      "text": "Faculty / शिक्षक | 10 | 60 days | No fine"
+     },
+     {
+      "score": 0.0077,
+      "gold": false,
+      "text": "Research scholar शोधार्थी | 8 | 30 days | ₹2"
+     }
+    ],
+    "fused_gold_rank": 1,
+    "rerank_gold_rank": 1,
+    "rerank_gold_score": -7.926,
+    "rerank_top_score": -7.922,
+    "threshold": -3.5,
+    "clears_threshold": false,
+    "top_is_gold": true,
+    "final": "refused (threshold)",
+    "answer": null
+   }
+  },
+  {
+   "id": "q039",
+   "doc": "library",
+   "family": "notice",
+   "lang": "hinglish",
+   "question": "UG students kitni books issue kara sakte hain?",
+   "expected": "Undergraduates can borrow 4 books.",
+   "keys": [
+    "4"
+   ],
+   "eval_outcome": "refused by threshold",
+   "eval_top_score": -8.8125,
+   "eval_answer": null,
+   "trace": {
+    "gold_chunks": [
+     "Undergraduate स्नातक | 14 days | ₹2"
+    ],
+    "gold_has_keys": false,
+    "top_chunk": "Books may be renewed twice online if no other member has reserved them.",
+    "query": "UG students kitni books issue kara sakte hain?",
+    "normalized": "UG students कितनी books issue kara सकते हैं?",
+    "query_language": "hinglish",
+    "lid": {
+     "is_romanized_hindi": true,
+     "p_english": 0.0,
+     "lexicon_hits": 2,
+     "hindi_evidence": 4,
+     "reason": "IndicLID: romanized Indic"
+    },
+    "query_tokens": [
+     "book",
+     "issue",
+     "kara",
+     "student",
+     "ug",
+     "सकते"
+    ],
+    "bm25_matches": 3,
+    "bm25_top5": [
+     {
+      "score": 0.9728,
+      "gold": false,
+      "text": "A lost book must be replaced or its current price paid along with a pr",
+      "overlap": [
+       "book"
+      ]
+     },
+     {
+      "score": 0.9728,
+      "gold": false,
+      "text": "Books may be renewed twice online if no other member has reserved them",
+      "overlap": [
+       "book"
+      ]
+     },
+     {
+      "score": 0.7655,
+      "gold": false,
+      "text": "केंद्रीय पुस्तकालय सदस्यता एवं पुस्तक निर्गमन नियम\nMember सदस्य Books ",
+      "overlap": [
+       "book"
+      ]
+     }
+    ],
+    "bm25_gold_rank": null,
+    "gold_token_overlap": [],
+    "dense_top5": [
+     {
+      "score": 0.8014,
+      "gold": true,
+      "text": "Undergraduate स्नातक | 14 days | ₹2"
+     },
+     {
+      "score": 0.7955,
+      "gold": false,
+      "text": "Faculty / शिक्षक | 10 | 60 days | No fine"
+     },
+     {
+      "score": 0.7866,
+      "gold": false,
+      "text": "पुस्तकालय समयः सोमवार से शनिवार, प्रातः 9:00 बजे से सायं 7:00 बजे तक। "
+     },
+     {
+      "score": 0.7841,
+      "gold": false,
+      "text": "केंद्रीय पुस्तकालय सदस्यता एवं पुस्तक निर्गमन नियम\nMember सदस्य Books "
+     },
+     {
+      "score": 0.7827,
+      "gold": false,
+      "text": "Postgraduate स्नातकोत्तर | 6 | 21 days | ₹2"
+     }
+    ],
+    "dense_gold_rank": 1,
+    "fused_top5": [
+     {
+      "score": 0.0157,
+      "gold": false,
+      "text": "केंद्रीय पुस्तकालय सदस्यता एवं पुस्तक निर्गमन नियम\nMember सदस्य Books "
+     },
+     {
+      "score": 0.0154,
+      "gold": false,
+      "text": "A lost book must be replaced or its current price paid along with a pr"
+     },
+     {
+      "score": 0.0151,
+      "gold": false,
+      "text": "Books may be renewed twice online if no other member has reserved them"
+     },
+     {
+      "score": 0.0082,
+      "gold": true,
+      "text": "Undergraduate स्नातक | 14 days | ₹2"
+     },
+     {
+      "score": 0.0081,
+      "gold": false,
+      "text": "Faculty / शिक्षक | 10 | 60 days | No fine"
+     }
+    ],
+    "fused_gold_rank": 4,
+    "rerank_gold_rank": 4,
+    "rerank_gold_score": -10.742,
+    "rerank_top_score": -8.812,
+    "threshold": -3.5,
+    "clears_threshold": false,
+    "top_is_gold": false,
+    "final": "refused (threshold)",
+    "answer": null
+   }
+  },
+  {
+   "id": "q043",
+   "doc": "library",
+   "family": "notice",
+   "lang": "en",
+   "question": "What is the late fine per day for an undergraduate?",
+   "expected": "The fine is ₹2 per day for undergraduates.",
+   "keys": [
+    "2"
+   ],
+   "eval_outcome": "refused by threshold",
+   "eval_top_score": -3.6015625,
+   "eval_answer": "The late fine for an undergraduate is ₹2 per day[1].",
+   "trace": {
+    "gold_chunks": [
+     "Undergraduate स्नातक | 14 days | ₹2"
+    ],
+    "gold_has_keys": true,
+    "top_chunk": "Undergraduate स्नातक | 14 days | ₹2",
+    "query": "What is the late fine per day for an undergraduate?",
+    "normalized": "What is the late fine per day for an undergraduate?",
+    "query_language": "en",
+    "lid": {
+     "is_romanized_hindi": false,
+     "p_english": 1.0,
+     "lexicon_hits": 0,
+     "hindi_evidence": 0,
+     "reason": null
+    },
+    "query_tokens": [
+     "day",
+     "fine",
+     "late",
+     "per",
+     "undergraduate"
+    ],
+    "bm25_matches": 5,
+    "bm25_top5": [
+     {
+      "score": 3.1355,
+      "gold": true,
+      "text": "Undergraduate स्नातक | 14 days | ₹2",
+      "overlap": [
+       "day",
+       "undergraduate"
+      ]
+     },
+     {
+      "score": 2.8995,
+      "gold": false,
+      "text": "केंद्रीय पुस्तकालय सदस्यता एवं पुस्तक निर्गमन नियम\nMember सदस्य Books ",
+      "overlap": [
+       "day",
+       "fine",
+       "per"
+      ]
+     },
+     {
+      "score": 2.1079,
+      "gold": false,
+      "text": "Faculty / शिक्षक | 10 | 60 days | No fine",
+      "overlap": [
+       "day",
+       "fine"
+      ]
+     },
+     {
+      "score": 0.3935,
+      "gold": false,
+      "text": "Postgraduate स्नातकोत्तर | 6 | 21 days | ₹2",
+      "overlap": [
+       "day"
+      ]
+     },
+     {
+      "score": 0.3746,
+      "gold": false,
+      "text": "Research scholar शोधार्थी | 8 | 30 days | ₹2",
+      "overlap": [
+       "day"
+      ]
+     }
+    ],
+    "bm25_gold_rank": 1,
+    "gold_token_overlap": [
+     "day",
+     "undergraduate"
+    ],
+    "dense_top5": [
+     {
+      "score": 0.83,
+      "gold": true,
+      "text": "Undergraduate स्नातक | 14 days | ₹2"
+     },
+     {
+      "score": 0.822,
+      "gold": false,
+      "text": "Faculty / शिक्षक | 10 | 60 days | No fine"
+     },
+     {
+      "score": 0.8152,
+      "gold": false,
+      "text": "केंद्रीय पुस्तकालय सदस्यता एवं पुस्तक निर्गमन नियम\nMember सदस्य Books "
+     },
+     {
+      "score": 0.8093,
+      "gold": false,
+      "text": "Postgraduate स्नातकोत्तर | 6 | 21 days | ₹2"
+     },
+     {
+      "score": 0.7936,
+      "gold": false,
+      "text": "Research scholar शोधार्थी | 8 | 30 days | ₹2"
+     }
+    ],
+    "dense_gold_rank": 1,
+    "fused_top5": [
+     {
+      "score": 0.0164,
+      "gold": true,
+      "text": "Undergraduate स्नातक | 14 days | ₹2"
+     },
+     {
+      "score": 0.016,
+      "gold": false,
+      "text": "Faculty / शिक्षक | 10 | 60 days | No fine"
+     },
+     {
+      "score": 0.016,
+      "gold": false,
+      "text": "केंद्रीय पुस्तकालय सदस्यता एवं पुस्तक निर्गमन नियम\nMember सदस्य Books "
+     },
+     {
+      "score": 0.0156,
+      "gold": false,
+      "text": "Postgraduate स्नातकोत्तर | 6 | 21 days | ₹2"
+     },
+     {
+      "score": 0.0154,
+      "gold": false,
+      "text": "Research scholar शोधार्थी | 8 | 30 days | ₹2"
+     }
+    ],
+    "fused_gold_rank": 1,
+    "rerank_gold_rank": 1,
+    "rerank_gold_score": -3.602,
+    "rerank_top_score": -3.602,
+    "threshold": -3.5,
+    "clears_threshold": false,
+    "top_is_gold": true,
+    "final": "refused (threshold)",
+    "answer": null
+   }
+  },
+  {
+   "id": "q044",
+   "doc": "library",
+   "family": "notice",
+   "lang": "hi",
+   "question": "स्नातक छात्र के लिए प्रतिदिन विलंब शुल्क कितना है?",
+   "expected": "The fine is ₹2 per day for undergraduates.",
+   "keys": [
+    "2"
+   ],
+   "eval_outcome": "refused by threshold",
+   "eval_top_score": -3.720703125,
+   "eval_answer": "स्नातक छात्र के लिए प्रतिदिन विलंब शुल्क ₹2 है।[1]",
+   "trace": {
+    "gold_chunks": [
+     "Undergraduate स्नातक | 14 days | ₹2"
+    ],
+    "gold_has_keys": true,
+    "top_chunk": "Undergraduate स्नातक | 14 days | ₹2",
+    "query": "स्नातक छात्र के लिए प्रतिदिन विलंब शुल्क कितना है?",
+    "normalized": "स्नातक छात्र के लिए प्रतिदिन विलंब शुल्क कितना है?",
+    "query_language": "hi",
+    "lid": null,
+    "query_tokens": [
+     "छात्र",
+     "प्रतिदिन",
+     "विलंब",
+     "शुल्क",
+     "स्नातक"
+    ],
+    "bm25_matches": 3,
+    "bm25_top5": [
+     {
+      "score": 2.7212,
+      "gold": true,
+      "text": "Undergraduate स्नातक | 14 days | ₹2",
+      "overlap": [
+       "स्नातक"
+      ]
+     },
+     {
+      "score": 2.6617,
+      "gold": false,
+      "text": "केंद्रीय पुस्तकालय सदस्यता एवं पुस्तक निर्गमन नियम\nMember सदस्य Books ",
+      "overlap": [
+       "विलंब",
+       "शुल्क"
+      ]
+     },
+     {
+      "score": 1.3981,
+      "gold": false,
+      "text": "पुस्तक खो जाने पर उसे बदलना या वर्तमान मूल्य के साथ ₹100 प्रसंस्करण शु",
+      "overlap": [
+       "शुल्क"
+      ]
+     }
+    ],
+    "bm25_gold_rank": 1,
+    "gold_token_overlap": [
+     "स्नातक"
+    ],
+    "dense_top5": [
+     {
+      "score": 0.8429,
+      "gold": true,
+      "text": "Undergraduate स्नातक | 14 days | ₹2"
+     },
+     {
+      "score": 0.8389,
+      "gold": false,
+      "text": "Postgraduate स्नातकोत्तर | 6 | 21 days | ₹2"
+     },
+     {
+      "score": 0.8266,
+      "gold": false,
+      "text": "Faculty / शिक्षक | 10 | 60 days | No fine"
+     },
+     {
+      "score": 0.8148,
+      "gold": false,
+      "text": "Research scholar शोधार्थी | 8 | 30 days | ₹2"
+     },
+     {
+      "score": 0.8147,
+      "gold": false,
+      "text": "केंद्रीय पुस्तकालय सदस्यता एवं पुस्तक निर्गमन नियम\nMember सदस्य Books "
+     }
+    ],
+    "dense_gold_rank": 1,
+    "fused_top5": [
+     {
+      "score": 0.0164,
+      "gold": true,
+      "text": "Undergraduate स्नातक | 14 days | ₹2"
+     },
+     {
+      "score": 0.0158,
+      "gold": false,
+      "text": "केंद्रीय पुस्तकालय सदस्यता एवं पुस्तक निर्गमन नियम\nMember सदस्य Books "
+     },
+     {
+      "score": 0.0154,
+      "gold": false,
+      "text": "पुस्तक खो जाने पर उसे बदलना या वर्तमान मूल्य के साथ ₹100 प्रसंस्करण शु"
+     },
+     {
+      "score": 0.0081,
+      "gold": false,
+      "text": "Postgraduate स्नातकोत्तर | 6 | 21 days | ₹2"
+     },
+     {
+      "score": 0.0079,
+      "gold": false,
+      "text": "Faculty / शिक्षक | 10 | 60 days | No fine"
+     }
+    ],
+    "fused_gold_rank": 1,
+    "rerank_gold_rank": 1,
+    "rerank_gold_score": -3.719,
+    "rerank_top_score": -3.721,
+    "threshold": -3.5,
+    "clears_threshold": false,
+    "top_is_gold": true,
+    "final": "refused (threshold)",
+    "answer": null
+   }
+  },
+  {
+   "id": "q045",
+   "doc": "library",
+   "family": "notice",
+   "lang": "hinglish",
+   "question": "UG ke liye late return par roz ka fine kitna hai?",
+   "expected": "The fine is ₹2 per day for undergraduates.",
+   "keys": [
+    "2"
+   ],
+   "eval_outcome": "refused by threshold",
+   "eval_top_score": -7.046875,
+   "eval_answer": null,
+   "trace": {
+    "gold_chunks": [
+     "Undergraduate स्नातक | 14 days | ₹2"
+    ],
+    "gold_has_keys": true,
+    "top_chunk": "Undergraduate स्नातक | 14 days | ₹2",
+    "query": "UG ke liye late return par roz ka fine kitna hai?",
+    "normalized": "UG के लिए late return par रोज का fine कितना है?",
+    "query_language": "hinglish",
+    "lid": {
+     "is_romanized_hindi": true,
+     "p_english": 0.037,
+     "lexicon_hits": 5,
+     "hindi_evidence": 7,
+     "reason": "IndicLID: romanized Indic"
+    },
+    "query_tokens": [
+     "fine",
+     "late",
+     "par",
+     "return",
+     "ug",
+     "रोज"
+    ],
+    "bm25_matches": 2,
+    "bm25_top5": [
+     {
+      "score": 1.7333,
+      "gold": false,
+      "text": "Faculty / शिक्षक | 10 | 60 days | No fine",
+      "overlap": [
+       "fine"
+      ]
+     },
+     {
+      "score": 1.1002,
+      "gold": false,
+      "text": "केंद्रीय पुस्तकालय सदस्यता एवं पुस्तक निर्गमन नियम\nMember सदस्य Books ",
+      "overlap": [
+       "fine"
+      ]
+     }
+    ],
+    "bm25_gold_rank": null,
+    "gold_token_overlap": [],
+    "dense_top5": [
+     {
+      "score": 0.8206,
+      "gold": false,
+      "text": "Faculty / शिक्षक | 10 | 60 days | No fine"
+     },
+     {
+      "score": 0.8174,
+      "gold": true,
+      "text": "Undergraduate स्नातक | 14 days | ₹2"
+     },
+     {
+      "score": 0.8155,
+      "gold": false,
+      "text": "Postgraduate स्नातकोत्तर | 6 | 21 days | ₹2"
+     },
+     {
+      "score": 0.8109,
+      "gold": false,
+      "text": "Research scholar शोधार्थी | 8 | 30 days | ₹2"
+     },
+     {
+      "score": 0.8035,
+      "gold": false,
+      "text": "केंद्रीय पुस्तकालय सदस्यता एवं पुस्तक निर्गमन नियम\nMember सदस्य Books "
+     }
+    ],
+    "dense_gold_rank": 2,
+    "fused_top5": [
+     {
+      "score": 0.0164,
+      "gold": false,
+      "text": "Faculty / शिक्षक | 10 | 60 days | No fine"
+     },
+     {
+      "score": 0.0158,
+      "gold": false,
+      "text": "केंद्रीय पुस्तकालय सदस्यता एवं पुस्तक निर्गमन नियम\nMember सदस्य Books "
+     },
+     {
+      "score": 0.0081,
+      "gold": true,
+      "text": "Undergraduate स्नातक | 14 days | ₹2"
+     },
+     {
+      "score": 0.0079,
+      "gold": false,
+      "text": "Postgraduate स्नातकोत्तर | 6 | 21 days | ₹2"
+     },
+     {
+      "score": 0.0078,
+      "gold": false,
+      "text": "Research scholar शोधार्थी | 8 | 30 days | ₹2"
+     }
+    ],
+    "fused_gold_rank": 3,
+    "rerank_gold_rank": 1,
+    "rerank_gold_score": -7.047,
+    "rerank_top_score": -7.047,
+    "threshold": -3.5,
+    "clears_threshold": false,
+    "top_is_gold": true,
+    "final": "refused (threshold)",
+    "answer": null
+   }
+  },
+  {
+   "id": "q051",
+   "doc": "convocation",
+   "family": "notice",
+   "lang": "hinglish",
+   "question": "convocation registration ki last date kya hai?",
+   "expected": "Register by 30 November 2025.",
+   "keys": [
+    "30",
+    "nov|नवंबर"
+   ],
+   "eval_outcome": "refused by threshold",
+   "eval_top_score": -4.2109375,
+   "eval_answer": "यह जानकारी अपलोड किए गए दस्तावेज़ में नहीं मिली।",
+   "trace": {
+    "gold_chunks": [
+     "Graduates must register online and pay the gown fee of ₹500 on or before 30 November 2025.",
+     "स्नातकों को 30 नवंबर 2025 तक ऑनलाइन पंजीकरण करना और ₹500 गाउन शुल्क जमा करना होगा।"
+    ],
+    "gold_has_keys": true,
+    "top_chunk": "सूचनाः 12वाँ वार्षिक दीक्षांत समारोह\nThe 12th Annual Convocation will be held on 20 December 2025 at the Main Auditorium. Graduates must report at 9:00 AM.",
+    "query": "convocation registration ki last date kya hai?",
+    "normalized": "convocation registration की last date क्या है?",
+    "query_language": "hinglish",
+    "lid": {
+     "is_romanized_hindi": true,
+     "p_english": 0.918,
+     "lexicon_hits": 3,
+     "hindi_evidence": 3,
+     "reason": "curated list"
+    },
+    "query_tokens": [
+     "convocation",
+     "date",
+     "last",
+     "registration"
+    ],
+    "bm25_matches": 2,
+    "bm25_top5": [
+     {
+      "score": 2.2834,
+      "gold": false,
+      "text": "NOTICE: 12th ANNUAL CONVOCATION",
+      "overlap": [
+       "convocation"
+      ]
+     },
+     {
+      "score": 1.1899,
+      "gold": false,
+      "text": "सूचनाः 12वाँ वार्षिक दीक्षांत समारोह\nThe 12th Annual Convocation will ",
+      "overlap": [
+       "convocation"
+      ]
+     }
+    ],
+    "bm25_gold_rank": null,
+    "gold_token_overlap": [],
+    "dense_top5": [
+     {
+      "score": 0.8312,
+      "gold": false,
+      "text": "सूचनाः 12वाँ वार्षिक दीक्षांत समारोह\nThe 12th Annual Convocation will "
+     },
+     {
+      "score": 0.8089,
+      "gold": false,
+      "text": "NOTICE: 12th ANNUAL CONVOCATION"
+     },
+     {
+      "score": 0.7997,
+      "gold": false,
+      "text": "सूचनाः 12वाँ वार्षिक दीक्षांत समारोह\n12वाँ वार्षिक दीक्षांत समारोह 20 "
+     },
+     {
+      "score": 0.7901,
+      "gold": false,
+      "text": "Time समय: 9:00 AM; Programme / कार्यक्रम: Reporting of graduates स्नात"
+     },
+     {
+      "score": 0.7848,
+      "gold": true,
+      "text": "Graduates must register online and pay the gown fee of ₹500 on or befo"
+     }
+    ],
+    "dense_gold_rank": 5,
+    "fused_top5": [
+     {
+      "score": 0.0163,
+      "gold": false,
+      "text": "सूचनाः 12वाँ वार्षिक दीक्षांत समारोह\nThe 12th Annual Convocation will "
+     },
+     {
+      "score": 0.0163,
+      "gold": false,
+      "text": "NOTICE: 12th ANNUAL CONVOCATION"
+     },
+     {
+      "score": 0.0079,
+      "gold": false,
+      "text": "सूचनाः 12वाँ वार्षिक दीक्षांत समारोह\n12वाँ वार्षिक दीक्षांत समारोह 20 "
+     },
+     {
+      "score": 0.0078,
+      "gold": false,
+      "text": "Time समय: 9:00 AM; Programme / कार्यक्रम: Reporting of graduates स्नात"
+     },
+     {
+      "score": 0.0077,
+      "gold": true,
+      "text": "Graduates must register online and pay the gown fee of ₹500 on or befo"
+     }
+    ],
+    "fused_gold_rank": 5,
+    "rerank_gold_rank": 2,
+    "rerank_gold_score": -5.477,
+    "rerank_top_score": -4.211,
+    "threshold": -3.5,
+    "clears_threshold": false,
+    "top_is_gold": false,
+    "final": "refused (threshold)",
+    "answer": null
+   }
+  },
+  {
+   "id": "q074",
+   "doc": "offer_letter",
+   "family": "prose",
+   "lang": "hi",
+   "question": "ज्वाइनिंग की तारीख क्या है?",
+   "expected": "The date of joining is 30 June 2026.",
+   "keys": [
+    "30",
+    "jun|जून"
+   ],
+   "eval_outcome": "refused by threshold",
+   "eval_top_score": -3.794921875,
+   "eval_answer": "ज्वाइनिंग की तारीख 30 June 2026 है। [1]",
+   "trace": {
+    "gold_chunks": [
+     "Your date of joining will be 30 June 2026. You are requested to report to the Human Resources department at 10ः00 AM on the date of joining and to bring the doc"
+    ],
+    "gold_has_keys": true,
+    "top_chunk": "Your date of joining will be 30 June 2026. You are requested to report to the Human Resources department at 10ः00 AM on the date of joining and to bring the doc",
+    "query": "ज्वाइनिंग की तारीख क्या है?",
+    "normalized": "ज्वाइनिंग की तारीख क्या है?",
+    "query_language": "hi",
+    "lid": null,
+    "query_tokens": [
+     "ज्वाइनिंग",
+     "तारीख"
+    ],
+    "bm25_matches": 0,
+    "bm25_top5": [],
+    "bm25_gold_rank": null,
+    "gold_token_overlap": [],
+    "dense_top5": [
+     {
+      "score": 0.8392,
+      "gold": true,
+      "text": "Your date of joining will be 30 June 2026. You are requested to report"
+     },
+     {
+      "score": 0.8097,
+      "gold": false,
+      "text": "You will be required to sign the Companys confidentiality and intellec"
+     },
+     {
+      "score": 0.8051,
+      "gold": false,
+      "text": "You will be on probation for a period of six months from the date of j"
+     },
+     {
+      "score": 0.7841,
+      "gold": false,
+      "text": "Date: 15-06-2026"
+     },
+     {
+      "score": 0.7757,
+      "gold": false,
+      "text": "Subject: Offer of Employment for the position of Software Engineer"
+     }
+    ],
+    "dense_gold_rank": 1,
+    "fused_top5": [
+     {
+      "score": 0.0082,
+      "gold": true,
+      "text": "Your date of joining will be 30 June 2026. You are requested to report"
+     },
+     {
+      "score": 0.0081,
+      "gold": false,
+      "text": "You will be required to sign the Companys confidentiality and intellec"
+     },
+     {
+      "score": 0.0079,
+      "gold": false,
+      "text": "You will be on probation for a period of six months from the date of j"
+     },
+     {
+      "score": 0.0078,
+      "gold": false,
+      "text": "Date: 15-06-2026"
+     },
+     {
+      "score": 0.0077,
+      "gold": false,
+      "text": "Subject: Offer of Employment for the position of Software Engineer"
+     }
+    ],
+    "fused_gold_rank": 1,
+    "rerank_gold_rank": 1,
+    "rerank_gold_score": -3.789,
+    "rerank_top_score": -3.795,
+    "threshold": -3.5,
+    "clears_threshold": false,
+    "top_is_gold": true,
+    "final": "refused (threshold)",
+    "answer": null
+   }
+  },
+  {
+   "id": "q079",
+   "doc": "offer_letter",
+   "family": "prose",
+   "lang": "en",
+   "question": "What is the candidate's name?",
+   "expected": "The candidate is Rohan Mehta.",
+   "keys": [
+    "rohan|रोहन"
+   ],
+   "eval_outcome": "refused by threshold",
+   "eval_top_score": -6.640625,
+   "eval_answer": null,
+   "trace": {
+    "gold_chunks": [
+     "To, Mr Rohan Mehta, 12 Lake View Apartments Baner Pune 411045",
+     "Dear Rohan"
+    ],
+    "gold_has_keys": true,
+    "top_chunk": "We are pleased to offer you the position of Software Engineer at Nexora Technologies Private Limited (the Company) subject to the terms and conditions set out i",
+    "query": "What is the candidate's name?",
+    "normalized": "What is the candidate's name?",
+    "query_language": "en",
+    "lid": {
+     "is_romanized_hindi": false,
+     "p_english": 1.0,
+     "lexicon_hits": 0,
+     "hindi_evidence": 0,
+     "reason": null
+    },
+    "query_tokens": [
+     "candidate",
+     "name",
+     "s"
+    ],
+    "bm25_matches": 0,
+    "bm25_top5": [],
+    "bm25_gold_rank": null,
+    "gold_token_overlap": [],
+    "dense_top5": [
+     {
+      "score": 0.7905,
+      "gold": false,
+      "text": "We are pleased to offer you the position of Software Engineer at Nexor"
+     },
+     {
+      "score": 0.7784,
+      "gold": false,
+      "text": "Date: 15-06-2026"
+     },
+     {
+      "score": 0.7756,
+      "gold": false,
+      "text": "Subject: Offer of Employment for the position of Software Engineer"
+     },
+     {
+      "score": 0.771,
+      "gold": false,
+      "text": "4th Floor Orchid Tech Park, Hinjewadi Phase 2 Pune 411057 www nexora.e"
+     },
+     {
+      "score": 0.7697,
+      "gold": false,
+      "text": "Please sign and return the duplicate copy of this letter by 22 June 20"
+     }
+    ],
+    "dense_gold_rank": 9,
+    "fused_top5": [
+     {
+      "score": 0.0082,
+      "gold": false,
+      "text": "We are pleased to offer you the position of Software Engineer at Nexor"
+     },
+     {
+      "score": 0.0081,
+      "gold": false,
+      "text": "Date: 15-06-2026"
+     },
+     {
+      "score": 0.0079,
+      "gold": false,
+      "text": "Subject: Offer of Employment for the position of Software Engineer"
+     },
+     {
+      "score": 0.0078,
+      "gold": false,
+      "text": "4th Floor Orchid Tech Park, Hinjewadi Phase 2 Pune 411057 www nexora.e"
+     },
+     {
+      "score": 0.0077,
+      "gold": false,
+      "text": "Please sign and return the duplicate copy of this letter by 22 June 20"
+     }
+    ],
+    "fused_gold_rank": 9,
+    "rerank_gold_rank": 2,
+    "rerank_gold_score": -7.367,
+    "rerank_top_score": -6.641,
+    "threshold": -3.5,
+    "clears_threshold": false,
+    "top_is_gold": false,
+    "final": "refused (threshold)",
+    "answer": null
+   }
+  },
+  {
+   "id": "q080",
+   "doc": "offer_letter",
+   "family": "prose",
+   "lang": "hi",
+   "question": "उम्मीदवार का नाम क्या है?",
+   "expected": "The candidate is Rohan Mehta.",
+   "keys": [
+    "rohan|रोहन"
+   ],
+   "eval_outcome": "refused by threshold",
+   "eval_top_score": -7.6796875,
+   "eval_answer": null,
+   "trace": {
+    "gold_chunks": [
+     "To, Mr Rohan Mehta, 12 Lake View Apartments Baner Pune 411045",
+     "Dear Rohan"
+    ],
+    "gold_has_keys": true,
+    "top_chunk": "We are pleased to offer you the position of Software Engineer at Nexora Technologies Private Limited (the Company) subject to the terms and conditions set out i",
+    "query": "उम्मीदवार का नाम क्या है?",
+    "normalized": "उम्मीदवार का नाम क्या है?",
+    "query_language": "hi",
+    "lid": null,
+    "query_tokens": [
+     "उम्मीदवार",
+     "नाम"
+    ],
+    "bm25_matches": 0,
+    "bm25_top5": [],
+    "bm25_gold_rank": null,
+    "gold_token_overlap": [],
+    "dense_top5": [
+     {
+      "score": 0.7765,
+      "gold": false,
+      "text": "Subject: Offer of Employment for the position of Software Engineer"
+     },
+     {
+      "score": 0.7458,
+      "gold": true,
+      "text": "Dear Rohan"
+     },
+     {
+      "score": 0.7453,
+      "gold": false,
+      "text": "Priya Nair Head Human Resources"
+     },
+     {
+      "score": 0.7429,
+      "gold": false,
+      "text": "Date: 15-06-2026"
+     },
+     {
+      "score": 0.742,
+      "gold": false,
+      "text": "We are pleased to offer you the position of Software Engineer at Nexor"
+     }
+    ],
+    "dense_gold_rank": 2,
+    "fused_top5": [
+     {
+      "score": 0.0082,
+      "gold": false,
+      "text": "Subject: Offer of Employment for the position of Software Engineer"
+     },
+     {
+      "score": 0.0081,
+      "gold": true,
+      "text": "Dear Rohan"
+     },
+     {
+      "score": 0.0079,
+      "gold": false,
+      "text": "Priya Nair Head Human Resources"
+     },
+     {
+      "score": 0.0078,
+      "gold": false,
+      "text": "Date: 15-06-2026"
+     },
+     {
+      "score": 0.0077,
+      "gold": false,
+      "text": "We are pleased to offer you the position of Software Engineer at Nexor"
+     }
+    ],
+    "fused_gold_rank": 2,
+    "rerank_gold_rank": 3,
+    "rerank_gold_score": -8.805,
+    "rerank_top_score": -7.68,
+    "threshold": -3.5,
+    "clears_threshold": false,
+    "top_is_gold": false,
+    "final": "refused (threshold)",
+    "answer": null
+   }
+  },
+  {
+   "id": "q081",
+   "doc": "offer_letter",
+   "family": "prose",
+   "lang": "hinglish",
+   "question": "candidate name kya hai?",
+   "expected": "The candidate is Rohan Mehta.",
+   "keys": [
+    "rohan|रोहन"
+   ],
+   "eval_outcome": "refused by threshold",
+   "eval_top_score": -7.5546875,
+   "eval_answer": null,
+   "trace": {
+    "gold_chunks": [
+     "To, Mr Rohan Mehta, 12 Lake View Apartments Baner Pune 411045",
+     "Dear Rohan"
+    ],
+    "gold_has_keys": true,
+    "top_chunk": "We are pleased to offer you the position of Software Engineer at Nexora Technologies Private Limited (the Company) subject to the terms and conditions set out i",
+    "query": "candidate name kya hai?",
+    "normalized": "candidate name क्या है?",
+    "query_language": "hinglish",
+    "lid": {
+     "is_romanized_hindi": true,
+     "p_english": 0.488,
+     "lexicon_hits": 2,
+     "hindi_evidence": 2,
+     "reason": "IndicLID: romanized Indic"
+    },
+    "query_tokens": [
+     "candidate",
+     "name"
+    ],
+    "bm25_matches": 0,
+    "bm25_top5": [],
+    "bm25_gold_rank": null,
+    "gold_token_overlap": [],
+    "dense_top5": [
+     {
+      "score": 0.7839,
+      "gold": false,
+      "text": "Subject: Offer of Employment for the position of Software Engineer"
+     },
+     {
+      "score": 0.7727,
+      "gold": false,
+      "text": "We are pleased to offer you the position of Software Engineer at Nexor"
+     },
+     {
+      "score": 0.767,
+      "gold": false,
+      "text": "Priya Nair Head Human Resources"
+     },
+     {
+      "score": 0.7644,
+      "gold": false,
+      "text": "Date: 15-06-2026"
+     },
+     {
+      "score": 0.7606,
+      "gold": false,
+      "text": "Please sign and return the duplicate copy of this letter by 22 June 20"
+     }
+    ],
+    "dense_gold_rank": 13,
+    "fused_top5": [
+     {
+      "score": 0.0082,
+      "gold": false,
+      "text": "Subject: Offer of Employment for the position of Software Engineer"
+     },
+     {
+      "score": 0.0081,
+      "gold": false,
+      "text": "We are pleased to offer you the position of Software Engineer at Nexor"
+     },
+     {
+      "score": 0.0079,
+      "gold": false,
+      "text": "Priya Nair Head Human Resources"
+     },
+     {
+      "score": 0.0078,
+      "gold": false,
+      "text": "Date: 15-06-2026"
+     },
+     {
+      "score": 0.0077,
+      "gold": false,
+      "text": "Please sign and return the duplicate copy of this letter by 22 June 20"
+     }
+    ],
+    "fused_gold_rank": null,
+    "rerank_gold_rank": null,
+    "rerank_gold_score": -8.953,
+    "rerank_top_score": -7.555,
+    "threshold": -3.5,
+    "clears_threshold": false,
+    "top_is_gold": false,
+    "final": "refused (threshold)",
+    "answer": null
+   }
+  },
+  {
+   "id": "q122",
+   "doc": "parking_order",
+   "family": "prose",
+   "lang": "hi",
+   "question": "दोपहिया वाहनों के लिए पार्किंग का समय क्या है?",
+   "expected": "Two-wheeler parking hours are 7:30 AM to 6:30 PM.",
+   "keys": [
+    "7",
+    "6"
+   ],
+   "eval_outcome": "wrong answer",
+   "eval_top_score": 8.015625,
+   "eval_answer": "दोपहिया वाहनों के लिए पार्किंग का समय प्रातः 730 बजे से सायं 6:30 बजे तक निर्धारित है।[1]",
+   "trace": {
+    "gold_chunks": [
+     "दोपहिया वाहनों के लिए पार्किंग का समय प्रातः 730 बजे से सायं 6:30 बजे तक निर्धारित है। चार पहिया वाहनों को केवल कर्मचारियों और दिव्यांग विद्यार्थियों के लिए आरक"
+    ],
+    "gold_has_keys": false,
+    "top_chunk": "दोपहिया वाहनों के लिए पार्किंग का समय प्रातः 730 बजे से सायं 6:30 बजे तक निर्धारित है। चार पहिया वाहनों को केवल कर्मचारियों और दिव्यांग विद्यार्थियों के लिए आरक",
+    "query": "दोपहिया वाहनों के लिए पार्किंग का समय क्या है?",
+    "normalized": "दोपहिया वाहनों के लिए पार्किंग का समय क्या है?",
+    "query_language": "hi",
+    "lid": null,
+    "query_tokens": [
+     "दोपहिया",
+     "पार्किंग",
+     "वाहनों",
+     "समय"
+    ],
+    "bm25_matches": 4,
+    "bm25_top5": [
+     {
+      "score": 3.517,
+      "gold": true,
+      "text": "दोपहिया वाहनों के लिए पार्किंग का समय प्रातः 730 बजे से सायं 6:30 बजे ",
+      "overlap": [
+       "दोपहिया",
+       "पार्किंग",
+       "वाहनों",
+       "समय"
+      ]
+     },
+     {
+      "score": 1.0693,
+      "gold": false,
+      "text": "पंजीकृत वाहनों को एक स्टिकर जारी किया जाएगा जिसे वाहन के आगे के शीशे प",
+      "overlap": [
+       "वाहनों"
+      ]
+     },
+     {
+      "score": 0.5452,
+      "gold": false,
+      "text": "परिसर में वाहन पार्किंग एवं सुरक्षा नियम\nदिनांकः 12-07-2026",
+      "overlap": [
+       "पार्किंग"
+      ]
+     },
+     {
+      "score": 0.3623,
+      "gold": false,
+      "text": "महाविद्यालय परिसर में वाहन पार्किंग की सुविधा केवल पंजीकृत विद्यार्थिय",
+      "overlap": [
+       "पार्किंग"
+      ]
+     }
+    ],
+    "bm25_gold_rank": 1,
+    "gold_token_overlap": [
+     "दोपहिया",
+     "पार्किंग",
+     "वाहनों",
+     "समय"
+    ],
+    "dense_top5": [
+     {
+      "score": 0.9215,
+      "gold": true,
+      "text": "दोपहिया वाहनों के लिए पार्किंग का समय प्रातः 730 बजे से सायं 6:30 बजे "
+     },
+     {
+      "score": 0.8358,
+      "gold": false,
+      "text": "नियमों का उल्लंघन करने पर पहली बार ₹200 का जुर्माना लगाया जाएगा और दूस"
+     },
+     {
+      "score": 0.8263,
+      "gold": false,
+      "text": "परिसर में वाहन पार्किंग एवं सुरक्षा नियम\nदिनांकः 12-07-2026"
+     },
+     {
+      "score": 0.823,
+      "gold": false,
+      "text": "महाविद्यालय परिसर में वाहन पार्किंग की सुविधा केवल पंजीकृत विद्यार्थिय"
+     },
+     {
+      "score": 0.8109,
+      "gold": false,
+      "text": "पंजीकृत वाहनों को एक स्टिकर जारी किया जाएगा जिसे वाहन के आगे के शीशे प"
+     }
+    ],
+    "dense_gold_rank": 1,
+    "fused_top5": [
+     {
+      "score": 0.0164,
+      "gold": true,
+      "text": "दोपहिया वाहनों के लिए पार्किंग का समय प्रातः 730 बजे से सायं 6:30 बजे "
+     },
+     {
+      "score": 0.0159,
+      "gold": false,
+      "text": "परिसर में वाहन पार्किंग एवं सुरक्षा नियम\nदिनांकः 12-07-2026"
+     },
+     {
+      "score": 0.0158,
+      "gold": false,
+      "text": "पंजीकृत वाहनों को एक स्टिकर जारी किया जाएगा जिसे वाहन के आगे के शीशे प"
+     },
+     {
+      "score": 0.0156,
+      "gold": false,
+      "text": "महाविद्यालय परिसर में वाहन पार्किंग की सुविधा केवल पंजीकृत विद्यार्थिय"
+     },
+     {
+      "score": 0.0081,
+      "gold": false,
+      "text": "नियमों का उल्लंघन करने पर पहली बार ₹200 का जुर्माना लगाया जाएगा और दूस"
+     }
+    ],
+    "fused_gold_rank": 1,
+    "rerank_gold_rank": 1,
+    "rerank_gold_score": 8.016,
+    "rerank_top_score": 8.016,
+    "threshold": -3.5,
+    "clears_threshold": true,
+    "top_is_gold": true,
+    "final": "correct",
+    "answer": "दोपहिया वाहनों के लिए पार्किंग का समय प्रातः 7:30 बजे से सायं 6:30 बजे तक निर्धारित है।[1]"
+   }
+  }
+ ]
+}
