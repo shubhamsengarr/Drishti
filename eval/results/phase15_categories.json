@@ -1,0 +1,28 @@
+{
+ "source": "eval/results/phase15_failures.json (traces from python -m eval.hinglish_diag --eval-failures), shipped configuration, threshold -3.5",
+ "population": "129 answerable questions: 114 correct, 1 answered wrongly, 14 refused (no unanswerable question is answered)",
+ "categories": {
+  "a_generation": {"count": 0, "ids": [], "evidence": "every answer the LLM produced from a correct passage was right; the single wrong answer quotes OCR-damaged text (see e)"},
+  "b_near_miss": {"count": 4, "ids": ["q043", "q044", "q074", "q031"],
+                  "scores": {"q043": -3.602, "q044": -3.719, "q074": -3.789, "q031": -4.215},
+                  "evidence": "correct passage ranked first by the reranker, score between -4.5 and -3.5; in the lower-threshold evaluation run the LLM answered all four correctly"},
+  "c_retrieval": {"count": 0, "ids": [], "note": "q081 (candidate name, Hinglish) also never reaches the reranker's 10 candidates (dense rank 13, BM25 no match); counted under f3, its primary cause"},
+  "d_topic_less": {"count": 0, "ids": [], "evidence": "none of the 15 omits its topic; the lead case of Phase 13 is not part of the evaluation set"},
+  "e_ocr_changed_fact": {"count": 4, "ids": ["q037", "q038", "q039", "q122"],
+                         "evidence": "library table row read as 'Undergraduate | 14 days | ₹2': the lone-digit cell '4' (books) is never detected by the OCR (q037-q039); parking order reads '7:30' as '730', and the LLM faithfully answers '730 बजे' (q122, the one wrong answer)"},
+  "f1_reranker_prefers_another_table_row": {"count": 3, "ids": ["q033", "q035", "q045"],
+                         "scores": {"q033": {"gold": -5.684, "top": -4.949, "top_passage": "visitor hours row"}, "q035": {"gold": -4.613, "top": -3.574, "top_passage": "annual hostel fee row"}, "q045": {"gold": -7.047, "top": -7.047}},
+                         "evidence": "the right row is retrieved (fused rank 1-3) but scored low; another row of the same table wins (q033, q035) or the row scores far below the threshold for the Hinglish phrasing with 'UG' against 'Undergraduate स्नातक' (q045)"},
+  "f2_paraphrase_gap": {"count": 1, "ids": ["q051"],
+                         "scores": {"q051": {"gold": -5.477, "top": -4.211}},
+                         "evidence": "'registration ki last date' vs passage 'must register online ... on or before 30 November 2025': the reranker prefers the convocation-date passage"},
+  "f3_answer_implicit_in_layout": {"count": 3, "ids": ["q079", "q080", "q081"],
+                         "scores": {"q079": -7.367, "q080": -8.805, "q081": -8.953},
+                         "evidence": "the candidate's name is only in the addressee line 'To, Mr Rohan Mehta, 12 Lake View ...'; the passage never says 'candidate' or 'name' (the Phase 7 limit); q081 is also not retrieved"}
+ },
+ "cross_cutting": "9 of the 15 failures are rows of a bilingual table (hostel mess/deposit rows, library row) chunked as 'Meal भोजन: Dinner रात का खाना; Time समय: 8:00 PM 9:30 PM': all four near-misses but q074 are table rows, and so are the three f1 cases and the three OCR cases of the library table",
+ "threshold_lever": {"-3.5": {"correct": 114, "unanswerable_above": 0, "margin": 0.80}, "-3.75": {"correct": 116, "unanswerable_above": 0, "margin": 0.55},
+                     "-4.0": {"correct": 117, "unanswerable_above": 0, "margin": 0.30}, "-4.25": {"correct": 118, "unanswerable_above": 0, "margin": 0.05},
+                     "-4.5": {"correct": 118, "unanswerable_above": 2, "margin": -0.20},
+                     "highest_unanswerable": [["What is the syllabus for Operating Systems?", -4.30], ["साइकिल पार्किंग का शुल्क कितना है?", -4.48]]}
+}
