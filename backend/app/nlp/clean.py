@@ -90,6 +90,7 @@ def clean_text(text: str, digits: str | None = None) -> str:
     elif digits == DIGITS_DEVANAGARI:
         t = to_devanagari_digits(t)
     t = _fix_currency(t)
+    t = _fix_lost_colon(t)
     t = _ROMAN_AFTER_SEM.sub(lambda m: m.group(1) + _ROMAN_FIX[m.group(2)], t)
     t = _ABBREV_SIGN_MID.sub(".", t)
     t = _DANDA_FIX.sub("। ", t)
@@ -102,6 +103,16 @@ def clean_text(text: str, digits: str | None = None) -> str:
 
 
 _STRAY_BEFORE_RUPEE = re.compile(rf"(?<![{DEVA}])(?:रें|रै|रू|रु|र)\s*(?=₹)")   # a rupee glyph read twice (र₹100)
+
+
+# ---- clock times ------------------------------------------------------------------------------
+# EasyOCR often drops the colon of a time ("7:30" -> "730": Phase 15, the parking order's one wrong answer, and the hostel mess
+# breakfast row). A 3-digit number (or 10:00-12:59 as 4 digits) directly before AM / PM / बजे is a time, never a count or an amount.
+_LOST_COLON = re.compile(r"(?<![\d,.:/\-₹])(1[0-2]|[1-9])([0-5]\d)(?!\d)(?=\s*(?:[AaPp]\.?[Mm]\.?|बजे))")
+
+
+def _fix_lost_colon(t: str) -> str:
+    return _LOST_COLON.sub(lambda m: f"{m.group(1)}:{m.group(2)}", t)
 
 
 def _fix_currency(t: str) -> str:
