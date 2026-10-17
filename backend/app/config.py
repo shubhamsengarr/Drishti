@@ -71,6 +71,12 @@ class Settings(BaseSettings):
     # Phase 8: re-read digit-bearing lines with the English-only recognizer and adopt its NUMBERS where the two readings
     # differ only by a known confusion (rupee sign / comma / script of digits). See backend/app/cv/numeric.py.
     ocr_number_pass: bool = True
+    # Phase 16: on pages that contain table rows, re-detect with a more sensitive setting and accept only short numbers the default
+    # detector missed (the lone "4" cell of a library table). See cv/cells.py.
+    ocr_recover_cells: bool = True
+    # Phase 16: a table row's chunk starts with the heading printed directly above its table ("Mess Timings"), so a row such as
+    # "Dinner: 8:00 PM 9:30 PM" still says what it is a row of. See rag/chunking.py.
+    chunk_table_caption: bool = True
     # Phase 10: in-plane deskew of each page image before OCR (rotation only, no perspective correction). See cv/deskew.py.
     # OFF by default (Phase 11): built and measured, not yet trusted. It restores reading order on pure in-plane tilt, but on the one
     # tilted real photo the levelled page let EasyOCR merge two stacked header lines into one box (ADVOCATE + Enrol No. -> "APVOCAZE"),

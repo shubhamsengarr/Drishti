@@ -771,6 +771,116 @@ def render(results: dict, details: list[dict]) -> str:
           "The lead case \"mujhe kbse jana h\" remains a known limit: it never names what it is about, and neither transliteration, document context nor an LLM rewrite "
           "made the reranker connect \"when do I have to go\" with an internship's dates.\n")
         w("")
+    # ------------------------------------------------------------------ Phase 16
+    p16 = RESULTS_DIR / "phase16"
+    if (p16 / "eval_both" / "results.json").exists() and (p16 / "f3_addressee_probe.json").exists():
+        qs16 = {q["id"]: q for q in (json.loads(l) for l in (ROOT / "eval" / "testset" / "questions.jsonl").read_text(encoding="utf-8").splitlines() if l.strip())}
+
+        def dets(path):
+            return {r["id"]: r for r in (json.loads(l) for l in path.read_text(encoding="utf-8").splitlines() if l.strip()) if r["mode"] == "hybrid_rerank"}
+
+        def deploy16(det, thr, lang=None, fam=None):
+            o = {"correct": 0, "wrong": 0, "refused": 0, "unans_pass": 0, "unans_answered": 0}
+            tops, un = [], []
+            for k, r in det.items():
+                q = qs16[k]
+                if (lang and q["lang"] != lang) or (fam and q["family"] != fam):
+                    continue
+                top = M.NEG_INF if r["top_score"] is None else r["top_score"]
+                answered = top >= thr and r.get("decision") == "answered"
+                if q["answerable"]:
+                    o["refused" if not answered else ("correct" if r.get("correct") else "wrong")] += 1
+                else:
+                    o["unans_pass"] += top >= thr
+                    o["unans_answered"] += answered
+                tops.append(top); un.append(not q["answerable"])
+            o["f1"] = M.refusal_counts(tops, un, thr)["f1"]
+            return o
+
+        thr16 = get_settings().refusal_threshold
+        before16 = dets(p16 / "before_details.jsonl")
+        after16 = dets(p16 / "eval_both" / "details.jsonl")
+        fp = json.loads((p16 / "f3_addressee_probe.json").read_text(encoding="utf-8"))
+        w("## Phase 16: threshold -3.75, and the table / layout failures\n")
+        w("### A. Threshold -3.5 -> -3.75\n")
+        ba = json.loads((p16 / "before_results.json").read_text(encoding="utf-8"))["modes"]["hybrid_rerank"]
+        w(f"Phase 15 showed four failures sitting between -3.60 and -4.22 with the right passage ranked first. At -3.75 two of them (the two undergraduate late-fine questions, -3.60 and -3.72) are answered "
+          f"correctly (114 -> 116 of 129), all 42 unanswerable questions are still refused, the highest-scoring unanswerable question is still {ba['refusal']['separation']['unanswerable_max']:.2f} "
+          f"(margin 0.80 -> 0.55) and the one hallucinated answer is the same one as before. Shipped as REFUSAL_THRESHOLD=-3.75.\n")
+        w("### B. Root causes, with evidence\n")
+        w("**(e) Numeric table cells.** The lone \"4\" (books an undergraduate may borrow) is not misread, it is never detected: the default EasyOCR detector (text_threshold 0.7, low_text 0.4) draws no box "
+          "around a single digit in a cell, and read the neighbouring \"6\" at confidence 0.16 as \"0\". At text_threshold 0.4, low_text 0.2, min_size 2 the same detector finds \"4\" at 1.00 and \"6\" at 0.78. "
+          "The Phase 8 number pass cannot help: it only re-reads boxes that exist. That sensitive setting invents junk elsewhere (\"=\", \"/\", \"-\", \"Ill\"; 8 junk boxes over the ten documents), so the fix "
+          "(backend/app/cv/cells.py) runs it only on pages whose layout already contains table rows and accepts only short numbers that overlap no existing box (conf >= 0.5) or that clearly improve a "
+          "very-low-confidence short box; over the ten documents it adds exactly one box, the library \"4\". It costs about 4 s on table pages. "
+          "Separately, \"7:30\" becomes \"730\" because both OCR readers lose the colon; a 3-digit number directly before AM / PM / बजे (or 10:00-12:59 as 4 digits) is repaired to a time in the cleaner. "
+          "Amounts, ids, counts and real times are left alone (tested: \"₹730 PM\", \"ID 2730 AM\", \"1,030 AM\", \"730 students\").\n")
+        w("**(f1) Competing table rows.** Row chunks already carry their column labels (\"Meal भोजन: Dinner रात का खाना; Time समय: 8:00 PM 9:30 PM\"), so a bare value is not the cause. "
+          "What is missing is the table's heading: \"Mess Timings\" sits in a separate chunk, so the dinner row never contains the word \"mess\" (and the deposit row never says \"hostel\"). "
+          "Scored with the heading above the row: dinner row -4.22 -> +1.67 for \"What time is dinner served in the mess?\" and -5.68 -> +1.90 for the Hinglish version. "
+          "The fix prepends the heading printed directly above a table to each row chunk (the citation box stays the row).\n")
+        w("**(f3) Answer implicit in layout.** Tested and **not shipped**. The addressee line \"To, Mr Rohan Mehta, 12 Lake View ...\" scores -7.4 to -9.0 for \"candidate name\" questions. "
+          "A generic structural label does not help (\"Addressee:\" -7.76, \"Addressee (recipient name and address):\" -8.26): the reranker needs the role word the question uses. "
+          "A label containing \"candidate\" brings the three questions to -2.4 / -2.5 / -1.9, but a document-agnostic version has to list role words (candidate, applicant, employee, student, customer, client), "
+          "and then \"Who is the client?\" scores -2.39 and \"Who is the customer?\" -3.71, above the threshold: the system would call the candidate a client. "
+          "A tag that avoids that leak names this document's role, which is per-document knowledge. The Phase 7 limit stands.\n")
+        w("### C. Full evaluation (171 questions, real Groq answers, threshold -3.75)\n")
+        rows = []
+        for cfg, lab in (("off", "Before: no cell recovery, no table caption"), ("cells", "+ numeric cell recovery"), ("caption", "+ table caption"), ("both", "Both (shipped)")):
+            r = json.loads((p16 / f"eval_{cfg}" / "results.json").read_text(encoding="utf-8"))["modes"]["hybrid_rerank"]
+            d = dets(p16 / f"eval_{cfg}" / "details.jsonl")
+            above = sum(1 for k, x in d.items() if qs16[k]["answerable"] and x["top_score"] >= thr16)
+            worst = max(x["top_score"] for k, x in d.items() if not qs16[k]["answerable"])
+            rows.append([lab, f"{r['retrieval']['recall@1']:.3f} / {r['retrieval']['recall@5']:.3f} / {r['retrieval']['mrr']:.3f}", f"{r['retrieval']['text_recall@1']:.3f}", f"{above}/129", f"{worst:.2f}"])
+        w(table(["Configuration (retrieval + rerank, no LLM for the first three)", "Recall@1 / @5 / MRR", "Answer text in top chunk (@1)", "Answerable above -3.75", "Highest unanswerable score"], rows))
+        b, a = deploy16(before16, thr16), deploy16(after16, thr16)
+        rb2 = json.loads((p16 / "before_results.json").read_text(encoding="utf-8"))["modes"]["hybrid_rerank"]
+        ra2 = json.loads((p16 / "eval_both" / "results.json").read_text(encoding="utf-8"))["modes"]["hybrid_rerank"]
+        w("\nDeployment numbers at -3.75 (the same questions, real Groq answers):\n")
+        w(table(["", "Before (-3.75, old chunking/OCR)", "After (shipped)"],
+                [["Correct", f"{b['correct']}/129", f"{a['correct']}/129"], ["Wrong answers", str(b["wrong"]), str(a["wrong"])], ["Answerable refused", str(b["refused"]), str(a["refused"])],
+                 ["Unanswerable above the threshold", f"{b['unans_pass']}/42", f"{a['unans_pass']}/42"], ["Refusal F1", f"{b['f1']:.3f}", f"{a['f1']:.3f}"],
+                 ["Cross-validated F1 / hallucination", f"{rb2['refusal']['cv']['f1']:.3f} / {pct(rb2['end_to_end']['cv']['hallucination_rate'])}", f"{ra2['refusal']['cv']['f1']:.3f} / {pct(ra2['end_to_end']['cv']['hallucination_rate'])}"],
+                 ["English / Hindi / Hinglish correct", " / ".join(str(deploy16(before16, thr16, lang=l)["correct"]) for l in ("en", "hi", "hinglish")), " / ".join(str(deploy16(after16, thr16, lang=l)["correct"]) for l in ("en", "hi", "hinglish"))],
+                 ["Notice / prose family correct", " / ".join(str(deploy16(before16, thr16, fam=f)["correct"]) for f in ("notice", "prose")), " / ".join(str(deploy16(after16, thr16, fam=f)["correct"]) for f in ("notice", "prose"))]]))
+        w("\n**The targeted failures** (top rerank score; * = above -3.75):\n")
+        rows = []
+        ablate = {c: dets(p16 / f"eval_{c}" / "details.jsonl") for c in ("off", "cells", "caption", "both")}
+        notes = {"q122": "wrong -> correct (7:30)", "q037": "e: the lone '4'", "q038": "e", "q039": "e", "q031": "f1 (near-miss)", "q033": "f1", "q035": "f1 (wrong row still wins)", "q045": "f1/e",
+                 "q079": "f3 (not shipped)", "q080": "f3 (not shipped)", "q081": "f3 (not shipped)"}
+        for k, note in notes.items():
+            cells = [f"{ablate[c][k]['top_score']:+.2f}{'*' if ablate[c][k]['top_score'] >= thr16 else ''}" for c in ("off", "cells", "caption", "both")]
+            fin = "correct" if (after16[k]["top_score"] >= thr16 and after16[k].get("correct")) else ("refused" if after16[k]["top_score"] < thr16 or after16[k].get("decision") != "answered" else "wrong")
+            rows.append([k, qs16[k]["question"][:44], note] + cells + [fin])
+        w(table(["Id", "Question", "Cause", "Before", "+ cells", "+ caption", "Both", "Final outcome"], rows))
+        w("\nFixed outright: the parking-hours answer (q122, now \"7:30 बजे\"), the mess-dinner questions (q031, q033) and the English books question (q037; its score of -3.69 is only 0.06 above the threshold, so it is fragile). "
+          "Improved but still refused: the Hindi and Hinglish books questions (q038 -7.92 -> -5.57, q039 -8.81 -> -8.36) and the Hinglish late-fine question (q045 -7.05 -> -4.49); recovering the \"4\" "
+          "puts the missing cell into the row but the Hindi and Hinglish phrasing of \"how many books\" still does not match it. Not fixed: the hostel deposit question (q035: the right row scores -4.5 and "
+          "\"Annual hostel fee ... छात्रावास\" still out-scores it, with or without the heading) and the three candidate-name questions (f3, see above). "
+          "Side effect worth knowing: the two undergraduate late-fine questions rose from -3.60 / -3.72 to +0.5 / +1.0 because the row now contains its \"4\".\n")
+        if (p16 / "real_clean.json").exists():
+            def real16(path_or_cfg):
+                t = {"ok": 0, "ans": 0, "wrong": 0, "ref": 0, "ur": 0, "un": 0}
+                for path in path_or_cfg:
+                    for d in json.loads(Path(path).read_text(encoding="utf-8"))["documents"].values():
+                        for q in d["questions"]:
+                            if q["answerable"]:
+                                t["ans"] += 1; t["ok"] += q["verdict"] == "correct"; t["wrong"] += q["verdict"] == "wrong"; t["ref"] += q["verdict"] == "refused"
+                            else:
+                                t["un"] += 1; t["ur"] += q["refused"]
+                return t
+            old = real16([RESULTS_DIR / "phase10" / "shipped_clean.json", RESULTS_DIR / "phase10" / "shipped_phone.json"])
+            new = real16([p16 / "real_clean.json", p16 / "real_phone.json"])
+            old2 = real16([RESULTS_DIR / "phase16_phone_shipped.json"])
+            new2 = real16([p16 / "real_phone2.json"]) if (p16 / "real_phone2.json").exists() else None
+            w("**Real documents through the live server** (regression check; the older numbers were produced at -3.5 with the old OCR/chunking, the new ones at -3.75 with the new):\n")
+            rows = [["The six real documents (34 answerable, 18 unanswerable)", f"{old['ok']}/{old['ans']} correct, {old['wrong']} wrong, {old['ur']}/{old['un']} refused", f"{new['ok']}/{new['ans']} correct, {new['wrong']} wrong, {new['ur']}/{new['un']} refused"]]
+            if new2:
+                rows.append(["The three phone photos, 66 paraphrased questions (54 answerable, 12 unanswerable)", f"{old2['ok']}/{old2['ans']} correct, {old2['wrong']} wrong, {old2['ur']}/{old2['un']} refused",
+                             f"{new2['ok']}/{new2['ans']} correct, {new2['wrong']} wrong, {new2['ur']}/{new2['un']} refused"])
+            w(table(["Set", "Before", "After"], rows))
+            w("")
+        w("")
     w("## What the numbers say\n")
     best_r5 = max(MODES, key=lambda k: R[k]["recall@5"])
     rr = R["hybrid_rerank"]

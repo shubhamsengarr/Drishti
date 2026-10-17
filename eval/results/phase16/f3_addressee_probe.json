@@ -1,0 +1,24 @@
+{
+ "what": "Reranker score of the offer letter's addressee chunk ('To, Mr Rohan Mehta, 12 Lake View Apartments Baner Pune 411045') with different structural tags prepended; threshold is -3.75. Scratch probe, numbers copied verbatim.",
+ "questions": ["What is the candidate's name?", "उम्मीदवार का नाम क्या है?", "candidate name kya hai?"],
+ "tags": {
+  "no tag": [-7.37, -8.88, -8.95],
+  "Addressee: ": [-7.76, -8.64, -8.90],
+  "Addressee (recipient name and address): ": [-8.26, -8.18, -8.32],
+  "Recipient name and address: ": [-7.05, -6.02, -7.45],
+  "Addressee (recipient / candidate name and address): ": [-2.43, -2.47, -1.85],
+  "Addressee (the recipient: candidate, applicant, employee, student, customer, client; name and address): ": [-3.16, -3.24, -3.04]
+ },
+ "wrong_role_questions_vs_the_role_synonym_tag": {
+  "Who is the customer?": {"no tag": -10.61, "tagged": -3.71},
+  "Who is the client?": {"no tag": -9.67, "tagged": -2.39},
+  "Who is the student?": {"no tag": -10.66, "tagged": -4.38},
+  "What is the candidate's date of birth?": {"no tag": -7.18, "tagged": -6.39}
+ },
+ "finding": "A generic structural label (Addressee, Recipient) does not help: the reranker needs the ROLE WORD the question uses (candidate). Supplying a set of role words fixes the three questions but lifts wrong-role questions over the threshold (Who is the client? -2.39, Who is the customer? -3.71), i.e. the system would call the candidate a client. The only tag that works without that leak names the role of THIS document ('candidate'), which is per-document knowledge. Not shipped; the Phase 7 limit stands.",
+ "table_heading_probe": {
+  "What time is dinner served in the mess?": {"row alone": -4.22, "with the heading 'Mess Timings'": 1.67},
+  "mess mein dinner kab milta hai?": {"row alone": -5.68, "with the heading": 1.90},
+  "छात्रावास की जमानत राशि कितनी है?": {"deposit row alone": -4.61, "with the heading 'Fees'": -4.50, "winning wrong row (Annual hostel fee) alone": -3.58}
+ }
+}

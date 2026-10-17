@@ -6,7 +6,9 @@ import shutil
 import time
 from pathlib import Path
 
+from .cv.cells import recover_numeric_cells
 from .cv.deskew import deskew_file
+from .config import get_settings
 from .cv.layout import build_regions
 from .cv.ocr import ocr_device, ocr_image
 from .cv.pdf_render import render_document
@@ -34,7 +36,11 @@ def process_document(src: Path, doc_id: str | None = None) -> dict:
     for p in pages:
         angle = deskew_file(p.path)      # in-plane rotation only; the page image served to the UI is the straightened one
         boxes, size = ocr_image(p.path)
-        regions.extend(build_regions(boxes, p.page, size))
+        page_regions = build_regions(boxes, p.page, size)
+        if get_settings().ocr_recover_cells and any(r["type"] == "table_row" for r in page_regions):
+            if recover_numeric_cells(p.path, boxes, size):       # a table page: look again for numeric cells the detector missed
+                page_regions = build_regions(boxes, p.page, size)
+        regions.extend(page_regions)
         page_meta.append({"page": p.page, "width": p.width, "height": p.height,
                           "image": f"pages/{p.path.name}", "ocr_boxes": len(boxes), "deskew_deg": angle})
     t_ocr = time.perf_counter() - t1

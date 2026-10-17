@@ -246,7 +246,7 @@ class TestResultsFile:
     def test_summary_states_the_decision_and_the_numbers(self, results, details):
         text = (RESULTS_DIR / "SUMMARY.md").read_text(encoding="utf-8")
         assert "The calibrated optimum is -4.26, but -3.75 is what ships." in text
-        assert "only 0.04 below -4.26" in text and "At -3.75 the margin is 0.55" in text
+        assert "only 0.05 below -4.26" in text and "At -3.75 the margin is 0.55" in text
         assert "refuses 97.6% of unanswerable questions" in text
         rows = [r for r in details if r["mode"] == "hybrid_rerank"]
         scores = [M.NEG_INF if r["top_score"] is None else r["top_score"] for r in rows]

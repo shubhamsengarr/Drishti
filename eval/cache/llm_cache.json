@@ -3,6 +3,10 @@
 "answer": "The late fine for an undergraduate is ₹2 per day [1].",
 "model": "openai/gpt-oss-120b"
 },
+"005b60d270ff4a5eecb555e29bdff32e0f7a0232": {
+"answer": "The Diwali break is from 20 Oct to 26 Oct 2025[1].",
+"model": "openai/gpt-oss-120b"
+},
 "006d9bebf45b8f67024171a50c56a9d8e9b86756": {
 "answer": "वाहन पंजीकरण का वार्षिक शुल्क ₹150 है।[1]",
 "model": "openai/gpt-oss-120b"
@@ -51,6 +55,10 @@
 "answer": "पुस्तकालय सोमवार से शनिवार सुबह 9:00 बजे खुलता है। [1][2]",
 "model": "openai/gpt-oss-120b"
 },
+"0405b052d60f10334e0fe3648553fa24c31e718c": {
+"answer": "डिनर रात के 8:00 PM से 9:30 PM तक मिलता है। [1]",
+"model": "openai/gpt-oss-120b"
+},
 "046b9bbe50f12fbac625d39584bb6bc73555c37f": {
 "answer": "पुनर्मूल्यांकन शुल्क की अंतिम तिथि 5 December 2025 है। [1]",
 "model": "openai/gpt-oss-120b"
@@ -79,6 +87,10 @@
 "answer": "पहली बार नियम तोड़ने पर ₹200 का जुर्माना लगेगा। [1]",
 "model": "openai/gpt-oss-120b"
 },
+"071cfb0179072f7cc10abc2d37b41c6a3a60e7c0": {
+"answer": "आवेदन की अंतिम तिथि 5 दिसंबर 2025 है। [2]",
+"model": "openai/gpt-oss-120b"
+},
 "0765307e43b1e378d51412dd6929e8c57de7c4a7": {
 "answer": "डुप्लीकेट पास का शुल्क ₹100 है। [1][2]",
 "model": "openai/gpt-oss-120b"
@@ -93,6 +105,10 @@
 },
 "087da134c876f655bf6f397d15b1eba831a6207f": {
 "answer": "The last date to pay the re‑evaluation fee is 5 December 2025[1].",
+"model": "openai/gpt-oss-120b"
+},
+"0899e20f55dca8e1cc9dadc538e8818558f75a26": {
+"answer": "आवेदन की अंतिम तिथि 5 दिसंबर 2025 है। [1]",
 "model": "openai/gpt-oss-120b"
 },
 "0917ba333b7af759b70f67309752d63f9f657f58": {
@@ -125,6 +141,10 @@
 },
 "0b0cca700db2cf4eba163cfbae147e2aa4f8530d": {
 "answer": "छात्रावासियों को रात 10ः00 बजे तक वापस आना अनिवार्य है। [1][2]",
+"model": "openai/gpt-oss-120b"
+},
+"0b66847b08791f467d0af8c280d1cb857595dbfb": {
+"answer": "UG (स्नातक) के लिए देर से लौटाने पर प्रतिदिन ₹2 का विलंब शुल्क है। [1]",
 "model": "openai/gpt-oss-120b"
 },
 "0b696aa0dc513a91097659dd84bb4ff76e967c5d": {
@@ -161,6 +181,10 @@
 },
 "0e22e297337cd154f969a43ea6faf471355e2c68": {
 "answer": "हडपसर की बस 7:15 AM को निकलती है।[1]",
+"model": "openai/gpt-oss-120b"
+},
+"0eef377d7fda5c375f831902d7a6803c482d332b": {
+"answer": "दोपहिया वाहनों के लिए पार्किंग का समय प्रातः 7:30 बजे से सायं 6:30 बजे तक निर्धारित है।[1]",
 "model": "openai/gpt-oss-120b"
 },
 "0ef0363756060df80a098f908c0dd99964f9fe01": {
@@ -203,12 +227,20 @@
 "answer": "The minimum attendance required to appear in the examination is 75 percent [1].",
 "model": "openai/gpt-oss-120b"
 },
+"13a419408840deaf0f648717fc08ebaa0dac7815": {
+"answer": "The hostel caution deposit is ₹5,000[1].",
+"model": "openai/gpt-oss-120b"
+},
 "13d1c2f7e856fe3f85b6c62fcb00922e865f374c": {
 "answer": "पुस्तकालय सोमवार से शनिवार सुबह 9:00 बजे खुलता है। [1][2]",
 "model": "openai/gpt-oss-120b"
 },
 "141e2189e1d9047bc1c3e66c76d4fd28ba996a7c": {
 "answer": "कंडोनेशन शुल्क प्रति कोर्स ₹35O0 है। [1]",
+"model": "openai/gpt-oss-120b"
+},
+"14a4cc358f4acba2f55f54e8f5ef69297bceee1e": {
+"answer": "यह जानकारी अपलोड किए गए दस्तावेज़ में नहीं मिली।",
 "model": "openai/gpt-oss-120b"
 },
 "1512020c663f15b51986d205e02f5c56b71bfca5": {
@@ -247,6 +279,10 @@
 "answer": "Students with attendance below 65 percent will not be allowed to appear in the examination[2].",
 "model": "openai/gpt-oss-120b"
 },
+"17cfd6988c11fb1c464f4a834e3cd71f44cebe8c": {
+"answer": "जमानत राशि ₹5,000 है। [1]",
+"model": "openai/gpt-oss-120b"
+},
 "18136b80655c85cdb689d360c70aa8393a65ddd0": {
 "answer": "दोपहिया वाहनों के लिए पार्किंग का समय प्रातः 7:30 बजे से सायं 6:30 बजे तक निर्धारित है।[1]",
 "model": "openai/gpt-oss-120b"
@@ -275,6 +311,10 @@
 "answer": "The notice period after confirmation is sixty days written notice or salary in lieu of the notice period[1].",
 "model": "openai/gpt-oss-120b"
 },
+"1ba0285a9d21084c503f7e67b75c49f82f2bb82f": {
+"answer": "हडपसर की बस सुबह 7:15 AM को निकलती है। [1]",
+"model": "openai/gpt-oss-120b"
+},
 "1bc866224dcbbbab30b654fe509c27bfab44fae0": {
 "answer": "The Hadapsar bus leaves at 7:15 AM. [3]",
 "model": "openai/gpt-oss-120b"
@@ -297,6 +337,10 @@
 },
 "1eed695d8e62c6d30a3e7f207ff64b69682c8775": {
 "answer": "वाहन पंजीकरण की वार्षिक शुल्क ₹150 है। [1]",
+"model": "openai/gpt-oss-120b"
+},
+"1f2c7adb06a943ca58e8b67bff2a4dc43a72b3bd": {
+"answer": "पुस्तकालय सुबह 9:00 बजे खुलता है। [1][2]",
 "model": "openai/gpt-oss-120b"
 },
 "1f3e6cf8d32461219671ea63b98878e17f6cfa30": {
@@ -427,6 +471,14 @@
 "answer": "2150 वार्षिक शुल्क देय होगा।[1]",
 "model": "openai/gpt-oss-120b"
 },
+"2c2017cfa9f62cfdbf100b2b745f1cb91f560513": {
+"answer": "यह जानकारी अपलोड किए गए दस्तावेज़ में नहीं मिली।",
+"model": "openai/gpt-oss-120b"
+},
+"2c542d370db43954387133b1ab6ed53ed33108d3": {
+"answer": "Diwali की छुट्टियाँ 20 Oct 2025 से 26 Oct 2025 तक हैं। [1]",
+"model": "openai/gpt-oss-120b"
+},
 "2cdd026a581c2907bb5edf129d58cdf597806b0f": {
 "answer": "I couldn't find this in the uploaded document.",
 "model": "openai/gpt-oss-120b"
@@ -437,6 +489,10 @@
 },
 "2e6e7771cad678e94c61dc46d852debdea68cb1b": {
 "answer": "डुप्लिकेट कॉपी को 22 June 2026 तक साइन करके वापस भेजना है।[1]",
+"model": "openai/gpt-oss-120b"
+},
+"2ed32e21b7910c97611b61d6ea7a04bd34982a07": {
+"answer": "जमानत राशि ₹5,000 है।[3]",
 "model": "openai/gpt-oss-120b"
 },
 "2f17676c4c1880f0fc0da61768ba17b0f308c54d": {
@@ -467,6 +523,10 @@
 "answer": "I couldn't find this in the uploaded document.",
 "model": "openai/gpt-oss-120b"
 },
+"312fe045c0f8c503d3da727224d7f63777e0e471": {
+"answer": "I couldn't find this in the uploaded document.",
+"model": "openai/gpt-oss-120b"
+},
 "317ad402679bc6ca64c37b13f85139545d247973": {
 "answer": "The application deadline is 5 December 2025[1].",
 "model": "openai/gpt-oss-120b"
@@ -477,6 +537,10 @@
 },
 "3190d7c50639235a647be88d8d5090a2ecee1a13": {
 "answer": "The minimum attendance required to appear in the examination is 75 percent [1].",
+"model": "openai/gpt-oss-120b"
+},
+"31d1dc39e65b8511bbc7eb4fbbe92fb598b4c593": {
+"answer": "वार्षिक खेल दिवस 14 Feb 2026 को है। [1]",
 "model": "openai/gpt-oss-120b"
 },
 "31f19ba063f0d8619e60ecc0e64b850facc99d81": {
@@ -511,6 +575,10 @@
 "answer": "यह जानकारी अपलोड किए गए दस्तावेज़ में नहीं मिली।",
 "model": "openai/gpt-oss-120b"
 },
+"386406abbdd073919f045153ae9eddcb3ecffc5f": {
+"answer": "वाकड मार्ग का मासिक बस शुल्क ₹2,000 है।[1]",
+"model": "openai/gpt-oss-120b"
+},
 "38dddbff1ff604d89c4d707dcb5d10521cab7de7": {
 "answer": "यह जानकारी अपलोड किए गए दस्तावेज़ में नहीं मिली।",
 "model": "openai/gpt-oss-120b"
@@ -539,12 +607,20 @@
 "answer": "Students with attendance below 65 percent will not be allowed to appear in the examination[1].",
 "model": "openai/gpt-oss-120b"
 },
+"3b90ae0bd8468c611b0191bf4d50fcd2d79329f8": {
+"answer": "यह जानकारी अपलोड किए गए दस्तावेज़ में नहीं मिली।",
+"model": "openai/gpt-oss-120b"
+},
 "3b90bf12aad6f9b4cdf60bca8f83433706fa21cf": {
 "answer": "The maximum speed limit inside the campus is 15 kilometers per hour[1].",
 "model": "openai/gpt-oss-120b"
 },
 "3ca39b0c8a4f4c0ec37368b38a975b37eccc5c04": {
 "answer": "पुनर्मूल्यांकन शुल्क की अंतिम तिथि 5 December 2025 है।[1]",
+"model": "openai/gpt-oss-120b"
+},
+"3cc53db35a1c1697a0217dee1a3cc8c259cce390": {
+"answer": "Semester 8 classes begin on 5 Jan 2026[1]",
 "model": "openai/gpt-oss-120b"
 },
 "3cda9cf432517e1f4a6c7c9f4083de10caf26ca7": {
@@ -561,6 +637,10 @@
 },
 "3d42d4bac37810b7ec4c222c8f2e51a9e086100f": {
 "answer": "Wakad मार्ग की मासिक शुल्क ₹2,000 है।[2]",
+"model": "openai/gpt-oss-120b"
+},
+"3da66e73107e8ad9373b0d5ef1ceff205036f59e": {
+"answer": "The Hadapsar bus departs at 7:15 AM[1].",
 "model": "openai/gpt-oss-120b"
 },
 "3ddbada94a254771b63b83aba753d1e45ba43181": {
@@ -603,6 +683,10 @@
 "answer": "पुष्टि के बाद नोटिस अवधि साठ (60) दिन है [1]",
 "model": "openai/gpt-oss-120b"
 },
+"4235088cf90697f3e56e31cbec19ecb1e7b457dc": {
+"answer": "वार्षिक खेल दिवस 14 Feb 2026 को है।[1]",
+"model": "openai/gpt-oss-120b"
+},
 "424f6bf5412fbfa4c487c4c4fb7d022e4410522a": {
 "answer": "आप परीक्षा विभाग से सुबह 10:00 बजे से लेकर शाम 4:00 बजे तक संपर्क कर सकते हैं। [1]",
 "model": "openai/gpt-oss-120b"
@@ -613,6 +697,10 @@
 },
 "4398ea5b54658c4b408806e95730f8ce3e030226": {
 "answer": "वार्षिक खेल दिवस 14 Feb 2026 को है। [1]",
+"model": "openai/gpt-oss-120b"
+},
+"43bcae7cb4d49555fc7292363d6a27e9eff5f539": {
+"answer": "Wakad route की मासिक बस शुल्क ₹2,000 है। [1]",
 "model": "openai/gpt-oss-120b"
 },
 "43f135d30ef672d098a7d20958b0acd3da9f8413": {
@@ -671,12 +759,20 @@
 "answer": "The re‑examination fee is ₹1,000 per paper [1].",
 "model": "openai/gpt-oss-120b"
 },
+"48ef4321fd4b3bd442c3726605980cbc6fab16be": {
+"answer": "स्नातक छात्र के लिए प्रतिदिन विलंब शुल्क ₹2 है।[1]",
+"model": "openai/gpt-oss-120b"
+},
 "4950f8f629c68231bd514c60e283192e5135a146": {
 "answer": "हडपसर की बस 7:15 AM को निकलती है।[1]",
 "model": "openai/gpt-oss-120b"
 },
 "4a383c3d0a114deb941e973df18999431b574395": {
 "answer": "रात 10:00 PM पर छात्रावास वापस लौटना आवश्यक है।[2]",
+"model": "openai/gpt-oss-120b"
+},
+"4a608227f09bd4c5f3e5f83534d18820d9830cf3": {
+"answer": "Dinner is served from 8:00 PM to 9:30 PM. [1]",
 "model": "openai/gpt-oss-120b"
 },
 "4aa9615bcdad528e4eff22c33d07f5e42f737a16": {
@@ -747,6 +843,14 @@
 "answer": "यह जानकारी अपलोड किए गए दस्तावेज़ में नहीं मिली।",
 "model": "openai/gpt-oss-120b"
 },
+"4f88ea974cb4d6cb4da198c2d4ba13cd6fadf1c0": {
+"answer": "स्नातक छात्र अधिकतम 4 पुस्तकें ले सकते हैं। [1]",
+"model": "openai/gpt-oss-120b"
+},
+"4f9e20d747df19e2f5214f81cb4651498988d66e": {
+"answer": "Dinner is served from 8:00 PM to 9:30 PM. [1]",
+"model": "openai/gpt-oss-120b"
+},
 "4ffdcc031b5d7b78c46763c4c597dc985f01d386": {
 "answer": "The date of joining is 30 June 2026[1].",
 "model": "openai/gpt-oss-120b"
@@ -795,6 +899,10 @@
 "answer": "पुनः परीक्षा का शुल्क प्रति पेपर ₹1,000 है।[1]",
 "model": "openai/gpt-oss-120b"
 },
+"532592987eb34fa0c9883bbc9873df3accb49351": {
+"answer": "परिसर में अधिकतम गति सीमा 15 किलोमीटर प्रति घंटा है।[1]",
+"model": "openai/gpt-oss-120b"
+},
 "532798024ccf8c511175f91b2708c089bbf63487": {
 "answer": "छात्र 65 प्रतिशत से कम उपस्थिति पर परीक्षा नहीं दे सकते हैं।[2]",
 "model": "openai/gpt-oss-120b"
@@ -827,6 +935,10 @@
 "answer": "The annual sports day is on 14 Feb 2026[1].",
 "model": "openai/gpt-oss-120b"
 },
+"54f3564fc66bc51225f8fc8c07b115f26bb353c5": {
+"answer": "यह जानकारी अपलोड किए गए दस्तावेज़ में नहीं मिली।",
+"model": "openai/gpt-oss-120b"
+},
 "5562eb3a480072d3cf59c97d7d054891558c08c1": {
 "answer": "कंडोनेशन शुल्क प्रति कोर्स ₹3500 है। [1]",
 "model": "openai/gpt-oss-120b"
@@ -853,6 +965,10 @@
 },
 "5ab7156267b2ddd5530b0ae35cc08398835149e8": {
 "answer": "परिसर में वाहन की अधिकतम गति सीमा 15 किलोमीटर प्रति घंटा है। [1]",
+"model": "openai/gpt-oss-120b"
+},
+"5ac2f0b38159df4deb83c974b0a3ad0406b1026d": {
+"answer": "वाकड मार्ग का मासिक बस शुल्क ₹2,000 है।[1]",
 "model": "openai/gpt-oss-120b"
 },
 "5ac914e5f0daffd394eaf35d20402c71d925f7e7": {
@@ -895,12 +1011,20 @@
 "answer": "The Database Management Systems exam is on 21 Nov[1].",
 "model": "openai/gpt-oss-120b"
 },
+"5dc4733953816a5f1122c6ec2d50faccd1613890": {
+"answer": "Semester 8 classes begin on 5 Jan 2026[1].",
+"model": "openai/gpt-oss-120b"
+},
 "5dde4ae0c575a931ab929710d9dca639a0159ed8": {
 "answer": "यह जानकारी अपलोड किए गए दस्तावेज़ में नहीं मिली।",
 "model": "openai/gpt-oss-120b"
 },
 "5e29139325418644106d0b0cc5b38fb2cddc7d90": {
 "answer": "The annual vehicle registration fee is 2150 [1]",
+"model": "openai/gpt-oss-120b"
+},
+"5e91d66df64c2cb3e21c9311d3ee4458c15956a3": {
+"answer": "Two-wheelers may be parked from 7:30 am to 6:30 pm each day[1].",
 "model": "openai/gpt-oss-120b"
 },
 "5f1f087eece136c97f6e21c1feef7b14792c6dbb": {
@@ -1027,6 +1151,10 @@
 "answer": "The maximum speed limit inside the campus is 15 kilometers per hour[1].",
 "model": "openai/gpt-oss-120b"
 },
+"6abcfa7afa6418fc034297943ab296b6a4d01b91": {
+"answer": "डुप्लीकेट बस पास का शुल्क ₹100 है। [1][2]",
+"model": "openai/gpt-oss-120b"
+},
 "6ae24b4dce98fad0375b56f9d0ccbcc2ae989ae7": {
 "answer": "पात्रता के लिए छात्रों ने पिछले सेमेस्टर में कम से कम 75 % अंक प्राप्त किए हों और उनकी पारिवारिक वार्षिक आय 22.5 लाख से कम होनी चाहिए।[1]",
 "model": "openai/gpt-oss-120b"
@@ -1047,8 +1175,20 @@
 "answer": "डिनर रात के 8:00 PM से 9:30 PM तक मिलता है। [1]",
 "model": "openai/gpt-oss-120b"
 },
+"6ba1c9b600e88eec42c1ac26fad2a9ae62b8b53d": {
+"answer": "डिनर रात के 8:00 PM से 9:30 PM तक मिलता है। [1]",
+"model": "openai/gpt-oss-120b"
+},
+"6bf308f94bce355150fea74c8fb0e166d52cebef": {
+"answer": "Semester 8 की कक्षाएँ 5 Jan 2026 को शुरू होंगी। [1]",
+"model": "openai/gpt-oss-120b"
+},
 "6df8877b3ab21d9928d8504adf9defb0885ecb39": {
 "answer": "वाकड मार्ग का मासिक बस शुल्क ₹2,000 है। [1]",
+"model": "openai/gpt-oss-120b"
+},
+"6e48bb18bb341d94e867059dc7194aebca904500": {
+"answer": "पुस्तकालय सोमवार से शनिवार प्रातः 9:00 बजे से सायं 7:00 बजे तक खुलता है।[1]",
 "model": "openai/gpt-oss-120b"
 },
 "6e6175acaa8cc62b1339ca59703d9840ed12e5eb": {
@@ -1071,6 +1211,10 @@
 "answer": "Leave applications must be submitted at least two working days in advance [1].",
 "model": "openai/gpt-oss-120b"
 },
+"6f71010842034724d90c071a64ce933a6ebbd239": {
+"answer": "परिसर में वाहन की अधिकतम गति सीमा 15 किलोमीटर प्रति घंटा है।[1]",
+"model": "openai/gpt-oss-120b"
+},
 "6fa24fe8b853ca310a126c9c378e4fef942fb65b": {
 "answer": "एक छात्र दो मेहमान ला सकता है। [1][2]",
 "model": "openai/gpt-oss-120b"
@@ -1088,6 +1232,10 @@
 "model": "openai/gpt-oss-120b"
 },
 "708fc4e26c313edd086892ba9d104fb03af9bba9": {
+"answer": "I couldn't find this in the uploaded document.",
+"model": "openai/gpt-oss-120b"
+},
+"709df00719d3934920b699e699b11c031eb840b1": {
 "answer": "I couldn't find this in the uploaded document.",
 "model": "openai/gpt-oss-120b"
 },
@@ -1119,6 +1267,10 @@
 "answer": "यह जानकारी अपलोड किए गए दस्तावेज़ में नहीं मिली।",
 "model": "openai/gpt-oss-120b"
 },
+"72dde72010501760c1fb38bdee928ed0001c1dbc": {
+"answer": "रात का खाना 8:00 PM से 9:30 PM तक मिलता है। [1]",
+"model": "openai/gpt-oss-120b"
+},
 "72edd5929566779817cb94c791b158b1af58bbed": {
 "answer": "I couldn't find this in the uploaded document.",
 "model": "openai/gpt-oss-120b"
@@ -1141,6 +1293,10 @@
 },
 "7551972db22a4e2b31faef15cbea9e67806f5346": {
 "answer": "I couldn't find this in the uploaded document.",
+"model": "openai/gpt-oss-120b"
+},
+"757fd1a2cb1e9e361ee61b7be3e1de805786c645": {
+"answer": "स्नातक छात्र के लिए प्रतिदिन विलंब शुल्क ₹2 है।[1]",
 "model": "openai/gpt-oss-120b"
 },
 "75b04ec60597e169aaa6c1bf014e3724f4042864": {
@@ -1171,6 +1327,10 @@
 "answer": "यह जानकारी अपलोड किए गए दस्तावेज़ में नहीं मिली।",
 "model": "openai/gpt-oss-120b"
 },
+"7a736fcf89545c874f08ba4c94c5d560396bb3e8": {
+"answer": "Dinner is served from 8:00 PM to 9:30 PM[1]",
+"model": "openai/gpt-oss-120b"
+},
 "7aea1e8f25f8e30435b98fa8d80a93bf52314b57": {
 "answer": "पुष्टि के बाद नोटिस अवधि साठ (60) दिन है। [1]",
 "model": "openai/gpt-oss-120b"
@@ -1193,6 +1353,10 @@
 },
 "7c87779f1e854e4def1330a74132f3831dbe4350": {
 "answer": "Residents must be back in the hostel by 10:00 PM. [1]",
+"model": "openai/gpt-oss-120b"
+},
+"7cd658dfd131c50fce3effc16400c0c235f580d9": {
+"answer": "I couldn't find this in the uploaded document.",
 "model": "openai/gpt-oss-120b"
 },
 "7dbc15a759051ef1fe2bc0a9997d89c5318edeb6": {
@@ -1221,6 +1385,10 @@
 },
 "80717518b4775e58248e4d24976c179ccae7a8cc": {
 "answer": "पिछले सेमेस्टर में कम से कम 75 % अंक प्राप्त किए हों और पारिवारिक वार्षिक आय 22.5 लाख से कम हो, ऐसे सभी छात्र मेधा छात्रवृत्ति के लिए आवेदन कर सकते हैं[1]",
+"model": "openai/gpt-oss-120b"
+},
+"807dc683f64227f9cc4fcee9627f2e4f8e976b28": {
+"answer": "दोपहिया वाहनों के लिए पार्किंग का समय प्रातः 7:30 बजे से सायं 6:30 बजे तक निर्धारित है।[1]",
 "model": "openai/gpt-oss-120b"
 },
 "80ab478ee5578d7439b65e1c9505d5f3dbfd79d6": {
@@ -1297,6 +1465,10 @@
 },
 "882e8065374d60bd6be2b41239d988dc3761b94d": {
 "answer": "I couldn't find this in the uploaded document.",
+"model": "openai/gpt-oss-120b"
+},
+"89a57125a58a76049c209dbf79604b911ee2a49b": {
+"answer": "यह जानकारी अपलोड किए गए दस्तावेज़ में नहीं मिली।",
 "model": "openai/gpt-oss-120b"
 },
 "8a66eec707a005be4a59630d7befbe3cc1653ece": {
@@ -1383,6 +1555,10 @@
 "answer": "यह जानकारी अपलोड किए गए दस्तावेज़ में नहीं मिली।",
 "model": "openai/gpt-oss-120b"
 },
+"8de6bd85e5df9ac97178d79544fbb5e561cf2fdd": {
+"answer": "Wakad मार्ग की मासिक बस शुल्क ₹2,000 है। [1]",
+"model": "openai/gpt-oss-120b"
+},
 "8e91bd2f90bbb5306d55ef4d95ebff9e527f51b2": {
 "answer": "यह जानकारी अपलोड किए गए दस्तावेज़ में नहीं मिली।",
 "model": "openai/gpt-oss-120b"
@@ -1455,6 +1631,10 @@
 "answer": "The probation period is six months from the date of joining[1].",
 "model": "openai/gpt-oss-120b"
 },
+"942ee78ea871c1bcfb22480fa0a7f298aa1c7cdb": {
+"answer": "डिनर रात को 8:00 PM से 9:30 PM तक मिलता है। [1]",
+"model": "openai/gpt-oss-120b"
+},
 "949290c9c010e868ea9d70bccecbe19930ac4b22": {
 "answer": "छात्र 65 प्रतिशत से कम उपस्थिति पर परीक्षा नहीं दे सकते हैं।[1]",
 "model": "openai/gpt-oss-120b"
@@ -1469,6 +1649,14 @@
 },
 "959b4f35263cd706428407cd7e883a560abe1698": {
 "answer": "The hostel curfew is 10:00 PM. [1]",
+"model": "openai/gpt-oss-120b"
+},
+"95ddc913cc5886bfe4bdd164f729888a85b928ce": {
+"answer": "वाकड मार्ग का मासिक बस शुल्क ₹2,000 है।[1]",
+"model": "openai/gpt-oss-120b"
+},
+"95fa9f736d00f3c3d7570f4392edbd5b830dce49": {
+"answer": "डुप्लीकेट पास का शुल्क ₹100 है। [1][2]",
 "model": "openai/gpt-oss-120b"
 },
 "962e2af7aa6167c4bf209c78db6d14f39555c084": {
@@ -1515,15 +1703,47 @@
 "answer": "I couldn't find this in the uploaded document.",
 "model": "openai/gpt-oss-120b"
 },
+"99cfbe5d94ddcec1a588974f7c2f24f0c80bf3de": {
+"answer": "Two‑wheelers may be parked from 7:30 am until 6:30 pm. [1]",
+"model": "openai/gpt-oss-120b"
+},
 "99d872a86688474dbae3ea6f17279ce909f7f79e": {
 "answer": "डिनर रात को 8:00 PM से 9:30 PM तक मिलता है। [2]",
+"model": "openai/gpt-oss-120b"
+},
+"99de2edde6aa049b51c8b853e50f3b4252f13f3b": {
+"answer": "वार्षिक खेल दिवस 14 Feb 2026 को है।[1]",
+"model": "openai/gpt-oss-120b"
+},
+"9a3bed427ee2d4f64d27aa9f492583552a816d3c": {
+"answer": "The late fine per day for an undergraduate is ₹2[1]",
+"model": "openai/gpt-oss-120b"
+},
+"9a4d7e4c86681af30755f0f1344e51cf309bed54": {
+"answer": "The monthly bus fee for the Wakad route is ₹2,000[1].",
+"model": "openai/gpt-oss-120b"
+},
+"9a6ae39fc1c9701142559abfef176310eb45f98e": {
+"answer": "दोपहिया वाहनों के लिए पार्किंग का समय प्रातः 7:30 बजे से सायं 6:30 बजे तक निर्धारित है।[1]",
 "model": "openai/gpt-oss-120b"
 },
 "9a8a3c516055d4d0965c9bee16db357e518344bf": {
 "answer": "सवेरे 10 बजे से शाम 4 बजे के बीच परीक्षा विभाग से संपर्क किया जा सकता है।[1]",
 "model": "openai/gpt-oss-120b"
 },
+"9a9346b139cbd506bd1be16c4724e34bff0f98ef": {
+"answer": "The hostel caution deposit is ₹5,000[1]",
+"model": "openai/gpt-oss-120b"
+},
+"9ab6fc9cb6ab845461c6f46855fc59dc34bb9015": {
+"answer": "रात का खाना 8:00 PM से 9:30 PM तक मिलता है। [1]",
+"model": "openai/gpt-oss-120b"
+},
 "9afe5148e67e0a6a0c9ea2d2576c35d8f618b0cd": {
+"answer": "वाकड मार्ग का मासिक बस शुल्क ₹2,000 है।[1]",
+"model": "openai/gpt-oss-120b"
+},
+"9b0c425120c5af173b13cfcd42262a7e0fe8c046": {
 "answer": "वाकड मार्ग का मासिक बस शुल्क ₹2,000 है।[1]",
 "model": "openai/gpt-oss-120b"
 },
@@ -1591,6 +1811,10 @@
 "answer": "The late fine per day for an undergraduate is ₹2[1]",
 "model": "openai/gpt-oss-120b"
 },
+"a26c151a7b41da1cd8cccc738bc26918f1680194": {
+"answer": "दिवाली अवकाश 20 Oct 2025 से 26 Oct 2025 तक है। [1]",
+"model": "openai/gpt-oss-120b"
+},
 "a2a75f3b3674dbb7d078954d4c0a8492d2322284": {
 "answer": "The annual vehicle registration fee is ₹150[1].",
 "model": "openai/gpt-oss-120b"
@@ -1649,6 +1873,10 @@
 },
 "a758f58479117f4d6d92ff52409740433fc114f1": {
 "answer": "उम्मीदवार को Human Resources विभाग में रिपोर्ट करना होगा। [1]",
+"model": "openai/gpt-oss-120b"
+},
+"a81f507eb1f446310977cb88ac80fa81651913b8": {
+"answer": "यह जानकारी अपलोड किए गए दस्तावेज़ में नहीं मिली।",
 "model": "openai/gpt-oss-120b"
 },
 "a8364aa2f1a4a4c2e499944bae9bc53c753ccde9": {
@@ -1723,6 +1951,10 @@
 "answer": "पुस्तकालय सोमवार से शनिवार सुबह 9:00 बजे खुलता है।[1][2]",
 "model": "openai/gpt-oss-120b"
 },
+"ae499b3e389e24a9369640d38e1ce27fe819a83b": {
+"answer": "यह जानकारी अपलोड किए गए दस्तावेज़ में नहीं मिली।",
+"model": "openai/gpt-oss-120b"
+},
 "ae5206e42333d92d80f4e27b6c95f3ce7ada7bf2": {
 "answer": "The library is open Monday to Saturday from 9:00 AM to 7:00 PM. [1]",
 "model": "openai/gpt-oss-120b"
@@ -1775,6 +2007,10 @@
 "answer": "यह जानकारी अपलोड किए गए दस्तावेज़ में नहीं मिली।",
 "model": "openai/gpt-oss-120b"
 },
+"b2cf4a3bc3fbfec71044b69695ac6213f24cefa7": {
+"answer": "₹500 प्रति कोर्स है।[1]",
+"model": "openai/gpt-oss-120b"
+},
 "b34548a4e2bf204f8818d7ac9d39f637d84b589e": {
 "answer": "हडपसर की बस 7:15 AM को जाती है।[2]",
 "model": "openai/gpt-oss-120b"
@@ -1811,6 +2047,10 @@
 "answer": "The annual vehicle registration fee is ₹150[1].",
 "model": "openai/gpt-oss-120b"
 },
+"b5a2344dbfda5741808767c2ecae9e2034b32d81": {
+"answer": "₹5,000 [1]",
+"model": "openai/gpt-oss-120b"
+},
 "b5e792a90b14f7a6a3b5dee973d40188215881c8": {
 "answer": "The registration must be completed by 30 November 2025[1][2].",
 "model": "openai/gpt-oss-120b"
@@ -1841,6 +2081,10 @@
 },
 "b898dcea367d5f974e52e4fa1ebfa633b7341cdc": {
 "answer": "सेमेस्टर 8 की कक्षाएँ 5 Jan 2026 को शुरू होंगी। [1]",
+"model": "openai/gpt-oss-120b"
+},
+"b8a1b7213eecab1903d5701041abda9dbcaf71ee": {
+"answer": "Wakad route की मासिक बस शुल्क ₹2,000 है।[1]",
 "model": "openai/gpt-oss-120b"
 },
 "b994a6356e75e716a1fc5d47714b36aba3f6fc39": {
@@ -1927,6 +2171,10 @@
 "answer": "जमानत राशि ₹5,000 है।[1]",
 "model": "openai/gpt-oss-120b"
 },
+"c051ede982fcdaf4d20fdea6c64d0e2883e79f26": {
+"answer": "परिसर में वाहन की अधिकतम गति सीमा 15 किलोमीटर प्रति घंटा है।[1]",
+"model": "openai/gpt-oss-120b"
+},
 "c069a6d081cff12f5a5e75b87c8b9c3a796dce37": {
 "answer": "The hostel curfew is 10:00 PM. [1]",
 "model": "openai/gpt-oss-120b"
@@ -1967,12 +2215,20 @@
 "answer": "The Hadapsar bus leaves at 7:15 AM. [1]",
 "model": "openai/gpt-oss-120b"
 },
+"c2cc99d91e08dd8dd0b9b4063ac6e94c0218e793": {
+"answer": "आठवें सेमेस्टर की कक्षाएँ 5 Jan 2026 को शुरू होंगी।[1]",
+"model": "openai/gpt-oss-120b"
+},
 "c324376fbefd71d199d2b71909684493d9797882": {
 "answer": "मेडिकल प्रमाणपत्र को कक्षाएँ फिर शुरू करने के पाँच दिनों के भीतर जमा करना होगा। [1]",
 "model": "openai/gpt-oss-120b"
 },
 "c37891d6aab752e5c6271ec60a77062478d427ab": {
 "answer": "नहीं, परीक्षा कक्ष में मोबाइल फोन ले जाना मना है।[1][2]",
+"model": "openai/gpt-oss-120b"
+},
+"c4715984c353fc5cc79037ada3822127a9cab887": {
+"answer": "The late fine per day for an undergraduate is ₹2[1]",
 "model": "openai/gpt-oss-120b"
 },
 "c4910886fdfffddd238bc2041711a8a3ec831636": {
@@ -1995,6 +2251,10 @@
 "answer": "I couldn't find this in the uploaded document.",
 "model": "openai/gpt-oss-120b"
 },
+"c6a424fac6bd7f6df0d65c0585b4b1bca6748251": {
+"answer": "The condonation fee is ₹500 per course[1].",
+"model": "openai/gpt-oss-120b"
+},
 "c71b889d18e62dc1d88b4551b269047fd17f5f50": {
 "answer": "यह जानकारी अपलोड किए गए दस्तावेज़ में नहीं मिली।",
 "model": "openai/gpt-oss-120b"
@@ -2003,8 +2263,16 @@
 "answer": "The exam fee is ₹1200[1]",
 "model": "openai/gpt-oss-120b"
 },
+"c73d3d0f28233651c400ee6d4874aa184760e4b8": {
+"answer": "दो पहिया वाहनों के लिए पार्किंग का समय प्रातः 7:30 बजे से सायं 6:30 बजे तक निर्धारित है।[1]",
+"model": "openai/gpt-oss-120b"
+},
 "c781011a9131dec66b3db8e036d743a1622006b4": {
 "answer": "परीक्षा शुल्क ₹1200 है। [1]",
+"model": "openai/gpt-oss-120b"
+},
+"c784f563d4c5d20e91120e49bb86edcd87b534f4": {
+"answer": "हडपसर की बस 7:15 AM को जाती है। [1]",
 "model": "openai/gpt-oss-120b"
 },
 "c7ff484453bb428d48f4c6660f0d1eeb364a8e81": {
@@ -2083,8 +2351,16 @@
 "answer": "डुप्लिकेट कॉपी 22 June 2026 तक साइन करके वापस भेजनी है।[1]",
 "model": "openai/gpt-oss-120b"
 },
+"cff5f74a86e349c74bae8c59e4930aac42ab981c": {
+"answer": "यह जानकारी अपलोड किए गए दस्तावेज़ में नहीं मिली।",
+"model": "openai/gpt-oss-120b"
+},
 "d03e8bef4834cb09fd28b5b4a6b0a0ccb11152b5": {
 "answer": "परीक्षा में बैठने के लिए न्यूनतम उपस्थिति 75 प्रतिशत होनी चाहिए। [1]",
+"model": "openai/gpt-oss-120b"
+},
+"d096c24301593e1b3472cc8b7fc3af8ecd2a7418": {
+"answer": "आठवें सेमेस्टर की कक्षाएँ 5 Jan 2026 को शुरू होंगी। [1]",
 "model": "openai/gpt-oss-120b"
 },
 "d1093bb5ceb76cbb112bc539ef4ed16edf43ded2": {
@@ -2109,6 +2385,18 @@
 },
 "d1f54eb677e0af68a8cc7f3d324c78249665f940": {
 "answer": "आपका वार्षिक CTC ₹8 40;000 है। [1]",
+"model": "openai/gpt-oss-120b"
+},
+"d26b691ee1f3def083aa9b4a056ceb3b6cad64db": {
+"answer": "स्नातक छात्र अधिकतम 4 पुस्तकें ले सकते हैं। [1]",
+"model": "openai/gpt-oss-120b"
+},
+"d290e589099e0bc247e30da67b29cb3d387c5a86": {
+"answer": "यह जानकारी अपलोड किए गए दस्तावेज़ में नहीं मिली।",
+"model": "openai/gpt-oss-120b"
+},
+"d2c52288d9aee99f39428e8d56169e93e0a7ac52": {
+"answer": "The candidate will report to the Human Resources department. [1]",
 "model": "openai/gpt-oss-120b"
 },
 "d323aa439005abad7fcaff4e1ac265ec88557a1f": {
@@ -2215,6 +2503,14 @@
 "answer": "Wakad मार्ग की मासिक शुल्क ₹2,000 है।[1]",
 "model": "openai/gpt-oss-120b"
 },
+"db021b2abbaf1d116c4e1bfca312b09550c902d9": {
+"answer": "स्नातक छात्र के लिए प्रतिदिन विलंब शुल्क ₹2 है।[1]",
+"model": "openai/gpt-oss-120b"
+},
+"db042bf7f6d9877dd43563c84fe6778d5da5e982": {
+"answer": "रात का खाना 8:00 PM से 9:30 PM तक मिलता है। [1]",
+"model": "openai/gpt-oss-120b"
+},
 "db7a24853ad456c0a88536148d4f21a684bb480f": {
 "answer": "डुप्लीकेट पास का शुल्क ₹100 है[2]। यह जानकारी के अनुसार 2100 नहीं, बल्कि ₹100 है[1]।",
 "model": "openai/gpt-oss-120b"
@@ -2257,6 +2553,10 @@
 },
 "de15ece0082ca702d0523b408ace890ff1b87316": {
 "answer": "The candidate will report to Ms. Anjali Kulkarni, Engineering Manager. [1]",
+"model": "openai/gpt-oss-120b"
+},
+"de415ae0555635b1c9df9d2f560fb4159a4b13ab": {
+"answer": "Wakad मार्ग की मासिक बस शुल्क ₹2,000 है।[1]",
 "model": "openai/gpt-oss-120b"
 },
 "de72af85552c7fe3ea5547a2d4a1372aa2953b96": {
@@ -2347,6 +2647,10 @@
 "answer": "आवेदन की अंतिम तिथि 5 दिसंबर 2025 है।[1]",
 "model": "openai/gpt-oss-120b"
 },
+"e5d497851acc7214f15a7839f953f4b2e42cda94": {
+"answer": "The monthly bus fee for the Wakad route is ₹2,000[1].",
+"model": "openai/gpt-oss-120b"
+},
 "e621525a2c93892e26594ecf944da3c44e63daae": {
 "answer": "You can contact the Examination Section between 10:00 AM and 4:00 PM. [1]",
 "model": "openai/gpt-oss-120b"
@@ -2361,6 +2665,10 @@
 },
 "e6593abf82af1278a2a5e20e350e8621fdd7deae": {
 "answer": "हडपसर की बस 7:15 AM को जाती है। [1]",
+"model": "openai/gpt-oss-120b"
+},
+"e68666f30ae192b4f8e50b0b47e0e422fe8ad8f4": {
+"answer": "An undergraduate student can borrow 4 books. [1]",
 "model": "openai/gpt-oss-120b"
 },
 "e6a9238dd8f16da4122e9025d899818df17a4f97": {
@@ -2385,6 +2693,10 @@
 },
 "e8ae9bbaa7047d227a96bd2b3d5ddcfbe459f35b": {
 "answer": "I couldn't find this in the uploaded document.",
+"model": "openai/gpt-oss-120b"
+},
+"e8b86204db91bc70768db3cdf1f240470d6f21e0": {
+"answer": "Wakad मार्ग की मासिक बस शुल्क ₹2,000 है। [1]",
 "model": "openai/gpt-oss-120b"
 },
 "e92748d2f0360d6e4882beb3c9faaa5394f52b97": {
@@ -2421,6 +2733,10 @@
 },
 "eb2ad277822811d6b23a48f06d3f6df946f59428": {
 "answer": "वाकड मार्ग का मासिक बस शुल्क ₹2,000 है।[1]",
+"model": "openai/gpt-oss-120b"
+},
+"ec94139aec4f20eb5b23a28ecca44705f3b37046": {
+"answer": "आठवें सेमेस्टर की कक्षाएँ 5 Jan 2026 को शुरू होंगी। [1]",
 "model": "openai/gpt-oss-120b"
 },
 "ecb47bd52e70c124e4e17a384d6a1b9999cb4ae0": {
@@ -2468,6 +2784,10 @@
 "model": "openai/gpt-oss-120b"
 },
 "f169120527deef6b4ba7217ccd70e3db1e1a0b7f": {
+"answer": "यह जानकारी अपलोड किए गए दस्तावेज़ में नहीं मिली।",
+"model": "openai/gpt-oss-120b"
+},
+"f1995e337e7e6b3fd6c11c80e1b340d8a1eb8516": {
 "answer": "यह जानकारी अपलोड किए गए दस्तावेज़ में नहीं मिली।",
 "model": "openai/gpt-oss-120b"
 },
@@ -2543,6 +2863,10 @@
 "answer": "The annual convocation is on 20 December 2025[1][2]",
 "model": "openai/gpt-oss-120b"
 },
+"f803472f3da08915d4be554c3b0e0d4be9345a99": {
+"answer": "The Hadapsar bus departs at 7:15 AM[1].",
+"model": "openai/gpt-oss-120b"
+},
 "f9006e387474bc0fbbe3839e7daeb5daf250b7c0": {
 "answer": "यह जानकारी अपलोड किए गए दस्तावेज़ में नहीं मिली।",
 "model": "openai/gpt-oss-120b"
@@ -2559,8 +2883,20 @@
 "answer": "परिसर में वाहन की अधिकतम गति सीमा 15 किलोमीटर प्रति घंटा है।[1]",
 "model": "openai/gpt-oss-120b"
 },
+"fa1c21d7b3c2a8d9171ba891a9801accfae8b515": {
+"answer": "वाकड मार्ग का मासिक बस शुल्क ₹2,000 है।[1]",
+"model": "openai/gpt-oss-120b"
+},
 "fa2c701e61f8fe7c2dad17b05c12cf7ca013235c": {
 "answer": "The deadline to register online and pay the gown fee is 30 November 2025[2].",
+"model": "openai/gpt-oss-120b"
+},
+"fa63abca392dfcbf00aefce868e30dd5d9c49e85": {
+"answer": "The annual sports day is on 14 Feb 2026[1].",
+"model": "openai/gpt-oss-120b"
+},
+"fa78336f125452747c5d529ecb0d64e0c9588f69": {
+"answer": "हडपसर की बस 7:15 AM को निकलती है।[1]",
 "model": "openai/gpt-oss-120b"
 },
 "fa7b1418e71a3ad10e1647744922f4e45c83bcfb": {
@@ -2573,6 +2909,14 @@
 },
 "fb03e4f986445e1c668f9dbfe534860890ad1d77": {
 "answer": "20 December 2025 [1]",
+"model": "openai/gpt-oss-120b"
+},
+"fb8ddbf3e8feaced5293b6f1174b47118f82a11f": {
+"answer": "The maximum speed limit inside the campus is 15 kilometers per hour[1].",
+"model": "openai/gpt-oss-120b"
+},
+"fbb83ce3ed08144a4ba1c6ebc29ba0b1a6656040": {
+"answer": "The monthly bus fee for the Wakad route is ₹2,000[1].",
 "model": "openai/gpt-oss-120b"
 },
 "fbf6c6a4c5a2eca74c6fb9803a018bc73feb93d6": {

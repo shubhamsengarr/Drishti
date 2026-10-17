@@ -58,7 +58,11 @@ def _units(regions: list[dict]) -> list[dict]:
             # Undergraduate row of a library table lost its chunk and its box.)
             has_header = len(run) >= 2 and not _has_digit(run[0]["text"])
             header, rows = (run[0], run[1:]) if has_header else (None, run)
-            units += [{"kind": "table", "header": header, "row": row} for row in rows]
+            # The heading printed directly above the table names what it is a table OF ("Mess Timings"). Without it a row such as
+            # "Meal: Dinner; Time: 8:00 PM 9:30 PM" never says "mess" (Phase 15: scored -4.2 / -5.7 for questions about the mess).
+            caption = regions[i - 1] if (get_settings().chunk_table_caption and i > 0 and regions[i - 1]["type"] == "heading"
+                                         and regions[i - 1]["page"] == r["page"]) else None
+            units += [{"kind": "table", "header": header, "row": row, "caption": caption} for row in rows]
             i = j
         elif (r["type"] == "heading" and i + 1 < len(regions)
               and regions[i + 1]["type"] == "paragraph" and regions[i + 1]["page"] == r["page"]):
@@ -73,7 +77,7 @@ def _units(regions: list[dict]) -> list[dict]:
 # ------------------------------------------------------------------ unit -> chunk drafts
 def _unit_chunks(unit: dict, max_chars: int) -> list[dict]:
     if unit["kind"] == "table":
-        return [_table_chunk(unit["header"], unit["row"])]
+        return [_table_chunk(unit["header"], unit["row"], unit.get("caption"))]
 
     body = unit["body"]
     head = unit.get("head")
@@ -110,7 +114,7 @@ def _lang_from_spans(spans: list[dict]) -> str:
     return lang if n / total >= 0.85 else "mixed"
 
 
-def _table_chunk(header: dict | None, row: dict) -> dict:
+def _table_chunk(header: dict | None, row: dict, caption: dict | None = None) -> dict:
     cells = row["text"].split(CELL_SEP)
     if header is not None:
         heads = header["text"].split(CELL_SEP)
@@ -120,6 +124,9 @@ def _table_chunk(header: dict | None, row: dict) -> dict:
         text = row["text"]
     spans = row.get("spans") or [{"text": row["text"], "lang": "und"}]
     ids = [header["id"], row["id"]] if header is not None else [row["id"]]
+    if caption is not None:
+        text = caption["text"] + chr(10) + text
+        ids = [caption["id"]] + ids
     return {"page": row["page"], "bbox": list(row["bbox"]), "text": text,
             "lang": _lang_from_spans(spans), "type": "table_row", "source_region_ids": ids}
 
