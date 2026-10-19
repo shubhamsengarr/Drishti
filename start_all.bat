@@ -34,7 +34,7 @@ if not exist "backend\data\models\indiclid\indiclid-ftr\model_baseline_roman.bin
 rem already running?
 curl -s -o nul http://localhost:8000/health && (
     echo Drishti is already running - opening the workspace.
-    start "" http://localhost:8000/workspace.html
+    start "" http://localhost:8000/
     exit /b 0
 )
 
@@ -55,6 +55,6 @@ ping -n 3 127.0.0.1 >nul
 curl -s -o nul http://localhost:8000/health || goto wait
 
 echo.
-echo Drishti is ready:  http://localhost:8000/workspace.html
-start "" http://localhost:8000/workspace.html
+echo Drishti is ready:  http://localhost:8000/
+start "" http://localhost:8000/
 exit /b 0

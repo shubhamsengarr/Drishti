@@ -17,7 +17,7 @@ python -m backend.app.nlp.romanized_hindi   # one-time: romanized-Hindi models (
 ```
 
 ## Run
-Double-click **`start_all.bat`** (or run it from a terminal): it checks `.venv`, `.env` and the Hinglish models, starts the server in its own window, waits until `/health` answers and opens the workspace in your browser. **`stop_all.bat`** stops it.
+Double-click **`start_all.bat`** (or run it from a terminal): it checks `.venv`, `.env` and the Hinglish models, starts the server in its own window, waits until `/health` answers and opens the main page in your browser. **`stop_all.bat`** stops it.
 
 Or by hand:
 ```
