@@ -1,0 +1,98 @@
+{
+ "overall": {
+  "n": 140,
+  "answerable": 92,
+  "unanswerable": 48,
+  "correct": 88,
+  "wrong": 4,
+  "answerable_refused": 0,
+  "unanswerable_refused": 47,
+  "unanswerable_answered": 1,
+  "answered": 93,
+  "unsupported_answers": 1,
+  "hallucination_rate": 0.0108,
+  "refusal_precision": 1.0,
+  "refusal_recall": 0.979,
+  "refusal_f1": 0.989,
+  "errors": 0
+ },
+ "by_language": {
+  "en": {
+   "n": 35,
+   "answerable": 23,
+   "unanswerable": 12,
+   "correct": 22,
+   "wrong": 1,
+   "answerable_refused": 0,
+   "unanswerable_refused": 12,
+   "unanswerable_answered": 0,
+   "answered": 23,
+   "unsupported_answers": 0,
+   "hallucination_rate": 0.0,
+   "refusal_precision": 1.0,
+   "refusal_recall": 1.0,
+   "refusal_f1": 1.0,
+   "errors": 0
+  },
+  "hi": {
+   "n": 35,
+   "answerable": 23,
+   "unanswerable": 12,
+   "correct": 22,
+   "wrong": 1,
+   "answerable_refused": 0,
+   "unanswerable_refused": 11,
+   "unanswerable_answered": 1,
+   "answered": 24,
+   "unsupported_answers": 1,
+   "hallucination_rate": 0.0417,
+   "refusal_precision": 1.0,
+   "refusal_recall": 0.917,
+   "refusal_f1": 0.957,
+   "errors": 0
+  },
+  "hinglish": {
+   "n": 35,
+   "answerable": 23,
+   "unanswerable": 12,
+   "correct": 22,
+   "wrong": 1,
+   "answerable_refused": 0,
+   "unanswerable_refused": 12,
+   "unanswerable_answered": 0,
+   "answered": 23,
+   "unsupported_answers": 0,
+   "hallucination_rate": 0.0,
+   "refusal_precision": 1.0,
+   "refusal_recall": 1.0,
+   "refusal_f1": 1.0,
+   "errors": 0
+  },
+  "terse": {
+   "n": 35,
+   "answerable": 23,
+   "unanswerable": 12,
+   "correct": 22,
+   "wrong": 1,
+   "answerable_refused": 0,
+   "unanswerable_refused": 12,
+   "unanswerable_answered": 0,
+   "answered": 23,
+   "unsupported_answers": 0,
+   "hallucination_rate": 0.0,
+   "refusal_precision": 1.0,
+   "refusal_recall": 1.0,
+   "refusal_f1": 1.0,
+   "errors": 0
+  }
+ },
+ "refusal_reasons": {
+  "not_found": 47
+ },
+ "translation": {
+  "ok": 104,
+  "skipped_english": 36,
+  "failed": 0,
+  "off": 0
+ }
+}

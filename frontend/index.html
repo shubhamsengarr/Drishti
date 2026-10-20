@@ -489,8 +489,8 @@ Vision · Language · Retrieval
 <div style="margin-top:8px;height:8px;border-radius:4px;background:#1C1C1E;overflow:hidden"><div class="ebar" style="height:8px;border-radius:4px;width:98%;background:var(--accent);animation-delay:0.30000000000000004s"></div></div>
 </div>
 <div>
-<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px"><span style="font-family:'Geist Mono',monospace;color:#A1A1A6;letter-spacing:0.04em">FAITHFULNESS</span><span class="tnum" data-eval="hybrid_rerank.faithfulness" style="font-weight:600;font-size:18px;color:var(--accent)">0.99</span></div>
-<div style="margin-top:8px;height:8px;border-radius:4px;background:#1C1C1E;overflow:hidden"><div class="ebar" style="height:8px;border-radius:4px;width:99%;background:var(--accent);animation-delay:0.4s"></div></div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px"><span style="font-family:'Geist Mono',monospace;color:#A1A1A6;letter-spacing:0.04em">FAITHFULNESS</span><span class="tnum" data-eval="hybrid_rerank.faithfulness" style="font-weight:600;font-size:18px;color:var(--accent)">1.00</span></div>
+<div style="margin-top:8px;height:8px;border-radius:4px;background:#1C1C1E;overflow:hidden"><div class="ebar" style="height:8px;border-radius:4px;width:100%;background:var(--accent);animation-delay:0.4s"></div></div>
 </div>
 <div>
 <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px"><span style="font-family:'Geist Mono',monospace;color:#A1A1A6;letter-spacing:0.04em">HALLUCINATION <span style="color:#636366">lower is better</span></span><span class="tnum" data-eval="hybrid_rerank.hallucination_pct" style="font-weight:600;font-size:18px;color:#5EEAD4">2%</span></div>
@@ -498,7 +498,7 @@ Vision · Language · Retrieval
 </div>
 </div>
 </div>
-<div style="margin-top:18px;display:flex;align-items:center;gap:10px;font-family:'Geist Mono',monospace;font-size:11px;color:#8E8E93"><span style="width:6px;height:6px;border-radius:50%;background:#636366;display:inline-block"></span>Measured on 171 questions over 11 synthetic scanned documents (8 notices, 3 dense-prose; hi · en · hinglish, 25% unanswerable). Faithfulness = numeric grounding; hallucination = an answer without a supporting passage, refusal thresholds cross-validated by document. Method and caveats: eval/results/SUMMARY.md</div>
+<div style="margin-top:18px;display:flex;align-items:center;gap:10px;font-family:'Geist Mono',monospace;font-size:11px;color:#8E8E93"><span style="width:6px;height:6px;border-radius:50%;background:#636366;display:inline-block"></span>Measured on 171 questions over 11 synthetic scanned documents (8 notices, 3 dense-prose; hi · en · hinglish, 25% unanswerable). Faithfulness = numeric grounding; hallucination = an answer without a supporting passage. The hybrid + reranker card is the shipped gate (the LLM answers with a verbatim evidence quote that code checks against the page text; no threshold); the other cards use the reranker-threshold gate, thresholds cross-validated by document. Method and caveats: eval/results/SUMMARY.md</div>
 </div>
 </section>
 

@@ -18,7 +18,9 @@ class Passage(BaseModel):
     text: str
     page: int
     bbox: list[float]
-    score: float | None        # rerank score (raw logit)
+    score: float | None        # rerank score (raw logit); in llm_verified mode it only orders and displays, it does not gate
+    id: str | None = None      # "P1".. in llm_verified mode: the label the model saw
+    cited: bool = False        # llm_verified: the model cited this passage and its evidence quote verified
 
 
 class AskResponse(BaseModel):
@@ -29,6 +31,15 @@ class AskResponse(BaseModel):
     refused: bool
     query_language: str        # hi | en | hinglish
     route: str
+    # Phase 17 (llm_verified gate); all null/absent-equivalent under the threshold gate
+    gate: str = "threshold"                     # threshold | llm_verified
+    refusal_reason: str | None = None           # not_found | evidence_failed (quote/numbers/JSON) | low_ocr_quality | below_threshold | service_unavailable
+    evidence_quote: str | None = None           # the verified verbatim quote behind the answer
+    translation: str | None = None              # the English query retrieval also used
+    timings_ms: dict | None = None
+    # Groq failed (llm_verified gate only): "extractive" = the top passage's own text, nothing generated; "unavailable" = no answer
+    fallback: str | None = None
+    error_code: str | None = None
 
 
 class PageInfo(BaseModel):

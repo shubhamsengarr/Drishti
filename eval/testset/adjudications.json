@@ -1,0 +1,12 @@
+{
+ "about": "Phase 17: cases where the automatic scoring disagrees with what the answer actually says, decided by reading the stored answer, quote and passage. They are reported separately (as scored vs adjudicated), never silently folded in. Two kinds: answer_style = a correct answer written in Roman Hinglish, which the answer keys (written for English / Devanagari answers) do not list; support_box = the cited chunk is the correct text but its box overlaps 48% of the gold box (the rule needs 50%) because OCR split a heading into it.",
+ "correct": {
+  "q018": {"kind": "answer_style", "why": "'Nahi, mobile phone exam hall mein allowed nahi hai.' says phones are not allowed; the keys list 'not|नहीं|मना', not Roman 'nahi'. Quote: 'Mobile phones are not aliowed in the examination hall.'"},
+  "q054": {"kind": "answer_style", "why": "'Ek student do guests la sakta hai.' = two guests; the keys list '2|two|दो', not Roman 'do'. Quote: 'Each graduate may bring two guests.'"},
+  "q111": {"kind": "answer_style", "why": "'... paanch din mein ...' = five days; the keys list '5|five|पाँच|पांच', not Roman 'paanch'. Quote: 'the medical certificate must be submitted within five days of resuming classes'."}
+ },
+ "supported": {
+  "q028": {"kind": "support_box", "why": "Cited chunk c001 holds the exact sentence 'Residents must return to the hostel by 10:00 PM'; its box [0.096-0.161] overlaps 0.021 of the 0.044-high gold box = 48% (< 50%)."},
+  "q030": {"kind": "support_box", "why": "Same chunk and sentence as q028."}
+ }
+}

@@ -41,6 +41,20 @@ class Settings(BaseSettings):
     # the Hinglish and table fixes leave the near-misses at -3.60 to -3.79. Rationale and numbers: eval/results/SUMMARY.md.
     # Re-calibrate (python -m eval.run_eval) when the reranker, the corpus or the OCR changes.
     refusal_threshold: float = -3.75
+    # Phase 17: who decides that a question is answerable. "threshold" = the reranker's top score against REFUSAL_THRESHOLD (Phases 4-16);
+    # "llm_verified" = the LLM answers from the top passages as strict JSON {answerable, answer, cited_passage_ids, evidence_quote} and the
+    # CODE verifies the quote and the numbers (qa.py, llm/verify.py). The reranker only orders and displays passages in that mode.
+    answer_gate: str = Field("llm_verified", pattern="^(threshold|llm_verified)$")
+    # llm_verified: translate the question to plain English (one short LLM call) and retrieve with both the original and the translation.
+    translate_query: bool = True
+    translate_skip_english: bool = True       # skip the call when IndicLID is >= 0.99 sure the question is already English
+    translate_timeout_s: float = Field(4.0, gt=0)
+    answer_top_k: int = Field(6, ge=1, le=12)  # passages given to the answering call
+    # max_tokens of the strict-JSON answering call (the reply is a short JSON object plus low-effort reasoning). Groq counts the REQUESTED
+    # max_tokens against the per-minute token budget, so 1,500 would throttle a small account to ~3 questions a minute.
+    answer_max_tokens: int = Field(800, ge=200)
+    quote_min_ratio: float = Field(0.90, ge=0.5, le=1.0)   # fuzzy match (rapidfuzz partial_ratio / 100) of the evidence quote in a cited passage
+    quote_min_chars: int = Field(8, ge=1)      # a shorter quote proves nothing (any digit matches somewhere)
     embed_model: str = "intfloat/multilingual-e5-small"
     rerank_model: str = "BAAI/bge-reranker-v2-m3"
     rrf_k: int = Field(60, ge=1)             # RRF constant: score = 1 / (rrf_k + rank)

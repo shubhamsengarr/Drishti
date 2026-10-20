@@ -109,7 +109,8 @@ def build_section(landing: dict, testset: dict) -> str:
     note = (f"Measured on {landing['n_questions']} questions over {landing['documents']} synthetic scanned documents "
             f"({fam['notice']['documents']} notices, {fam['prose']['documents']} dense-prose; hi · en · hinglish, "
             f"{round(testset['unanswerable_fraction'] * 100)}% unanswerable). Faithfulness = numeric grounding; hallucination = an answer "
-            f"without a supporting passage, refusal thresholds cross-validated by document. Method and caveats: eval/results/SUMMARY.md")
+            f"without a supporting passage. The hybrid + reranker card is the shipped gate (the LLM answers with a verbatim evidence quote that code checks against the page text; "
+            f"no threshold); the other cards use the reranker-threshold gate, thresholds cross-validated by document. Method and caveats: eval/results/SUMMARY.md")
     sec = sec.replace("Example figures for layout. Replace with your own test-set results.", note, 1)
     assert "Example figures" not in sec and "pending" not in sec.lower()
     return sec
@@ -128,13 +129,18 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
+    from eval import run_eval as RE
     results = json.loads(RESULTS.read_text(encoding="utf-8"))
-    new = apply(results["landing"], results["testset"])
+    landing = RE.landing_numbers(results)          # derived: the shipped gate's card is overlaid from eval/results/phase17
+    new = apply(landing, results["testset"])
     if a.check:
         in_sync = new == INDEX.read_text(encoding="utf-8")
         print("landing page is in sync with results.json" if in_sync else "landing page is OUT OF SYNC with results.json")
         return 0 if in_sync else 1
     INDEX.write_text(new, encoding="utf-8", newline="\n")
+    if results.get("landing") != landing:           # keep results.json["landing"] equal to what the page shows (a test pins it)
+        results["landing"] = landing
+        RESULTS.write_text(json.dumps(results, ensure_ascii=False, indent=1), encoding="utf-8")
     print("updated", INDEX)
     return 0
 

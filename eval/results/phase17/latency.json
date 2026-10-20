@@ -1,0 +1,37 @@
+{
+ "llm_verified + translation": {
+  "n": 30,
+  "errors": 0,
+  "median_ms": 1372,
+  "p95_ms": 3213,
+  "mean_ms": 1507,
+  "max_ms": 3464,
+  "breakdown_median_ms": {
+   "translate": 396,
+   "retrieve": 308,
+   "answer": 772
+  }
+ },
+ "llm_verified, no translation": {
+  "n": 30,
+  "errors": 0,
+  "median_ms": 999,
+  "p95_ms": 3298,
+  "mean_ms": 1241,
+  "max_ms": 4356,
+  "breakdown_median_ms": {
+   "translate": 0,
+   "retrieve": 272,
+   "answer": 707
+  }
+ },
+ "threshold gate": {
+  "n": 19,
+  "errors": 11,
+  "median_ms": 649,
+  "p95_ms": 2064,
+  "mean_ms": 746,
+  "max_ms": 2621,
+  "breakdown_median_ms": {}
+ }
+}

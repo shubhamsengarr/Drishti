@@ -21,8 +21,16 @@ from backend.app.nlp.lang import devanagari_ratio
 from backend.app.rag.rerank import get_reranker
 
 ASK_KEYS = {"answer", "source", "rerank_score", "retrieved_passages", "refused",
-            "query_language", "route"}
+            "query_language", "route",
+            "gate", "refusal_reason", "evidence_quote", "translation", "timings_ms",
+            "fallback", "error_code"}     # Phase 17 additions (both gates return them)
 needs_groq = pytest.mark.skipif(not get_settings().groq_api_key, reason="GROQ_API_KEY not set")
+
+
+def skip_if_quota_spent(r):
+    """These tests call the real Groq API. A spent free-tier quota (HTTP 502 rate_limited) says nothing about the code, so skip, loudly."""
+    if r.status_code == 502 and r.json().get("error", {}).get("code") == "rate_limited":
+        pytest.skip("Groq quota exhausted (rate_limited): this live test needs the API")
 
 
 @pytest.fixture(scope="module")
@@ -117,6 +125,7 @@ def test_upload_and_lookup_errors(client, monkeypatch):
 @needs_groq
 def test_hinglish_question_gets_devanagari_answer_with_1200(client, doc, groq_spy):
     r = client.post("/ask", json={"doc_id": doc["doc_id"], "question": "pariksha shulk kitna hai"})
+    skip_if_quota_spent(r)
     assert r.status_code == 200, r.text
     body = r.json()
     print("\nQ: pariksha shulk kitna hai\nA:", body["answer"])
@@ -128,12 +137,13 @@ def test_hinglish_question_gets_devanagari_answer_with_1200(client, doc, groq_sp
     assert re.search(r"\[\d\]", body["answer"])                       # cites a passage number
     assert body["source"]["page"] == 1 and body["source"]["bbox"][1] == pytest.approx(0.468, abs=0.02)
     assert body["rerank_score"] > get_settings().refusal_threshold
-    assert all(set(p) == {"text", "page", "bbox", "score"} for p in body["retrieved_passages"])
+    assert all(set(p) == {"text", "page", "bbox", "score", "id", "cited"} for p in body["retrieved_passages"])
 
 
 @needs_groq
 def test_english_question_gets_english_answer_with_500(client, doc, groq_spy):
     r = client.post("/ask", json={"doc_id": doc["doc_id"], "question": "What is the late fee?"})
+    skip_if_quota_spent(r)
     assert r.status_code == 200, r.text
     body = r.json()
     print("\nQ: What is the late fee?\nA:", body["answer"])
@@ -150,6 +160,7 @@ def test_english_question_gets_english_answer_with_500(client, doc, groq_spy):
 def test_irrelevant_question_is_refused_without_calling_groq(client, doc, groq_spy, question, lang):
     before = groq_client.STATS["calls"]
     r = client.post("/ask", json={"doc_id": doc["doc_id"], "question": question})
+    skip_if_quota_spent(r)
     body = r.json()
     print(f"\nQ: {question}\nA: {body['answer']}  (top score {body['rerank_score']:.2f})")
     assert r.status_code == 200 and set(body) == ASK_KEYS
