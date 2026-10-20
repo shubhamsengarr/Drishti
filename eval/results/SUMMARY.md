@@ -570,6 +570,129 @@ Fixed outright: the parking-hours answer (q122, now "7:30 बजे"), the mess-
 6. **Faithfulness is high everywhere (0.98–0.99) so it does not separate the modes:** given a passage, the generator copies its numbers. The errors are upstream, in what was retrieved and in OCR.
 7. **Where the shipped pipeline still fails:** 8 answerable questions refused (by document: library 3, offer_letter 3, hostel_rules 1, convocation 1; by language: hinglish 4, hi 3, en 1), 0 answered with a missing or wrong key fact, 1 answers containing a number that is not in the retrieved text, and 1 flagged as answered without a supporting passage. 4 of the 8 refusals are Hinglish questions, and the refused answerable questions score low with the reranker (terse or abstract questions such as "candidate name?" against an address line). Numbers misread by OCR (the rupee sign read as a digit, "₹2.5 lakh" as "22 5", "₹200" as "2200") reach the answers: the generator quotes what the OCR gave it.
 
+## Phase 17: the language model decides, code verifies the evidence quote
+
+The reranker's absolute score does not carry the same meaning across phrasing and language: "kabse hai internship" had the right passage ranked first at -5.19 and was refused, "mujhe kbse jana h" the same. Phase 17 stops using that score as the answerability gate. The reranker still orders the passages and its score is still shown in the passages panel, nothing more. `ANSWER_GATE=llm_verified` is the default; `ANSWER_GATE=threshold` keeps the old gate (-3.75) selectable.
+
+**Pipeline.** (1) One Groq call, temperature 0, translates the question to plain English (translation only; skipped for questions the language detector is >= 99% sure are English; if it fails or takes over 4 s the original query alone is used). Hybrid retrieval runs for the original and the English query, all lists are fused with RRF, and the fused set is reranked against both queries keeping the higher score. (2) The top 6 passages, labelled P1..P6, go to one Groq call that must return JSON `{answerable, answer, cited_passage_ids, evidence_quote}`. (3) Code verifies the answer: the evidence quote must appear in a cited passage (normalised, fuzzy match >= 0.90, at least 8 characters, digits must match exactly), every number or date in the answer must appear in a cited passage, citations must name passages that were given; invalid JSON is retried once, then refused. (4) The highlight is the page box of the passage region that holds the quote. (5) The OCR quality gate is unchanged. k = 6 was chosen on the validation split only (k=4: 88/92, k=6: 87/92, k=8: 88/92 answerable, unanswerable 47/48 for all three: no meaningful difference), never on the locked test sets.
+
+**If Groq itself fails** (timeout, 5xx, rate limit after retries, connection error; never for a normal "not found") the answer is *extractive and LLM-free*: when the best reranked passage scores >= the calibrated -3.75 and its OCR is readable, that passage's own text and box are returned, marked "Extractive answer (AI offline)"; otherwise the reply is "Answer service unavailable - try again", deliberately not the "not in document" message. The old threshold gate keeps its HTTP 502 behaviour. Covered by tests that mock the client for both paths.
+
+### A. Clean evaluation, 171 questions (129 answerable, 42 unanswerable)
+
+| Slice | Threshold gate: correct | llm_verified: correct | (after review) | Threshold: unanswerable refused | llm_verified: unanswerable refused |
+|---|---:|---:|---:|---:|---:|
+| All | 120/129 | 125/129 | 128/129 | 42/42 | 42/42 |
+| English | 42/43 | 43/43 | 43/43 | 14/14 | 14/14 |
+| Hindi | 39/43 | 43/43 | 43/43 | 14/14 | 14/14 |
+| Hinglish | 39/43 | 39/43 | 42/43 | 14/14 | 14/14 |
+
+"After review" is a separate column on purpose. Three correct answers were scored wrong because the llm gate answers Hinglish questions in Roman script ("paanch din mein") and the answer keys only list English or Devanagari forms; two supported answers were scored unsupported because the cited chunk is the right text but its box overlaps 48% of the gold box (the rule asks 50%). They are listed in eval/testset/adjudications.json with the evidence; no scoring rule was changed.
+
+| Gate | Answerable correct | Refusal F1 | Hallucination (answered without a supporting passage) |
+|---|---:|---:|---:|
+| Threshold -3.75 | 120/129 | 0.903 | cross-validated 2.4% (1/120 in-sample) |
+| llm_verified, as scored | 125/129 | 0.988 | 1.6% (2/128); no fitted parameter, so no cross-validation applies |
+| llm_verified, after review | 128/129 | 0.988 | 0.0% |
+
+**Translation ablation** (same gate, no translation call): 125/129 correct, unanswerable refused 41/42, hallucination 2.3%. q134 (Hindi) "ऑपरेटिंग सिस्टम का पाठ्यक्रम क्या है?" was answered with "Operating Systems ऑपरेटिंग सिस्टम". Without the translation the retrieval of some questions is worse and a title row can be quoted as if it answered a question about its content.
+
+Still wrong or refused on the clean set (llm_verified, as scored):
+
+| Id | Language | Question | Outcome | Answer / quote |
+|---|---:|---:|---:|---:|
+| q018 | hinglish | kya exam hall mein mobile phone allowed hai? | answered | Nahi, mobile phone exam hall mein allowed nahi hai. | Mobile phones are not aliowed in the examination hall. |
+| q028 | en | What is the hostel curfew time? | answered | Residents must return to the hostel by 10ः00 PM. | Residents must return to the hostel by 10ः00 PM. |
+| q030 | hinglish | hostel mein wapas aane ka time kya hai? | answered | Hostel ko 10:00 PM tak wapas aana hai. | Residents must return to the hostel by 10ः00 PM. |
+| q054 | hinglish | ek student kitne guests la sakta hai? | answered | Ek student do guests la sakta hai. | Each graduate may bring two guests. |
+| q081 | hinglish | candidate name kya hai? | refused not_found |  |
+| q111 | hinglish | classes resume karne ke kitne din mein medical certificate dena hai? | answered | Classes resume karne ke baad paanch din mein medical certificate dena hai. | the medical certificate must be submitted within five days of resuming |
+
+### B. Colloquial and indirect questions (53 new: 35 answerable, 18 unanswerable; English, Hindi, Hinglish incl. SMS spellings)
+
+| Slice | Threshold gate: correct | llm_verified: correct | Threshold: unanswerable refused | llm_verified: unanswerable refused |
+|---|---:|---:|---:|---:|
+| All | 27/35 | 34/35 | 18/18 | 17/18 |
+| English | 12/12 | 12/12 | 6/6 | 6/6 |
+| Hindi | 10/11 | 10/11 | 6/6 | 6/6 |
+| Hinglish | 5/12 | 12/12 | 6/6 | 5/6 |
+
+The six live repro cases (the asked ones, now with a quote the code verified in the page text):
+
+| Id | Question | Answer | Verified evidence quote |
+|---|---:|---:|---:|
+| c024 | mujhe kbse jana h | Ist July | internship will be from Ist july to 2lst august |
+| c025 | kabse hai internship | Internship Ist July se hai. | internship will be from Ist july to 2lst august |
+| c026 | kab tak hai internship | Internship 2lst August tak hai. | internship will be from Ist july to 2lst august |
+| c027 | location kya hai | Hinjewadi, Pune | The internship will be at our office in Hinjewadi, Pune. |
+| c028 | kisko report karna hai | Mr Arjun Rao ko report karna hai | You will report to Mr Arjun Rao, Team Lead, Data Engineering |
+| c029 | paise kitne milenge | ₹15,000 per month | monthly stipend of ₹15,000 will be paid |
+
+The answers repeat what the OCR text says, including its misreads ("Ist July", "2lst August"): the numbers check refuses an answer whose digits are not in the passage, so the model is told to copy such tokens as written, not to correct them.
+
+Failures on this set (llm_verified):
+
+| Id | Language | Question | Answerable | Outcome | Answer / quote | Top score |
+|---|---:|---:|---:|---:|---:|---:|
+| c013 | hi | फॉर्म भरने के कितने पैसे लगेंगे? | yes | refused not_found |  | -6.39 |
+| c048 | hinglish | canteen ka menu kya h | no | answered | Breakfast, Snacks, Lunch, Dinner | Meal भोजन: Breakfast नाश्ता; Time समय: 7:30 AM - 9:00 AM | -7.71 |
+
+**The limit that remains.** A verbatim quote proves the sentence exists in the document, not that it answers the question. "canteen ka menu kya h" was answered with the mess-timings row (a true quote, wrong question) and the verifier cannot catch that, because the answer reuses numbers from the quote. The threshold gate refused this question.
+
+### C. Real photographs through the live server
+
+| Set | Gate | Answerable correct | wrong | refused | Unanswerable refused | LLM errors (not scored) |
+|---|---:|---:|---:|---:|---:|---:|
+| 3 clean real documents (27 questions) | threshold -3.75 | 15 | 1 | 2 | 9/9 | 0 |
+| 3 clean real documents (27 questions) | llm_verified | 12 | 3 | 1 | 6/6 | 5 |
+| 3 phone photos, first set (25) | threshold -3.75 | 4 | 3 | 9 | 9/9 | 0 |
+| 3 phone photos, first set (25) | llm_verified | 5 | 3 | 8 | 9/9 | 0 |
+| 3 phone photos, second set (66 questions) | threshold -3.75 | 12 | 2 | 40 | 12/12 | 0 |
+| 3 phone photos, second set (66 questions) | llm_verified | 19 | 1 | 25 | 9/9 | 12 |
+
+Answers are scored against hand-written answer keys. Rows that failed because Groq returned an error are re-asked and, if still failing, listed under "LLM errors (not scored)" instead of being counted as answers: an earlier version of this script scored 19 rate-limit errors as wrong answers or hallucinations and that was fixed.
+
+Wrong answers and answered-but-unanswerable cases on the real photographs (llm_verified), with the quote the code verified:
+
+| Set / document | Language | Question | Verdict | Answer | Verified quote |
+|---|---:|---:|---:|---:|---:|
+| real_clean / photo_a | en | What file stores the healing memory? | wrong | JSON File stores the healing memory. | JSON File: Healing Memory |
+| real_clean / photo_a | en | What does the RCA Agent output? | wrong | It outputs AGENT. | RCA: AGENT |
+| real_clean / photo_a | hinglish | retry agent ka output kya hai? | wrong | Retry agent ka output "Output; CYes /Nol Retr y Decision" hai. | RETRY: Output; CYes /Nol Retr y Decision |
+| real_phone / phone_lab | en | What is the roll number? | wrong | 2 3c9750? | Roll Number 2 3c9750? |
+| real_phone / phone_lab | en | What is the group number and class? | wrong | Group number is 2 and class is NORTHCAP | Group Number Roll Number 2 3c9750? and classAtG mmLD NORTHCAP THE |
+| real_phone / phone_vakalatnama | en | What is the advocate's email? | wrong | [redacted] | [redacted] |
+| real_phone2 / phone_lab | hinglish | student ka roll number kya hai? | wrong | Student ka roll number 3c9750? hai. | Roll Number 2 3c9750? |
+
+`wrong` means the hand-written key facts are not all in the answer. The three flowchart answers (photo_a) quote a real node label ("JSON File: Healing Memory", "RCA: AGENT") but not the item the key expects (healing_history.json, the RCA report, the retry decision): a true quote that does not answer the question, which the verifier cannot detect. The roll-number answers repeat what the OCR read ("2 3c9750?").
+
+**17 real-photograph questions are not scored for llm_verified.** They were asked while the Groq free tier's daily token limit (200,000 tokens per day) was used up, so the server answered with its outage fallback (extractive text or "service unavailable"), which is not a gate decision. They are counted in the last column, not as answers and not as refusals, and the numbers above exclude them. Re-running them needs about 60,000 tokens: `python -m eval.real_photos --spec <spec> --resume eval/results/phase17/<set>.json --out eval/results/phase17/<set>.json` re-asks only those.
+
+### D. Latency (30 colloquial questions, real uncached Groq calls, one at a time, 18 s pause between questions)
+
+| Configuration | n answered | Median | p95 | Median breakdown |
+|---|---:|---:|---:|---:|
+| llm_verified + translation | 30 | 1372 ms | 3213 ms | {'translate': 396, 'retrieve': 308, 'answer': 772} |
+| llm_verified, no translation | 30 | 999 ms | 3298 ms | {'translate': 0, 'retrieve': 272, 'answer': 707} |
+| threshold gate | 19 | 649 ms | 2064 ms | {} |
+
+The threshold-gate row is incomplete (some calls were rate limited and are excluded) and shows only the questions that reached the model; it is not a like-for-like baseline. Latency depends on Groq's load at that moment.
+
+### E. Acceptance criteria
+
+| Criterion | Result | Evidence |
+|---|---:|---:|
+| Every live repro answers correctly with a verified quote | PASS | 6/6 (c024, c025, c026, c027, c028, c029) |
+| Unanswerable: 42/42 refused, and >= 14/15 of the new colloquial ones | PASS | main 42/42; colloquial 17/18 (the asked minimum was 14 of 15) |
+| Hallucination <= the current 2.4% (cross-validated) | PASS | threshold gate cross-validated 2.4%; llm_verified 1.6% as scored (0.0% after review). The llm gate has no fitted parameter, so there is nothing to cross-validate |
+| Answerable accuracy on the clean eval >= 120/129 | PASS | 125/129 as scored (128/129 after review); threshold gate 120/129 |
+| Hinglish clearly up; English and Hindi not down | **FAIL** | clean set as scored: en 42->43, hi 39->43, hinglish 39->39 (after review 42); colloquial hinglish 5/12 -> 12/12. On the clean set Hinglish is unchanged as scored; the gain is in the colloquial set and, after review, in the clean set |
+| Median latency under ~3 s | PASS | median 1372 ms, p95 3213 ms with translation; 999 / 3298 ms without |
+
+**On the Hinglish criterion:** it is reported as failed because on the clean 171-question set the llm gate's Hinglish count is unchanged as scored (39 -> 39). The 4 Hinglish misses are not the same kind of miss: 3 (q018, q054, q111) are correct answers written in Roman Hinglish that the answer keys do not list, so after review the llm gate gets 42 of 43 and refuses only q081 (candidate name); the threshold gate had refused 4 Hinglish questions outright. The verification was not loosened to change this, and the rescoring is shown as a separate column. On the colloquial set, where the phrasing the gate was built for lives, Hinglish goes from 5/12 to 12/12.
+
+**Not claimed:** the clean evaluation sets were not used to tune k, the prompt wording or the quote/number rules (k was chosen on the validation split; the prompt was adjusted using the live repro cases, which are now part of the colloquial set and are therefore not an independent test of that change).
+
 ## Caveats (read before quoting any number)
 
 - **Synthetic documents.** Clean, deterministic renders with mild scan degradation, not real photographs; 8-19 chunks per document. Real scans will be harder, and with so few chunks per document recall@5 is easier than on a large corpus.

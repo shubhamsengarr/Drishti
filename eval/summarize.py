@@ -937,6 +937,11 @@ def render(results: dict, details: list[dict]) -> str:
       f"with the reranker (terse or abstract questions such as \"candidate name?\" against an address line). "
       f"Numbers misread by OCR (the rupee sign read as a digit, \"₹2.5 lakh\" as \"22 5\", \"₹200\" as \"2200\") reach the answers: the generator quotes what the OCR gave it.\n")
 
+    rep17 = RESULTS_DIR / "phase17" / "report.json"
+    if rep17.exists():
+        from eval import summary_phase17
+        summary_phase17.render(w, table, json.loads(rep17.read_text(encoding="utf-8")))
+
     w("## Caveats (read before quoting any number)\n")
     w(f"- **Synthetic documents.** Clean, deterministic renders with mild scan degradation, not real photographs; {min(cpd.values())}-{max(cpd.values())} chunks per document. "
       f"Real scans will be harder, and with so few chunks per document recall@5 is easier than on a large corpus.")

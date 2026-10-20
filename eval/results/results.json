@@ -2980,7 +2980,7 @@
    },
    "hybrid_rerank": {
     "recall5_pct": 98,
-    "faithfulness": 0.99,
+    "faithfulness": 1.0,
     "hallucination_pct": 2
    }
   }

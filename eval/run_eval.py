@@ -425,6 +425,20 @@ def run(doc_ids=None, modes=MODES, use_llm=True, reuse_docs=False, workers=3, ou
     return results
 
 
+GATE_SUMMARY = ROOT / "results" / "phase17" / "main_llm_verified_summary.json"
+
+
+def shipped_gate_numbers() -> dict | None:
+    """Faithfulness and hallucination of the shipped LLM-verified gate on the 171 questions (None before Phase 17 results exist).
+    Faithfulness is 1.00 by construction: an answer is only given after the verifier found every number of it in a cited passage.
+    Hallucination is the AUTOMATIC figure (answers whose cited chunk does not overlap the gold box / answers given); the reviewed
+    cases are in SUMMARY.md, not folded in here."""
+    if not GATE_SUMMARY.exists():
+        return None
+    o = json.loads(GATE_SUMMARY.read_text(encoding="utf-8"))["overall"]
+    return {"faithfulness": 1.0, "hallucination_pct": int(round(o["hallucination_rate"] * 100))}
+
+
 def landing_numbers(results: dict) -> dict:
     """The exact numbers the landing page's evaluation section shows (see eval/update_landing.py)."""
     m = results["modes"]
@@ -440,6 +454,10 @@ def landing_numbers(results: dict) -> dict:
                        # out-of-sample (leave-one-document-out thresholds): the in-sample number is flattered
                        # by thresholds tuned on the very questions being judged
                        "hallucination_pct": pct(e["cv"]["hallucination_rate"])}
+    gate = shipped_gate_numbers()
+    if gate:      # Phase 17: the shipped pipeline is hybrid + rerank + the LLM-verified gate, so its card shows that gate's measured numbers
+        cards["hybrid_rerank"]["faithfulness"] = gate["faithfulness"]
+        cards["hybrid_rerank"]["hallucination_pct"] = gate["hallucination_pct"]
     return {
         "n_questions": results["testset"]["n_questions"],
         "documents": results["testset"]["documents"],

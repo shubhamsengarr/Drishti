@@ -11,7 +11,7 @@ const SCORE_MAX = 5;
 const barPct = (s) => Math.round(Math.min(1, Math.max(0, (s - SCORE_MIN) / (SCORE_MAX - SCORE_MIN))) * 100);
 
 const LANG_NAME = { hi: 'Hindi', en: 'English', hinglish: 'Hinglish' };
-const ANSWER_LANG = { hi: 'Hindi', hinglish: 'Hindi', en: 'English' };   // the backend's language policy
+const ANSWER_LANG = { hi: 'Hindi', hinglish: 'Hinglish', en: 'English' };   // the backend's language policy (llm_verified: same style as asked)
 const MONO = "font-family:'Geist Mono',monospace";
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -23,21 +23,25 @@ const pill = (text, color, border) =>
 const withCitations = (text) =>
   esc(text).replace(/\[(\d+)\]/g, (_, n) => `<button type="button" class="cite" data-i="${n}" title="Show passage ${n} on the page">${n}</button>`);
 
-function passagesBlock(passages, { refused, threshold }) {
+function passagesBlock(passages, { refused, threshold, gate }) {
+  const verified = gate === 'llm_verified';
   const cards = passages.map((p, i) => {
-    const top = i === 0 && !refused;
+    // threshold gate: the top card is the answer; llm_verified: the cards the model cited (and the code verified) are highlighted
+    const top = verified ? !!p.cited : (i === 0 && !refused);
     const delay = `${(1.8 + i * 0.15).toFixed(2)}s`;
     const bd = top ? 'var(--accent)' : '#1F1F22';
     const fg = top ? '#F5F5F7' : '#A1A1A6';
     const col = top ? 'var(--accent)' : '#48484A';
-    const tick = threshold != null
+    const tick = threshold != null && !verified
       ? `<div title="refusal threshold" style="position:absolute;left:${barPct(threshold)}%;top:0;bottom:0;width:2px;background:#F5F5F7"></div>` : '';
     return `<div class="pop pcard" data-i="${i}" style="background:#0A0A0B;border:1px solid ${bd};border-radius:14px;padding:10px 14px;animation-delay:${delay}">
 <div style="display:flex;justify-content:space-between;gap:10px;font-size:14px"><span class="ptext" style="color:${fg}">${esc(p.text.replace(/\n/g, ' · '))}</span><span style="${MONO};font-size:11px;color:#8E8E93;white-space:nowrap">#${i + 1} · ${fmtScore(p.score)}</span></div>
 <div style="margin-top:8px;position:relative;height:6px;border-radius:3px;background:#1C1C1E;overflow:hidden"><div class="bar" style="height:6px;border-radius:3px;width:${barPct(p.score ?? SCORE_MIN)}%;background:${col};animation-delay:${delay}"></div>${tick}</div>
 </div>`;
   }).join('');
-  const foot = refused
+  const foot = verified
+    ? `<div style="margin-top:8px;${MONO};font-size:10px;color:#636366">bar = reranker score (ordering only, it does not decide) · highlighted = cited and verified</div>`
+    : refused
     ? `<div style="margin-top:8px;display:flex;align-items:center;gap:8px;${MONO};font-size:10px;color:#FF6B6B"><span style="width:14px;height:2px;background:#FF6B6B;display:inline-block"></span>all below the relevance threshold</div>`
     : `<div style="margin-top:8px;${MONO};font-size:10px;color:#636366">bar = reranker score · white tick = refusal threshold</div>`;
   return `<div>
@@ -96,7 +100,7 @@ export function initChat({ list, form, input, sendBtn, chipsEl, chips, viewer, g
     return root;
   }
 
-  function fill(root, { lang, answer, border, tags, passages, refused }) {
+  function fill(root, { lang, answer, border, tags, passages, refused, gate, quote }) {
     root.querySelector('.xlang').textContent = lang;
     const ans = root.querySelector('.xans');
     ans.removeAttribute('aria-label');
@@ -108,9 +112,16 @@ export function initChat({ list, form, input, sendBtn, chipsEl, chips, viewer, g
     t.style.cssText = `display:flex;flex-wrap:wrap;gap:8px;${MONO};font-size:11px;animation-delay:1.2s`;
     t.innerHTML = tags;
     root.append(t);
+    if (quote) {   // llm_verified: the exact text the answer rests on (checked against the page text by the server)
+      const qd = document.createElement('div');
+      qd.className = 'pop';
+      qd.style.cssText = `${MONO};font-size:11px;color:#8E8E93;margin-top:6px;animation-delay:1.4s`;
+      qd.innerHTML = `evidence · “${esc(quote)}”`;
+      root.append(qd);
+    }
     if (passages.length) {
       const wrap = document.createElement('div');
-      wrap.innerHTML = passagesBlock(passages, { refused, threshold: getThreshold() });
+      wrap.innerHTML = passagesBlock(passages, { refused, threshold: getThreshold(), gate });
       root.append(wrap);
       root._passages = passages;
     }
@@ -120,9 +131,25 @@ export function initChat({ list, form, input, sendBtn, chipsEl, chips, viewer, g
     const ql = res.query_language;
     const refused = res.refused;
     let tag, route;
-    if (!refused) {
-      tag = pill(`cited · page ${res.source.page}`, '#5EEAD4');
+    const outage = res.fallback === 'extractive' || res.fallback === 'unavailable';   // Groq failed: never shown as a normal answer / refusal
+    if (res.fallback === 'extractive') {
+      tag = pill('Extractive answer (AI offline)', '#F5A524');
+      route = pill(`exact text from page ${res.source.page} · not generated`, '#A1A1A6', '#3A3A3C');
+    } else if (res.fallback === 'unavailable') {
+      tag = pill('answer service unavailable', '#F5A524');
+      route = pill('this is not a "not found" answer — try again', '#A1A1A6', '#3A3A3C');
+    } else if (!refused) {
+      tag = pill(res.gate === 'llm_verified' ? `verified · page ${res.source.page}` : `cited · page ${res.source.page}`, '#5EEAD4');
       route = pill(`${LANG_NAME[ql] || ql} → ${ANSWER_LANG[ql] || 'English'}`, '#A1A1A6', '#3A3A3C');
+    } else if (res.gate === 'llm_verified' && res.refusal_reason === 'not_found') {
+      tag = pill('not found in document', '#FF6B6B');
+      route = pill('the model found no answer in the passages', '#A1A1A6', '#3A3A3C');
+    } else if (res.gate === 'llm_verified' && res.refusal_reason === 'low_ocr_quality') {
+      tag = pill('scan too unclear', '#FF6B6B');
+      route = pill('no answer generated', '#A1A1A6', '#3A3A3C');
+    } else if (res.gate === 'llm_verified') {
+      tag = pill('evidence check failed', '#FF6B6B');
+      route = pill('quote or numbers not in the document text', '#A1A1A6', '#3A3A3C');
     } else if (res.route === 'refused') {
       tag = pill('refused · below threshold', '#FF6B6B');
       route = pill('no answer generated', '#A1A1A6', '#3A3A3C');
@@ -133,11 +160,11 @@ export function initChat({ list, form, input, sendBtn, chipsEl, chips, viewer, g
       tag = pill('refused · no rerank score', '#FF6B6B');
       route = pill('no answer generated', '#A1A1A6', '#3A3A3C');
     }
-    const detail = pill(`rerank ${fmtScore(res.rerank_score)} · ${res.route}`, '#8E8E93', '#2C2C2E');
+    const detail = pill(`rerank ${fmtScore(res.rerank_score)} · ${res.route}${res.timings_ms ? ' · ' + (res.timings_ms.total / 1000).toFixed(1) + 's' : ''}`, '#8E8E93', '#2C2C2E');
     fill(root, {
       lang: `${LANG_NAME[ql] || ql} · detected`, answer: withCitations(res.answer),
-      border: refused ? '#FF6B6B' : '#2C2C2E', tags: tag + route + detail,
-      passages: res.retrieved_passages || [], refused,
+      border: outage ? '#F5A524' : refused ? '#FF6B6B' : '#2C2C2E', tags: tag + route + detail,
+      passages: res.retrieved_passages || [], refused, gate: res.gate, quote: res.evidence_quote,
     });
   }
 

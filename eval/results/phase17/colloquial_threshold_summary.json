@@ -1,0 +1,82 @@
+{
+ "overall": {
+  "n": 53,
+  "answerable": 35,
+  "unanswerable": 18,
+  "correct": 27,
+  "wrong": 0,
+  "answerable_refused": 8,
+  "unanswerable_refused": 18,
+  "unanswerable_answered": 0,
+  "answered": 27,
+  "unsupported_answers": 0,
+  "hallucination_rate": 0.0,
+  "refusal_precision": 0.692,
+  "refusal_recall": 1.0,
+  "refusal_f1": 0.818,
+  "errors": 0
+ },
+ "by_language": {
+  "en": {
+   "n": 18,
+   "answerable": 12,
+   "unanswerable": 6,
+   "correct": 12,
+   "wrong": 0,
+   "answerable_refused": 0,
+   "unanswerable_refused": 6,
+   "unanswerable_answered": 0,
+   "answered": 12,
+   "unsupported_answers": 0,
+   "hallucination_rate": 0.0,
+   "refusal_precision": 1.0,
+   "refusal_recall": 1.0,
+   "refusal_f1": 1.0,
+   "errors": 0
+  },
+  "hi": {
+   "n": 17,
+   "answerable": 11,
+   "unanswerable": 6,
+   "correct": 10,
+   "wrong": 0,
+   "answerable_refused": 1,
+   "unanswerable_refused": 6,
+   "unanswerable_answered": 0,
+   "answered": 10,
+   "unsupported_answers": 0,
+   "hallucination_rate": 0.0,
+   "refusal_precision": 0.857,
+   "refusal_recall": 1.0,
+   "refusal_f1": 0.923,
+   "errors": 0
+  },
+  "hinglish": {
+   "n": 18,
+   "answerable": 12,
+   "unanswerable": 6,
+   "correct": 5,
+   "wrong": 0,
+   "answerable_refused": 7,
+   "unanswerable_refused": 6,
+   "unanswerable_answered": 0,
+   "answered": 5,
+   "unsupported_answers": 0,
+   "hallucination_rate": 0.0,
+   "refusal_precision": 0.462,
+   "refusal_recall": 1.0,
+   "refusal_f1": 0.632,
+   "errors": 0
+  }
+ },
+ "refusal_reasons": {
+  "below_threshold": 24,
+  "not_found": 2
+ },
+ "translation": {
+  "ok": 0,
+  "skipped_english": 0,
+  "failed": 0,
+  "off": 0
+ }
+}

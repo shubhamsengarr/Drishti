@@ -1,0 +1,676 @@
+{
+ "threshold": -3.75,
+ "main": {
+  "threshold": {
+   "overall": {
+    "answerable": 129,
+    "correct": 120,
+    "answered": 120,
+    "unsupported": 1,
+    "answerable_refused": 9,
+    "unanswerable": 42,
+    "unanswerable_refused": 42,
+    "wrong": 0,
+    "unanswerable_answered": 0,
+    "refusal_f1": 0.903,
+    "hallucination_rate": 0.0083
+   },
+   "en": {
+    "answerable": 43,
+    "correct": 42,
+    "answered": 42,
+    "unsupported": 1,
+    "answerable_refused": 1,
+    "unanswerable": 14,
+    "unanswerable_refused": 14,
+    "wrong": 0,
+    "unanswerable_answered": 0,
+    "refusal_f1": 0.966,
+    "hallucination_rate": 0.0238
+   },
+   "hi": {
+    "answerable": 43,
+    "correct": 39,
+    "answered": 39,
+    "unsupported": 0,
+    "answerable_refused": 4,
+    "unanswerable": 14,
+    "unanswerable_refused": 14,
+    "wrong": 0,
+    "unanswerable_answered": 0,
+    "refusal_f1": 0.875,
+    "hallucination_rate": 0.0
+   },
+   "hinglish": {
+    "answerable": 43,
+    "correct": 39,
+    "answered": 39,
+    "unsupported": 0,
+    "answerable_refused": 4,
+    "unanswerable": 14,
+    "unanswerable_refused": 14,
+    "wrong": 0,
+    "unanswerable_answered": 0,
+    "refusal_f1": 0.875,
+    "hallucination_rate": 0.0
+   }
+  },
+  "threshold_cv_hallucination": 0.0244,
+  "llm_verified": {
+   "overall": {
+    "answerable": 129,
+    "correct": 125,
+    "answered": 128,
+    "unsupported": 2,
+    "wrong": 3,
+    "answerable_refused": 1,
+    "unanswerable": 42,
+    "unanswerable_refused": 42,
+    "unanswerable_answered": 0,
+    "refusal_f1": 0.988,
+    "hallucination_rate": 0.0156
+   },
+   "en": {
+    "answerable": 43,
+    "correct": 43,
+    "answered": 43,
+    "unsupported": 1,
+    "unanswerable": 14,
+    "unanswerable_refused": 14,
+    "wrong": 0,
+    "answerable_refused": 0,
+    "unanswerable_answered": 0,
+    "refusal_f1": 1.0,
+    "hallucination_rate": 0.0233
+   },
+   "hi": {
+    "answerable": 43,
+    "correct": 43,
+    "answered": 43,
+    "unsupported": 0,
+    "unanswerable": 14,
+    "unanswerable_refused": 14,
+    "wrong": 0,
+    "answerable_refused": 0,
+    "unanswerable_answered": 0,
+    "refusal_f1": 1.0,
+    "hallucination_rate": 0.0
+   },
+   "hinglish": {
+    "answerable": 43,
+    "correct": 39,
+    "answered": 42,
+    "unsupported": 1,
+    "wrong": 3,
+    "answerable_refused": 1,
+    "unanswerable": 14,
+    "unanswerable_refused": 14,
+    "unanswerable_answered": 0,
+    "refusal_f1": 0.966,
+    "hallucination_rate": 0.0238
+   }
+  },
+  "llm_verified_adjudicated": {
+   "overall": {
+    "answerable": 129,
+    "correct": 128,
+    "answered": 128,
+    "unsupported": 0,
+    "answerable_refused": 1,
+    "unanswerable": 42,
+    "unanswerable_refused": 42,
+    "wrong": 0,
+    "unanswerable_answered": 0,
+    "refusal_f1": 0.988,
+    "hallucination_rate": 0.0
+   },
+   "en": {
+    "answerable": 43,
+    "correct": 43,
+    "answered": 43,
+    "unsupported": 0,
+    "unanswerable": 14,
+    "unanswerable_refused": 14,
+    "wrong": 0,
+    "answerable_refused": 0,
+    "unanswerable_answered": 0,
+    "refusal_f1": 1.0,
+    "hallucination_rate": 0.0
+   },
+   "hi": {
+    "answerable": 43,
+    "correct": 43,
+    "answered": 43,
+    "unsupported": 0,
+    "unanswerable": 14,
+    "unanswerable_refused": 14,
+    "wrong": 0,
+    "answerable_refused": 0,
+    "unanswerable_answered": 0,
+    "refusal_f1": 1.0,
+    "hallucination_rate": 0.0
+   },
+   "hinglish": {
+    "answerable": 43,
+    "correct": 42,
+    "answered": 42,
+    "unsupported": 0,
+    "answerable_refused": 1,
+    "unanswerable": 14,
+    "unanswerable_refused": 14,
+    "wrong": 0,
+    "unanswerable_answered": 0,
+    "refusal_f1": 0.966,
+    "hallucination_rate": 0.0
+   }
+  },
+  "adjudications": {
+   "correct": [
+    "q018",
+    "q054",
+    "q111"
+   ],
+   "supported": [
+    "q028",
+    "q030"
+   ]
+  },
+  "llm_verified_no_translation": {
+   "overall": {
+    "answerable": 129,
+    "correct": 125,
+    "answered": 129,
+    "unsupported": 3,
+    "wrong": 3,
+    "answerable_refused": 1,
+    "unanswerable": 42,
+    "unanswerable_refused": 41,
+    "unanswerable_answered": 1,
+    "refusal_f1": 0.976,
+    "hallucination_rate": 0.0233
+   },
+   "en": {
+    "answerable": 43,
+    "correct": 43,
+    "answered": 43,
+    "unsupported": 1,
+    "unanswerable": 14,
+    "unanswerable_refused": 14,
+    "wrong": 0,
+    "answerable_refused": 0,
+    "unanswerable_answered": 0,
+    "refusal_f1": 1.0,
+    "hallucination_rate": 0.0233
+   },
+   "hi": {
+    "answerable": 43,
+    "correct": 43,
+    "answered": 44,
+    "unsupported": 1,
+    "unanswerable": 14,
+    "unanswerable_refused": 13,
+    "unanswerable_answered": 1,
+    "wrong": 0,
+    "answerable_refused": 0,
+    "refusal_f1": 0.963,
+    "hallucination_rate": 0.0227
+   },
+   "hinglish": {
+    "answerable": 43,
+    "correct": 39,
+    "answered": 42,
+    "unsupported": 1,
+    "wrong": 3,
+    "answerable_refused": 1,
+    "unanswerable": 14,
+    "unanswerable_refused": 14,
+    "unanswerable_answered": 0,
+    "refusal_f1": 0.966,
+    "hallucination_rate": 0.0238
+   }
+  },
+  "no_translation_leaks": [
+   {
+    "id": "q134",
+    "lang": "hi",
+    "question": "ऑपरेटिंग सिस्टम का पाठ्यक्रम क्या है?",
+    "answer": "Operating Systems ऑपरेटिंग सिस्टम"
+   }
+  ],
+  "llm_verified_failures": [
+   {
+    "id": "q018",
+    "lang": "hinglish",
+    "question": "kya exam hall mein mobile phone allowed hai?",
+    "decision": "answered",
+    "reason": "",
+    "answer": "Nahi, mobile phone exam hall mein allowed nahi hai.",
+    "quote": "Mobile phones are not aliowed in the examination hall.",
+    "top_score": 4.75390625
+   },
+   {
+    "id": "q028",
+    "lang": "en",
+    "question": "What is the hostel curfew time?",
+    "decision": "answered",
+    "reason": "",
+    "answer": "Residents must return to the hostel by 10ः00 PM.",
+    "quote": "Residents must return to the hostel by 10ः00 PM.",
+    "top_score": -1.7783203125
+   },
+   {
+    "id": "q030",
+    "lang": "hinglish",
+    "question": "hostel mein wapas aane ka time kya hai?",
+    "decision": "answered",
+    "reason": "",
+    "answer": "Hostel ko 10:00 PM tak wapas aana hai.",
+    "quote": "Residents must return to the hostel by 10ः00 PM.",
+    "top_score": 3.328125
+   },
+   {
+    "id": "q054",
+    "lang": "hinglish",
+    "question": "ek student kitne guests la sakta hai?",
+    "decision": "answered",
+    "reason": "",
+    "answer": "Ek student do guests la sakta hai.",
+    "quote": "Each graduate may bring two guests.",
+    "top_score": 2.71484375
+   },
+   {
+    "id": "q081",
+    "lang": "hinglish",
+    "question": "candidate name kya hai?",
+    "decision": "refused",
+    "reason": "not_found",
+    "answer": null,
+    "quote": null,
+    "top_score": -7.16796875
+   },
+   {
+    "id": "q111",
+    "lang": "hinglish",
+    "question": "classes resume karne ke kitne din mein medical certificate dena hai?",
+    "decision": "answered",
+    "reason": "",
+    "answer": "Classes resume karne ke baad paanch din mein medical certificate dena hai.",
+    "quote": "the medical certificate must be submitted within five days of resuming classes",
+    "top_score": 3.89453125
+   }
+  ]
+ },
+ "colloquial": {
+  "threshold": {
+   "overall": {
+    "answerable": 35,
+    "correct": 27,
+    "answered": 27,
+    "unsupported": 0,
+    "answerable_refused": 8,
+    "unanswerable": 18,
+    "unanswerable_refused": 18,
+    "wrong": 0,
+    "unanswerable_answered": 0,
+    "refusal_f1": 0.818,
+    "hallucination_rate": 0.0
+   },
+   "en": {
+    "answerable": 12,
+    "correct": 12,
+    "answered": 12,
+    "unsupported": 0,
+    "unanswerable": 6,
+    "unanswerable_refused": 6,
+    "wrong": 0,
+    "answerable_refused": 0,
+    "unanswerable_answered": 0,
+    "refusal_f1": 1.0,
+    "hallucination_rate": 0.0
+   },
+   "hi": {
+    "answerable": 11,
+    "answerable_refused": 1,
+    "correct": 10,
+    "answered": 10,
+    "unsupported": 0,
+    "unanswerable": 6,
+    "unanswerable_refused": 6,
+    "wrong": 0,
+    "unanswerable_answered": 0,
+    "refusal_f1": 0.923,
+    "hallucination_rate": 0.0
+   },
+   "hinglish": {
+    "answerable": 12,
+    "answerable_refused": 7,
+    "correct": 5,
+    "answered": 5,
+    "unsupported": 0,
+    "unanswerable": 6,
+    "unanswerable_refused": 6,
+    "wrong": 0,
+    "unanswerable_answered": 0,
+    "refusal_f1": 0.632,
+    "hallucination_rate": 0.0
+   }
+  },
+  "llm_verified": {
+   "overall": {
+    "answerable": 35,
+    "correct": 34,
+    "answered": 35,
+    "unsupported": 1,
+    "answerable_refused": 1,
+    "unanswerable": 18,
+    "unanswerable_refused": 17,
+    "unanswerable_answered": 1,
+    "wrong": 0,
+    "refusal_f1": 0.944,
+    "hallucination_rate": 0.0286
+   },
+   "en": {
+    "answerable": 12,
+    "correct": 12,
+    "answered": 12,
+    "unsupported": 0,
+    "unanswerable": 6,
+    "unanswerable_refused": 6,
+    "wrong": 0,
+    "answerable_refused": 0,
+    "unanswerable_answered": 0,
+    "refusal_f1": 1.0,
+    "hallucination_rate": 0.0
+   },
+   "hi": {
+    "answerable": 11,
+    "answerable_refused": 1,
+    "correct": 10,
+    "answered": 10,
+    "unsupported": 0,
+    "unanswerable": 6,
+    "unanswerable_refused": 6,
+    "wrong": 0,
+    "unanswerable_answered": 0,
+    "refusal_f1": 0.923,
+    "hallucination_rate": 0.0
+   },
+   "hinglish": {
+    "answerable": 12,
+    "correct": 12,
+    "answered": 13,
+    "unsupported": 1,
+    "unanswerable": 6,
+    "unanswerable_answered": 1,
+    "unanswerable_refused": 5,
+    "wrong": 0,
+    "answerable_refused": 0,
+    "refusal_f1": 0.909,
+    "hallucination_rate": 0.0769
+   }
+  },
+  "repro": [
+   {
+    "id": "c024",
+    "question": "mujhe kbse jana h",
+    "answer": "Ist July",
+    "quote": "internship will be from Ist july to 2lst august",
+    "correct": true,
+    "decision": "answered"
+   },
+   {
+    "id": "c025",
+    "question": "kabse hai internship",
+    "answer": "Internship Ist July se hai.",
+    "quote": "internship will be from Ist july to 2lst august",
+    "correct": true,
+    "decision": "answered"
+   },
+   {
+    "id": "c026",
+    "question": "kab tak hai internship",
+    "answer": "Internship 2lst August tak hai.",
+    "quote": "internship will be from Ist july to 2lst august",
+    "correct": true,
+    "decision": "answered"
+   },
+   {
+    "id": "c027",
+    "question": "location kya hai",
+    "answer": "Hinjewadi, Pune",
+    "quote": "The internship will be at our office in Hinjewadi, Pune.",
+    "correct": true,
+    "decision": "answered"
+   },
+   {
+    "id": "c028",
+    "question": "kisko report karna hai",
+    "answer": "Mr Arjun Rao ko report karna hai",
+    "quote": "You will report to Mr Arjun Rao, Team Lead, Data Engineering",
+    "correct": true,
+    "decision": "answered"
+   },
+   {
+    "id": "c029",
+    "question": "paise kitne milenge",
+    "answer": "₹15,000 per month",
+    "quote": "monthly stipend of ₹15,000 will be paid",
+    "correct": true,
+    "decision": "answered"
+   }
+  ],
+  "failures": [
+   {
+    "id": "c013",
+    "lang": "hi",
+    "question": "फॉर्म भरने के कितने पैसे लगेंगे?",
+    "answerable": true,
+    "decision": "refused",
+    "reason": "not_found",
+    "answer": null,
+    "quote": null,
+    "top_score": -6.38671875
+   },
+   {
+    "id": "c048",
+    "lang": "hinglish",
+    "question": "canteen ka menu kya h",
+    "answerable": false,
+    "decision": "answered",
+    "reason": "",
+    "answer": "Breakfast, Snacks, Lunch, Dinner",
+    "quote": "Meal भोजन: Breakfast नाश्ता; Time समय: 7:30 AM - 9:00 AM",
+    "top_score": -7.71484375
+   }
+  ]
+ },
+ "real": {
+  "real_clean": {
+   "threshold": {
+    "answerable correct": 15,
+    "answerable wrong": 1,
+    "unanswerable correctly refused": 9,
+    "answerable refused": 2
+   },
+   "llm_verified": {
+    "answerable correct": 12,
+    "answerable wrong": 3,
+    "unanswerable correctly refused": 6,
+    "answerable refused": 1,
+    "unanswerable llm error (not scored)": 3,
+    "answerable llm error (not scored)": 2
+   }
+  },
+  "real_phone": {
+   "threshold": {
+    "answerable wrong": 3,
+    "answerable refused": 9,
+    "unanswerable correctly refused": 9,
+    "answerable correct": 4
+   },
+   "llm_verified": {
+    "answerable wrong": 3,
+    "answerable refused": 8,
+    "unanswerable correctly refused": 9,
+    "answerable correct": 5
+   }
+  },
+  "real_phone2": {
+   "threshold": {
+    "answerable refused": 40,
+    "answerable correct": 12,
+    "unanswerable correctly refused": 12,
+    "answerable wrong": 2
+   },
+   "llm_verified": {
+    "answerable correct": 19,
+    "answerable refused": 25,
+    "unanswerable correctly refused": 9,
+    "answerable llm error (not scored)": 9,
+    "answerable wrong": 1,
+    "unanswerable llm error (not scored)": 3
+   }
+  }
+ },
+ "real_failures": [
+  {
+   "set": "real_clean",
+   "doc": "photo_a",
+   "lang": "en",
+   "question": "What file stores the healing memory?",
+   "verdict": "wrong",
+   "answer": "JSON File stores the healing memory.",
+   "quote": "JSON File: Healing Memory",
+   "route": "llm_verified"
+  },
+  {
+   "set": "real_clean",
+   "doc": "photo_a",
+   "lang": "en",
+   "question": "What does the RCA Agent output?",
+   "verdict": "wrong",
+   "answer": "It outputs AGENT.",
+   "quote": "RCA: AGENT",
+   "route": "llm_verified"
+  },
+  {
+   "set": "real_clean",
+   "doc": "photo_a",
+   "lang": "hinglish",
+   "question": "retry agent ka output kya hai?",
+   "verdict": "wrong",
+   "answer": "Retry agent ka output \"Output; CYes /Nol Retr y Decision\" hai.",
+   "quote": "RETRY: Output; CYes /Nol Retr y Decision",
+   "route": "llm_verified"
+  },
+  {
+   "set": "real_phone",
+   "doc": "phone_lab",
+   "lang": "en",
+   "question": "What is the roll number?",
+   "verdict": "wrong",
+   "answer": "2 3c9750?",
+   "quote": "Roll Number 2 3c9750?",
+   "route": "llm_verified"
+  },
+  {
+   "set": "real_phone",
+   "doc": "phone_lab",
+   "lang": "en",
+   "question": "What is the group number and class?",
+   "verdict": "wrong",
+   "answer": "Group number is 2 and class is NORTHCAP",
+   "quote": "Group Number Roll Number 2 3c9750? and classAtG mmLD NORTHCAP THE",
+   "route": "llm_verified"
+  },
+  {
+   "set": "real_phone",
+   "doc": "phone_vakalatnama",
+   "lang": "en",
+   "question": "What is the advocate's email?",
+   "verdict": "wrong",
+   "answer": "[redacted]",
+   "quote": "[redacted]",
+   "route": "llm_verified"
+  },
+  {
+   "set": "real_phone2",
+   "doc": "phone_lab",
+   "lang": "hinglish",
+   "question": "student ka roll number kya hai?",
+   "verdict": "wrong",
+   "answer": "Student ka roll number 3c9750? hai.",
+   "quote": "Roll Number 2 3c9750?",
+   "route": "llm_verified"
+  }
+ ],
+ "latency": {
+  "llm_verified + translation": {
+   "n": 30,
+   "errors": 0,
+   "median_ms": 1372,
+   "p95_ms": 3213,
+   "mean_ms": 1507,
+   "max_ms": 3464,
+   "breakdown_median_ms": {
+    "translate": 396,
+    "retrieve": 308,
+    "answer": 772
+   }
+  },
+  "llm_verified, no translation": {
+   "n": 30,
+   "errors": 0,
+   "median_ms": 999,
+   "p95_ms": 3298,
+   "mean_ms": 1241,
+   "max_ms": 4356,
+   "breakdown_median_ms": {
+    "translate": 0,
+    "retrieve": 272,
+    "answer": 707
+   }
+  },
+  "threshold gate": {
+   "n": 19,
+   "errors": 11,
+   "median_ms": 649,
+   "p95_ms": 2064,
+   "mean_ms": 746,
+   "max_ms": 2621,
+   "breakdown_median_ms": {}
+  }
+ },
+ "criteria": [
+  {
+   "name": "Every live repro answers correctly with a verified quote",
+   "pass": true,
+   "detail": "6/6 (c024, c025, c026, c027, c028, c029)"
+  },
+  {
+   "name": "Unanswerable: 42/42 refused, and >= 14/15 of the new colloquial ones",
+   "pass": true,
+   "detail": "main 42/42; colloquial 17/18 (the asked minimum was 14 of 15)"
+  },
+  {
+   "name": "Hallucination <= the current 2.4% (cross-validated)",
+   "pass": true,
+   "detail": "threshold gate cross-validated 2.4%; llm_verified 1.6% as scored (0.0% after review). The llm gate has no fitted parameter, so there is nothing to cross-validate"
+  },
+  {
+   "name": "Answerable accuracy on the clean eval >= 120/129",
+   "pass": true,
+   "detail": "125/129 as scored (128/129 after review); threshold gate 120/129"
+  },
+  {
+   "name": "Hinglish clearly up; English and Hindi not down",
+   "pass": false,
+   "detail": "clean set as scored: en 42->43, hi 39->43, hinglish 39->39 (after review 42); colloquial hinglish 5/12 -> 12/12. On the clean set Hinglish is unchanged as scored; the gain is in the colloquial set and, after review, in the clean set"
+  },
+  {
+   "name": "Median latency under ~3 s",
+   "pass": true,
+   "detail": "median 1372 ms, p95 3213 ms with translation; 999 / 3298 ms without"
+  }
+ ]
+}

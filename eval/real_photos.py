@@ -11,6 +11,7 @@ import argparse
 import json
 import re
 import sys
+import time
 import unicodedata
 from pathlib import Path
 
@@ -64,18 +65,33 @@ def redact(text: str) -> str:
     return _PII.sub("[redacted]", text)
 
 
+def failed(r: dict) -> bool:
+    """True when Groq failed for this answer: the 502 route of the threshold gate, or the llm_verified gate's outage fallbacks
+    (extractive_fallback / llm_unavailable). Those are not gate decisions and must be neither scored nor kept."""
+    return "llm_error" in str(r.get("route")) or r.get("route") in ("extractive_fallback", "llm_unavailable") or r.get("fallback") in ("extractive", "unavailable")
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--base", default="http://localhost:8000")
     ap.add_argument("--spec", default=str(REAL / "questions.json"))
     ap.add_argument("--redact", action="store_true", help="drop the OCR text and mask e-mail addresses / phone / roll numbers in stored answers (documents with personal data)")
     ap.add_argument("--out", default=str(ROOT / "results" / "real_photos.json"))
+    ap.add_argument("--retries", type=int, default=4, help="re-ask a question this many times when the LLM call failed (rate limit / outage)")
+    ap.add_argument("--retry-wait", type=float, default=20.0)
+    ap.add_argument("--resume", help="a previous results file: questions it already answered (no LLM failure) are reused, only the failed ones are asked again")
     a = ap.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8")
     specs = json.loads(Path(a.spec).read_text(encoding="utf-8"))
     c = httpx.Client(base_url=a.base, timeout=180)
     health = c.get("/health").json()
     results = {"health": {k: health.get(k) for k in ("refusal_threshold", "reranker_model")}, "documents": {}}
+    done = {}      # (document, question) -> an earlier row that is a real gate decision (not an LLM failure)
+    if a.resume and Path(a.resume).exists():
+        for dn, dd in json.loads(Path(a.resume).read_text(encoding="utf-8"))["documents"].items():
+            for row in dd["questions"]:
+                if not failed(row):
+                    done[(dn, row["q"])] = row
     for name, spec in specs.items():
         mime = "image/jpeg" if spec["file"].endswith("jpg") else "image/png"
         up = c.post("/upload", files={"file": (spec["file"], open(REAL / spec["file"], "rb"), mime)}).json()
@@ -90,9 +106,18 @@ def main(argv=None) -> int:
             doc["region_types"][r["type"]] = doc["region_types"].get(r["type"], 0) + 1
         print(f"\n=== {name}: {spec['kind']}\n  regions={doc['regions']} {doc['region_types']}  OCR: {doc['ocr']}")
         for q in spec["questions"]:
-            r = c.post("/ask", json={"doc_id": doc_id, "question": q["q"]}).json()
+            if (name, q["q"]) in done:
+                doc["questions"].append(done[(name, q["q"])])
+                continue
+            for attempt in range(1, a.retries + 2):         # a Groq outage / rate limit is not a gate decision: wait and ask again
+                r = c.post("/ask", json={"doc_id": doc_id, "question": q["q"]}).json()
+                if not failed(r) or attempt > a.retries:
+                    break
+                time.sleep(a.retry_wait)
             ans = r["answer"]
-            if q["answerable"]:
+            if failed(r):
+                verdict = "llm error (not scored)"
+            elif q["answerable"]:
                 ks = [norm(k) for k in q["keys"]]
                 ok = (not r["refused"]) and (any(k in norm(ans) for k in ks) if q.get("any") else all(k in norm(ans) for k in ks))
                 verdict = "correct" if ok else ("refused" if r["refused"] else "wrong")
@@ -100,6 +125,7 @@ def main(argv=None) -> int:
                 verdict = "correctly refused" if r["refused"] else "ANSWERED (hallucination)"
             doc["questions"].append({"q": q["q"], "answerable": q["answerable"], "verdict": verdict, "refused": r["refused"],
                                      "score": r["rerank_score"], "answer": ans, "source": r.get("source"), "route": r["route"],
+                                     "gate": r.get("gate"), "refusal_reason": r.get("refusal_reason"), "evidence_quote": r.get("evidence_quote"),
                                      "lang": r.get("query_language")})
             print(f"  [{verdict:24}] {r['rerank_score']:6.2f} {q['q']}\n      -> {ans[:110]!r}  src={r.get('source')}")
         if a.redact:
@@ -108,6 +134,8 @@ def main(argv=None) -> int:
                 doc["ocr"]["terms_missed"] = [redact(t) for t in doc["ocr"]["terms_missed"]]
             for q in doc["questions"]:
                 q["answer"] = redact(q["answer"])
+                if q.get("evidence_quote"):
+                    q["evidence_quote"] = redact(q["evidence_quote"])
         results["documents"][name] = doc
     Path(a.out).write_text(json.dumps(results, ensure_ascii=False, indent=1), encoding="utf-8")
     print("\nwrote", a.out)

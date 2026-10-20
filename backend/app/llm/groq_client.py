@@ -45,8 +45,10 @@ def _get_client():
     return _client
 
 
-def generate(messages: list[dict]) -> LLMResult:
-    """Run one chat completion. Never raises; check `.ok`."""
+def generate(messages: list[dict], *, timeout_s: float | None = None, max_retries: int | None = None,
+             json_mode: bool = False, max_tokens: int | None = None) -> LLMResult:
+    """Run one chat completion. Never raises; check `.ok`. Per-call overrides: a short timeout / no retries for the optional query
+    translation (it must never block an answer), json_mode for the strict-JSON answering call."""
     STATS["calls"] += 1
     s = get_settings()
     if not s.groq_api_key:
@@ -57,12 +59,16 @@ def generate(messages: list[dict]) -> LLMResult:
     transient = (groq.APIConnectionError, groq.APITimeoutError, groq.RateLimitError,
                  groq.InternalServerError)
     last: Exception | None = None
-    for attempt in range(1, s.groq_max_retries + 2):
+    retries = s.groq_max_retries if max_retries is None else max_retries
+    for attempt in range(1, retries + 2):
         try:
             extra = {"reasoning_effort": s.groq_reasoning_effort} if s.groq_reasoning_effort else {}
-            resp = _get_client().chat.completions.create(
+            if json_mode:
+                extra["response_format"] = {"type": "json_object"}
+            client = _get_client() if timeout_s is None else _get_client().with_options(timeout=timeout_s)
+            resp = client.chat.completions.create(
                 model=s.groq_model, messages=messages, temperature=0,
-                max_tokens=s.groq_max_tokens, **extra)
+                max_tokens=max_tokens or s.groq_max_tokens, **extra)
             text = (resp.choices[0].message.content or "").strip()
             if not text:
                 return LLMResult(False, model=s.groq_model, error_code="empty",
@@ -72,8 +78,8 @@ def generate(messages: list[dict]) -> LLMResult:
         except transient as e:
             last = e
             logger.warning("Groq transient error (attempt %d/%d): %s", attempt,
-                           s.groq_max_retries + 1, type(e).__name__)
-            if attempt <= s.groq_max_retries:
+                           retries + 1, type(e).__name__)
+            if attempt <= retries:
                 time.sleep(BACKOFF_BASE_S * 2 ** (attempt - 1))
         except groq.AuthenticationError as e:
             return _fail("auth", "Groq rejected the API key (check GROQ_API_KEY)", e, attempt)
@@ -84,8 +90,8 @@ def generate(messages: list[dict]) -> LLMResult:
 
     code = {"APITimeoutError": "timeout", "RateLimitError": "rate_limited"}.get(
         type(last).__name__, "unavailable")
-    return _fail(code, f"Groq unavailable after {s.groq_max_retries + 1} attempt(s): "
-                       f"{type(last).__name__}", last, s.groq_max_retries + 1)
+    return _fail(code, f"Groq unavailable after {retries + 1} attempt(s): "
+                       f"{type(last).__name__}", last, retries + 1)
 
 
 def _fail(code: str, message: str, exc: Exception | None, attempts: int) -> LLMResult:

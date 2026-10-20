@@ -15,3 +15,4 @@ eval/trainset/docs/
 eval/trainset/real_test.jsonl
 eval/calibset/docs/
 eval/diag/docs/
+eval/regress/docs/

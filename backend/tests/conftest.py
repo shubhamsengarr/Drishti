@@ -31,3 +31,12 @@ def ocr_reader():
     """Load the OCR singleton once for the whole test session."""
     from backend.app.cv.ocr import get_reader
     return get_reader()
+
+
+@pytest.fixture(autouse=True)
+def _threshold_gate_unless_the_test_is_about_phase_17(request, monkeypatch):
+    """Tests written before Phase 17 exercise the reranker-threshold gate (ANSWER_GATE=threshold, the pre-Phase-17 behaviour that is kept
+    behind the flag). The Phase 17 tests (test_phase17_*.py) run with the shipped default."""
+    from backend.app.config import get_settings
+    if "phase17" not in request.node.fspath.basename:
+        monkeypatch.setattr(get_settings(), "answer_gate", "threshold")
