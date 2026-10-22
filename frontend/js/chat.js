@@ -144,6 +144,12 @@ export function initChat({ list, form, input, sendBtn, chipsEl, chips, viewer, g
     } else if (res.gate === 'llm_verified' && res.refusal_reason === 'not_found') {
       tag = pill('not found in document', '#FF6B6B');
       route = pill('the model found no answer in the passages', '#A1A1A6', '#3A3A3C');
+    } else if (res.gate === 'llm_verified' && res.refusal_reason === 'evidence_irrelevant') {
+      tag = pill('not found in document', '#FF6B6B');
+      route = pill('the quoted text does not answer the question', '#A1A1A6', '#3A3A3C');
+    } else if (res.gate === 'llm_verified' && res.refusal_reason === 'unclear_text') {
+      tag = pill('document text unclear', '#F5A524');
+      route = pill('the scan here is too unclear to quote reliably', '#A1A1A6', '#3A3A3C');
     } else if (res.gate === 'llm_verified' && res.refusal_reason === 'low_ocr_quality') {
       tag = pill('scan too unclear', '#FF6B6B');
       route = pill('no answer generated', '#A1A1A6', '#3A3A3C');
@@ -163,7 +169,7 @@ export function initChat({ list, form, input, sendBtn, chipsEl, chips, viewer, g
     const detail = pill(`rerank ${fmtScore(res.rerank_score)} · ${res.route}${res.timings_ms ? ' · ' + (res.timings_ms.total / 1000).toFixed(1) + 's' : ''}`, '#8E8E93', '#2C2C2E');
     fill(root, {
       lang: `${LANG_NAME[ql] || ql} · detected`, answer: withCitations(res.answer),
-      border: outage ? '#F5A524' : refused ? '#FF6B6B' : '#2C2C2E', tags: tag + route + detail,
+      border: (outage || res.refusal_reason === 'unclear_text') ? '#F5A524' : refused ? '#FF6B6B' : '#2C2C2E', tags: tag + route + detail,
       passages: res.retrieved_passages || [], refused, gate: res.gate, quote: res.evidence_quote,
     });
   }

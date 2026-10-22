@@ -65,6 +65,15 @@ def redact(text: str) -> str:
     return _PII.sub("[redacted]", text)
 
 
+def key_check(ans: str, keys: list[str], any_: bool = False) -> bool:
+    """Do the answer keys appear in the answer? A key matches as text (after normalisation) or, Phase 18, in Devanagari space, so a correct
+    Roman-Hinglish answer matches a Devanagari key and vice versa (eval/scripts_match.py). Same rule for both gates."""
+    from eval.scripts_match import group_matches
+
+    hit = lambda k: norm(k) in norm(ans) or group_matches(ans, k)
+    return any(hit(k) for k in keys) if any_ else all(hit(k) for k in keys)
+
+
 def failed(r: dict) -> bool:
     """True when Groq failed for this answer: the 502 route of the threshold gate, or the llm_verified gate's outage fallbacks
     (extractive_fallback / llm_unavailable). Those are not gate decisions and must be neither scored nor kept."""
@@ -118,8 +127,7 @@ def main(argv=None) -> int:
             if failed(r):
                 verdict = "llm error (not scored)"
             elif q["answerable"]:
-                ks = [norm(k) for k in q["keys"]]
-                ok = (not r["refused"]) and (any(k in norm(ans) for k in ks) if q.get("any") else all(k in norm(ans) for k in ks))
+                ok = (not r["refused"]) and key_check(ans, q["keys"], bool(q.get("any")))
                 verdict = "correct" if ok else ("refused" if r["refused"] else "wrong")
             else:
                 verdict = "correctly refused" if r["refused"] else "ANSWERED (hallucination)"

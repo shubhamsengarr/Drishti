@@ -53,11 +53,23 @@ def answer_question_verified(doc_id: str, question: str) -> dict:
     base = {"rerank_score": top, "retrieved_passages": passages, "query_language": r.query_language, "gate": "llm_verified",
             "translation": r.english, "timings_ms": r.timings_ms, "answer": r.answer, "source": r.source, "refused": r.refused,
             "route": r.route, "evidence_quote": r.quote or None,
-            "refusal_reason": None if not r.refused else {"not_found": "not_found", "low_ocr_quality": "low_ocr_quality"}.get(r.reason, "evidence_failed")}
+            "refusal_reason": None if not r.refused else {"not_found": "not_found", "low_ocr_quality": "low_ocr_quality", "unclear_text": "unclear_text",
+                                                          "evidence_irrelevant": "evidence_irrelevant"}.get(r.reason, "evidence_failed")}
+    _log_tokens(doc_id, r.tokens)
     if r.llm_error is not None:      # Groq failed (timeout / 5xx / rate limit after retries / connection): never a normal refusal
         return _outage_response(base, r.hits[0] if r.hits else None, r.llm_error.error_code, doc_id)
     logger.info("ask doc=%s lang=%s gate=llm_verified -> %s (%s) %s ms", doc_id, r.query_language, r.route, r.reason or "ok", r.timings_ms.get("total"))
     return base
+
+
+def _log_tokens(doc_id: str, tokens: dict) -> None:
+    """One line per question: the Groq tokens it used, and what is left of each model's daily budget (free tier: 200,000 tokens a day)."""
+    from .llm import usage
+
+    if not tokens.get("calls"):
+        return
+    lines = [usage.summary_line(m) for m in tokens["by_model"]]
+    logger.info("ask doc=%s tokens: %d in %d call(s) %s | %s", doc_id, tokens["tokens"], tokens["calls"], tokens["by_model"], " | ".join(lines))
 
 
 def _outage_response(base: dict, top_hit: dict | None, error_code: str, doc_id: str) -> dict:

@@ -40,3 +40,14 @@ def _threshold_gate_unless_the_test_is_about_phase_17(request, monkeypatch):
     from backend.app.config import get_settings
     if "phase17" not in request.node.fspath.basename:
         monkeypatch.setattr(get_settings(), "answer_gate", "threshold")
+
+
+@pytest.fixture(autouse=True)
+def _isolated_groq_accounting(tmp_path, monkeypatch):
+    """Token accounting and spent-quota memory must neither read nor write the developer's real usage file between tests."""
+    from backend.app.llm import groq_client, usage
+    monkeypatch.setattr(usage, "_file", lambda: tmp_path / "groq_usage.jsonl")
+    usage.reset_for_tests()
+    groq_client._exhausted.clear()
+    yield
+    groq_client._exhausted.clear()

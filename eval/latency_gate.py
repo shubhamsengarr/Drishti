@@ -21,7 +21,7 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-OUT = ROOT / "results" / "phase17" / "latency.json"
+OUT = ROOT / "results" / "phase18" / "latency.json"
 
 
 def pct(xs, p):
@@ -32,6 +32,7 @@ def pct(xs, p):
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--n", type=int, default=53)
+    ap.add_argument("--default-only", action="store_true", help="only the shipped configuration (saves ~2/3 of the tokens)")
     ap.add_argument("--pause", type=float, default=0.0, help="seconds to wait between questions (outside the timer), so Groq's tokens-per-minute cap does not turn into retry delays")
     a = ap.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8")
@@ -46,7 +47,8 @@ def main(argv=None) -> int:
     s = get_settings()
     qa.answer_question(rows[0]["pipe"], rows[0]["question"])         # warm-up: models, first connection
     res = {}
-    for name, gate, translate in (("llm_verified + translation", "llm_verified", True), ("llm_verified, no translation", "llm_verified", False), ("threshold gate", "threshold", True)):
+    configs = (("llm_verified + translation", "llm_verified", True), ("llm_verified, no translation", "llm_verified", False), ("threshold gate", "threshold", True))
+    for name, gate, translate in configs[:1] if a.default_only else configs:
         s.answer_gate, s.translate_query = gate, translate
         times, parts, errors = [], {"translate": [], "retrieve": [], "answer": []}, 0
         for r in rows:
@@ -64,6 +66,7 @@ def main(argv=None) -> int:
         res[name] = {"n": len(times), "errors": errors, "median_ms": round(st.median(times)), "p95_ms": round(pct(times, 0.95)), "mean_ms": round(st.mean(times)),
                      "max_ms": round(max(times)), "breakdown_median_ms": {k: round(st.median(v)) for k, v in parts.items() if v}}
         print(f"{name:30} n={len(times)} median {res[name]['median_ms']} ms  p95 {res[name]['p95_ms']} ms  max {res[name]['max_ms']} ms  {res[name]['breakdown_median_ms']}", flush=True)
+    OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(res, indent=1), encoding="utf-8")
     return 0
 

@@ -90,6 +90,8 @@ def build_regions(boxes: list[OCRBox], page: int, page_size: tuple[int, int]) ->
             "text": text,
             "bbox": [round(x0 / w, 4), round(y0 / h, 4), round(x1 / w, 4), round(y1 / h, 4)],
             "conf": round(sum(confs) / len(confs), 4),
+            # Phase 18: each OCR box of the region with its own confidence, so a quote can be judged by the boxes it was read from
+            "cells": [[c.text, round(c.conf, 3)] for ln in grp for c in ln.cells],
         }
         regions.append(region)
     return regions

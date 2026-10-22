@@ -33,7 +33,7 @@ class AskResponse(BaseModel):
     route: str
     # Phase 17 (llm_verified gate); all null/absent-equivalent under the threshold gate
     gate: str = "threshold"                     # threshold | llm_verified
-    refusal_reason: str | None = None           # not_found | evidence_failed (quote/numbers/JSON) | low_ocr_quality | below_threshold | service_unavailable
+    refusal_reason: str | None = None           # not_found | evidence_failed (quote/numbers/JSON) | low_ocr_quality | below_threshold | service_unavailable | unclear_text | evidence_irrelevant
     evidence_quote: str | None = None           # the verified verbatim quote behind the answer
     translation: str | None = None              # the English query retrieval also used
     timings_ms: dict | None = None

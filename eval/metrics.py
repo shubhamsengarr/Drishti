@@ -140,6 +140,9 @@ def answer_has_keys(answer: str, keys: list[str]) -> bool:
                 ok |= alt in nums
             else:
                 ok |= alt in f
+        if not ok:      # Phase 18: a Roman-Hinglish answer matches a Devanagari key and vice versa (both sides compared in Devanagari space)
+            from eval.scripts_match import group_matches
+            ok = group_matches(answer, group)
         if not ok:
             return False
     return True

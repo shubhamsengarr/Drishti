@@ -693,6 +693,194 @@ The threshold-gate row is incomplete (some calls were rate limited and are exclu
 
 **Not claimed:** the clean evaluation sets were not used to tune k, the prompt wording or the quote/number rules (k was chosen on the validation split; the prompt was adjusted using the live repro cases, which are now part of the colloquial set and are therefore not an independent test of that change).
 
+## Phase 18: honest scoring, quote-level checks, token budget
+
+Five changes, evaluated with the same questions as Phase 17 and **as-scored numbers only** (the reviewed "after review" column of Phase 17 is gone; its evidence is kept as an appendix).
+
+1. **Script-agnostic answer scoring** (evaluation fix, not a model change). A correct Roman-Hinglish answer now matches a Devanagari key and the other way round: both sides are compared in Devanagari space with the existing IndicXlit model (each Latin word expands into its 8 best transliterations, whole words only, and the old substring check still runs first). The same function scores both gates; the 50% box-overlap rule is unchanged. Effect: the threshold gate is unchanged on the clean set (it never produced Roman-script answers), and the Phase 17 gate's Hinglish count moves 39 -> 42, exactly the three answers previously adjudicated by hand (q018, q054, q111) and nothing else.
+
+2. **Relevance of the evidence quote.** The answer prompt gets a sixth rule (a related but different thing is not an answer: menu vs timings, syllabus vs course title, a diagram step's name vs what it outputs), and the cross-encoder scores (question, quote), the higher of original question and translation, against a floor. No extra LLM call.
+
+3. **Span-level OCR check.** The garble and confidence rules are applied to the raw OCR boxes the quote was read from (each region now stores its boxes with their confidence). An answer that repeats a garbled token carrying a digit, or a quote whose boxes are mostly garbled or have confidence below 0.20, is refused as "the document text here is unclear" (its own chip).
+
+4. **Token budget.** The translation runs on `openai/gpt-oss-20b` (the planned llama-3.1-8b-instant no longer exists on Groq), every question logs the tokens it used and what is left of each model's 200,000-token daily budget, and `GROQ_API_KEY_FALLBACK` takes over automatically when the first key's daily quota is spent (tested with a mocked client).
+
+5. The 17 real-photograph questions left unscored in Phase 17 are scored: every real-photograph question was re-run with the Phase 18 pipeline.
+
+### A. Clean evaluation, 171 questions (129 answerable, 42 unanswerable), both gates, one scorer
+
+| Slice | Threshold -3.75: correct | Phase 17 gate, new scorer: correct | Phase 18: correct | Threshold -3.75: unanswerable refused | Phase 17 gate, new scorer: unanswerable refused | Phase 18: unanswerable refused |
+|---|---:|---:|---:|---:|---:|---:|
+| All | 120/129 | 128/129 | 128/129 | 42/42 | 42/42 | 42/42 |
+| English | 42/43 | 43/43 | 43/43 | 14/14 | 14/14 | 14/14 |
+| Hindi | 39/43 | 43/43 | 43/43 | 14/14 | 14/14 | 14/14 |
+| Hinglish | 39/43 | 42/43 | 42/43 | 14/14 | 14/14 | 14/14 |
+
+| Gate | Answerable correct | Wrong | Refusal F1 | Hallucination (answered without a supporting passage) |
+|---|---:|---:|---:|---:|
+| Threshold -3.75 | 120/129 | 0 | 0.903 | cross-validated 2.4% (1/120 in-sample) |
+| Phase 17 gate, new scorer | 128/129 | 0 | 0.988 | 1.6% (2/128) |
+| Phase 18 | 128/129 | 0 | 0.988 | 1.6% (2/128); no fitted parameter, so no cross-validation applies |
+
+Refusal reasons (Phase 18): {'not_found': 43}. The hallucination figure is computed with the unchanged 50% box-overlap rule: the answers it counts as unsupported are listed below with the quote the model gave.
+
+Not answered correctly, or answered when the document does not say (Phase 18, as scored):
+
+| Id | Language | Question | Answerable | Outcome | Answer / quote the model gave | Relevance |
+|---|---:|---:|---:|---:|---:|---:|
+| q081 | hinglish | candidate name kya hai? | yes | refused not_found |  |  |
+
+The answers counted as unsupported (right text, but its box overlaps the gold box by less than the 50% the rule asks):
+
+| Id | Language | Question | Answer | Quote |
+|---|---:|---:|---:|---:|
+| q028 | en | What is the hostel curfew time? | Residents must return to the hostel by 10ः00 PM. | Residents must return to the hostel by 10ः00 PM. |
+| q030 | hinglish | hostel mein wapas aane ka time kya hai? | Hostel mein wapas aane ka time 10:00 PM hai. | Residents must return to the hostel by 10ः00 PM. |
+
+### B. Does the evidence quote answer the question? (relevance check and prompt rule)
+
+Calibrated on the **validation split only** (93 answers, 87 correct): the lowest cross-encoder score of a correct (question, quote) is -11.02, so the floor is -12.02 (minus a margin of 1.0). Correct quotes spread over a wide range (5th percentile -10.95, median -0.99) because a short question and a long table row rarely score high even when the row is exactly the answer.
+
+What any floor would do on the Phase 18 answers (the model's answers before any check; correct answers it would refuse, against wrong or unanswerable-but-answered ones it would catch):
+
+| Floor | Correct refused, clean set | Correct refused, colloquial | Wrong / unanswerable caught (both sets) | Which |
+|---|---:|---:|---:|---:|
+| -12.02 | 0/128 | 0/33 | 0/0 |  |
+| -10.00 | 2/128 | 1/33 | 0/0 |  |
+| -9.00 | 2/128 | 1/33 | 0/0 |  |
+| -8.00 | 3/128 | 2/33 | 0/0 |  |
+| -7.00 | 6/128 | 2/33 | 0/0 |  |
+| -6.00 | 7/128 | 3/33 | 0/0 |  |
+| -5.00 | 10/128 | 3/33 | 0/0 |  |
+| -4.00 | 20/128 | 5/33 | 0/0 |  |
+| -3.00 | 29/128 | 8/33 | 0/0 |  |
+| -2.00 | 35/128 | 10/33 | 0/0 |  |
+| -1.00 | 43/128 | 12/33 | 0/0 |  |
+| 0.00 | 49/128 | 16/33 | 0/0 |  |
+
+The cases the check was meant to catch, with their (question, quote) scores, next to the lowest scores of CORRECT answers (the first eight are answers the model gave and the verifier accepted in Phase 17, or in Phase 18 on the real photographs):
+
+| Case | Question | Quote | Score |
+|---|---:|---:|---:|
+| c048 canteen menu -> meal timings row (Phase 17 answer) | canteen ka menu kya h | Meal भोजन: Breakfast नाश्ता; Time समय: 7:30 AM - 9:00 AM | -6.96 |
+| q134 OS syllabus -> course title, no translation (Phase 17 answer) | ऑपरेटिंग सिस्टम का पाठ्यक्रम क्या है? | Operating Systems ऑपरेटिंग सिस्टम | -1.25 |
+| photo_a flowchart node label (Phase 17 answer) | What file stores the healing memory? | JSON File: Healing Memory | 4.40 |
+| photo_a flowchart node label (Phase 17 answer) | What does the RCA Agent output? | RCA: AGENT | -0.81 |
+| photo_a flowchart node label (Phase 17 answer) | retry agent ka output kya hai? | RETRY: Output; CYes /Nol Retr y Decision | -0.77 |
+| real_phone: unanswerable question answered (Phase 18) | What fee has been agreed with the lawyer? | shall pay court for the.20 to the agreed | -4.50 |
+| real_phone2: unanswerable question answered (Phase 18) | case kis court mein chal raha hai? | Distt. & Sessions Court, Gurugram | -5.48 |
+| real_phone2: unanswerable question answered (Phase 18) | vakeel ki fees kitni tay hui hai? | the fee entitled tour IlWe shall pay court for the.20 to the | -6.38 |
+| correct answer (Phase 18), among the lowest scores | candidate kisko report karega? | Ms. Anjali Kulkarni, Engineering Manager | -11.02 |
+| correct answer (Phase 18), among the lowest scores | mujhe kbse jana h | internship will be from Ist july to 2lst august | -10.62 |
+| correct answer (Phase 18), among the lowest scores | UG students kitni books issue kara sakte hain? | Undergraduate स्नातक / 4 / 14 days / ₹2 | -10.57 |
+| correct answer (Phase 18), among the lowest scores | उम्मीदवार का नाम क्या है? | Dear Rohan | -8.80 |
+
+**Result.** The reranker cannot tell a real-but-irrelevant quote from a relevant one on this kind of question: the leak cases score between -6.96 and +4.4, the four lowest correct answers between -11.02 and -8.81. A floor high enough to catch even one of them (-6.96 and above) refuses 6+ correct clean-set answers and 2+ correct colloquial answers; the floor calibrated the specified way (validation split, lowest correct score minus a margin) refuses none and catches none. What fixed c048 and q134 is the prompt rule alone: the model itself now replies answerable=false for both (no quote was ever produced to score). So the answer to "if the floor costs more than one correct answer, try the prompt alone" is that the prompt alone is what works; the floor stays in as a safety net at the calibrated value and is a no-op in every run reported here.
+
+### C. Colloquial and indirect questions, both gates
+
+| Slice | Threshold -3.75: correct | Phase 18: correct | Threshold -3.75: unanswerable refused | Phase 18: unanswerable refused |
+|---|---:|---:|---:|---:|
+| All | 27/35 | 33/35 | 18/18 | 18/18 |
+| English | 12/12 | 12/12 | 6/6 | 6/6 |
+| Hindi | 10/11 | 10/11 | 6/6 | 6/6 |
+| Hinglish | 5/12 | 11/12 | 6/6 | 6/6 |
+
+Refusal reasons (Phase 18): {'not_found': 19, 'unclear_text': 1}.
+
+| Id | Language | Question | Answerable | Outcome | Answer / quote the model gave | Relevance |
+|---|---:|---:|---:|---:|---:|---:|
+| c013 | hi | फॉर्म भरने के कितने पैसे लगेंगे? | yes | refused not_found |  |  |
+| c026 | hinglish | kab tak hai internship | yes | refused unclear_text | Internship 2lst August tak hai. / quote: internship will be from Ist july to 2lst august |  |
+
+**Translation on gpt-oss-20b instead of the 120B:** of 35 questions translated both times, 19 translations are identical and 16 differ in wording; the final decision changed for 2 question(s) (c026, c048), and in both cases the cause is the Phase 18 prompt rule (c048) or the span check (c026), not the translation. The 20B model is slightly less literal on the shortest SMS-style questions ("mujhe kbse jana h": 120B "When should I go?", 20B "I want to go from where?"); that question was still answered correctly because the answering call trusts the original question.
+
+| Id | Question | 120B translation | 20B translation | Decision 120B -> 20B |
+|---|---:|---:|---:|---:|
+| c014 | दिवाली की छुट्टी कब से कब तक है? | From when to when is the Diwali holiday? | When is the Diwali holiday from when to when? | answered -> answered |
+| c015 | रात को कितने बजे तक हॉस्टल वापस आना है? | By what time do we have to return to the hostel at night? | What time do we have to be back in the hostel at night? | answered -> answered |
+| c018 | पुस्तकालय किस दिन बंद रहता है? | On which day is the library closed? | Which day is the library closed? | answered -> answered |
+| c019 | कैंपस में गाड़ी कितनी रफ़्तार से चलानी है? | At what speed should the vehicle be driven in the campus? | What speed should I drive at on campus? | answered -> answered |
+| c022 | नौकरी छोड़ने के लिए कितने दिन पहले बताना होता है? | How many days in advance do you have to give notice before quitting a job? | How many days in advance must you notify before quitting a job? | answered -> answered |
+| c024 | mujhe kbse jana h | When should I go? | I want to go from where? | answered -> answered |
+| c025 | kabse hai internship | Since when is the internship? | Since when is there an internship? | answered -> answered |
+| c027 | location kya hai | What is location? | What is the location? | answered -> answered |
+| c029 | paise kitne milenge | How much money will be given? | How much money will I get? | answered -> answered |
+| c031 | exam fee kb tak jama karni h | By when should the exam fee be submitted? | By when should the exam fee be paid? | answered -> answered |
+| c033 | wakad wali bus kb nikalti h | When does the Wakad bus depart? | When does the Wakad bus leave? | answered -> answered |
+| c034 | library kitne baje tak khuli rehti h | Until what time does the library stay open? | What time does the library stay open? | answered -> answered |
+
+### D. Real photographs through the live server, both gates
+
+| Set | Gate | Answerable correct | wrong | refused | Unanswerable refused | LLM errors (not scored) |
+|---|---:|---:|---:|---:|---:|---:|
+| 3 clean real documents (27 questions) | threshold -3.75 | 15 | 1 | 2 | 9/9 | 0 |
+| 3 clean real documents (27 questions) | llm_verified | 14 | 2 | 2 | 9/9 | 0 |
+| 3 phone photos, first set (25) | threshold -3.75 | 4 | 3 | 9 | 9/9 | 0 |
+| 3 phone photos, first set (25) | llm_verified | 6 | 2 | 8 | 8/9 | 0 |
+| 3 phone photos, second set (66 questions) | threshold -3.75 | 12 | 2 | 40 | 12/12 | 0 |
+| 3 phone photos, second set (66 questions) | llm_verified | 25 | 0 | 29 | 10/12 | 0 |
+
+**On the real photographs the trade is visible:** answerable questions answered correctly 31 (threshold) -> 45 (llm_verified), but unanswerable questions refused 30/30 (threshold) -> 27/30 (llm_verified). The threshold gate never answered one of the real photographs' unanswerable questions; the llm gate answered three, each time with a quote that exists in the document (see the table and section G).
+
+Wrong or answered-but-unanswerable on the real photographs (Phase 18):
+
+| Question | Verdict | Route / reason | Answer | Verified quote |
+|---|---:|---:|---:|---:|
+| What file stores the healing memory? | wrong | llm_verified | JSON File | JSON File: Healing Memory |
+| retry agent ka output kya hai? | wrong | llm_verified | RETRY: AGENT | RETRY: AGENT |
+| What is the group number and class? | wrong | llm_verified | Group number is 2 and class is classAtG mmLD. | Group Number Roll Number 2 3c9750? and classAtG mmLD |
+| What is the advocate's email? | wrong | llm_verified | [redacted] | Email Distt. & Sessions Court, Gurugram 9 ADVOCATE Enrol No. P/346/201 |
+| What fee has been agreed with the lawyer? | ANSWERED (hallucination) | llm_verified | The agreed fee is 20. | shall pay court for the.20 to the agreed |
+| case kis court mein chal raha hai? | ANSWERED (hallucination) | llm_verified | case Distt. & Sessions Court, Gurugram में चल रहा है। | Distt. & Sessions Court, Gurugram |
+| vakeel ki fees kitni tay hui hai? | ANSWERED (hallucination) | llm_verified | वकील की फीस 20 तय हुई है। | the fee entitled tour IlWe shall pay court for the.20 to the agreed |
+
+**Span-level OCR check:** clean-set answers refused as unclear text: none; colloquial: ['c026']; correct answers lost to it: ['c026'].
+
+### E. Latency and token cost
+
+| Configuration | n | Median | p95 | Median breakdown |
+|---|---:|---:|---:|---:|
+| llm_verified + translation | 30 | 1556 ms | 1968 ms | {'translate': 302, 'retrieve': 320, 'answer': 802} |
+
+Tokens used by this phase's own runs (from the accounting file, which also includes the Phase 18 development calls): openai/gpt-oss-20b: 44,065 tokens in 255 calls; openai/gpt-oss-120b: 444,010 tokens in 376 calls. A question costs about 1,100 tokens on the 120B and about 200 on the 20B.
+
+### F. Acceptance criteria
+
+| Criterion | Result | Evidence |
+|---|---:|---:|
+| Every live repro answers correctly with a verified quote | **FAIL** | 5/6 (c026 failed) |
+| Unanswerable: 42/42 refused, and >= 14/15 of the new colloquial ones | PASS | main 42/42; colloquial 18/18 |
+| Hallucination <= the current 2.4% (cross-validated) | PASS | threshold gate cross-validated 2.4%; llm_verified 1.6% as scored (2/128 answers without a supporting passage; no fitted parameter, so nothing to cross-validate) |
+| Answerable accuracy on the clean eval >= 120/129 | PASS | 128/129 (threshold gate 120/129) |
+| Hinglish clearly up; English and Hindi not down | PASS | clean set: en 42->43, hi 39->43, hinglish 39->42; colloquial hinglish 5/12 -> 11/12 |
+| Median latency under ~3 s | PASS | median 1556 ms, p95 1968 ms (n=30) |
+| c048 (canteen menu) is refused or answered correctly | PASS | refused, reason not_found |
+| q134 (OS syllabus -> course title) is refused, with and without translation | PASS | with translation: refused; without: refused |
+| The three photo_a flowchart questions are refused or answered correctly | **FAIL** | What file stores the healing memory? -> wrong ('JSON File'); What does the RCA Agent output? -> correct; retry agent ka output kya hai? -> wrong ('RETRY: AGENT') |
+| 0 wrong answers on the clean eval | PASS | 0 wrong answers |
+| The '2 3c9750?' roll-number answers are no longer given | **FAIL** | What is the roll number? -> refused_unclear_text; What is the group number and class? -> llm_verified; student ka roll number kya hai? -> refused_unclear_text |
+| The span-level OCR check loses no correct clean-document answer | **FAIL** | correct answers refused as unclear text: ['c026'] |
+| All real-photograph questions are scored (none lost to an LLM outage) | PASS | 0 unscored |
+
+### G. What did not pass, and why
+
+Nothing below was loosened to change a number. Every item is a trace of an answer the pipeline gave (or refused).
+
+**1. c026 "kab tak hai internship" (live repro, and the span check losing a correct answer).** The OCR read the end date of the letter as the Devanagari two followed by "lst", so the line says "internship will be from Ist july to 2lst august". The model answered "Internship 2lst August tak hai", which matches the answer key ("2lst"), but that is a garbled date repeated verbatim, so the span check refused it as unclear text: exactly what item 3 of the specification asks for, and exactly what the live-repro criterion forbids. The two requirements contradict each other on this one date, so both criteria are reported as failed rather than choosing one. The start-date questions that share the line (c021, c024, c025) are answered, because their answers do not repeat the garbled token. A first version of the rule refused every quote that contained a garbled digit token and lost c021 and c024 as well; it was narrowed to "the answer repeats the token" after that run. That change was made after seeing those results, and the earlier outputs are kept in eval/results/phase18/_floor9/.
+
+**2. photo_a flowchart (2 of 3 still wrong).** "What file stores the healing memory?" is answered "JSON File" from the node label "JSON File: Healing Memory"; "retry agent ka output kya hai?" is answered "RETRY: AGENT" from the node label. The answer keys expect "healing_history.json" and "retry decision", which the quoted labels do not contain. The label contains the question's words, the relevance scores are +4.4 and -0.77, and the prompt rule about a diagram step's name did not stop the model. "What does the RCA Agent output?" is now correct. This is the limit of a verifier that checks that a quote exists, not that it answers.
+
+**3. The group-number question on the phone lab sheet.** "What is the group number and class?" is answered "Group number is 2 and class is classAtG mmLD" from "Group Number Roll Number 2 3c9750? and classAtG mmLD". The roll-number questions are refused (the answer repeats the token the OCR read as Devanagari digits with a Latin letter), but this answer does not repeat that token; the junk it does repeat, "classAtG mmLD", mixes case inside a word and is not caught by the garble rules (which flag digit/script mixtures and stray symbols). It was a wrong answer in Phase 17 too.
+
+**4. Three unanswerable real-photograph questions answered** (the threshold gate refused all 30 of its kind): "What fee has been agreed with the lawyer?" and "vakeel ki fees kitni tay hui hai?" are answered "20" from OCR noise ("...for the.20 to the agreed"; the question set marks the agreed fee as not stated in the document), and "case kis court mein chal raha hai?" is answered with "Distt. & Sessions Court, Gurugram", the court named in the advocate's address line, which is not stated as the court of this case (the question set marks it unanswerable). All three quotes exist in the document, none is flagged as garbled by the rules, and their relevance scores (-4.5, -6.38, -5.48) are higher than those of several correct answers. They are the same kind of failure as the Phase 17 canteen case, on noisier input.
+
+**What this means for the shipped default.** On the 171 clean questions and the colloquial set the llm gate is clearly better and has no wrong answers. On real phone photographs it answers many more questions correctly (the second phone set: 25 vs 12) but it is the less conservative gate, answering 3 of the 30 unanswerable questions where the threshold gate answered none. ANSWER_GATE=threshold remains available if refusing everything unsupported matters more than coverage.
+
+### Appendix: the Phase 17 adjudications
+
+eval/testset/adjudications.json still lists the five cases reviewed by hand in Phase 17 (three Roman-Hinglish answers, two box-overlap artifacts). With the script-agnostic scorer the first three are now scored correct automatically. The two box-overlap cases (q028, q030: the cited chunk is the right text but its box overlaps 48% of the gold box) remain counted as unsupported answers, because the 50% rule is unchanged. No number above comes from the file.
+
 ## Caveats (read before quoting any number)
 
 - **Synthetic documents.** Clean, deterministic renders with mild scan degradation, not real photographs; 8-19 chunks per document. Real scans will be harder, and with so few chunks per document recall@5 is easier than on a large corpus.

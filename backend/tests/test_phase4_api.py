@@ -235,8 +235,8 @@ class FakeCompletions:
 
 def fake_client(monkeypatch, outcomes):
     comp = FakeCompletions(outcomes)
-    monkeypatch.setattr(groq_client, "_get_client",
-                        lambda: type("C", (), {"chat": type("X", (), {"completions": comp})})())
+    monkeypatch.setattr(groq_client, "_client_for",
+                        lambda label, key, timeout_s=None: type("C", (), {"chat": type("X", (), {"completions": comp})})())
     monkeypatch.setattr(groq_client, "BACKOFF_BASE_S", 0)
     monkeypatch.setattr(get_settings(), "groq_api_key", "test-key")
     return comp

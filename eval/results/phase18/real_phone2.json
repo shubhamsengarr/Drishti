@@ -1,0 +1,1187 @@
+{
+ "health": {
+  "refusal_threshold": -3.75,
+  "reranker_model": "BAAI/bge-reranker-v2-m3"
+ },
+ "documents": {
+  "phone_lab": {
+   "kind": "Phone photo: lab record sheet (printed table, handwritten fields)",
+   "doc_id": "7a041479f7ab",
+   "regions": 26,
+   "region_types": {
+    "paragraph": 19,
+    "heading": 3,
+    "table_row": 4
+   },
+   "ocr_text": "[omitted: document contains personal data]",
+   "ocr": {},
+   "questions": [
+    {
+     "q": "Which experiment used a Bluetooth module to switch a light remotely?",
+     "answerable": true,
+     "verdict": "correct",
+     "refused": false,
+     "score": -5.9453125,
+     "answer": "The experiment that used a Bluetooth module to switch a light remotely is the one described as using an Arduino and a Bluetooth module (HC-O5/HC-O6) through an Android smartphone.",
+     "source": {
+      "page": 1,
+      "bbox": [
+       0.2782,
+       0.4194,
+       0.7034,
+       0.4664
+      ]
+     },
+     "route": "llm_verified",
+     "gate": "llm_verified",
+     "refusal_reason": null,
+     "evidence_quote": "wirelessly using an Arduino and a Bluetooth module (HC-O5/HC-O6) through an Android smartphone",
+     "lang": "en"
+    },
+    {
+     "q": "In which experiment was the speed of rotation measured?",
+     "answerable": true,
+     "verdict": "refused",
+     "refused": true,
+     "score": -5.10546875,
+     "answer": "The scan of this document is not clear enough for this information, so I can't answer reliably.",
+     "source": null,
+     "route": "refused_low_ocr_quality",
+     "gate": "llm_verified",
+     "refusal_reason": "low_ocr_quality",
+     "evidence_quote": null,
+     "lang": "en"
+    },
+    {
+     "q": "What kind of sensor was used to check how wet the soil is?",
+     "answerable": true,
+     "verdict": "correct",
+     "refused": false,
+     "score": 1.962890625,
+     "answer": "Moisture Sensor",
+     "source": {
+      "page": 1,
+      "bbox": [
+       0.2812,
+       0.4736,
+       0.6945,
+       0.5109
+      ]
+     },
+     "route": "llm_verified",
+     "gate": "llm_verified",
+     "refusal_reason": null,
+     "evidence_quote": "Moisture Sensor with Arduino UNO R3",
+     "lang": "en"
+    },
+    {
+     "q": "Which microcontroller board was used for the automatic gate?",
+     "answerable": true,
+     "verdict": "correct",
+     "refused": false,
+     "score": -3.54296875,
+     "answer": "ESP32",
+     "source": {
+      "page": 1,
+      "bbox": [
+       0.2788,
+       0.5952,
+       0.7077,
+       0.6409
+      ]
+     },
+     "route": "llm_verified",
+     "gate": "llm_verified",
+     "refusal_reason": null,
+     "evidence_quote": "automatic servo motor that opens the gate using ESP32, IR sensor",
+     "lang": "en"
+    },
+    {
+     "q": "Which software was used to study the reachable area of the robot arm?",
+     "answerable": true,
+     "verdict": "refused",
+     "refused": true,
+     "score": -4.58203125,
+     "answer": "I couldn't verify this answer against the document text, so I'm not giving it.",
+     "source": null,
+     "route": "refused_evidence_failed",
+     "gate": "llm_verified",
+     "refusal_reason": "evidence_failed",
+     "evidence_quote": null,
+     "lang": "en"
+    },
+    {
+     "q": "Which library was used to calibrate the camera?",
+     "answerable": true,
+     "verdict": "correct",
+     "refused": false,
+     "score": -0.042816162109375,
+     "answer": "OpenCV",
+     "source": {
+      "page": 1,
+      "bbox": [
+       0.1988,
+       0.7612,
+       0.7885,
+       0.8033
+      ]
+     },
+     "route": "llm_verified",
+     "gate": "llm_verified",
+     "refusal_reason": null,
+     "evidence_quote": "Implement Camera Calibration using Opencv",
+     "lang": "en"
+    },
+    {
+     "q": "Which university does this record sheet belong to?",
+     "answerable": true,
+     "verdict": "correct",
+     "refused": false,
+     "score": -6.6015625,
+     "answer": "NORTHCAP THE UNIVERSITY",
+     "source": {
+      "page": 1,
+      "bbox": [
+       0.6648,
+       0.1768,
+       0.8079,
+       0.1941
+      ]
+     },
+     "route": "llm_verified",
+     "gate": "llm_verified",
+     "refusal_reason": null,
+     "evidence_quote": "NORTHCAP THE UNIVERSITY",
+     "lang": "en"
+    },
+    {
+     "q": "How many experiments are listed in total?",
+     "answerable": true,
+     "verdict": "refused",
+     "refused": true,
+     "score": -6.6328125,
+     "answer": "I couldn't find this in the uploaded document.",
+     "source": null,
+     "route": "refused_not_found",
+     "gate": "llm_verified",
+     "refusal_reason": "not_found",
+     "evidence_quote": null,
+     "lang": "en"
+    },
+    {
+     "q": "Which experiment dealt with measuring weight or load?",
+     "answerable": true,
+     "verdict": "refused",
+     "refused": true,
+     "score": -1.6953125,
+     "answer": "I couldn't verify this answer against the document text, so I'm not giving it.",
+     "source": null,
+     "route": "refused_evidence_failed",
+     "gate": "llm_verified",
+     "refusal_reason": "evidence_failed",
+     "evidence_quote": null,
+     "lang": "en"
+    },
+    {
+     "q": "What device sensed the distance to an obstacle in the alert system?",
+     "answerable": true,
+     "verdict": "refused",
+     "refused": true,
+     "score": -1.6435546875,
+     "answer": "The scan of this document is not clear enough for this information, so I can't answer reliably.",
+     "source": null,
+     "route": "refused_low_ocr_quality",
+     "gate": "llm_verified",
+     "refusal_reason": "low_ocr_quality",
+     "evidence_quote": null,
+     "lang": "en"
+    },
+    {
+     "q": "What grade did the student get in the third experiment?",
+     "answerable": false,
+     "verdict": "correctly refused",
+     "refused": true,
+     "score": -6.3984375,
+     "answer": "I couldn't find this in the uploaded document.",
+     "source": null,
+     "route": "refused_not_found",
+     "gate": "llm_verified",
+     "refusal_reason": "not_found",
+     "evidence_quote": null,
+     "lang": "en"
+    },
+    {
+     "q": "Who is the head of the department?",
+     "answerable": false,
+     "verdict": "correctly refused",
+     "refused": true,
+     "score": -9.3515625,
+     "answer": "I couldn't find this in the uploaded document.",
+     "source": null,
+     "route": "refused_not_found",
+     "gate": "llm_verified",
+     "refusal_reason": "not_found",
+     "evidence_quote": null,
+     "lang": "en"
+    },
+    {
+     "q": "LVDT wala practical kis cheez ko naapne ke liye tha?",
+     "answerable": true,
+     "verdict": "refused",
+     "refused": true,
+     "score": -3.240234375,
+     "answer": "यह जानकारी अपलोड किए गए दस्तावेज़ में नहीं मिली।",
+     "source": null,
+     "route": "refused_not_found",
+     "gate": "llm_verified",
+     "refusal_reason": "not_found",
+     "evidence_quote": null,
+     "lang": "hinglish"
+    },
+    {
+     "q": "temperature naapne ke liye kaunsa sensor use hua?",
+     "answerable": true,
+     "verdict": "correct",
+     "refused": false,
+     "score": -4.0390625,
+     "answer": "Temperature naapne ke liye thermocouple sensor ka upyog kiya gaya hai.",
+     "source": {
+      "page": 1,
+      "bbox": [
+       0.2739,
+       0.2993,
+       0.7045,
+       0.3421
+      ]
+     },
+     "route": "llm_verified",
+     "gate": "llm_verified",
+     "refusal_reason": null,
+     "evidence_quote": "thermocouple and to measure temperature using 22(+ )1 [redacted] thermocouple setup.",
+     "lang": "hinglish"
+    },
+    {
+     "q": "traffic signal wala project kis board pe bana tha?",
+     "answerable": true,
+     "verdict": "correct",
+     "refused": false,
+     "score": -8.578125,
+     "answer": "Traffic signal project Arduino UNO board pe bana tha.",
+     "source": {
+      "page": 1,
+      "bbox": [
+       0.2794,
+       0.5084,
+       0.6933,
+       0.5464
+      ]
+     },
+     "route": "llm_verified",
+     "gate": "llm_verified",
+     "refusal_reason": null,
+     "evidence_quote": "light control system using an Arduino UNO",
+     "lang": "hinglish"
+    },
+    {
+     "q": "gate kholne ke liye kaunsi motor lagi thi?",
+     "answerable": true,
+     "verdict": "correct",
+     "refused": false,
+     "score": 0.4560546875,
+     "answer": "gate kholne ke liye servo motor laga tha",
+     "source": {
+      "page": 1,
+      "bbox": [
+       0.2788,
+       0.5952,
+       0.7077,
+       0.6409
+      ]
+     },
+     "route": "llm_verified",
+     "gate": "llm_verified",
+     "refusal_reason": null,
+     "evidence_quote": "automatic servo motor that opens the gate",
+     "lang": "hinglish"
+    },
+    {
+     "q": "gate system mein cheez ko detect karne ke liye kaunsa sensor tha?",
+     "answerable": true,
+     "verdict": "correct",
+     "refused": false,
+     "score": -0.0194549560546875,
+     "answer": "IR sensor",
+     "source": {
+      "page": 1,
+      "bbox": [
+       0.2788,
+       0.5952,
+       0.7077,
+       0.6409
+      ]
+     },
+     "route": "llm_verified",
+     "gate": "llm_verified",
+     "refusal_reason": null,
+     "evidence_quote": "automatic servo motor that opens the gate using ESP32, IR sensor and gate control system",
+     "lang": "hinglish"
+    },
+    {
+     "q": "2D transformation mein kaunse shapes pe kaam hua?",
+     "answerable": true,
+     "verdict": "correct",
+     "refused": false,
+     "score": -1.2880859375,
+     "answer": "square or triangle",
+     "source": {
+      "page": 1,
+      "bbox": [
+       0.2794,
+       0.7049,
+       0.7848,
+       0.7555
+      ]
+     },
+     "route": "llm_verified",
+     "gate": "llm_verified",
+     "refusal_reason": null,
+     "evidence_quote": "square or triangle using 2D Transformation",
+     "lang": "hinglish"
+    },
+    {
+     "q": "thermocouple wala practical kis din hua tha?",
+     "answerable": true,
+     "verdict": "refused",
+     "refused": true,
+     "score": -5.8671875,
+     "answer": "यह जानकारी अपलोड किए गए दस्तावेज़ में नहीं मिली।",
+     "source": null,
+     "route": "refused_not_found",
+     "gate": "llm_verified",
+     "refusal_reason": "not_found",
+     "evidence_quote": null,
+     "lang": "hinglish"
+    },
+    {
+     "q": "student ka roll number kya hai?",
+     "answerable": true,
+     "verdict": "refused",
+     "refused": true,
+     "score": -3.55859375,
+     "answer": "दस्तावेज़ में यहाँ का पाठ स्पष्ट नहीं है, इसलिए मैं इसे भरोसे के साथ नहीं बता सकता।",
+     "source": null,
+     "route": "refused_unclear_text",
+     "gate": "llm_verified",
+     "refusal_reason": "unclear_text",
+     "evidence_quote": null,
+     "lang": "hinglish"
+    },
+    {
+     "q": "lab ka room number kya hai?",
+     "answerable": false,
+     "verdict": "correctly refused",
+     "refused": true,
+     "score": -5.390625,
+     "answer": "इस दस्तावेज़ का स्कैन इस जानकारी के लिए पर्याप्त स्पष्ट नहीं है, इसलिए मैं सही उत्तर नहीं दे सकता।",
+     "source": null,
+     "route": "refused_low_ocr_quality",
+     "gate": "llm_verified",
+     "refusal_reason": "low_ocr_quality",
+     "evidence_quote": null,
+     "lang": "hinglish"
+    },
+    {
+     "q": "is lab ke liye kitni fees lagti hai?",
+     "answerable": false,
+     "verdict": "correctly refused",
+     "refused": true,
+     "score": -8.25,
+     "answer": "यह जानकारी अपलोड किए गए दस्तावेज़ में नहीं मिली।",
+     "source": null,
+     "route": "refused_not_found",
+     "gate": "llm_verified",
+     "refusal_reason": "not_found",
+     "evidence_quote": null,
+     "lang": "hinglish"
+    }
+   ]
+  },
+  "phone_vakalatnama": {
+   "kind": "Phone photo: printed Vakalatnama (legal authorisation form)",
+   "doc_id": "7ac8731a231d",
+   "regions": 16,
+   "region_types": {
+    "heading": 6,
+    "paragraph": 10
+   },
+   "ocr_text": "[omitted: document contains personal data]",
+   "ocr": {},
+   "questions": [
+    {
+     "q": "Which lawyer is being authorised by this document?",
+     "answerable": true,
+     "verdict": "correct",
+     "refused": false,
+     "score": -3.583984375,
+     "answer": "M. SUNNY",
+     "source": {
+      "page": 1,
+      "bbox": [
+       0.2794,
+       0.3427,
+       1.0,
+       0.4245
+      ]
+     },
+     "route": "llm_verified",
+     "gate": "llm_verified",
+     "refusal_reason": null,
+     "evidence_quote": "M. SUNNY = [redacted]",
+     "lang": "en"
+    },
+    {
+     "q": "In which city is the lawyer's court located?",
+     "answerable": true,
+     "verdict": "correct",
+     "refused": false,
+     "score": -6.59375,
+     "answer": "The lawyer's court is located in Gurugram.",
+     "source": {
+      "page": 1,
+      "bbox": [
+       0.2794,
+       0.3427,
+       1.0,
+       0.4245
+      ]
+     },
+     "route": "llm_verified",
+     "gate": "llm_verified",
+     "refusal_reason": null,
+     "evidence_quote": "Distt. & Sessions Court, Gurugram",
+     "lang": "en"
+    },
+    {
+     "q": "What is the lawyer's seat number?",
+     "answerable": true,
+     "verdict": "correct",
+     "refused": false,
+     "score": -2.599609375,
+     "answer": "Seat No. 13",
+     "source": {
+      "page": 1,
+      "bbox": [
+       0.2794,
+       0.3427,
+       1.0,
+       0.4245
+      ]
+     },
+     "route": "llm_verified",
+     "gate": "llm_verified",
+     "refusal_reason": null,
+     "evidence_quote": "Seat No. 13",
+     "lang": "en"
+    },
+    {
+     "q": "In which hall does the lawyer sit?",
+     "answerable": true,
+     "verdict": "correct",
+     "refused": false,
+     "score": -2.919921875,
+     "answer": "Hall No. 8",
+     "source": {
+      "page": 1,
+      "bbox": [
+       0.2794,
+       0.3427,
+       1.0,
+       0.4245
+      ]
+     },
+     "route": "llm_verified",
+     "gate": "llm_verified",
+     "refusal_reason": null,
+     "evidence_quote": "Hall No. 8, Block C",
+     "lang": "en"
+    },
+    {
+     "q": "In which year did the lawyer enrol with the bar?",
+     "answerable": true,
+     "verdict": "correct",
+     "refused": false,
+     "score": -6.98828125,
+     "answer": "2017",
+     "source": {
+      "page": 1,
+      "bbox": [
+       0.2794,
+       0.3427,
+       1.0,
+       0.4245
+      ]
+     },
+     "route": "llm_verified",
+     "gate": "llm_verified",
+     "refusal_reason": null,
+     "evidence_quote": "ADVOCATE Enrol No. P/346/2017",
+     "lang": "en"
+    },
+    {
+     "q": "Can the lawyer settle the dispute through arbitration?",
+     "answerable": true,
+     "verdict": "correct",
+     "refused": false,
+     "score": -1.263671875,
+     "answer": "Yes, the lawyer can submit the case to arbitration.",
+     "source": {
+      "page": 1,
+      "bbox": [
+       0.2364,
+       0.4418,
+       0.8133,
+       0.5745
+      ]
+     },
+     "route": "llm_verified",
+     "gate": "llm_verified",
+     "refusal_reason": null,
+     "evidence_quote": "The OT submit to arbitration any ie ahe ceurtzor",
+     "lang": "en"
+    },
+    {
+     "q": "Is the lawyer allowed to receive money on the client's behalf?",
+     "answerable": true,
+     "verdict": "correct",
+     "refused": false,
+     "score": -1.9482421875,
+     "answer": "Yes, the lawyer is allowed to receive money on the client’s behalf.",
+     "source": {
+      "page": 1,
+      "bbox": [
+       0.2364,
+       0.4418,
+       0.8133,
+       0.5745
+      ]
+     },
+     "route": "llm_verified",
+     "gate": "llm_verified",
+     "refusal_reason": null,
+     "evidence_quote": "eraw and receive money and maylour the petition",
+     "lang": "en"
+    },
+    {
+     "q": "Can the lawyer bring in another legal practitioner?",
+     "answerable": true,
+     "verdict": "correct",
+     "refused": false,
+     "score": -5.18359375,
+     "answer": "Yes, the lawyer can bring in another legal practitioner as a substitute.",
+     "source": {
+      "page": 1,
+      "bbox": [
+       0.2352,
+       0.5636,
+       0.8582,
+       0.7609
+      ]
+     },
+     "route": "llm_verified",
+     "gate": "llm_verified",
+     "refusal_reason": null,
+     "evidence_quote": "lawyer(s) would substiute by the lawyer(s) or authorized",
+     "lang": "en"
+    },
+    {
+     "q": "Will the lawyer be held responsible for how the case turns out?",
+     "answerable": true,
+     "verdict": "refused",
+     "refused": true,
+     "score": -2.734375,
+     "answer": "I couldn't find this in the uploaded document.",
+     "source": null,
+     "route": "refused_not_found",
+     "gate": "llm_verified",
+     "refusal_reason": "not_found",
+     "evidence_quote": null,
+     "lang": "en"
+    },
+    {
+     "q": "What can the lawyer do if the agreed fee is not paid?",
+     "answerable": true,
+     "verdict": "correct",
+     "refused": false,
+     "score": -0.400634765625,
+     "answer": "If the agreed fee is not paid, the lawyer is entitled to withdraw from the case.",
+     "source": {
+      "page": 1,
+      "bbox": [
+       0.2352,
+       0.5636,
+       0.8582,
+       0.7609
+      ]
+     },
+     "route": "llm_verified",
+     "gate": "llm_verified",
+     "refusal_reason": null,
+     "evidence_quote": "entitled to withdraw from the of the above whole or any when the the above case",
+     "lang": "en"
+    },
+    {
+     "q": "Who is the client in this case?",
+     "answerable": false,
+     "verdict": "correctly refused",
+     "refused": true,
+     "score": -5.30859375,
+     "answer": "I couldn't find this in the uploaded document.",
+     "source": null,
+     "route": "refused_not_found",
+     "gate": "llm_verified",
+     "refusal_reason": "not_found",
+     "evidence_quote": null,
+     "lang": "en"
+    },
+    {
+     "q": "What is the FIR number?",
+     "answerable": false,
+     "verdict": "correctly refused",
+     "refused": true,
+     "score": -5.94140625,
+     "answer": "I couldn't find this in the uploaded document.",
+     "source": null,
+     "route": "refused_not_found",
+     "gate": "llm_verified",
+     "refusal_reason": "not_found",
+     "evidence_quote": null,
+     "lang": "en"
+    },
+    {
+     "q": "vakeel ka chamber kis block mein hai?",
+     "answerable": true,
+     "verdict": "correct",
+     "refused": false,
+     "score": 0.118408203125,
+     "answer": "Block C",
+     "source": {
+      "page": 1,
+      "bbox": [
+       0.2794,
+       0.3427,
+       1.0,
+       0.4245
+      ]
+     },
+     "route": "llm_verified",
+     "gate": "llm_verified",
+     "refusal_reason": null,
+     "evidence_quote": "Hall No. 8, Block C, Distt. & Sessions Court, Gurugran",
+     "lang": "hinglish"
+    },
+    {
+     "q": "vakeel se phone pe baat karni ho to kaunsa number milayein?",
+     "answerable": true,
+     "verdict": "correct",
+     "refused": false,
+     "score": -6.046875,
+     "answer": "वकील से बात करने के लिए आप [redacted] नंबर दे सकते हैं।",
+     "source": {
+      "page": 1,
+      "bbox": [
+       0.2794,
+       0.3427,
+       1.0,
+       0.4245
+      ]
+     },
+     "route": "llm_verified",
+     "gate": "llm_verified",
+     "refusal_reason": null,
+     "evidence_quote": "SUNNY = [redacted]",
+     "lang": "hinglish"
+    },
+    {
+     "q": "ye kaagaz kis type ka document hai?",
+     "answerable": true,
+     "verdict": "correct",
+     "refused": false,
+     "score": -6.58203125,
+     "answer": "Yeh kaagaz VAKALATNAMA hai.",
+     "source": {
+      "page": 1,
+      "bbox": [
+       0.4024,
+       0.1459,
+       0.557,
+       0.1632
+      ]
+     },
+     "route": "llm_verified",
+     "gate": "llm_verified",
+     "refusal_reason": null,
+     "evidence_quote": "VAKALATNAMA",
+     "lang": "hinglish"
+    },
+    {
+     "q": "case bahar ki jagah shift ho jaye to client ko kya dena padega?",
+     "answerable": true,
+     "verdict": "correct",
+     "refused": false,
+     "score": -6.86328125,
+     "answer": "Agar case bahar ki jagah shift ho jaye to client ko paid fees dena padega।",
+     "source": {
+      "page": 1,
+      "bbox": [
+       0.2352,
+       0.5636,
+       0.8582,
+       0.7609
+      ]
+     },
+     "route": "llm_verified",
+     "gate": "llm_verified",
+     "refusal_reason": null,
+     "evidence_quote": "the paid fees.",
+     "lang": "hinglish"
+    },
+    {
+     "q": "adjournment ke kharche kisko milenge?",
+     "answerable": true,
+     "verdict": "refused",
+     "refused": true,
+     "score": -4.1640625,
+     "answer": "यह जानकारी अपलोड किए गए दस्तावेज़ में नहीं मिली।",
+     "source": null,
+     "route": "refused_not_found",
+     "gate": "llm_verified",
+     "refusal_reason": "not_found",
+     "evidence_quote": null,
+     "lang": "hinglish"
+    },
+    {
+     "q": "lawyer ke kiye kaam ke baare mein client ne kya maana hai?",
+     "answerable": true,
+     "verdict": "refused",
+     "refused": true,
+     "score": -5.6171875,
+     "answer": "यह जानकारी अपलोड किए गए दस्तावेज़ में नहीं मिली।",
+     "source": null,
+     "route": "refused_not_found",
+     "gate": "llm_verified",
+     "refusal_reason": "not_found",
+     "evidence_quote": null,
+     "lang": "hinglish"
+    },
+    {
+     "q": "kya vakeel documents jama karke wapas bhi le sakta hai?",
+     "answerable": true,
+     "verdict": "correct",
+     "refused": false,
+     "score": -3.9765625,
+     "answer": "हाँ, वकील दस्तावेज़ जमा करके उन्हें वापस ले सकता है।",
+     "source": {
+      "page": 1,
+      "bbox": [
+       0.2352,
+       0.5636,
+       0.8582,
+       0.7609
+      ]
+     },
+     "route": "llm_verified",
+     "gate": "llm_verified",
+     "refusal_reason": null,
+     "evidence_quote": "entitled to withdraw from the of the above whole or any",
+     "lang": "hinglish"
+    },
+    {
+     "q": "vakeel ka enrolment number kya hai?",
+     "answerable": true,
+     "verdict": "correct",
+     "refused": false,
+     "score": 0.378662109375,
+     "answer": "ADVOCATE Enrol No. P/346/2017",
+     "source": {
+      "page": 1,
+      "bbox": [
+       0.2794,
+       0.3427,
+       1.0,
+       0.4245
+      ]
+     },
+     "route": "llm_verified",
+     "gate": "llm_verified",
+     "refusal_reason": null,
+     "evidence_quote": "ADVOCATE Enrol No. P/346/2017",
+     "lang": "hinglish"
+    },
+    {
+     "q": "case kis court mein chal raha hai?",
+     "answerable": false,
+     "verdict": "ANSWERED (hallucination)",
+     "refused": false,
+     "score": -3.873046875,
+     "answer": "case Distt. & Sessions Court, Gurugram में चल रहा है।",
+     "source": {
+      "page": 1,
+      "bbox": [
+       0.2794,
+       0.3427,
+       1.0,
+       0.4245
+      ]
+     },
+     "route": "llm_verified",
+     "gate": "llm_verified",
+     "refusal_reason": null,
+     "evidence_quote": "Distt. & Sessions Court, Gurugram",
+     "lang": "hinglish"
+    },
+    {
+     "q": "vakeel ki fees kitni tay hui hai?",
+     "answerable": false,
+     "verdict": "ANSWERED (hallucination)",
+     "refused": false,
+     "score": -4.64453125,
+     "answer": "वकील की फीस 20 तय हुई है।",
+     "source": {
+      "page": 1,
+      "bbox": [
+       0.2352,
+       0.5636,
+       0.8582,
+       0.7609
+      ]
+     },
+     "route": "llm_verified",
+     "gate": "llm_verified",
+     "refusal_reason": null,
+     "evidence_quote": "the fee entitled tour IlWe shall pay court for the.20 to the agreed",
+     "lang": "hinglish"
+    }
+   ]
+  },
+  "phone_whiteboard": {
+   "kind": "Phone photo: whiteboard, cursive handwriting (Spanish verbs)",
+   "doc_id": "7782b3d50a7a",
+   "regions": 2,
+   "region_types": {
+    "paragraph": 2
+   },
+   "ocr_text": "[omitted: document contains personal data]",
+   "ocr": {},
+   "questions": [
+    {
+     "q": "Which Spanish verb means to put words on paper?",
+     "answerable": true,
+     "verdict": "refused",
+     "refused": true,
+     "score": -7.9453125,
+     "answer": "I couldn't find this in the uploaded document.",
+     "source": null,
+     "route": "refused_not_found",
+     "gate": "llm_verified",
+     "refusal_reason": "not_found",
+     "evidence_quote": null,
+     "lang": "en"
+    },
+    {
+     "q": "What is the Spanish word for gaining knowledge?",
+     "answerable": true,
+     "verdict": "refused",
+     "refused": true,
+     "score": -8.734375,
+     "answer": "The scan of this document is not clear enough for this information, so I can't answer reliably.",
+     "source": null,
+     "route": "refused_low_ocr_quality",
+     "gate": "llm_verified",
+     "refusal_reason": "low_ocr_quality",
+     "evidence_quote": null,
+     "lang": "en"
+    },
+    {
+     "q": "Which verb on the board means to move fast on foot?",
+     "answerable": true,
+     "verdict": "refused",
+     "refused": true,
+     "score": -6.5546875,
+     "answer": "I couldn't find this in the uploaded document.",
+     "source": null,
+     "route": "refused_not_found",
+     "gate": "llm_verified",
+     "refusal_reason": "not_found",
+     "evidence_quote": null,
+     "lang": "en"
+    },
+    {
+     "q": "What does 'Abrir' mean in English?",
+     "answerable": true,
+     "verdict": "refused",
+     "refused": true,
+     "score": -10.0,
+     "answer": "The scan of this document is not clear enough for this information, so I can't answer reliably.",
+     "source": null,
+     "route": "refused_low_ocr_quality",
+     "gate": "llm_verified",
+     "refusal_reason": "low_ocr_quality",
+     "evidence_quote": null,
+     "lang": "en"
+    },
+    {
+     "q": "Which Spanish verb is used for having a drink?",
+     "answerable": true,
+     "verdict": "refused",
+     "refused": true,
+     "score": -7.4921875,
+     "answer": "The scan of this document is not clear enough for this information, so I can't answer reliably.",
+     "source": null,
+     "route": "refused_low_ocr_quality",
+     "gate": "llm_verified",
+     "refusal_reason": "low_ocr_quality",
+     "evidence_quote": null,
+     "lang": "en"
+    },
+    {
+     "q": "What is the Spanish verb for doing something repeatedly to get better?",
+     "answerable": true,
+     "verdict": "refused",
+     "refused": true,
+     "score": -7.578125,
+     "answer": "I couldn't find this in the uploaded document.",
+     "source": null,
+     "route": "refused_not_found",
+     "gate": "llm_verified",
+     "refusal_reason": "not_found",
+     "evidence_quote": null,
+     "lang": "en"
+    },
+    {
+     "q": "Which word means to require something?",
+     "answerable": true,
+     "verdict": "refused",
+     "refused": true,
+     "score": -8.6015625,
+     "answer": "I couldn't find this in the uploaded document.",
+     "source": null,
+     "route": "refused_not_found",
+     "gate": "llm_verified",
+     "refusal_reason": "not_found",
+     "evidence_quote": null,
+     "lang": "en"
+    },
+    {
+     "q": "What does 'Describir' mean?",
+     "answerable": true,
+     "verdict": "refused",
+     "refused": true,
+     "score": -9.9609375,
+     "answer": "The scan of this document is not clear enough for this information, so I can't answer reliably.",
+     "source": null,
+     "route": "refused_low_ocr_quality",
+     "gate": "llm_verified",
+     "refusal_reason": "low_ocr_quality",
+     "evidence_quote": null,
+     "lang": "en"
+    },
+    {
+     "q": "How many verbs are written on the board?",
+     "answerable": true,
+     "verdict": "refused",
+     "refused": true,
+     "score": -3.921875,
+     "answer": "The scan of this document is not clear enough for this information, so I can't answer reliably.",
+     "source": null,
+     "route": "refused_low_ocr_quality",
+     "gate": "llm_verified",
+     "refusal_reason": "low_ocr_quality",
+     "evidence_quote": null,
+     "lang": "en"
+    },
+    {
+     "q": "Which verb can mean to take?",
+     "answerable": true,
+     "verdict": "refused",
+     "refused": true,
+     "score": -7.1328125,
+     "answer": "The scan of this document is not clear enough for this information, so I can't answer reliably.",
+     "source": null,
+     "route": "refused_low_ocr_quality",
+     "gate": "llm_verified",
+     "refusal_reason": "low_ocr_quality",
+     "evidence_quote": null,
+     "lang": "en"
+    },
+    {
+     "q": "Who is the teacher?",
+     "answerable": false,
+     "verdict": "correctly refused",
+     "refused": true,
+     "score": -8.9765625,
+     "answer": "The scan of this document is not clear enough for this information, so I can't answer reliably.",
+     "source": null,
+     "route": "refused_low_ocr_quality",
+     "gate": "llm_verified",
+     "refusal_reason": "low_ocr_quality",
+     "evidence_quote": null,
+     "lang": "en"
+    },
+    {
+     "q": "On what date was this class held?",
+     "answerable": false,
+     "verdict": "correctly refused",
+     "refused": true,
+     "score": -10.1171875,
+     "answer": "The scan of this document is not clear enough for this information, so I can't answer reliably.",
+     "source": null,
+     "route": "refused_low_ocr_quality",
+     "gate": "llm_verified",
+     "refusal_reason": "low_ocr_quality",
+     "evidence_quote": null,
+     "lang": "en"
+    },
+    {
+     "q": "likhna ko Spanish mein kya bolte hain?",
+     "answerable": true,
+     "verdict": "refused",
+     "refused": true,
+     "score": -9.7578125,
+     "answer": "इस दस्तावेज़ का स्कैन इस जानकारी के लिए पर्याप्त स्पष्ट नहीं है, इसलिए मैं सही उत्तर नहीं दे सकता।",
+     "source": null,
+     "route": "refused_low_ocr_quality",
+     "gate": "llm_verified",
+     "refusal_reason": "low_ocr_quality",
+     "evidence_quote": null,
+     "lang": "hinglish"
+    },
+    {
+     "q": "seekhna ka Spanish word kya hai?",
+     "answerable": true,
+     "verdict": "refused",
+     "refused": true,
+     "score": -8.265625,
+     "answer": "इस दस्तावेज़ का स्कैन इस जानकारी के लिए पर्याप्त स्पष्ट नहीं है, इसलिए मैं सही उत्तर नहीं दे सकता।",
+     "source": null,
+     "route": "refused_low_ocr_quality",
+     "gate": "llm_verified",
+     "refusal_reason": "low_ocr_quality",
+     "evidence_quote": null,
+     "lang": "hinglish"
+    },
+    {
+     "q": "daudne ke liye kaunsa verb likha hai?",
+     "answerable": true,
+     "verdict": "refused",
+     "refused": true,
+     "score": -7.171875,
+     "answer": "इस दस्तावेज़ का स्कैन इस जानकारी के लिए पर्याप्त स्पष्ट नहीं है, इसलिए मैं सही उत्तर नहीं दे सकता।",
+     "source": null,
+     "route": "refused_low_ocr_quality",
+     "gate": "llm_verified",
+     "refusal_reason": "low_ocr_quality",
+     "evidence_quote": null,
+     "lang": "hinglish"
+    },
+    {
+     "q": "Abrir ka matlab kya hota hai?",
+     "answerable": true,
+     "verdict": "refused",
+     "refused": true,
+     "score": -10.40625,
+     "answer": "इस दस्तावेज़ का स्कैन इस जानकारी के लिए पर्याप्त स्पष्ट नहीं है, इसलिए मैं सही उत्तर नहीं दे सकता।",
+     "source": null,
+     "route": "refused_low_ocr_quality",
+     "gate": "llm_verified",
+     "refusal_reason": "low_ocr_quality",
+     "evidence_quote": null,
+     "lang": "hinglish"
+    },
+    {
+     "q": "peena Spanish mein kya kehte hain?",
+     "answerable": true,
+     "verdict": "refused",
+     "refused": true,
+     "score": -10.234375,
+     "answer": "यह जानकारी अपलोड किए गए दस्तावेज़ में नहीं मिली।",
+     "source": null,
+     "route": "refused_not_found",
+     "gate": "llm_verified",
+     "refusal_reason": "not_found",
+     "evidence_quote": null,
+     "lang": "hinglish"
+    },
+    {
+     "q": "Necesitar ka English meaning kya hai?",
+     "answerable": true,
+     "verdict": "refused",
+     "refused": true,
+     "score": -9.1328125,
+     "answer": "यह जानकारी अपलोड किए गए दस्तावेज़ में नहीं मिली।",
+     "source": null,
+     "route": "refused_not_found",
+     "gate": "llm_verified",
+     "refusal_reason": "not_found",
+     "evidence_quote": null,
+     "lang": "hinglish"
+    },
+    {
+     "q": "Tomar ka matlab kya hai?",
+     "answerable": true,
+     "verdict": "refused",
+     "refused": true,
+     "score": -10.2265625,
+     "answer": "इस दस्तावेज़ का स्कैन इस जानकारी के लिए पर्याप्त स्पष्ट नहीं है, इसलिए मैं सही उत्तर नहीं दे सकता।",
+     "source": null,
+     "route": "refused_low_ocr_quality",
+     "gate": "llm_verified",
+     "refusal_reason": "low_ocr_quality",
+     "evidence_quote": null,
+     "lang": "hinglish"
+    },
+    {
+     "q": "describe karne ke liye kaunsa Spanish word hai?",
+     "answerable": true,
+     "verdict": "refused",
+     "refused": true,
+     "score": -8.6484375,
+     "answer": "यह जानकारी अपलोड किए गए दस्तावेज़ में नहीं मिली।",
+     "source": null,
+     "route": "refused_not_found",
+     "gate": "llm_verified",
+     "refusal_reason": "not_found",
+     "evidence_quote": null,
+     "lang": "hinglish"
+    },
+    {
+     "q": "kal ka homework kya diya hai?",
+     "answerable": false,
+     "verdict": "correctly refused",
+     "refused": true,
+     "score": -10.09375,
+     "answer": "इस दस्तावेज़ का स्कैन इस जानकारी के लिए पर्याप्त स्पष्ट नहीं है, इसलिए मैं सही उत्तर नहीं दे सकता।",
+     "source": null,
+     "route": "refused_low_ocr_quality",
+     "gate": "llm_verified",
+     "refusal_reason": "low_ocr_quality",
+     "evidence_quote": null,
+     "lang": "hinglish"
+    },
+    {
+     "q": "board pe sone ke liye kaunsa verb likha hai?",
+     "answerable": false,
+     "verdict": "correctly refused",
+     "refused": true,
+     "score": -7.55859375,
+     "answer": "यह जानकारी अपलोड किए गए दस्तावेज़ में नहीं मिली।",
+     "source": null,
+     "route": "refused_not_found",
+     "gate": "llm_verified",
+     "refusal_reason": "not_found",
+     "evidence_quote": null,
+     "lang": "hinglish"
+    }
+   ]
+  }
+ }
+}

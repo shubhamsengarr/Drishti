@@ -20,6 +20,10 @@ class Settings(BaseSettings):
 
     # LLM (used from Phase 4)
     groq_api_key: str = ""
+    # Phase 18: used automatically when the primary key's DAILY token quota is spent (a second account on the free tier).
+    groq_api_key_fallback: str = ""
+    # Groq's free tier gives 200,000 tokens per day per model (gpt-oss-120b); only used to print "how many tokens are left" in the log.
+    groq_daily_token_budget: int = Field(200000, ge=1)
     # llama-3.3-70b-versatile (the original plan default) is no longer served by Groq (404
     # model_not_found as of Oct 2026); gpt-oss-120b is the default now. Override with GROQ_MODEL.
     groq_model: str = "openai/gpt-oss-120b"
@@ -49,12 +53,24 @@ class Settings(BaseSettings):
     translate_query: bool = True
     translate_skip_english: bool = True       # skip the call when IndicLID is >= 0.99 sure the question is already English
     translate_timeout_s: float = Field(4.0, gt=0)
+    # Phase 18: the translation runs on a smaller model so it does not eat the answering model's daily token budget (limits are per model).
+    # llama-3.1-8b-instant, the first choice, is no longer served by Groq (404 model_not_found, Oct 2026); gpt-oss-20b reproduced the
+    # 120B translations on the colloquial questions, qwen3.8-27b mistranslated "bus pass" (see eval/results/SUMMARY.md, Phase 18).
+    translate_model: str = "openai/gpt-oss-20b"
     answer_top_k: int = Field(6, ge=1, le=12)  # passages given to the answering call
     # max_tokens of the strict-JSON answering call (the reply is a short JSON object plus low-effort reasoning). Groq counts the REQUESTED
     # max_tokens against the per-minute token budget, so 1,500 would throttle a small account to ~3 questions a minute.
     answer_max_tokens: int = Field(800, ge=200)
     quote_min_ratio: float = Field(0.90, ge=0.5, le=1.0)   # fuzzy match (rapidfuzz partial_ratio / 100) of the evidence quote in a cited passage
     quote_min_chars: int = Field(8, ge=1)      # a shorter quote proves nothing (any digit matches somewhere)
+    # Phase 18: the evidence quote must be about what was asked. The reranker scores (question, quote) - against the original question and
+    # the English translation, the higher wins - and an answer whose quote scores below the floor is refused ("evidence_irrelevant").
+    # No extra LLM call. The floor is calibrated on the validation split only (eval/calibrate_relevance.py), see SUMMARY.md.
+    relevance_check: bool = True
+    relevance_floor: float = -12.02          # validation split: lowest correct (question, quote) score -11.02 minus a 1.0 margin (eval/results/phase18/calibration.json)
+    # Phase 18: the OCR quality gate also applies to the exact text the quote comes from (its OCR boxes), not just to the top passage.
+    span_ocr_gate: bool = True
+    span_conf_min: float = Field(0.20, ge=0, le=1)   # validation split: lowest OCR-box confidence behind a correct quote 0.254 minus a 0.05 margin
     embed_model: str = "intfloat/multilingual-e5-small"
     rerank_model: str = "BAAI/bge-reranker-v2-m3"
     rrf_k: int = Field(60, ge=1)             # RRF constant: score = 1 / (rrf_k + rank)
