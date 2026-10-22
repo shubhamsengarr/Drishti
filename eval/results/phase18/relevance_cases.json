@@ -1,0 +1,78 @@
+{
+ "cases": [
+  {
+   "case": "c048 canteen menu -> meal timings row (Phase 17 answer)",
+   "question": "canteen ka menu kya h",
+   "quote": "Meal भोजन: Breakfast नाश्ता; Time समय: 7:30 AM - 9:00 AM",
+   "score": -6.96
+  },
+  {
+   "case": "q134 OS syllabus -> course title, no translation (Phase 17 answer)",
+   "question": "ऑपरेटिंग सिस्टम का पाठ्यक्रम क्या है?",
+   "quote": "Operating Systems ऑपरेटिंग सिस्टम",
+   "score": -1.25
+  },
+  {
+   "case": "photo_a flowchart node label (Phase 17 answer)",
+   "question": "What file stores the healing memory?",
+   "quote": "JSON File: Healing Memory",
+   "score": 4.4
+  },
+  {
+   "case": "photo_a flowchart node label (Phase 17 answer)",
+   "question": "What does the RCA Agent output?",
+   "quote": "RCA: AGENT",
+   "score": -0.81
+  },
+  {
+   "case": "photo_a flowchart node label (Phase 17 answer)",
+   "question": "retry agent ka output kya hai?",
+   "quote": "RETRY: Output; CYes /Nol Retr y Decision",
+   "score": -0.77
+  },
+  {
+   "case": "real_phone: unanswerable question answered (Phase 18)",
+   "question": "What fee has been agreed with the lawyer?",
+   "quote": "shall pay court for the.20 to the agreed",
+   "score": -4.5
+  },
+  {
+   "case": "real_phone2: unanswerable question answered (Phase 18)",
+   "question": "case kis court mein chal raha hai?",
+   "quote": "Distt. & Sessions Court, Gurugram",
+   "score": -5.48
+  },
+  {
+   "case": "real_phone2: unanswerable question answered (Phase 18)",
+   "question": "vakeel ki fees kitni tay hui hai?",
+   "quote": "the fee entitled tour IlWe shall pay court for the.20 to the agreed",
+   "score": -6.38
+  }
+ ],
+ "lowest_correct": [
+  {
+   "case": "correct answer (Phase 18), among the lowest scores",
+   "question": "candidate kisko report karega?",
+   "quote": "Ms. Anjali Kulkarni, Engineering Manager",
+   "score": -11.016
+  },
+  {
+   "case": "correct answer (Phase 18), among the lowest scores",
+   "question": "mujhe kbse jana h",
+   "quote": "internship will be from Ist july to 2lst august",
+   "score": -10.617
+  },
+  {
+   "case": "correct answer (Phase 18), among the lowest scores",
+   "question": "UG students kitni books issue kara sakte hain?",
+   "quote": "Undergraduate स्नातक | 4 | 14 days | ₹2",
+   "score": -10.57
+  },
+  {
+   "case": "correct answer (Phase 18), among the lowest scores",
+   "question": "उम्मीदवार का नाम क्या है?",
+   "quote": "Dear Rohan",
+   "score": -8.805
+  }
+ ]
+}

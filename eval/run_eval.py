@@ -425,7 +425,7 @@ def run(doc_ids=None, modes=MODES, use_llm=True, reuse_docs=False, workers=3, ou
     return results
 
 
-GATE_SUMMARY = ROOT / "results" / "phase17" / "main_llm_verified_summary.json"
+GATE_SUMMARY = ROOT / "results" / "phase18" / "main_llm_verified_summary.json"
 
 
 def shipped_gate_numbers() -> dict | None:

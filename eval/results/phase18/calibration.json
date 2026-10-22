@@ -1,0 +1,59 @@
+{
+ "n_val_answered": 93,
+ "n_correct": 87,
+ "lowest_correct_relevance": -11.023,
+ "relevance_floor": -12.02,
+ "lowest_correct_span_conf": 0.254,
+ "span_conf_min": 0.2,
+ "correct_with_digit_garbled_token": [],
+ "not_correct": [
+  {
+   "id": "t189",
+   "question": "Who is the supplier?",
+   "quote": "Pinnacle Traders P Office supplies and equipment",
+   "answerable": true,
+   "relevance": -7.199
+  },
+  {
+   "id": "t190",
+   "question": "आपूर्तिकर्ता कौन है?",
+   "quote": "Pinnacle Traders P Office supplies and equipment",
+   "answerable": true,
+   "relevance": -7.199
+  },
+  {
+   "id": "t191",
+   "question": "supplier kaun hai?",
+   "quote": "Pinnacle Traders P Office supplies and equipment",
+   "answerable": true,
+   "relevance": -7.199
+  },
+  {
+   "id": "t192",
+   "question": "supplier name?",
+   "quote": "Pinnacle Traders P Office supplies and equipment",
+   "answerable": true,
+   "relevance": -5.938
+  },
+  {
+   "id": "t196",
+   "question": "buyer?",
+   "quote": "acle Pune Traders",
+   "answerable": true,
+   "relevance": -9.219
+  },
+  {
+   "id": "t606",
+   "question": "मशीन लर्निंग का पाठ्यक्रम क्या है?",
+   "quote": "Course: Machine Learning; Faculty: Dr Farah Khan; Seats: 60",
+   "answerable": false,
+   "relevance": 0.887
+  }
+ ],
+ "relevance_percentiles_correct": {
+  "0": -11.023,
+  "5": -10.953,
+  "25": -7.008,
+  "50": -0.991
+ }
+}

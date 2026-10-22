@@ -30,8 +30,8 @@ from backend.app.llm import groq_client as _groq
 _REAL_GENERATE = _groq.generate      # captured BEFORE the threshold gate's LLM call is redirected to the cache (which would otherwise call itself)
 
 ROOT = Path(__file__).resolve().parent
-CACHE = ROOT / "cache" / "llm_cache_phase17.json"
-OUT = ROOT / "results" / "phase17"
+CACHE = ROOT / "cache" / "llm_cache_phase18.json"
+OUT = ROOT / "results" / "phase18"          # Phase 17 results stay untouched in results/phase17
 _lock = threading.Lock()
 _cache: dict | None = None
 _new = 0
@@ -40,7 +40,11 @@ _new = 0
 def load_cache() -> dict:
     global _cache
     if _cache is None:
-        _cache = json.loads(CACHE.read_text(encoding="utf-8")) if CACHE.exists() else {}
+        if CACHE.exists():
+            _cache = json.loads(CACHE.read_text(encoding="utf-8"))
+        else:      # start from the Phase 17 cache: calls whose prompt and model did not change (the whole threshold gate) are served from it
+            old = ROOT / "cache" / "llm_cache_phase17.json"
+            _cache = json.loads(old.read_text(encoding="utf-8")) if old.exists() else {}
     return _cache
 
 
@@ -50,20 +54,21 @@ def save_cache() -> None:
         CACHE.write_text(json.dumps(load_cache(), ensure_ascii=False, indent=0, sort_keys=True), encoding="utf-8")
 
 
-def cached_generate(messages, *, timeout_s=None, max_retries=None, json_mode=False, max_tokens=None):
+def cached_generate(messages, *, timeout_s=None, max_retries=None, json_mode=False, max_tokens=None, model=None):
     """Same signature as groq_client.generate. Served from the cache; a miss calls Groq and keeps retrying (rate limits must not change
     an answer). Timeout / retry overrides are ignored on purpose: the evaluation measures quality, eval/latency_gate.py measures speed."""
     global _new
     from backend.app.config import get_settings
     from backend.app.llm.groq_client import LLMResult
 
-    key = hashlib.sha256(json.dumps({"m": get_settings().groq_model, "msgs": messages, "json": json_mode}, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()
+    model = model or get_settings().groq_model         # the translation runs on another model since Phase 18: its answers must not share keys with the 120B's
+    key = hashlib.sha256(json.dumps({"m": model, "msgs": messages, "json": json_mode}, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()
     cache = load_cache()
     if key in cache:
-        return LLMResult(True, text=cache[key], model=get_settings().groq_model)
-    r = None
-    for attempt in range(8):
-        r = _REAL_GENERATE(messages, json_mode=json_mode, max_tokens=max_tokens)
+        return LLMResult(True, text=cache[key], model=model)
+    r, attempt = None, 0
+    while attempt < 8:
+        r = _REAL_GENERATE(messages, json_mode=json_mode, max_tokens=max_tokens, model=model)
         if r.ok:
             with _lock:
                 cache[key] = r.text
@@ -72,6 +77,13 @@ def cached_generate(messages, *, timeout_s=None, max_retries=None, json_mode=Fal
             if do_save:
                 save_cache()
             return r
+        if r.error_code == "rate_limited" and "daily" in (r.error_message or "").lower():
+            # the free tier's daily token quota is spent on every configured key: wait for it to roll over (the cache keeps all progress)
+            save_cache()
+            print(f"  [{time.strftime('%H:%M:%S')}] Groq daily token quota spent; waiting ({r.error_message})", flush=True)
+            time.sleep(300)
+            continue                                    # a spent quota is not a failed attempt
+        attempt += 1
         time.sleep(min(60, 4 * 2 ** attempt))
     return r
 
@@ -126,7 +138,14 @@ def run_llm_verified(row: dict) -> dict:
     rec = {"decision": "refused" if r.refused else "answered", "reason": r.reason, "answer": None if r.refused else r.answer, "quote": r.quote or None,
            "cited": r.cited, "translation": r.english, "translation_status": r.translation_status, "top_score": r.hits[0]["rerank_score"] if r.hits else None,
            "passage_scores": [round(h["rerank_score"], 2) for h in r.passages], "retrieve_ms": r.timings_ms.get("retrieve"),
-           "llm_error": None if r.llm_error is None else r.llm_error.error_code, "raw": r.raw[-1] if r.raw else None}
+           "llm_error": None if r.llm_error is None else r.llm_error.error_code, "raw": r.raw[-1] if r.raw else None,
+           # Phase 18: what the two quote-level checks saw (recorded for every answer the model gave, so the effect of each check can be read off the same run)
+           "relevance": r.relevance, "span": r.span}
+    if r.candidate is not None:                         # the model gave an answer that passed the verifier (it may then have been refused by a quote-level check)
+        rec["candidate_answer"], rec["candidate_quote"] = r.candidate["answer"], r.candidate["quote"]
+        cited = [r.passages[i - 1]["chunk"] for i in (r.cited or r.verdict.cited)]
+        cand = judge(row, r.candidate["answer"], cited)
+        rec["candidate_correct"], rec["candidate_supported"] = cand["correct"], cand["supported"]
     if not r.refused:
         rec.update(judge(row, r.answer, [r.passages[i - 1]["chunk"] for i in r.cited]))
     elif row["answerable"]:
@@ -219,6 +238,9 @@ def main(argv=None) -> int:
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--no-translate", action="store_true")
     ap.add_argument("--limit", type=int, default=None)
+    ap.add_argument("--only-unanswerable", action="store_true", help="only the unanswerable questions (cheap re-test of the leak cases)")
+    ap.add_argument("--ids", help="comma-separated question ids")
+    ap.add_argument("--suffix", default="", help="added to the output name")
     a = ap.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8")
     from backend.app.config import get_settings
@@ -227,8 +249,13 @@ def main(argv=None) -> int:
         s.answer_top_k = a.k
     if a.no_translate:
         s.translate_query = False
-    rows = load_set(a.set)[: a.limit]
-    name = f"{a.set}_{a.gate}" + (f"_k{a.k}" if a.k else "") + ("_notrans" if a.no_translate else "")
+    rows = load_set(a.set)
+    if a.only_unanswerable:
+        rows = [r for r in rows if not r["answerable"]]
+    if a.ids:
+        rows = [r for r in rows if r["id"] in set(a.ids.split(","))]
+    rows = rows[: a.limit]
+    name = f"{a.set}_{a.gate}" + (f"_k{a.k}" if a.k else "") + ("_notrans" if a.no_translate else "") + a.suffix
     print(f"{name}: {len(rows)} questions, workers={a.workers}, k={s.answer_top_k}, translate={s.translate_query}, threshold={s.refusal_threshold}", flush=True)
     t = time.perf_counter()
     results = run_set(rows, a.gate, a.workers)

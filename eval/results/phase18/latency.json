@@ -1,0 +1,15 @@
+{
+ "llm_verified + translation": {
+  "n": 30,
+  "errors": 0,
+  "median_ms": 1556,
+  "p95_ms": 1968,
+  "mean_ms": 1498,
+  "max_ms": 2241,
+  "breakdown_median_ms": {
+   "translate": 302,
+   "retrieve": 320,
+   "answer": 802
+  }
+ }
+}

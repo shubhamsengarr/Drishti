@@ -36,6 +36,8 @@ def world(monkeypatch):
     monkeypatch.setattr(answer_gate, "prepare_query", lambda q: {"original": q, "normalized": q, "query_language": "hinglish", "lid": {"p_english": 0.0}})
     monkeypatch.setattr(answer_gate, "retrieve_multi", lambda idx, queries: (w.queries.append([q["original"] for q in queries]), w.hits)[1])
     monkeypatch.setattr(answer_gate, "load_regions", lambda doc: {"regions": list(REGIONS.values())})
+    w.relevance = 5.0
+    monkeypatch.setattr(answer_gate, "relevance_score", lambda queries, quote: w.relevance)      # Phase 18: the cross-encoder pass (tested in test_phase18_gate.py)
     answer_gate._REGIONS.clear()
 
     def gen(messages, **kw):

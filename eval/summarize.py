@@ -942,6 +942,11 @@ def render(results: dict, details: list[dict]) -> str:
         from eval import summary_phase17
         summary_phase17.render(w, table, json.loads(rep17.read_text(encoding="utf-8")))
 
+    rep18 = RESULTS_DIR / "phase18" / "report.json"
+    if rep18.exists():
+        from eval import summary_phase18
+        summary_phase18.render(w, table, json.loads(rep18.read_text(encoding="utf-8")))
+
     w("## Caveats (read before quoting any number)\n")
     w(f"- **Synthetic documents.** Clean, deterministic renders with mild scan degradation, not real photographs; {min(cpd.values())}-{max(cpd.values())} chunks per document. "
       f"Real scans will be harder, and with so few chunks per document recall@5 is easier than on a large corpus.")
